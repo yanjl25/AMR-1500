@@ -6,20 +6,23 @@ project(amr_firmware LANGUAGES C ASM)
 #   host   : PC 单测。不需要任何硬件，L3~L5 的纯逻辑在这里验证。
 #   target : STM32F407ZET6 固件，产出 .elf / .hex / .bin。
 #
+# 本仓库的根目录**就是**固件工程目录（固件独立成仓）。
+# 以下命令一律在**仓库根**执行：
+#
 #   host:
-#     cmake -S firmware -B build/host -G Ninja -DAMR_TARGET=host -DCMAKE_C_COMPILER=gcc
+#     cmake -S . -B build/host -G Ninja -DAMR_TARGET=host -DCMAKE_C_COMPILER=gcc
 #     cmake --build build/host && ctest --test-dir build/host --output-on-failure
 #
 #   target:
-#     cmake -S firmware -B build/target -G Ninja -DAMR_TARGET=target \
-#           "-DCMAKE_TOOLCHAIN_FILE=<仓库绝对路径>/firmware/cmake/arm-none-eabi.cmake"
+#     cmake -S . -B build/target -G Ninja -DAMR_TARGET=target \
+#           "-DCMAKE_TOOLCHAIN_FILE=<本仓库绝对路径>/cmake/arm-none-eabi.cmake"
 #     cmake --build build/target
 #
 #     ⚠️ 工具链文件必须用**绝对路径**，且整个 -D 参数要加引号。
 #        CMake 会把 CMAKE_TOOLCHAIN_FILE 的相对路径按**构建目录**解析，
-#        写成 firmware/cmake/... 会导致工具链文件根本没被加载，编译器判为空。
-#        更麻烦的是报错信息指向 CMakeDetermineSystem 并抱怨找不到 Ninja，
-#        与真实原因完全无关 —— 这个坑实测踩过。
+#        写成 cmake/arm-none-eabi.cmake 会导致工具链文件根本没被加载、
+#        编译器判为空。更麻烦的是报错信息指向 CMakeDetermineSystem 并抱怨
+#        找不到 Ninja，与真实原因完全无关 —— 这个坑实测踩过。
 #        （PowerShell 还会把 .cmake 当独立参数吃掉，所以引号同样不能省。）
 # ===========================================================================
 set(AMR_TARGET "host" CACHE STRING "构建目标：host | target")
@@ -90,6 +93,17 @@ elseif(AMR_TARGET STREQUAL "target")
     include(cmake/sources.cmake)
 
     add_executable(amr_firmware ${AMR_TARGET_SOURCES})
+
+    # -----------------------------------------------------------------------
+    # 产物加 .elf 后缀
+    #
+    # GCC 工具链下 CMake 默认产出的可执行文件**不带扩展名**（amr_firmware）。
+    # 而 cortex-debug / pyOCD / OpenOCD 的配置与文档普遍期望 .elf，
+    # 工作区的 .vscode/launch.json 也写的是 amr_firmware.elf ——
+    # 不加这个后缀，上板调试时会因为"找不到可执行文件"而失败，
+    # 而那正是最需要调试工具可用的时刻。
+    # -----------------------------------------------------------------------
+    set_target_properties(amr_firmware PROPERTIES SUFFIX ".elf")
 
     # 启动文件用汇编预处理（.s 小写扩展名 CMake 默认不预处理，
     # 但里面用了 #include 与宏，必须过 cpp）。
