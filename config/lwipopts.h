@@ -108,9 +108,22 @@
 /* LwIP 内核任务（RTOS 模式必需）                                      */
 /* ================================================================== */
 
-/* ⚠️ 栈深度的单位是**字（word）不是字节**：768 字 = 3072 字节。 */
 #define TCPIP_THREAD_NAME           "tcpip"
-#define TCPIP_THREAD_STACKSIZE      768
+
+/* ⚠️ 这个值的单位是**字节**，不是字 —— 与 LwIP 的契约一致。
+ *
+ *   sys_thread_new() 的 stacksize 参数按字节语义（LwIP 文档写明），
+ *   comm/lwip_port/sys_arch.c 里会除以 sizeof(StackType_t) 换算成字数。
+ *
+ *   这里曾经写 768 并注释为"768 字 = 3072 字节"，与实际语义**恰好相反**，
+ *   结果 tcpip 线程只拿到 768 **字节**栈，比本意小 4 倍。
+ *   这类"注释与代码单位相反"的缺陷不会编译报错，只会在运行期表现为随机
+ *   栈溢出；而 configCHECK_FOR_STACK_OVERFLOW 必须真的溢出过一次才会报，
+ *   所以极难定位。
+ *
+ *   3072 字节 = 768 字，即原本想要的 3 KB。
+ *   上板后可用 uxTaskGetStackHighWaterMark 实测，再决定能否缩减。 */
+#define TCPIP_THREAD_STACKSIZE      3072
 #define TCPIP_MBOX_SIZE             6
 
 /* TCPIP 线程优先级：必须**高于** MicroRosTask，否则 socket 调用会被饿死。

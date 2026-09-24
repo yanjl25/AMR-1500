@@ -10,13 +10,21 @@
  *   2. 临界区用 taskENTER_CRITICAL() 而非互斥量 —— 更快，且不受优先级继承影响。
  *   3. 显式处理「LwIP 的 stacksize 单位是字节、FreeRTOS 是字」这个经典坑。
  *
- * ⚠️ 内存来源的说明（重要，别被 "动态分配" 三个字误导）：
- *   sys_mbox_new / sys_sem_new / sys_mutex_new 内部走 xQueueCreate 等，
- *   它们从 **FreeRTOS heap_4** 取内存。而 heap_4 本身是一个
- *   `static uint8_t ucHeap[configTOTAL_HEAP_SIZE]` 静态数组，**不是 libc malloc**。
- *   也就是说：内存总量在链接期就固定了，不会碰到堆越界或与 libc 争内存的问题；
- *   代价是存在碎片可能，所以这些对象**只在初始化阶段创建**（socket 只建一次），
- *   运行期不反复创建销毁。真正对时间敏感的同步对象（任务、队列）另走静态创建。
+ * ⚠️ 内存来源的说明（分两类，别混为一谈）：
+ *
+ *   · 线程 —— **静态**创建，见文件末尾的静态槽位。
+ *     LwIP 在本工程配置下只创建 tcpip 这一个线程（核实过 sys_thread_new
+ *     的全部调用点），所以一个槽位就够，线程本身不占运行期堆。
+ *
+ *   · 邮箱 / 信号量 / 互斥量 —— 走 xQueueCreate 等，从 **FreeRTOS heap_4**
+ *     取内存。而 heap_4 本身是一个 `static uint8_t ucHeap[configTOTAL_HEAP_SIZE]`
+ *     静态数组，**不是 libc malloc**：内存总量在链接期就固定了，不会碰到堆
+ *     越界或与 libc 争内存的问题。
+ *     代价是存在碎片可能，所以这些对象**只在初始化阶段创建**，运行期不反复
+ *     创建销毁。
+ *
+ *   验证手段：DiagnosisTask 会在每秒输出 heap=<空闲>/<历史最小空闲>。
+ *   两列长期不变，就说明运行期确实没有动态分配。
  */
 
 #include "lwip/opt.h"
@@ -398,10 +406,37 @@ void sys_mutex_set_invalid(sys_mutex_t *mutex)
 /* 线程                                                                */
 /* ------------------------------------------------------------------ */
 
+/* ------------------------------------------------------------------ */
+/* 线程的静态槽位                                                      */
+/*                                                                     */
+/* 槽位数取 1 的依据（已核实，不是拍脑袋）：                            */
+/*   LwIP 2.1.2 里 sys_thread_new 的全部调用点只有两处 ——               */
+/*     api/tcpip.c:617        tcpip 线程，NO_SYS=0 时必定创建           */
+/*     netif/slipif.c:413     SLIP 接口线程，本工程不编译 slipif.c      */
+/*   因此本配置下恰好创建一个线程。                                     */
+/*                                                                     */
+/* 槽位大小取 TCPIP_THREAD_STACKSIZE（字节）换算后的字数。              */
+/* 若将来 LwIP 配置变化导致多出线程、或请求的栈超过槽位，都会走          */
+/* amr_freertos_assert_failed —— 在启动阶段立刻停住并锁存现场，          */
+/* 而不是静默退化成"给个装不下的栈"，那会变成运行期栈溢出。              */
+/* ------------------------------------------------------------------ */
+
+#define AMR_LWIP_THREAD_SLOTS   1u
+
+typedef struct {
+    StaticTask_t tcb;
+    StackType_t  stack[LWIP_STACK_BYTES_TO_WORDS(TCPIP_THREAD_STACKSIZE)];
+} amr_lwip_thread_slot_t;
+
+static amr_lwip_thread_slot_t s_thread_slot[AMR_LWIP_THREAD_SLOTS];
+static uint32_t               s_thread_used;
+
 sys_thread_t sys_thread_new(const char *name, lwip_thread_fn thread,
                             void *arg, int stacksize, int prio)
 {
-    TaskHandle_t handle = NULL;
+    amr_lwip_thread_slot_t *slot;
+    TaskHandle_t            handle;
+    configSTACK_DEPTH_TYPE  words;
 
     if (thread == NULL) {
         return NULL;
@@ -409,16 +444,37 @@ sys_thread_t sys_thread_new(const char *name, lwip_thread_fn thread,
 
     /* ⚠️ 单位换算：LwIP 文档明确写 "stacksize in bytes"，
        FreeRTOS 的 usStackDepth 单位是**字**。
-       不换算的话，tcpip 线程会申请 4 倍内存 —— 在 192 KB 的板子上足以致命。
-       这个坑的完整说明见 DEVELOPMENT_GUIDE.md 5.7。 */
-    if (xTaskCreate((TaskFunction_t)thread,
-                    name,
-                    LWIP_STACK_BYTES_TO_WORDS(stacksize),
-                    arg,
-                    (UBaseType_t)prio,
-                    &handle) != pdPASS) {
+       不换算的话，线程会申请 4 倍的内存。
+       （反向的坑同样存在：config/lwipopts.h 里 TCPIP_THREAD_STACKSIZE 的
+        单位必须是字节，曾因注释写成"字"导致实际栈比本意小 4 倍。） */
+    words = LWIP_STACK_BYTES_TO_WORDS(stacksize);
+
+    /* 装不下就不能硬塞：那是静默的栈溢出隐患 */
+    if (words > LWIP_STACK_BYTES_TO_WORDS(TCPIP_THREAD_STACKSIZE)) {
+        amr_freertos_assert_failed(__FILE__, __LINE__);
         return NULL;
     }
+
+    /* 槽位耗尽：说明 LwIP 创建了比预期更多的线程 */
+    if (s_thread_used >= (uint32_t)AMR_LWIP_THREAD_SLOTS) {
+        amr_freertos_assert_failed(__FILE__, __LINE__);
+        return NULL;
+    }
+
+    slot = &s_thread_slot[s_thread_used];
+
+    handle = xTaskCreateStatic((TaskFunction_t)thread,
+                               name,
+                               (uint32_t)words,
+                               arg,
+                               (UBaseType_t)prio,
+                               slot->stack,
+                               &slot->tcb);
+    if (handle == NULL) {
+        return NULL;
+    }
+
+    s_thread_used++;
 
     return handle;
 }
