@@ -56,6 +56,27 @@ else()
     target_compile_options(amr_core PRIVATE -Wall -Wextra -Werror -Wpedantic)
 endif()
 
+# ---------------------------------------------------------------------------
+# 可复现构建：把 __FILE__ 内嵌的绝对路径重写为相对仓库的路径
+#
+# 背景（实测）：FreeRTOS 内核的 configASSERT 会把 __FILE__ 编进 .rodata，
+# 于是同一个提交在不同目录下构建会得到不同的二进制 ——
+#   本地  E:/200 project/45 AMR/firmware/.../tasks.c   （78 字符）
+#   克隆  E:/200 project/45 AMR/build/_v2/firmware/.../tasks.c （88 字符）
+# 差值恰好是克隆路径多出的 build/_v2/（10 字符）。Flash 因此差 76 字节，
+# .bin 的 SHA256 不同，"可复现构建"就成了一句空话。
+#
+# 除了可复现性，这条还有第二个意义：**不要把构建机的绝对路径带进固件**。
+# 绝对路径会暴露开发者机器上的目录结构，出厂固件里没有任何理由包含它。
+#
+# -ffile-prefix-map 同时作用于 __FILE__（宏）与调试信息，是 GCC 8+ 的标准做法。
+# 映射到 "." 使路径变成相对形式，与仓库位置彻底解耦。
+# ---------------------------------------------------------------------------
+if(NOT MSVC)
+    target_compile_options(amr_core PRIVATE
+        "-ffile-prefix-map=${CMAKE_CURRENT_SOURCE_DIR}=.")
+endif()
+
 # ===========================================================================
 # 按目标分派
 # ===========================================================================
@@ -84,6 +105,15 @@ elseif(AMR_TARGET STREQUAL "target")
 
     # amr_core 提供 L3~L6 的业务代码；临界区实现由 platform/ 提供
     target_link_libraries(amr_firmware PRIVATE amr_core)
+
+    # 与 amr_core 同样的路径重写（理由见该处注释）：
+    # 厂商与内核源码里的 __FILE__ 会内嵌绝对路径，必须一并消除。
+    # ⚠️ 编译选项带空格（本仓库路径含空格），必须整体作为一个参数传入，
+    #    否则会被拆成两段导致编译失败。
+    if(NOT MSVC)
+        target_compile_options(amr_firmware PRIVATE
+            "-ffile-prefix-map=${CMAKE_CURRENT_SOURCE_DIR}=.")
+    endif()
 
     # 从 CCM 之外的存储器加载，并把栈放 SRAM（见 ld/STM32F407ZETx.ld 注释）
     target_link_options(amr_firmware PRIVATE
