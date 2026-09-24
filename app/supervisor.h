@@ -1,6 +1,6 @@
 /**
  * @file    supervisor.h
- * @brief   监督任务入口（承载 watchdog_service）。
+ * @brief   SupervisorTask 的任务体声明。
  */
 #ifndef AMR_SUPERVISOR_H
 #define AMR_SUPERVISOR_H
@@ -8,15 +8,13 @@
 #include "amr_types.h"
 
 /**
- * @brief 创建监督任务。
+ * @brief SuperisorTask 的任务体。**不要直接调用**。
  *
- * 必须在 vTaskStartScheduler() 之前调用。
+ * 由 app/tasks.c 按 task_table.h 创建任务时作为入口函数传入，
+ * 因此必须匹配 FreeRTOS 的 TaskFunction_t 签名。
  *
- * 调用顺序上有一个约束：本任务创建后即开始判定健康位，而健康位要求
- * 其它任务先上报。因此在**所有受监督任务创建之后**再调用本函数，
- * 可以缩短"启动后到第一次喂狗"的窗口。当前 IWDG 时限为秒级，
- * 这点余量并不关键，但保持正确顺序不需要付出代价。
+ * 参数是任务表项的指针（由 tasks.c 传入），本任务不使用它。
  */
-amr_rc_t amr_supervisor_start(void);
+void amr_supervisor_task(void *argument);
 
 #endif /* AMR_SUPERVISOR_H */

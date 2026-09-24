@@ -44,6 +44,7 @@ void test_validity(void);
 void test_cmd_snapshot(void);
 void test_state_snapshot(void);
 void test_watchdog(void);
+void test_task_table(void);
 
 int main(void)
 {
@@ -53,6 +54,7 @@ int main(void)
     test_cmd_snapshot();
     test_state_snapshot();
     test_watchdog();
+    test_task_table();
 
     printf("\n=== %d checks, %d failures ===\n",
            amr_test_checks, amr_test_failures);

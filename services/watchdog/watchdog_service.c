@@ -2,58 +2,18 @@
  * @file    watchdog_service.c
  * @brief   一级看门狗的健康位汇总实现（纯 C，可在 PC 上单测）。
  *
+ * 时限与任务名**不在本文件定义** —— 它们是任务表（interfaces/task_table.h）
+ * 的字段，由 services/task_table/task_table.c 提供 amr_wd_deadline_us() 与
+ * amr_wd_task_name()。这样"任务周期"和"看门狗时限"只有一个来源，
+ * 改任务节奏时不会漏掉看门狗。
+ *
  * 本文件**不得**包含 FreeRTOS / HAL / LwIP 头（见 firmware/CMakeLists.txt
- * 对 amr_core 的约束）。所有平台能力都经 interfaces/ 抽象获得。
+ * 对 amr_core 的约束）。
  */
 #include "watchdog_service.h"
 
 #include "critical.h"
-
-/* ------------------------------------------------------------------ */
-/* 时限表                                                              */
-/*                                                                     */
-/* 取值为「任务周期的若干倍」，而不是等于周期本身：周期性抖动、          */
-/* 一次稍长的计算、或调度器被高优先级任务短暂压制，都不应该触发复位。    */
-/* 但也不能给太宽 —— 时限本质上是我们对"最长可接受失联时间"的承诺。     */
-/*                                                                     */
-/* 依据 5.4 的任务周期表：                                             */
-/*   1 ms 周期 -> 10 ms      (10 期)                                    */
-/*   5 ms 周期 -> 25 ms      (5 期)                                     */
-/*   10 ms 周期 -> 50 ms     (5 期)                                     */
-/*   20 ms 周期 -> 100 ms    (5 期)                                     */
-/*   100 ms 周期 -> 500 ms   (5 期)                                     */
-/*   500 ms 周期 -> 1500 ms  (3 期)                                     */
-/*                                                                     */
-/* ⚠️ deadline = 0 表示**事件驱动任务，不参与一级看门狗**。              */
-/*    MicroRosTask / StorageTask 的静默是正常状态，纳入汇总等于保证复位。 */
-/* ------------------------------------------------------------------ */
-
-static const amr_time_us_t s_deadline_us[AMR_WD_COUNT] = {
-    [AMR_WD_SAFETY]     =   10000u,   /*  10 ms */
-    [AMR_WD_CANOPEN]    =   10000u,   /*  10 ms */
-    [AMR_WD_MOTION]     =   25000u,   /*  25 ms */
-    [AMR_WD_MECHANISM]  =   50000u,   /*  50 ms */
-    [AMR_WD_SUPERVISOR] =   50000u,   /*  50 ms */
-    [AMR_WD_DEVICE]     = 1500000u,   /*   1.5 s */
-    [AMR_WD_DMX]        =  100000u,   /* 100 ms */
-    [AMR_WD_DIAG]       =  500000u,   /* 500 ms */
-    /* 事件驱动：显式写 0，避免"漏填默认成 0"被误当成有意为之 */
-    [AMR_WD_MICROROS]   =       0u,
-    [AMR_WD_STORAGE]    =       0u,
-};
-
-static const char *const s_task_name[AMR_WD_COUNT] = {
-    [AMR_WD_SAFETY]     = "safety",
-    [AMR_WD_CANOPEN]    = "canopen",
-    [AMR_WD_MOTION]     = "motion",
-    [AMR_WD_MECHANISM]  = "mechanism",
-    [AMR_WD_SUPERVISOR] = "supervisor",
-    [AMR_WD_DEVICE]     = "device",
-    [AMR_WD_DMX]        = "dmx",
-    [AMR_WD_DIAG]       = "diag",
-    [AMR_WD_MICROROS]   = "microros",
-    [AMR_WD_STORAGE]    = "storage",
-};
+#include "task_table.h"
 
 /* ------------------------------------------------------------------ */
 /* 健康位表                                                            */
@@ -68,26 +28,6 @@ typedef struct {
 
 static wd_slot_t s_slot[AMR_WD_COUNT];
 static uint32_t  s_unhealthy_count;
-
-/* ------------------------------------------------------------------ */
-/* 契约函数实现                                                        */
-/* ------------------------------------------------------------------ */
-
-const char *amr_wd_task_name(amr_wd_task_t id)
-{
-    if ((unsigned)id >= (unsigned)AMR_WD_COUNT) {
-        return "?";
-    }
-    return s_task_name[id];
-}
-
-amr_time_us_t amr_wd_deadline_us(amr_wd_task_t id)
-{
-    if ((unsigned)id >= (unsigned)AMR_WD_COUNT) {
-        return 0u;
-    }
-    return s_deadline_us[id];
-}
 
 /* ------------------------------------------------------------------ */
 /* 内部判定                                                            */
@@ -136,7 +76,7 @@ amr_rc_t watchdog_service_alive(amr_wd_task_t id, amr_time_us_t now)
     }
     /* 事件驱动任务没有时限，上报也无从判定，因此明确拒绝，
        避免调用方误以为"报了就受看门狗保护了"。 */
-    if (s_deadline_us[id] == 0u) {
+    if (amr_wd_deadline_us(id) == 0u) {
         return AMR_ERR_PARAM;
     }
 
@@ -159,10 +99,12 @@ bool watchdog_service_check(amr_time_us_t now)
     amr_critical_enter();
 
     for (i = 0u; i < (unsigned)AMR_WD_COUNT; i++) {
-        if (s_deadline_us[i] == 0u) {
+        const amr_time_us_t deadline = amr_wd_deadline_us((amr_wd_task_t)i);
+
+        if (deadline == 0u) {
             continue;   /* 事件驱动任务：不参与一级看门狗 */
         }
-        if (!slot_ok(&s_slot[i], s_deadline_us[i], now)) {
+        if (!slot_ok(&s_slot[i], deadline, now)) {
             healthy = false;
             if (s_slot[i].late_count < UINT32_MAX) {
                 s_slot[i].late_count++;
@@ -186,10 +128,12 @@ amr_wd_task_t watchdog_service_first_late(amr_time_us_t now)
 
     amr_critical_enter();
     for (i = 0u; i < (unsigned)AMR_WD_COUNT; i++) {
-        if (s_deadline_us[i] == 0u) {
+        const amr_time_us_t deadline = amr_wd_deadline_us((amr_wd_task_t)i);
+
+        if (deadline == 0u) {
             continue;
         }
-        if (!slot_ok(&s_slot[i], s_deadline_us[i], now)) {
+        if (!slot_ok(&s_slot[i], deadline, now)) {
             found = (amr_wd_task_t)i;
             break;
         }

@@ -12,6 +12,7 @@ set(AMR_TEST_SOURCES
     unit/test_cmd_snapshot.c
     unit/test_state_snapshot.c
     unit/test_watchdog.c
+    unit/test_task_table.c
 )
 
 add_executable(amr_tests ${AMR_TEST_SOURCES})

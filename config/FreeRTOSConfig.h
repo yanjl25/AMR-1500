@@ -109,20 +109,40 @@ extern uint32_t SystemCoreClock;
 /*
  * 打印约定（因为 configUSE_NEWLIB_REENTRANT = 0）：
  *   newlib 的 _impure_ptr 全局共享，**多任务并发 printf 不安全**。
- *   规定：调试打印只允许从 MicroRosTask 或 DiagnosisTask **单一位置**输出，
- *         其他任务不得直接 printf，需要输出时投递到日志环形缓冲。
+ *   规定：调试打印只允许从以下位置输出 ——
+ *     1. DiagnosisTask（心跳与统计，唯一的常规输出点）
+ *     2. MicroRosTask（协议层告警，P6 起）
+ *     3. SupervisorTask 的看门狗超期告警（**已限流到 1 Hz**）
+ *   第 3 条是刻意开的例外：它是一级看门狗唯一的现场线索，丢不起；
+ *   限流是必须的 —— 不限流时告警本身的耗时会把任务周期拖长，
+ *   反而加速复位，变成自我实现的预言。
+ *
+ *   其他任务不得直接 printf，需要输出时投递到日志环形缓冲。
  *   打开 NEWLIB_REENTRANT 每个任务要多花约 200 B，10 个任务约 2 KB，
  *   在当前 RAM 预算下不划算。
  */
 
 /* ------------------------------------------------------------------ */
 /* 软件定时器                                                          */
+/*                                                                     */
+/* [AMR-11] configUSE_TIMERS  1 -> 0                                    */
+/*   全项目自研代码里没有任何 xTimer* 调用（已核实），LwIP 的 sys_timeout  */
+/*   也走自己的线程而非 FreeRTOS 定时器。开着它有两个代价：              */
+/*                                                                     */
+/*     1. 白占 1 KB 栈（定时器任务）+ 一条 10 项的队列；                 */
+/*     2. ⚠️ 更严重的是**优先级**。CubeMX 模板默认写                   */
+/*        configTIMER_TASK_PRIORITY = configMAX_PRIORITIES - 1，        */
+/*        在本项目即 7 —— 与 SafetyTask 同级，高于所有控制任务。        */
+/*        定时器服务任务只要被一次回调或队满拖住，1 ms 安全环就被挡住。   */
+/*        安全机制不应该跑在比它要保护的对象更高的优先级上。             */
+/*                                                                     */
+/*   将来若确实需要软件定时器：重新打开时**必须**把优先级设到 2 或更低    */
+/*   （低于所有周期性控制任务），不要沿用 configMAX_PRIORITIES - 1。     */
 /* ------------------------------------------------------------------ */
 
-#define configUSE_TIMERS                        1
-#define configTIMER_TASK_PRIORITY               ( configMAX_PRIORITIES - 1 )
+#define configUSE_TIMERS                        0
 #define configTIMER_QUEUE_LENGTH                10
-#define configTIMER_TASK_STACK_DEPTH            ( ( uint16_t ) 256 )   /* 1 KB */
+#define configTIMER_TASK_STACK_DEPTH            ( ( uint16_t ) 256 )   /* 1 KB，保留以备启用 */
 
 /* ------------------------------------------------------------------ */
 /* 运行时间统计 [AMR-5]：用 DWT 周期计数器，零外设占用                   */
@@ -192,7 +212,7 @@ void amr_freertos_assert_failed(const char *file, int line);
 #define INCLUDE_uxTaskGetStackHighWaterMark    1   /* 6 章要求监控栈水位 */
 #define INCLUDE_xTaskGetIdleTaskHandle         1
 #define INCLUDE_eTaskGetState                  1
-#define INCLUDE_xTimerPendFunctionCall         1
+#define INCLUDE_xTimerPendFunctionCall         0   /* [AMR-11] 与 configUSE_TIMERS=0 一致，否则 timers.c 直接 #error */
 #define INCLUDE_xTaskAbortDelay                1
 #define INCLUDE_xTaskGetHandle                 1
 

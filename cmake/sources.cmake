@@ -119,7 +119,9 @@ set(AMR_FREERTOS_SOURCES
     "${AMR_FREERTOS}/tasks.c"
     "${AMR_FREERTOS}/queue.c"
     "${AMR_FREERTOS}/list.c"
-    "${AMR_FREERTOS}/timers.c"
+    # timers.c 刻意不编：configUSE_TIMERS = 0（见 config/FreeRTOSConfig.h
+    # [AMR-11]），编进来只是白占 Flash。将来若启用软件定时器，
+    # 这里要一起加回来，否则链接期才会发现符号缺失。
     "${AMR_FREERTOS}/event_groups.c"
     "${AMR_FREERTOS}/stream_buffer.c"
     "${AMR_FREERTOS}/portable/GCC/ARM_CM4F/port.c"
@@ -151,6 +153,7 @@ set(AMR_PLATFORM_SOURCES
 set(AMR_APP_SOURCES
     "${AMR_ROOT}/app/main.c"
     "${AMR_ROOT}/app/net.c"
+    "${AMR_ROOT}/app/tasks.c"
     "${AMR_ROOT}/app/supervisor.c"
 )
 

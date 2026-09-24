@@ -3,9 +3,9 @@
  * @brief   固件入口。
  *
  * 范围随里程碑扩展：
- *   P2：时钟 + 串口 + FreeRTOS 心跳
- *   P3：+ 以太网（LwIP 静态 IP，可 ping）+ 链路监视
- *        + 独立看门狗（IWDG）与唯一喂狗点
+ *   P2：时钟 + 串口 + FreeRTOS
+ *   P3：+ 以太网（LwIP 静态 IP）+ 独立看门狗
+ *   P4：+ 按任务表创建全部 10 个任务 + 栈水位监控（业务内容待 P5~P7）
  *
  * 设计约束（见 DEVELOPMENT_GUIDE.md 5.5）：
  *   本文件必须保持**极薄** —— 只做初始化、启动调度器，不放任何业务逻辑。
@@ -19,12 +19,10 @@
 #include <stdio.h>
 
 #include "amr_types.h"
-#include "ethernetif.h"
 #include "net.h"
-#include "supervisor.h"
+#include "tasks.h"
 #include "watchdog.h"
 #include "watchdog_if.h"
-#include "watchdog_service.h"
 
 /* ------------------------------------------------------------------ */
 /* 配置                                                                */
@@ -51,8 +49,7 @@ static void MX_UART4_Init(void);
 /* printf 重定向                                                       */
 /*                                                                     */
 /* config/FreeRTOSConfig.h 里 configUSE_NEWLIB_REENTRANT = 0，          */
-/* 所以 _write 不是线程安全的。约定：调试打印只允许从单一任务输出，    */
-/* 当前就是下面的心跳任务（看门狗告警是极低频且限流过的，例外）。       */
+/* 所以 _write 不是线程安全的。打印点约定见该文件的「打印约定」注释。    */
 /* ------------------------------------------------------------------ */
 
 int _write(int fd, char *ptr, int len)
@@ -67,9 +64,8 @@ int _write(int fd, char *ptr, int len)
 /* ------------------------------------------------------------------ */
 /* 复位原因解码                                                        */
 /*                                                                     */
-/* IWDG 放在最前判断：它是唯一需要立刻引起警惕的复位原因 ——             */
-/* 说明某个任务没能按时上报，系统曾经失去实时性。其它几个在正常        */
-/* 上下电流程里都会出现，属于预期。                                    */
+/* IWDG 放最前判断：它是唯一需要立刻警惕的复位原因 —— 说明某个任务没能   */
+/* 按时上报，系统曾经失去实时性。其它几个在正常上下电流程里都会出现。    */
 /* ------------------------------------------------------------------ */
 
 static const char *reset_cause_str(uint32_t c)
@@ -84,56 +80,18 @@ static const char *reset_cause_str(uint32_t c)
 }
 
 /* ------------------------------------------------------------------ */
-/* 心跳与诊断任务                                                      */
-/* ------------------------------------------------------------------ */
-
-static void HeartbeatTask(void *argument)
-{
-    TickType_t last_wake;
-    (void)argument;
-
-    printf("\r\n[amr] boot ok, sysclk = %lu Hz, reset = 0x%02lX %s\r\n",
-           (unsigned long)SystemCoreClock,
-           (unsigned long)s_reset_cause,
-           reset_cause_str(s_reset_cause));
-
-    last_wake = xTaskGetTickCount();
-
-    for (;;) {
-        const amr_eth_stats_t *eth = amr_ethernetif_stats();
-
-        printf("[amr] hb rx=%lu rxbuf_fail=%lu rxpbf_fail=%lu "
-               "tx=%lu txto=%lu dmaerr=%lu | wd_unhealthy=%lu heap=%u\r\n",
-               (unsigned long)eth->rx_frames,
-               (unsigned long)eth->rx_alloc_fail,
-               (unsigned long)eth->rx_pbuf_fail,
-               (unsigned long)eth->tx_frames,
-               (unsigned long)eth->tx_timeout,
-               (unsigned long)eth->dma_errors,
-               (unsigned long)watchdog_service_unhealthy_count(),
-               (unsigned)xPortGetFreeHeapSize());
-
-        vTaskDelayUntil(&last_wake, pdMS_TO_TICKS(1000));
-    }
-}
-
-/* ------------------------------------------------------------------ */
 /* 入口                                                                */
 /* ------------------------------------------------------------------ */
 
 int main(void)
 {
-    static StaticTask_t hb_tcb;
-    static StackType_t  hb_stack[512];   /* 512 字 = 2 KB */
-
     HAL_Init();
 
     /* ------------------------------------------------------------------
      * 复位原因必须**最早**读取。
      *
      * RCC_CSR 的复位标志是"有则置位、写 1 清全部"：晚读会被后续复位覆盖，
-     * 也会被正常的上下电流程污染。而打印要等串口就绪，所以这里先锁存，
-     * 到心跳任务里再输出。
+     * 也会被正常的上下电流程污染。而打印要等串口就绪，所以这里先锁存。
      * ------------------------------------------------------------------ */
     s_reset_cause = amr_watchdog_reset_cause();
 
@@ -151,21 +109,23 @@ int main(void)
         printf("[amr] net start FAILED, running without network\r\n");
     }
 
-    /* 监督任务：承载 watchdog_service，是全系统唯一喂狗点。
-       必须在受监督任务之后创建，缩短"启动到首次喂狗"的窗口。 */
-    if (amr_supervisor_start() != AMR_OK) {
+    /* ------------------------------------------------------------------
+     * 任务集合：按 interfaces/task_table.h 创建全部 10 个任务
+     * （含 SupervisionTask、看门狗健康位初始化）。
+     *
+     * 放在最后的初始化位置是有意的：所有依赖（网络、时钟、串口）都就绪后
+     * 才让受监督任务开始上报，避免它们在依赖未就绪时被看门狗判超期。
+     * ------------------------------------------------------------------ */
+    if (amr_tasks_start() != AMR_OK) {
         Error_Handler();
     }
 
-    if (xTaskCreateStatic(HeartbeatTask,
-                          "heartbeat",
-                          512u,
-                          NULL,
-                          tskIDLE_PRIORITY + 1u,
-                          hb_stack,
-                          &hb_tcb) == NULL) {
-        Error_Handler();
-    }
+    /* 开机横幅。此处调度器尚未启动、仍是单线程，因此不受打印约定的
+       "单一输出点"约束（那条约束针对的是多任务并发）。 */
+    printf("\r\n[amr] boot ok, sysclk = %lu Hz, reset = 0x%02lX %s\r\n",
+           (unsigned long)SystemCoreClock,
+           (unsigned long)s_reset_cause,
+           reset_cause_str(s_reset_cause));
 
     /* ------------------------------------------------------------------
      * ⚠️ 启动 IWDG —— 必须是 main 的最后一步。
@@ -233,8 +193,8 @@ static void SystemClock_Config(void)
 /* ------------------------------------------------------------------ */
 /* GPIO：只开时钟，不驱动任何输出                                      */
 /*                                                                     */
-/* 不在这里猜引脚电平是有意的：P3 阶段还未核实各路 DI/DO 的实际接法，  */
-/* 上电即驱动输出可能撞上安全相关回路。逐路确认后在 drivers/ 里做。    */
+/* 不在这里猜引脚电平是有意的：还未核实各路 DI/DO 的实际接法，          */
+/* 上电即驱动输出可能撞上安全相关回路。逐路确认后在 drivers/ 里做。     */
 /* ------------------------------------------------------------------ */
 
 static void MX_GPIO_Init(void)

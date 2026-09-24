@@ -1,16 +1,21 @@
 /**
  * @file    supervisor.c
- * @brief   SupervisorTask —— 承载 watchdog_service，并作为**全系统唯一喂狗点**。
+ * @brief   SupervisorTask 的任务体 —— 承载 watchdog_service，
+ *          并作为**全系统唯一喂狗点**。
  *
- * 位置说明：本任务放在 app/（最上层）而不是 services/，是因为它同时要用到
- *   - watchdog_service（L5，纯逻辑，判"允不允许喂狗"）
- *   - platform/watchdog.h（L0，真正执行喂狗）
- * 只有最上层能同时合法地碰这两者。放在 services/ 里会让 L5 反向依赖 L1 的
+ * 位置说明：本任务放在 app/（最上层）而不是 services/，因为它同时要用到
+ *   - watchdog_service（纯逻辑，判"允不允许喂狗"）
+ *   - platform/watchdog.h（真正执行喂狗）
+ * 只有最上层能同时合法地碰这两者。放进 services/ 会让 L5 反向依赖 L1 的
  * 硬件细节（分层检查会拦下来）。
  *
  * 「唯一喂狗点」这条约束的价值：喂狗这个副作用只有一处，代码审查时可以
  * 一眼确认没有其它地方在偷偷喂。任何新增的喂狗调用都会立刻被发现。
+ *
+ * 任务本身由 app/tasks.c 按 task_table.h 创建（静态分配、优先级与栈都来自
+ * 那张表），本文件只提供任务体。
  */
+
 #include "supervisor.h"
 
 #include "FreeRTOS.h"
@@ -18,16 +23,10 @@
 
 #include <stdio.h>
 
+#include "task_table.h"
 #include "watchdog.h"
 #include "watchdog_if.h"
 #include "watchdog_service.h"
-
-/* ------------------------------------------------------------------ */
-/* 任务参数                                                            */
-/* ------------------------------------------------------------------ */
-
-#define SUPERVISOR_PERIOD_MS     10u
-#define SUPERVISOR_STACK_WORDS   512u   /* 2 KB，与 5.4 的栈预算一致 */
 
 /**
  * 超期告警的限流周期。
@@ -57,10 +56,10 @@ static amr_time_us_t now_us(void)
 }
 
 /* ------------------------------------------------------------------ */
-/* 任务主体                                                            */
+/* 任务体                                                              */
 /* ------------------------------------------------------------------ */
 
-static void SupervisorTask(void *argument)
+void amr_supervisor_task(void *argument)
 {
     TickType_t last_wake;
     TickType_t last_late_log = 0;
@@ -87,7 +86,7 @@ static void SupervisorTask(void *argument)
              *   实时性的系统回到已知状态。任何"尽力恢复"的尝试都会引入
              *   新的失效路径，而且恰恰是在系统已经不可信的时候执行。
              *
-             * 复位后由复位原因（AMR_RESET_IWDG）与日志定位到具体任务。
+             * 复位后由复位原因（AMR_RESET_IWDG）与这条日志定位到具体任务。
              * ------------------------------------------------------------------ */
             if ((xTaskGetTickCount() - last_late_log) >= pdMS_TO_TICKS(LATE_LOG_PERIOD_MS)) {
                 amr_wd_task_t late = watchdog_service_first_late(now);
@@ -101,30 +100,6 @@ static void SupervisorTask(void *argument)
             }
         }
 
-        vTaskDelayUntil(&last_wake, pdMS_TO_TICKS(SUPERVISOR_PERIOD_MS));
+        vTaskDelayUntil(&last_wake, pdMS_TO_TICKS(10u));
     }
-}
-
-/* ------------------------------------------------------------------ */
-/* 创建                                                                */
-/* ------------------------------------------------------------------ */
-
-amr_rc_t amr_supervisor_start(void)
-{
-    static StaticTask_t tcb;
-    static StackType_t  stack[SUPERVISOR_STACK_WORDS];
-
-    watchdog_service_init();
-
-    if (xTaskCreateStatic(SupervisorTask,
-                          "supervisor",
-                          SUPERVISOR_STACK_WORDS,
-                          NULL,
-                          4u,          /* 中高优先级，与 5.4 一致 */
-                          stack,
-                          &tcb) == NULL) {
-        return AMR_ERR_IO;
-    }
-
-    return AMR_OK;
 }

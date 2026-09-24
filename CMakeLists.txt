@@ -45,6 +45,7 @@ set(AMR_CORE_SOURCES
     services/snapshot/cmd_snapshot.c
     services/snapshot/state_snapshot.c
     services/watchdog/watchdog_service.c
+    services/task_table/task_table.c
 )
 
 add_library(amr_core STATIC ${AMR_CORE_SOURCES})
