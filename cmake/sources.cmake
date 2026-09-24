@@ -80,6 +80,22 @@ file(GLOB AMR_LWIP_CORE CONFIGURE_DEPENDS "${AMR_LWIP}/src/core/*.c")
 file(GLOB AMR_LWIP_IPV4 CONFIGURE_DEPENDS "${AMR_LWIP}/src/core/ipv4/*.c")
 file(GLOB AMR_LWIP_API  CONFIGURE_DEPENDS "${AMR_LWIP}/src/api/*.c")
 
+# ---------------------------------------------------------------------------
+# 排序是**必须的**，不是整理癖
+#
+# file(GLOB) 返回的顺序取决于文件系统的目录项顺序，同一份源码在不同机器、
+# 不同克隆目录下可能得到不同的排列。源文件顺序决定链接顺序，链接顺序又会
+# 改变各段的排布与对齐填充 —— 结果是「同样的源码编出不同的 .bin 哈希」。
+#
+# 实测：加排序之前，本地构建 55240 B，同一提交的全新克隆构建 55316 B，
+#       RAM 完全一致而 Flash 差 76 字节，正是对齐填充被挪动的表现。
+#
+# 排序后两侧产物逐字节相同，「可复现构建」才是真的，而不是一句愿望。
+# ---------------------------------------------------------------------------
+list(SORT AMR_LWIP_CORE)
+list(SORT AMR_LWIP_IPV4)
+list(SORT AMR_LWIP_API)
+
 set(AMR_LWIP_SOURCES
     ${AMR_LWIP_CORE}
     ${AMR_LWIP_IPV4}

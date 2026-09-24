@@ -12,8 +12,15 @@ project(amr_firmware LANGUAGES C ASM)
 #
 #   target:
 #     cmake -S firmware -B build/target -G Ninja -DAMR_TARGET=target \
-#           -DCMAKE_TOOLCHAIN_FILE=firmware/cmake/arm-none-eabi.cmake
+#           "-DCMAKE_TOOLCHAIN_FILE=<仓库绝对路径>/firmware/cmake/arm-none-eabi.cmake"
 #     cmake --build build/target
+#
+#     ⚠️ 工具链文件必须用**绝对路径**，且整个 -D 参数要加引号。
+#        CMake 会把 CMAKE_TOOLCHAIN_FILE 的相对路径按**构建目录**解析，
+#        写成 firmware/cmake/... 会导致工具链文件根本没被加载，编译器判为空。
+#        更麻烦的是报错信息指向 CMakeDetermineSystem 并抱怨找不到 Ninja，
+#        与真实原因完全无关 —— 这个坑实测踩过。
+#        （PowerShell 还会把 .cmake 当独立参数吃掉，所以引号同样不能省。）
 # ===========================================================================
 set(AMR_TARGET "host" CACHE STRING "构建目标：host | target")
 set_property(CACHE AMR_TARGET PROPERTY STRINGS host target)
