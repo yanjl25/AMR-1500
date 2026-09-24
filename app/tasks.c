@@ -104,11 +104,28 @@ static void diag_tick(void)
     }
     s_diag_last_print = now;
 
-    printf("[amr] rx=%lu dmaerr=%lu tx=%lu | wd_bad=%lu | %s\r\n",
+    /* ------------------------------------------------------------------
+     * heap 两列的含义 —— 这是**验证 11.1「运行期不碰堆」的观测点**：
+     *
+     *   heap = 当前空闲 / 历史最小空闲
+     *
+     *   LwIP 初始化会从 heap_4 取走一块（tcpip 线程栈、邮箱、信号量），
+     *   所以启动后第一行就会看到 heap 小于 8192 —— 这是预期的。
+     *
+     *   关键是**看它会不会继续变小**：
+     *     · 两列长期不变  -> 运行期没有动态分配，11.1 成立
+     *     · min 持续下降  -> 有代码在运行期申请内存，必须揪出来
+     *
+     *   heap_4 本身是静态数组（不是 libc malloc），所以总量在链接期就固定；
+     *   这里要防的是"碎片化把静态预算慢慢吃光"。
+     * ------------------------------------------------------------------ */
+    printf("[amr] rx=%lu dmaerr=%lu tx=%lu | wd_bad=%lu | heap=%u/%u | %s\r\n",
            (unsigned long)eth->rx_frames,
            (unsigned long)eth->dma_errors,
            (unsigned long)eth->tx_frames,
            (unsigned long)watchdog_service_unhealthy_count(),
+           (unsigned)xPortGetFreeHeapSize(),
+           (unsigned)xPortGetMinimumEverFreeHeapSize(),
            amr_tasks_stack_report());
 }
 
