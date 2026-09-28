@@ -67,6 +67,8 @@ set(AMR_CORE_SOURCES
     services/snapshot/state_snapshot.c
     services/watchdog/watchdog_service.c
     services/task_table/task_table.c
+    # P5 安全脊柱：DI 消抖是纯时序逻辑，放这里才能上 PC 灌采样序列单测
+    services/safety/di_filter.c
 )
 
 add_library(amr_core STATIC ${AMR_CORE_SOURCES})

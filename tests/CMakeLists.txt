@@ -13,6 +13,7 @@ set(AMR_TEST_SOURCES
     unit/test_state_snapshot.c
     unit/test_watchdog.c
     unit/test_task_table.c
+    unit/test_di_filter.c
 )
 
 add_executable(amr_tests ${AMR_TEST_SOURCES})
