@@ -10,11 +10,21 @@
 # ===========================================================================
 
 set(AMR_ROOT        "${CMAKE_CURRENT_SOURCE_DIR}")
-set(AMR_DRIVERS     "${AMR_ROOT}/Drivers")
+
+# ⚠️ 厂商目录叫 vendor/，**不是** Drivers/
+#
+# 原厂商目录名 `Drivers` 与指南 5.3 规定的、我们自己的 L2 层 `drivers/`
+# 只差一个大小写。Windows 不区分大小写，实测二者曾是**同一个目录**（各
+# 1023 个文件），所以本机构建能过；一旦到 Linux/CI（大小写敏感）就会变成
+# 两个目录，构建行为随之改变 —— 直接威胁可复现构建。
+#
+# 2026-09-28 改名为 vendor/ 彻底消除歧义，把 drivers/ 留给 L2 层。
+# 变量名同步改为 AMR_VENDOR：它现在指向第三方代码，旧名会误导读者。
+set(AMR_VENDOR      "${AMR_ROOT}/vendor")
 set(AMR_MW          "${AMR_ROOT}/Middlewares/Third_Party")
-set(AMR_HAL_SRC     "${AMR_DRIVERS}/STM32F4xx_HAL_Driver/Src")
-set(AMR_HAL_INC     "${AMR_DRIVERS}/STM32F4xx_HAL_Driver/Inc")
-set(AMR_CMSIS_DEV   "${AMR_DRIVERS}/CMSIS/Device/ST/STM32F4xx")
+set(AMR_HAL_SRC     "${AMR_VENDOR}/STM32F4xx_HAL_Driver/Src")
+set(AMR_HAL_INC     "${AMR_VENDOR}/STM32F4xx_HAL_Driver/Inc")
+set(AMR_CMSIS_DEV   "${AMR_VENDOR}/CMSIS/Device/ST/STM32F4xx")
 set(AMR_LWIP        "${AMR_MW}/LwIP")
 set(AMR_FREERTOS    "${AMR_MW}/FreeRTOS-Kernel")
 
@@ -178,7 +188,7 @@ set(AMR_TARGET_INCLUDES
     "${AMR_HAL_INC}"
     "${AMR_HAL_INC}/Legacy"
     "${AMR_CMSIS_DEV}/Include"
-    "${AMR_DRIVERS}/CMSIS/Include"
+    "${AMR_VENDOR}/CMSIS/Include"
     ${AMR_FREERTOS_INCLUDES}
     ${AMR_LWIP_INCLUDES}
 )

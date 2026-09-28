@@ -30,19 +30,24 @@ build/
 # CMSIS 中用不到的大体积内容（约 70 MB）
 #
 # 依据 cmake/sources.cmake：只引用
-#     Drivers/CMSIS/Include                     （内核头文件）
-#     Drivers/CMSIS/Device/ST/STM32F4xx/...     （启动文件、system、设备头）
+#     vendor/CMSIS/Include                     （内核头文件）
+#     vendor/CMSIS/Device/ST/STM32F4xx/...     （启动文件、system、设备头）
 # 既不用 CMSIS-DSP，也不用任何预编译数学库。
 #
-#   Drivers/CMSIS/Lib/   4 个 Keil MDK 库（52 MB，本工程用 GCC 而非 MDK）
-#                        + GCC/ARM/IAR 的预编译 DSP 库（约 17 MB）
-#   Drivers/CMSIS/DSP/   CMSIS-DSP 源码与示例（内含一个 4 MB 的测试数据 .c）
+#   vendor/CMSIS/Lib/   4 个 Keil MDK 库（52 MB，本工程用 GCC 而非 MDK）
+#                       + GCC/ARM/IAR 的预编译 DSP 库（约 17 MB）
+#   vendor/CMSIS/DSP/   CMSIS-DSP 源码与示例（内含一个 4 MB 的测试数据 .c）
 #
 # 若将来确实需要 CMSIS-DSP：从上层工作区的 Documents/ 原厂包里拷回，
 # 或删掉下面两行。
+#
+# ⚠️ 下面两条路径**与目录名强耦合**。
+#    2026-09-28 厂商目录由 Drivers/ 改名为 vendor/ 时，这两条规则一度失配，
+#    导致约 70 MB 的 DSP/Lib 文件被 git add -A 静默提交（已由后续提交撤回）。
+#    今后再动目录名，务必同步这里 —— 否则 git 不会报错，只会安静地放过。
 # ---------------------------------------------------------------------------
-/Drivers/CMSIS/Lib/
-/Drivers/CMSIS/DSP/
+/vendor/CMSIS/Lib/
+/vendor/CMSIS/DSP/
 
 # ---------------------------------------------------------------------------
 # 编辑器 / 操作系统

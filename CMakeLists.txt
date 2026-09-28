@@ -74,7 +74,7 @@ set(AMR_CORE_SOURCES
 add_library(amr_core STATIC ${AMR_CORE_SOURCES})
 target_include_directories(amr_core PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/interfaces)
 
-# 业务代码从严；厂商库（Drivers/ Middlewares/）另行放行。
+# 业务代码从严；厂商库（vendor/ Middlewares/）另行放行。
 # 原因：GCC 12 以后警告变严，ST 的 HAL 源码会刷出大量警告，
 #       按 11.1 的规定「第三方库可单独降级」，不把它们的警告算到我们头上。
 if(MSVC)

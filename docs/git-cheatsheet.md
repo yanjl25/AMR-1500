@@ -158,8 +158,12 @@ VS Code 已配好 `files.eol: "\n"`。
 
 ### ⑤ 仓库里有 1646 个厂商文件，搜索时注意排除
 
-`Drivers/`（478）与 `Middlewares/`（1168）是第三方代码，我们自己的只有约 55 个文件。
+`vendor/`（478）与 `Middlewares/`（1168）是第三方代码，我们自己的只有约 55 个文件。
 VS Code 的 `settings.json` 已经把这两个目录排除出搜索范围。
+
+> `vendor/` 原名 `Drivers/`，2026-09-28 改名。原因：它与指南 5.3 规定的、
+> 我们自己的 L2 层 `drivers/` 只差大小写，Windows 下曾是同一个目录，
+> 到 Linux/CI 就会变成两个目录 —— 详见 `cmake/sources.cmake` 的说明。
 
 ## 七、代理（中国大陆网络）
 
