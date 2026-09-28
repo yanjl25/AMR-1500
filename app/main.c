@@ -19,6 +19,7 @@
 #include <stdio.h>
 
 #include "amr_types.h"
+#include "hal_timebase.h"
 #include "net.h"
 #include "tasks.h"
 #include "watchdog.h"
@@ -28,13 +29,66 @@
 /* 配置                                                                */
 /* ------------------------------------------------------------------ */
 
-/** IWDG 超时。取 1 s：远大于 10 ms 的汇总周期，也大于一次串口日志的耗时。 */
-#define AMR_IWDG_TIMEOUT_MS     1000u
+/**
+ * IWDG 超时。
+ *
+ * 取 2 s 而不是 1 s：看门狗现在**覆盖初始化全过程**，必须大于正常初始化
+ * 的耗时（时钟 + 时基 + ETH/LwIP + 创建任务，实测约几百毫秒），
+ * 否则会出现"启动即复位"的循环。
+ *
+ * 上限的约束来自运行时：汇总周期 10 ms，正常情况下每 10 ms 喂一次，
+ * 2 s 有 200 倍余量。副作用是"真出问题时复位慢 2 s"，可接受。
+ */
+#define AMR_IWDG_TIMEOUT_MS     2000u
 
 UART_HandleTypeDef huart4;   /* 调试串口，PC10=TX / PC11=RX */
 
 /** 复位原因锁存值：main 最早期读走，等串口就绪后再打印。 */
 static uint32_t s_reset_cause;
+
+/* ------------------------------------------------------------------ */
+/* 启动阶段标记（诊断用）                                              */
+/*                                                                     */
+/* ⚠️ 刻意放在 `.ccmram` 段：                                            */
+/*   - .bss 在每次复位后会被启动代码清零，标记就没用了；                 */
+/*   - .ccmram 在链接脚本里标了 (NOLOAD)，**不做上电初始化**，            */
+/*     因此内容能跨复位保留 —— 这正是我们要的：复位后还能看到            */
+/*     "上一次崩在哪一步"。                                             */
+/*                                                                     */
+/* 为什么需要它：当启动过程在几毫秒内就崩掉、且看门狗不断复位时，        */
+/*   用调试器去读状态会被"观测动作本身"干扰（连接、halt 都会改变        */
+/*   被观测的时间点）。让固件自己记录，才能拿到不受干扰的事实。          */
+/*                                                                     */
+/* 用法：复位若干次后 halt 一次，读 g_boot_trace 即可。                  */
+/* ------------------------------------------------------------------ */
+
+volatile struct {
+    uint32_t boot_count;   /**< 累计启动次数，>1 说明在复位循环里        */
+    uint32_t stage;        /**< 最后到达的阶段编号，见下面的 AMR_BOOT_* */
+    uint32_t tick_at_stage;/**< 记录该阶段时的 uwTick                   */
+} g_boot_trace __attribute__((section(".ccmram")));
+
+/* 阶段编号：与下面 main() 里的 AMR_BOOT_MARK(n) 一一对应 */
+enum {
+    AMR_BOOT_START = 0,      /**< 进入 main                                  */
+    AMR_BOOT_RESET_CAUSE,    /**< 复位原因已读取                            */
+    AMR_BOOT_CLOCK,          /**< 系统时钟配置完成                          */
+    AMR_BOOT_TIMEBASE,       /**< HAL 时基（TIM7）建立完成                  */
+    AMR_BOOT_IWDG,           /**< 看门狗已启动                              */
+    AMR_BOOT_GPIO,           /**< GPIO 时钟已开                             */
+    AMR_BOOT_UART,           /**< 调试串口已初始化                          */
+    AMR_BOOT_RUNTIME_STATS,  /**< DWT 运行时间统计已初始化                  */
+    AMR_BOOT_NET,            /**< 网络（LwIP + ETH）初始化完成              */
+    AMR_BOOT_TASKS,          /**< 10 个任务已创建                           */
+    AMR_BOOT_SCHEDULER       /**< 即将启动调度器                            */
+};
+
+/** 记录"已到达某阶段"。写两次是为了让调试器即使在写入途中被打断也能读到有效值。 */
+#define AMR_BOOT_MARK(n)                                    \
+    do {                                                    \
+        g_boot_trace.stage         = (uint32_t)(n);         \
+        g_boot_trace.tick_at_stage = (uint32_t)HAL_GetTick();\
+    } while (0)
 
 /* ------------------------------------------------------------------ */
 /* 前向声明                                                            */
@@ -87,6 +141,25 @@ int main(void)
 {
     HAL_Init();
 
+    g_boot_trace.boot_count++;          /* >1 说明处于复位循环中 */
+    AMR_BOOT_MARK(AMR_BOOT_START);
+
+    /* ------------------------------------------------------------------
+     * ⚠️ 时基必须**最先**建立 —— 早于任何依赖 HAL 超时的调用。
+     *
+     * HAL 的超时机制贯穿整个库：HAL_Delay()、各外设 HAL_xxx_Init() 内部的
+     * 等待循环、甚至 HAL_IWDG_Init() 自己，都用 HAL_GetTick() 判超时。
+     *
+     * 本实现基于 DWT 周期计数器，**既不依赖中断、也不依赖系统时钟已配置好**
+     * （换算用当前的 SystemCoreClock），所以可以放在全流程最前面。
+     *
+     * 这里踩过两次坑（tick hook / TIM7 中断），完整记录见
+     * platform/hal_timebase.c 顶部 —— 两次的教训是同一个：
+     * 时基不该依赖"只在调度器启动后才成立"或"可被屏蔽"的东西。
+     * ------------------------------------------------------------------ */
+    amr_hal_timebase_init();
+    AMR_BOOT_MARK(AMR_BOOT_TIMEBASE);
+
     /* ------------------------------------------------------------------
      * 复位原因必须**最早**读取。
      *
@@ -97,17 +170,40 @@ int main(void)
 
     SystemClock_Config();
 
+    /* ------------------------------------------------------------------
+     * ⚠️ 看门狗尽早启动，覆盖**整个初始化过程**。
+     *
+     * 原先放在 main 的最后，本意是"把初始化排除在超时窗口之外，避免
+     * 初始化稍慢就复位"。但那个取舍是错的：一旦初始化里出现死锁，
+     * 看门狗还没开，板子就**无法自恢复**，只能重新烧录 —— 上面那个
+     * HAL_Delay 死循环正是如此。
+     *
+     * 现在改为：初始化一开始就开狗，超时给到 2 s（远大于正常初始化耗时），
+     * 于是任何启动期死锁都会在 2 s 后被复位，且复位原因会留下 IWDG 标志。
+     *
+     * 必须放在时基之后：HAL_IWDG_Init 内部用 HAL_GetTick 判超时。
+     * ------------------------------------------------------------------ */
+    if (amr_watchdog_hw_init(AMR_IWDG_TIMEOUT_MS) != AMR_OK) {
+        Error_Handler();
+    }
+    amr_watchdog_hw_feed();
+
     MX_GPIO_Init();
     MX_UART4_Init();
+    AMR_BOOT_MARK(AMR_BOOT_UART);
 
     /* 运行时间统计的计数源（DWT），必须在调度器启动前初始化 */
     amr_runtime_stats_init();
 
     /* 网络：LwIP 内核线程 + 网卡 + 接收/链路任务。
-       刻意让失败**不阻塞启动** —— 网络是通道，不是安全功能。 */
+       刻意让失败**不阻塞启动** —— 网络是通道，不是安全功能。
+       这是初始化里最耗时的一步（HAL_ETH_Init + LwIP），故前后各喂一次狗。 */
+    amr_watchdog_hw_feed();
     if (amr_net_start() != AMR_OK) {
         printf("[amr] net start FAILED, running without network\r\n");
     }
+    amr_watchdog_hw_feed();
+    AMR_BOOT_MARK(AMR_BOOT_NET);
 
     /* ------------------------------------------------------------------
      * 任务集合：按 interfaces/task_table.h 创建全部 10 个任务
@@ -119,6 +215,8 @@ int main(void)
     if (amr_tasks_start() != AMR_OK) {
         Error_Handler();
     }
+    amr_watchdog_hw_feed();
+    AMR_BOOT_MARK(AMR_BOOT_TASKS);
 
     /* 开机横幅。此处调度器尚未启动、仍是单线程，因此不受打印约定的
        "单一输出点"约束（那条约束针对的是多任务并发）。 */
@@ -127,20 +225,8 @@ int main(void)
            (unsigned long)s_reset_cause,
            reset_cause_str(s_reset_cause));
 
-    /* ------------------------------------------------------------------
-     * ⚠️ 启动 IWDG —— 必须是 main 的最后一步。
-     *
-     * IWDG 由独立的 LSI 驱动，一旦启动**无法关闭**（复位后自动开始计数）。
-     * 放在这里而不是更早，是为了把前面所有初始化过程排除在超时窗口之外，
-     * 避免"初始化稍慢就复位"这种最难查的启动循环。
-     *
-     * 启动后从"没有人上报"到"所有任务首次上报"之间约几十毫秒，
-     * 相对于 1 s 的时限有充足余量，因此不需要额外的启动宽限期。
-     * ------------------------------------------------------------------ */
-    if (amr_watchdog_hw_init(AMR_IWDG_TIMEOUT_MS) != AMR_OK) {
-        Error_Handler();
-    }
-
+    /* 从这里开始，喂狗由 SupervisorTask 按健康位汇总结果决定 ——
+       唯一的喂狗点，见 app/supervisor.c。 */
     vTaskStartScheduler();
 
     /* 调度器不应返回；返回即说明堆内存不足 */

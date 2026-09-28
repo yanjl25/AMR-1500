@@ -7,7 +7,9 @@
  *
  * 与 ST 官方版本的关键差异：
  *   1. 不依赖 CMSIS-RTOS；直接调用 FreeRTOS 原生 API。
- *   2. 临界区用 taskENTER_CRITICAL() 而非互斥量 —— 更快，且不受优先级继承影响。
+ *   2. 临界区直接操作 BASEPRI，而**不是** taskENTER_CRITICAL()。
+ *      后者在调度器启动前调用会永久屏蔽中断（uxCriticalNesting 的哨兵
+ *      值问题），细节见文件末尾「临界区保护」一节 —— 这是上板实测的坑。
  *   3. 显式处理「LwIP 的 stacksize 单位是字节、FreeRTOS 是字」这个经典坑。
  *
  * ⚠️ 内存来源的说明（分两类，别混为一谈）：
@@ -41,6 +43,10 @@
 #include "task.h"
 #include "queue.h"
 #include "semphr.h"
+
+/* 临界区直接操作 BASEPRI，需要 CMSIS 内建函数（__get_BASEPRI / __DSB 等）。
+   本文件属于移植层，天生平台相关，依赖 CMSIS 是分层允许的。 */
+#include "stm32f4xx.h"
 
 /* ------------------------------------------------------------------ */
 /* 前提假设：1 tick = 1 ms                                             */
@@ -87,23 +93,69 @@ u32_t sys_jiffies(void)
 /* ------------------------------------------------------------------ */
 /* 临界区保护（SYS_LIGHTWEIGHT_PROT = 1）                              */
 /*                                                                     */
-/* 语义要求：可以在已受保护时再次调用（可重入）。                      */
-/* taskENTER_CRITICAL() 通过 uxCriticalNesting 天然支持嵌套，满足要求。*/
+/* 语义要求：可重入 —— 允许在已受保护时再次调用。                       */
 /*                                                                     */
-/* 调用约束：只从任务上下文调用。LwIP 在 NETCONN 模式下所有内存池操作  */
-/* 都发生在 tcpip 线程内，因此不会从 ISR 进入这里。                    */
+/* ⚠️ 这里**不能**用 taskENTER_CRITICAL() / taskEXIT_CRITICAL()。        */
+/*    上板实测踩过，原因藏在 FreeRTOS 的移植层里：                      */
+/*                                                                     */
+/*        static UBaseType_t uxCriticalNesting = 0xaaaaaaaa;  // 哨兵   */
+/*        void vPortEnterCritical(void) {                               */
+/*            portDISABLE_INTERRUPTS();      // BASEPRI = 5<<4          */
+/*            uxCriticalNesting++;                                      */
+/*        }                                                             */
+/*        void vPortExitCritical(void) {                                */
+/*            uxCriticalNesting--;                                      */
+/*            if (uxCriticalNesting == 0) portENABLE_INTERRUPTS();      */
+/*        }                                                             */
+/*                                                                     */
+/*    uxCriticalNesting 要等到**第一个任务开始运行**（vPortSVCHandler）  */
+/*    才被清 0。所以调度器启动之前调用时：进 0xaaaaaaab、出 0xaaaaaaaa， */
+/*    `== 0` 永远不成立 -> portENABLE_INTERRUPTS() 永远不执行 ->         */
+/*    **中断被永久屏蔽**。                                              */
+/*                                                                     */
+/*    后果链（实测）：tcpip_init 里 LwIP 的第一次内存池操作即触发        */
+/*      -> TIM7 停摆，uwTick 冻结在 1                                    */
+/*      -> HAL_Delay 永远等不到超时                                      */
+/*      -> 2 秒后被 IWDG 复位，进入启动循环                              */
+/*                                                                     */
+/*    根因是同一个错误模式：**把"只在调度器运行后才成立的前提"用在了    */
+/*    启动阶段**。与 platform/hal_timebase.c 记录的那次属于同一类。      */
+/*                                                                     */
+/* 改为直接操作 BASEPRI：                                                */
+/*    - 保存旧值、退出时恢复 -> 天然可重入                               */
+/*    - 不依赖 uxCriticalNesting，**调度器启动前后都成立**               */
+/*    - BASEPRI = configMAX_SYSCALL_INTERRUPT_PRIORITY 同时屏蔽 SysTick  */
+/*      与 PendSV，因此临界区内不会发生任务切换                          */
+/*    - 优先级高于 5 的中断（如将来的急停硬接点）**不被屏蔽** ——         */
+/*      这正是要的：安全链路不该被 LwIP 的内存操作挡住                   */
+/*                                                                     */
+/* 调用约束：只从任务上下文调用。LwIP 在 NETCONN 模式下所有内存池操作   */
+/* 都发生在 tcpip 线程内，因此不会从 ISR 进入这里。                     */
 /* ------------------------------------------------------------------ */
+
+/** 进入临界区时写入 BASEPRI 的门限（= 可调用 FreeRTOS API 的中断优先级）。 */
+#define AMR_SYSARCH_BASEPRI   ( ( uint32_t ) configMAX_SYSCALL_INTERRUPT_PRIORITY )
 
 sys_prot_t sys_arch_protect(void)
 {
-    taskENTER_CRITICAL();
-    return (sys_prot_t)1;
+    sys_prot_t old = (sys_prot_t)__get_BASEPRI();
+
+    __set_BASEPRI(AMR_SYSARCH_BASEPRI);
+
+    /* BASEPRI 写入后需要同步，否则紧随其后的内存访问可能在屏蔽真正
+       生效之前被打断 —— 那就等于临界区没起作用。 */
+    __DSB();
+    __ISB();
+
+    return old;
 }
 
 void sys_arch_unprotect(sys_prot_t pval)
 {
-    (void)pval;
-    taskEXIT_CRITICAL();
+    __set_BASEPRI((uint32_t)pval);
+
+    __DSB();
+    __ISB();
 }
 
 /* ------------------------------------------------------------------ */

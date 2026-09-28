@@ -24,20 +24,6 @@
 #include <string.h>
 
 /**
- * @brief tick hook —— 只做一件事：喂 HAL 的时基。
- *
- * FreeRTOS 独占 SysTick，HAL 的 uwTick 若不递增，所有带 timeout 的
- * 轮询式 HAL 函数（HAL_UART_Transmit / HAL_ETH_* 等）超时都不会触发，
- * 出错时变成死等。这里补上，避免为非阻塞接口额外占一个定时器。
- *
- * 运行在 SysTick 中断上下文，必须极短 —— 只做一次自增。
- */
-void vApplicationTickHook(void)
-{
-    HAL_IncTick();
-}
-
-/**
  * @brief 接管 HAL 的时基初始化，阻止它去配置 SysTick。
  *
  * HAL_Init() 内部会调用本函数，默认实现会把 SysTick 配成 HAL 的 1 ms 时基，
@@ -46,8 +32,14 @@ void vApplicationTickHook(void)
  * （configKERNEL_INTERRUPT_PRIORITY）。
  *
  * 两边都配的结果是隐蔽故障：可能表现为调度抖动，也可能表现为某些时刻
- * 优先级违例断言。这里的做法是让 HAL 彻底不要碰 SysTick ——
- * uwTick 由上面的 vApplicationTickHook() 递增，功能不受影响。
+ * 优先级违例断言。所以让 HAL 彻底不要碰 SysTick，uwTick 改由独立的
+ * TIM7 递增 —— 见 platform/hal_timebase.c。
+ *
+ * ⚠️ 曾经的做法是"由 vApplicationTickHook() 递增 uwTick"，那是错的：
+ *    tick hook 只在调度器启动后才执行，于是启动阶段 uwTick 恒为 0，
+ *    而 HAL 里凡是带超时的等待循环（HAL_Delay、各 *_Init）都会变成
+ *    无限阻塞。实测卡死在 HAL_ETH_Init -> HAL_Delay() —— 详见
+ *    hal_timebase.c 顶部的完整说明。
  */
 HAL_StatusTypeDef HAL_InitTick(uint32_t TickPriority)
 {

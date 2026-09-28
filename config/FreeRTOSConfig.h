@@ -71,11 +71,17 @@ extern uint32_t SystemCoreClock;
 
 #define configUSE_IDLE_HOOK                     0
 
-/* [AMR-9] 打开 tick hook，只用来喂 HAL 的时基。
- *   FreeRTOS 独占 SysTick，HAL 的 uwTick 没人递增 —— 后果是
- *   HAL_UART_Transmit 这类带 timeout 的轮询函数超时永远不触发，出错就死等。
- *   放在 tick hook 里递增是最省的解法（不额外占用定时器）。 */
-#define configUSE_TICK_HOOK                     1
+/* [AMR-9 -> AMR-12] configUSE_TICK_HOOK  1 -> 0
+ *
+ *   原先用 tick hook 递增 HAL 的 uwTick，理由是"FreeRTOS 独占 SysTick，
+ *   HAL 的时基没人管"。这个理由只对了一半 —— **tick hook 在调度器启动
+ *   之前不会执行**，于是启动阶段 uwTick 恒为 0，而 HAL 里所有带超时的
+ *   等待循环都变成无限阻塞。实测卡死在 HAL_ETH_Init -> HAL_Delay()。
+ *
+ *   现在uwTick 改由独立的 TIM7 递增（platform/hal_timebase.c），
+ *   调度器启动前后都正常，tick hook 已无用处，故关闭。
+ *   将来若要在每个 tick 做事（如软件定时器、统计采样）可重新打开。 */
+#define configUSE_TICK_HOOK                     0
 #define configUSE_DAEMON_TASK_STARTUP_HOOK      0
 
 /* ------------------------------------------------------------------ */

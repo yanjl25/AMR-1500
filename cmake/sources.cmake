@@ -140,6 +140,7 @@ set(AMR_FREERTOS_INCLUDES
 set(AMR_PLATFORM_SOURCES
     "${AMR_ROOT}/platform/stm32f4xx_it.c"
     "${AMR_ROOT}/platform/stm32f4xx_hal_msp.c"
+    "${AMR_ROOT}/platform/hal_timebase.c"
     "${AMR_ROOT}/platform/freertos_hooks.c"
     "${AMR_ROOT}/platform/freertos_stats.c"
     "${AMR_ROOT}/platform/syscalls.c"
