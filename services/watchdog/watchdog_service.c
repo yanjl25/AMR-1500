@@ -40,6 +40,9 @@ static uint32_t  s_unhealthy_count;
  * 任务全部上报之前不允许喂狗。因为任务在调度器启动后几毫秒内就会完成
  * 首次上报，而 IWDG 时限是秒级，所以不需要额外的"启动宽限期"。
  * 反过来，如果某个任务启动即卡死，系统会在 IWDG 超时后复位 —— 这是对的。
+ *
+ * ⚠️ 但判定**结果**与**记账**是两件事，见 watchdog_service_check()：
+ *    "尚未上报"与"已经超期"都导致不喂狗，却只有后者该计入 late/unhealthy。
  */
 static bool slot_ok(const wd_slot_t *s, amr_time_us_t deadline, amr_time_us_t now)
 {
@@ -94,7 +97,8 @@ amr_rc_t watchdog_service_alive(amr_wd_task_t id, amr_time_us_t now)
 bool watchdog_service_check(amr_time_us_t now)
 {
     unsigned i;
-    bool healthy = true;
+    bool all_started = true;   /**< 受监督任务是否都已完成首次上报 */
+    bool any_late    = false;  /**< 是否有任务**真的**超期            */
 
     amr_critical_enter();
 
@@ -104,21 +108,35 @@ bool watchdog_service_check(amr_time_us_t now)
         if (deadline == 0u) {
             continue;   /* 事件驱动任务：不参与一级看门狗 */
         }
+
+        if (!s_slot[i].ever_alive) {
+            /* 启动瞬态：还没上报过。必须禁止喂狗（见 slot_ok 的说明），
+               但**不记账** —— 它不是"超期"。
+               把它算进 late/unhealthy，会让 unhealthy_count() 每次上电都
+               必然 ≥1，而该计数的定义是"只要非零就说明系统曾濒临复位"，
+               于是一个本该最灵敏的告警被启动瞬态永久污染、彻底失效。
+               实测依据：首次上板后 wd_bad 恒为 1。 */
+            all_started = false;
+            continue;
+        }
+
+        /* 走到这里说明已上报过，因此 slot_ok 为假就等价于"超期"。 */
         if (!slot_ok(&s_slot[i], deadline, now)) {
-            healthy = false;
+            any_late = true;
             if (s_slot[i].late_count < UINT32_MAX) {
                 s_slot[i].late_count++;
             }
         }
     }
 
-    if (!healthy && s_unhealthy_count < UINT32_MAX) {
+    /* 只有真正的超期才算"濒临复位"。 */
+    if (any_late && s_unhealthy_count < UINT32_MAX) {
         s_unhealthy_count++;
     }
 
     amr_critical_exit();
 
-    return healthy;
+    return (all_started && !any_late);
 }
 
 amr_wd_task_t watchdog_service_first_late(amr_time_us_t now)

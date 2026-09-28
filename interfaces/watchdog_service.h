@@ -62,6 +62,10 @@ amr_wd_task_t watchdog_service_first_late(amr_time_us_t now);
  *
  * 这个数字很关键：只要它非零，就说明系统**曾经濒临复位**。
  * 即使最终没有复位成功，也必须记录并上报。
+ *
+ * ⚠️ 只统计**真的超期**。启动阶段"任务尚未全部上报"虽然同样禁止喂狗，
+ *    但不计入这里 —— 那是每次上电都会出现的正常瞬态，计进去会让本告警
+ *    永远非零。要观察启动进度请用 report_count()/first_late()。
  */
 uint32_t watchdog_service_unhealthy_count(void);
 

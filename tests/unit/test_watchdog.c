@@ -58,7 +58,11 @@ void test_watchdog(void)
     TEST_CHECK(!watchdog_service_check(0u));
     TEST_CHECK(!watchdog_service_check(1000000u));
     TEST_EQ(watchdog_service_first_late(0u), AMR_WD_SAFETY);  /* 第一个不合格的 */
-    TEST_EQ(watchdog_service_unhealthy_count(), 2u);
+
+    /* 但"尚未上报"**不计入** unhealthy：它不是超期，只是启动瞬态。
+       否则这个"只要非零就说明系统曾濒临复位"的告警每次上电都必然非零。
+       实测依据：首次上板后 wd_bad 恒为 1。真正的超期记账见下方用例。 */
+    TEST_EQ(watchdog_service_unhealthy_count(), 0u);
 
     /* ---------- 全部上报后放行 ---------- */
     TEST_BEGIN("全部任务上报后允许喂狗");
