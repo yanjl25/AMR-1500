@@ -44,6 +44,10 @@
 
 #include "ethernetif.h"
 
+#include "safety_channel.h"
+#include "safety_io.h"
+#include "safety_supervisor.h"
+
 /* ------------------------------------------------------------------ */
 /* 编译期核对                                                          */
 /*                                                                     */
@@ -130,6 +134,37 @@ static void diag_tick(void)
 }
 
 /* ------------------------------------------------------------------ */
+/* 安全脊柱的一拍                                                      */
+/*                                                                     */
+/* 顺序即安全要求：读电平 → 归一化+消抖 → 表决，**在本周期内立刻生效**， */
+/* 不经任何队列、事件或快照。这是指南 5.1 要点 3 说的"安全脊柱不依赖     */
+/* 软件栈"—— 它不读命令快照、不等别的任务，因此 L1~L6 卡死也照样成立。  */
+/*                                                                     */
+/* 放在 SafetyTask（1ms，最高优先级）里跑；消抖参数按 1ms 采样周期标定，  */
+/* 见 safety_channel.h 的 AMR_DI_NEED_SAMPLES。                         */
+/* ------------------------------------------------------------------ */
+
+static void safety_tick(void)
+{
+    uint8_t raw = 0u;
+
+    if (amr_safety_io_read(&raw) != AMR_OK) {
+        /* 读 GPIO 失败（理论上不该发生）时按"最不安全"处理：
+           喂全 0。本工程 8 路 DI 全部**低有效**，所以全 0 等价于
+           "全部有信号" —— 宁可挡住不让动，也不能因为一次读失败就放行。
+           这条前提由 test_safety_channel.c 断言保护：将来某组改成 PNP
+           （高有效）时那条测试会失败，提醒同时改这里。 */
+        raw = 0u;
+    }
+
+    (void)amr_safety_channel_step(raw);
+
+    /* 表决输入直接取通道模块的输出，中间不做任何加工 —— 加工点越多，
+       安全逻辑越难核对。 */
+    (void)amr_safety_update(amr_safety_channel_active());
+}
+
+/* ------------------------------------------------------------------ */
 /* 各任务的周期工作                                                    */
 /*                                                                     */
 /* 骨架阶段绝大多数是空的。这里刻意把"将来要填什么"列出来，             */
@@ -145,8 +180,10 @@ static void task_tick(const amr_task_desc_t *d)
             break;
 
         case AMR_WD_SAFETY:
-            /* TODO(P5): safety_supervisor（急停/防撞/限位表决）
-                         safety_io（8 路 DI 去抖 + 8 路 DO 回读）  */
+            /* 安全脊柱：读 DI → 归一化+消抖 → 表决。见 safety_tick()。
+               TODO(P5 后半): 按表决结果驱动安全 DO（切断/使能），
+               需先确定各 DO 通道的用途 —— 目前只有 OUT07（充电允许）。 */
+            safety_tick();
             break;
 
         case AMR_WD_CANOPEN:
@@ -242,6 +279,13 @@ amr_rc_t amr_tasks_start(void)
 
     /* 健康位表必须先于任务创建而清空：任务一旦跑起来就会上报。 */
     watchdog_service_init();
+
+    /* 安全状态同样要在任务跑起来之前就绪。
+       注意 amr_safety_init() 之后 amr_safety_motion_enabled() 返回 **false**
+       （"尚未收到任何表决输入"），直到 SafetyTask 跑完第一拍 —— 这正是
+       要的上电行为：没读到输入之前不许动。 */
+    amr_safety_init();
+    amr_safety_channel_init();
 
     next = s_stack_pool;
 

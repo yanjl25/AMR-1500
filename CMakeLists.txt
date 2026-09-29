@@ -177,6 +177,7 @@ elseif(AMR_TARGET STREQUAL "target")
 
         set(AMR_OWN_SOURCES
             ${AMR_PLATFORM_SOURCES}
+            ${AMR_DRIVER_SOURCES}
             ${AMR_APP_SOURCES}
             # LwIP 移植层虽然是"适配三方库"，但代码是我们写的、要我们负责，
             # 因此按业务代码标准要求。

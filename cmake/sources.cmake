@@ -169,6 +169,20 @@ set(AMR_APP_SOURCES
 )
 
 # ---------------------------------------------------------------------------
+# L2 设备抽象层
+#
+# 目录名是 drivers/（小写）。⚠️ 与厂商目录无关：
+#   厂商目录原名 Drivers/，与它只差一个大小写，在 Windows 下是同一个目录、
+#   到 Linux/CI 会变成两个目录 —— 2026-09-28 已把厂商目录改名为 vendor/，
+#   把 drivers/ 让给 L2 层。详见 cmake/sources.cmake 顶部 AMR_VENDOR 的说明。
+#
+# 本层直接操作 GPIO/HAL，因此**只在目标端编译**（不进 amr_core）。
+# ---------------------------------------------------------------------------
+set(AMR_DRIVER_SOURCES
+    "${AMR_ROOT}/drivers/safety_io/safety_io.c"
+)
+
+# ---------------------------------------------------------------------------
 # 统一聚合
 # ---------------------------------------------------------------------------
 set(AMR_TARGET_SOURCES
@@ -178,6 +192,7 @@ set(AMR_TARGET_SOURCES
     ${AMR_LWIP_SOURCES}
     ${AMR_FREERTOS_SOURCES}
     ${AMR_PLATFORM_SOURCES}
+    ${AMR_DRIVER_SOURCES}
     ${AMR_APP_SOURCES}
 )
 

@@ -56,6 +56,14 @@ void test_safety_channel(void)
         TEST_EQ((long)map[i].ch, (long)i);
     }
 
+    TEST_BEGIN("当前所有通道都是低有效（app/tasks.c 的读失败兜底依赖这条）");
+    /* 读 GPIO 失败时按 raw_bits=0（全低）喂进去，其语义等价于"全部有信号"——
+       这只在**所有通道都是低有效**时成立。将来若某组 ICOM 改接 0V（PNP），
+       这条会失败，提醒同时改 tasks.c 的兜底写法。 */
+    for (unsigned i = 0u; i < (unsigned)AMR_DI_COUNT; i++) {
+        TEST_CHECK(map[i].active_high == false);
+    }
+
     TEST_BEGIN("每路消抖参数落在硬件文档建议的 5~20ms 区间");
     for (unsigned i = 0u; i < (unsigned)AMR_DI_COUNT; i++) {
         /* 调用周期 1ms，所以 need 的数值即毫秒 */
