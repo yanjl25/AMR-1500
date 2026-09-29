@@ -102,11 +102,44 @@ static void diag_tick(void)
 {
     const amr_eth_stats_t *eth = amr_ethernetif_stats();
     TickType_t now = xTaskGetTickCount();
+    uint8_t    di_mask = 0u;
+    uint8_t    act_mask = 0u;
+    unsigned   i;
 
     if ((now - s_diag_last_print) < pdMS_TO_TICKS(1000)) {
         return;
     }
     s_diag_last_print = now;
+
+    /* ------------------------------------------------------------------
+     * 安全状态摘要 —— 上板逐路验证 DI 通路的观测点
+     *
+     *   di  = 8 路 DI 去抖后的**"有信号"标志**（不是引脚电平！1 = 有信号），
+     *         位序即 amr_di_ch_t 的顺序：
+     *         bit0=IN00 bit1=IN01 bit2=IN02 bit3=IN03
+     *         bit4=IN10 bit5=IN11 bit6=IN12 bit7=IN13
+     *   act = 交给表决的输入，位序即 amr_safety_src_t：
+     *         0=ESTOP 1=前防撞 2=后防撞 3=举升上限 4=举升下限 5/6=旋转限位
+     *   mv  = 1 表示"允许运动"（急停/防撞未锁存）
+     *
+     * 空闲且接线正常时应该是 **di=00**（低有效 + 上拉为高 ⇒ 全部"无信号"）、
+     * act=00、mv=1。把某路 INxx 短接到 GND（或压下对应开关）后，
+     * di 与 act 的对应位应置 1（实测确认值，别按"引脚电平"去读）。
+     * ------------------------------------------------------------------ */
+    for (i = 0u; i < (unsigned)AMR_DI_COUNT; i++) {
+        if (amr_safety_channel_di((amr_di_ch_t)i)) {
+            di_mask |= (uint8_t)(1u << i);
+        }
+    }
+    {
+        const bool *act = amr_safety_channel_active();
+
+        for (i = 0u; i < (unsigned)AMR_SSRC_COUNT; i++) {
+            if (act[i]) {
+                act_mask |= (uint8_t)(1u << i);
+            }
+        }
+    }
 
     /* ------------------------------------------------------------------
      * heap 两列的含义 —— 这是**验证 11.1「运行期不碰堆」的观测点**：
@@ -123,11 +156,15 @@ static void diag_tick(void)
      *   heap_4 本身是静态数组（不是 libc malloc），所以总量在链接期就固定；
      *   这里要防的是"碎片化把静态预算慢慢吃光"。
      * ------------------------------------------------------------------ */
-    printf("[amr] rx=%lu dmaerr=%lu tx=%lu | wd_bad=%lu | heap=%u/%u | %s\r\n",
+    printf("[amr] rx=%lu dmaerr=%lu tx=%lu | wd_bad=%lu | di=%02X act=%02X mv=%u"
+           " | heap=%u/%u | %s\r\n",
            (unsigned long)eth->rx_frames,
            (unsigned long)eth->dma_errors,
            (unsigned long)eth->tx_frames,
            (unsigned long)watchdog_service_unhealthy_count(),
+           (unsigned)di_mask,
+           (unsigned)act_mask,
+           (unsigned)(amr_safety_motion_enabled() ? 1u : 0u),
            (unsigned)xPortGetFreeHeapSize(),
            (unsigned)xPortGetMinimumEverFreeHeapSize(),
            amr_tasks_stack_report());
