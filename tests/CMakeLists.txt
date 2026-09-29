@@ -15,6 +15,7 @@ set(AMR_TEST_SOURCES
     unit/test_task_table.c
     unit/test_di_filter.c
     unit/test_safety_supervisor.c
+    unit/test_safety_channel.c
 )
 
 add_executable(amr_tests ${AMR_TEST_SOURCES})

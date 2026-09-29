@@ -70,6 +70,7 @@ set(AMR_CORE_SOURCES
     # P5 安全脊柱：DI 消抖与安全表决都是纯逻辑，放这里才能上 PC 单测
     services/safety/di_filter.c
     services/safety/safety_supervisor.c
+    services/safety/safety_channel.c
 )
 
 add_library(amr_core STATIC ${AMR_CORE_SOURCES})
