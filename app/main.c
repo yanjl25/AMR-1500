@@ -2,10 +2,10 @@
  * @file    main.c
  * @brief   固件入口。
  *
- * 范围随里程碑扩展：
- *   P2：时钟 + 串口 + FreeRTOS
- *   P3：+ 以太网（LwIP 静态 IP）+ 独立看门狗
- *   P4：+ 按任务表创建全部 10 个任务 + 栈水位监控（业务内容待 P5~P7）
+ * 范围随里程碑扩展（阶段定义与进度见 DEVELOPMENT_GUIDE.md 13 章）：
+ *   已具备：时钟 + 串口 + FreeRTOS + 以太网（LwIP 静态 IP）+ 独立看门狗
+ *           + 按任务表创建全部任务 + 栈水位监控 + CAN1（电机总线）
+ *   尚未填入：各任务的**业务内容** —— 逐项清单见 app/tasks.c 的 task_tick()
  *
  * 设计约束（见 DEVELOPMENT_GUIDE.md 5.5）：
  *   本文件必须保持**极薄** —— 只做初始化、启动调度器，不放任何业务逻辑。
@@ -19,9 +19,13 @@
 #include <stdio.h>
 
 #include "amr_types.h"
+#include "bms_hold.h"
+#include "can_bus.h"
 #include "hal_timebase.h"
+#include "log_service.h"
 #include "net.h"
 #include "safety_io.h"
+#include "status_led.h"
 #include "tasks.h"
 #include "watchdog.h"
 #include "watchdog_if.h"
@@ -78,6 +82,7 @@ enum {
     AMR_BOOT_IWDG,           /**< 看门狗已启动                              */
     AMR_BOOT_GPIO,           /**< GPIO 时钟已开                             */
     AMR_BOOT_UART,           /**< 调试串口已初始化                          */
+    AMR_BOOT_CAN,            /**< CAN1（电机总线）已初始化                  */
     AMR_BOOT_RUNTIME_STATS,  /**< DWT 运行时间统计已初始化                  */
     AMR_BOOT_NET,            /**< 网络（LwIP + ETH）初始化完成              */
     AMR_BOOT_TASKS,          /**< 10 个任务已创建                           */
@@ -110,8 +115,14 @@ static void MX_UART4_Init(void);
 int _write(int fd, char *ptr, int len)
 {
     (void)fd;
-    if (huart4.Instance != NULL) {
-        (void)HAL_UART_Transmit(&huart4, (uint8_t *)ptr, (uint16_t)len, 100u);
+
+    /* 首选网口：整行一个 UDP 报文，笔记本在另一头收就行，不受线长限制。
+       返回 false 表示网络还没起来（上电早期 / 网线没插）——那种情况下
+       才回退串口，保证开机阶段的日志一条都不丢。 */
+    if (!amr_net_log_write(ptr, len)) {
+        if (huart4.Instance != NULL) {
+            (void)HAL_UART_Transmit(&huart4, (uint8_t *)ptr, (uint16_t)len, 100u);
+        }
     }
     return len;
 }
@@ -161,6 +172,10 @@ int main(void)
     amr_hal_timebase_init();
     AMR_BOOT_MARK(AMR_BOOT_TIMEBASE);
 
+    /* 事件日志：清空环形缓冲。放在时基之后（日志条目带时间戳），
+       放在一切"可能记事件"的动作之前。 */
+    amr_log_init();
+
     /* ------------------------------------------------------------------
      * 复位原因必须**最早**读取。
      *
@@ -168,6 +183,11 @@ int main(void)
      * 也会被正常的上下电流程污染。而打印要等串口就绪，所以这里先锁存。
      * ------------------------------------------------------------------ */
     s_reset_cause = amr_watchdog_reset_cause();
+
+    /* 第一次启动记一条 —— 顺便把复位原因带进日志，这样"复位循环"
+       在日志里是可见的，而不是只能靠调试器读 g_boot_trace。 */
+    amr_log_write((amr_time_us_t)HAL_GetTick() * 1000u,
+                  AMR_LOG_INFO, AMR_LOG_EV_BOOT, s_reset_cause, 0u);
 
     SystemClock_Config();
 
@@ -183,6 +203,25 @@ int main(void)
      * ------------------------------------------------------------------ */
     if (amr_safety_io_init() != AMR_OK) {
         Error_Handler();
+    }
+
+    /* ------------------------------------------------------------------
+     * ⚠️ **BMS 保持回路：这里就要吸合，是"配置完立刻置位"的唯一例外。**
+     *
+     * 电池的「远程开关」由**自复位**电源按钮触发，BMS 只给 **2 秒**窗口；
+     * 窗口内没人把回路保持住就整车下电（见 docs/bms-protocol-notes.md §0）。
+     *
+     * ⇒ 所以**不等网络、不等 UART、不等自检**，先把供电保住。
+     *   这和上面对 OUT07 的要求正好相反 —— OUT07 等到自检之后，
+     *   是因为它关乎"能不能动"；这里关乎"能不能有电"。
+     *
+     * 调试旁路：接线时务必在继电器两端留一个短接片，
+     * 否则固件起不来时车永远上不了电（见 app/bms_hold.h）。
+     * ------------------------------------------------------------------ */
+    if (amr_bms_hold_engage() != AMR_OK) {
+        /* 吸合失败不 Error_Handler：那会把设备卡死在一个"没有日志、
+           也没电"的状态里。继续往下走，让诊断行把 bms= 打出来。 */
+        printf("[boot] bms hold engage FAILED\n");
     }
 
     /* ------------------------------------------------------------------
@@ -204,8 +243,36 @@ int main(void)
     amr_watchdog_hw_feed();
 
     MX_GPIO_Init();
+
+    /* 状态灯尽早亮起来：BLUE 常亮 = "还在初始化"。
+       跑起来之后由 DiagnosisTask 接管 —— 那时 BLUE 变心跳、RED 表故障。
+       这样"上电之后灯怎么表现"本身就是一条启动进度信息：常亮还没起完，
+       开始闪说明任务已经跑起来了。 */
+    (void)amr_status_led_init();
+    (void)amr_status_led_set(AMR_LED_BLUE, true);
+
     MX_UART4_Init();
     AMR_BOOT_MARK(AMR_BOOT_UART);
+
+    /* ------------------------------------------------------------------
+     * CAN1：电机总线（250 kbit/s，四台电机共用）。
+     *
+     * ⚠️ **失败不 Error_Handler，也不阻塞启动。**
+     *    与网络同理：CAN 是通道，不是安全功能。上电早期吸合的 BMS 保持回路
+     *    已经保住了供电，这里失败最差的结果是"电机不可用"，不该连带整车
+     *    上不了电 —— 那正是 §J2.25/26 那个坑的教训（见 docs/pin-map.md 7.3）。
+     *
+     *    失败后诊断行会打出 can=0/0/0，而"有帧在动"只能从 rx 列看出来，
+     *    所以那一行是唯一的观测点。
+     *
+     * 顺序说明：放在 UART 之后、网络之前。CAN 的初始化是纯寄存器操作
+     *    （无阻塞等待），放哪都行；放在这里是因为它是**电机的唯一通路**，
+     *    早一点起来，台架验证就能早一点看到帧。
+     * ------------------------------------------------------------------ */
+    if (amr_can_bus_init() != AMR_OK) {
+        printf("[amr] can init FAILED, motors unavailable\r\n");
+    }
+    AMR_BOOT_MARK(AMR_BOOT_CAN);
 
     /* 运行时间统计的计数源（DWT），必须在调度器启动前初始化 */
     amr_runtime_stats_init();

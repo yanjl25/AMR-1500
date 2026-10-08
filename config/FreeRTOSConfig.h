@@ -117,7 +117,7 @@ extern uint32_t SystemCoreClock;
  *   newlib 的 _impure_ptr 全局共享，**多任务并发 printf 不安全**。
  *   规定：调试打印只允许从以下位置输出 ——
  *     1. DiagnosisTask（心跳与统计，唯一的常规输出点）
- *     2. MicroRosTask（协议层告警，P6 起）
+ *     2. MicroRosTask（协议层告警，见 DEVELOPMENT_GUIDE.md 13 章 M2）
  *     3. SupervisorTask 的看门狗超期告警（**已限流到 1 Hz**）
  *   第 3 条是刻意开的例外：它是一级看门狗唯一的现场线索，丢不起；
  *   限流是必须的 —— 不限流时告警本身的耗时会把任务周期拖长，
