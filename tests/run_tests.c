@@ -48,6 +48,7 @@ void test_task_table(void);
 void test_di_filter(void);
 void test_safety_supervisor(void);
 void test_safety_channel(void);
+void test_log_service(void);
 
 int main(void)
 {
@@ -61,6 +62,7 @@ int main(void)
     test_di_filter();
     test_safety_supervisor();
     test_safety_channel();
+    test_log_service();
 
     printf("\n=== %d checks, %d failures ===\n",
            amr_test_checks, amr_test_failures);

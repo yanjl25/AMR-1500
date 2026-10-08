@@ -12,7 +12,8 @@
  * 这里给出**符合嵌入式语义**的实现：
  *   - 只有一个"终端"（调试串口），故 _isatty 恒为真、_lseek 恒成功
  *   - 不做文件系统，_open/_close 直接失败
- *   - 真正的输出由 app/main.c 的 _write() 落到 UART4
+ *   - 真正的输出由 app/main.c 的 _write() 落到**网口**（UDP 单播，
+ *     实现在 app/net.c；网络没起来时自动回退 UART4）
  *
  * 注意 _exit：newlib 在 abort()/exit() 时会调用它。这里**不停在死循环里
  * 假装复位**，而是交给平台的统一故障入口 —— 与 FreeRTOS 回调、CPU 异常

@@ -67,10 +67,11 @@ set(AMR_CORE_SOURCES
     services/snapshot/state_snapshot.c
     services/watchdog/watchdog_service.c
     services/task_table/task_table.c
-    # P5 安全脊柱：DI 消抖与安全表决都是纯逻辑，放这里才能上 PC 单测
+    # 安全脊柱：DI 消抖与安全表决都是纯逻辑，放这里才能上 PC 单测
     services/safety/di_filter.c
     services/safety/safety_supervisor.c
     services/safety/safety_channel.c
+    services/log/log_service.c
 )
 
 add_library(amr_core STATIC ${AMR_CORE_SOURCES})

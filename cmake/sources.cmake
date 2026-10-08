@@ -180,6 +180,7 @@ set(AMR_APP_SOURCES
 # ---------------------------------------------------------------------------
 set(AMR_DRIVER_SOURCES
     "${AMR_ROOT}/drivers/safety_io/safety_io.c"
+    "${AMR_ROOT}/drivers/status_led/status_led.c"
 )
 
 # ---------------------------------------------------------------------------
