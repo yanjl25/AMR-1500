@@ -181,6 +181,7 @@ set(AMR_APP_SOURCES
 # 本层直接操作 GPIO/HAL，因此**只在目标端编译**（不进 amr_core）。
 # ---------------------------------------------------------------------------
 set(AMR_DRIVER_SOURCES
+    "${AMR_ROOT}/drivers/can_bus/can_bus.c"
     "${AMR_ROOT}/drivers/safety_io/safety_io.c"
     "${AMR_ROOT}/drivers/status_led/status_led.c"
 )

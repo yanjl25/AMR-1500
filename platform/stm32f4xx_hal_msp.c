@@ -47,7 +47,7 @@ void HAL_UART_MspInit(UART_HandleTypeDef *huart)
     HAL_GPIO_Init(GPIOC, &gpio);
 
     /* 调试串口用轮询发送，不开中断 —— 避免引入中断优先级问题。
-       P3 起若改用 DMA，注意缓冲区必须落在 SRAM 区而非 CCM（见链接脚本）。 */
+       若改用 DMA，注意缓冲区必须落在 SRAM 区而非 CCM（见链接脚本）。     */
 }
 
 void HAL_UART_MspDeInit(UART_HandleTypeDef *huart)
@@ -58,6 +58,60 @@ void HAL_UART_MspDeInit(UART_HandleTypeDef *huart)
 
     __HAL_RCC_UART4_CLK_DISABLE();
     HAL_GPIO_DeInit(GPIOC, GPIO_PIN_10 | GPIO_PIN_11);
+}
+
+/* ------------------------------------------------------------------ */
+/* CAN1 —— 电机总线（板载收发器 TJA1042）                              */
+/*                                                                     */
+/* 引脚：PB8 = CAN1_RX（接 TJA1042 的 RO）、PB9 = CAN1_TX（接它的 DI）。 */
+/* 依据：hardware-resource-requirements.md 附录 C.2「其他板载占用」。    */
+/*                                                                     */
+/* ⚠️ 这里是 **MCU 侧方向**，不是总线的 H/L。PB8/PB9 连的是收发器的     */
+/*    TTL 侧，差分线在收发器另一头。docs/pin-map.md 把它们标成          */
+/*    `CAN1_H`/`CAN1_L` 是沿用原厂线束的网络名，**不要据此把 MCU 引脚   */
+/*    当差分线接**。                                                    */
+/* ------------------------------------------------------------------ */
+
+void HAL_CAN_MspInit(CAN_HandleTypeDef *hcan)
+{
+    GPIO_InitTypeDef gpio = {0};
+
+    if (hcan->Instance != CAN1) {
+        return;
+    }
+
+    __HAL_RCC_CAN1_CLK_ENABLE();
+    __HAL_RCC_GPIOB_CLK_ENABLE();
+
+    /* AF9 = CAN1（F4 上 CAN1 在 PB8/PB9 是 AF9；CAN2 才是 AF9 的另一组） */
+    gpio.Pin       = GPIO_PIN_8 | GPIO_PIN_9;
+    gpio.Mode      = GPIO_MODE_AF_PP;
+    gpio.Pull      = GPIO_NOPULL;
+    gpio.Speed     = GPIO_SPEED_FREQ_VERY_HIGH;
+    gpio.Alternate = GPIO_AF9_CAN1;
+    HAL_GPIO_Init(GPIOB, &gpio);
+
+    /* 抢占优先级 5：与 ETH 同档。
+       本驱动的 ISR **不调用 FreeRTOS API**，理论上可以更紧急；这里刻意与 ETH
+       保持一致 —— 将来若要在 ISR 里发通知，这个优先级已经是对的，不用回来改
+       （理由见 interfaces/can_bus.h）。数值越大优先级越低，是 Cortex-M 的
+       反直觉之处。依据 ADR-0001 C4 与 GUIDE 9.6。 */
+    HAL_NVIC_SetPriority(CAN1_RX0_IRQn, 5, 0);
+    HAL_NVIC_SetPriority(CAN1_SCE_IRQn, 5, 0);
+    HAL_NVIC_EnableIRQ(CAN1_RX0_IRQn);
+    HAL_NVIC_EnableIRQ(CAN1_SCE_IRQn);
+}
+
+void HAL_CAN_MspDeInit(CAN_HandleTypeDef *hcan)
+{
+    if (hcan->Instance != CAN1) {
+        return;
+    }
+
+    HAL_NVIC_DisableIRQ(CAN1_RX0_IRQn);
+    HAL_NVIC_DisableIRQ(CAN1_SCE_IRQn);
+    __HAL_RCC_CAN1_CLK_DISABLE();
+    HAL_GPIO_DeInit(GPIOB, GPIO_PIN_8 | GPIO_PIN_9);
 }
 
 /* ------------------------------------------------------------------ */

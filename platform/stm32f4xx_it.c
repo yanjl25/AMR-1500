@@ -17,6 +17,8 @@
 #include "FreeRTOS.h"
 #include "task.h"
 
+#include "can_bus.h"
+
 /* ------------------------------------------------------------------ */
 /* CPU 异常现场                                                        */
 /*                                                                     */
@@ -88,7 +90,25 @@ void DebugMon_Handler(void)
 /* ------------------------------------------------------------------ */
 /* 外设中断                                                            */
 /*                                                                     */
-/* P2 阶段还没有启用任何中断源。后续按里程碑逐个添加，添加时必须同步   */
-/* 确认其抢占优先级数值 ≥ configLIBRARY_MAX_SYSCALL_INTERRUPT_PRIORITY  */
-/* （以太网属于这一类，见 ADR-0001 C4 与 9.6 的实测要求）。            */
+/* 目前只有两处中断源，都在各自的 MspInit 里配好优先级：               */
+/*   · ETH     —— platform/stm32f4xx_hal_msp.c（会调 FreeRTOS API，     */
+/*                抢占优先级必须 ≥ configLIBRARY_MAX_SYSCALL_INTERRUPT_PRIORITY）*/
+/*   · CAN1    —— 同上（当前 ISR 不调 FreeRTOS API，但按同一档配）      */
+/*                                                                     */
+/* ⚠️ 新增中断源时必须同步确认优先级数值满足上述约束 —— 违反的表现     */
+/*    是内核断言（configASSERT 打开时）或临界区被静默破坏（关闭时）。   */
+/*    依据 ADR-0001 C4 与 9.6。                                        */
 /* ------------------------------------------------------------------ */
+
+/* CAN1：收帧（FIFO0）与状态变化（SCE）。
+   ⚠️ 这里**不直接调 HAL_CAN_IRQHandler(&hcan)** —— 句柄属于驱动，
+   it.c 不该知道它。转发给驱动，以后换实例、加第二路 CAN，本文件不用动。 */
+void CAN1_RX0_IRQHandler(void)
+{
+    amr_can_bus_irq_handler();
+}
+
+void CAN1_SCE_IRQHandler(void)
+{
+    amr_can_bus_irq_handler();
+}
