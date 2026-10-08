@@ -162,8 +162,10 @@ set(AMR_PLATFORM_SOURCES
 )
 
 set(AMR_APP_SOURCES
+    "${AMR_ROOT}/app/bms_hold.c"
     "${AMR_ROOT}/app/main.c"
     "${AMR_ROOT}/app/net.c"
+    "${AMR_ROOT}/app/shutdown.c"
     "${AMR_ROOT}/app/tasks.c"
     "${AMR_ROOT}/app/supervisor.c"
 )
