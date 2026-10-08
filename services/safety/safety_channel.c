@@ -14,13 +14,32 @@
 /* ------------------------------------------------------------------ */
 /* 映射表 —— 每个 DI 通道一行                                          */
 /*                                                                     */
-/* 现场接线已于 2026-09-29 与用户核对：                                 */
-/*   防撞条为**常开**触点，开关一端接 GND、另一端接 INxx，              */
-/*   碰撞导通 → INxx 被拉到 GND → 光耦 LED 由 ICOM(+24V) 经 3.3K 导通  */
-/*   → MCU 侧引脚被拉低 ⇒  低电平 = 有信号（active_high = false）       */
+/* ⚠️ 极性的依据是**现场器件是常开还是常闭**，不是"习惯上低有效"。      */
+/*    两组恰好相反，这是本文件最容易搞错的地方：                        */
 /*                                                                     */
-/* ⚠️ "断线 = 无信号 = 允许运动"是**已知并已接受**的风险（用户决定暂时  */
-/*    不考虑）。此处如实记录，避免将来被当成实现缺陷去查。              */
+/* 【常开类 → active_high = false（低电平 = 有信号）】                  */
+/*   限位（`IN00`/`IN01`）、防撞条（`IN10`/`IN11`）：                    */
+/*     开关**常开**，一端接 GND、另一端接 INxx；                        */
+/*     动作导通 → INxx 被拉到 GND → 光耦由 ICOM(+24V) 导通 → 引脚拉低  */
+/*     ⇒ 低电平 = 有信号 = 触发。                                       */
+/*                                                                     */
+/* 【常闭类 → active_high = true（高电平 = 有信号）】                   */
+/*   急停（`IN13`）：`M24(0V)` → 4 个急停按钮**常闭串联** → INxx。       */
+/*     回路**闭合**（正常）时 INxx 被拉到 0V ⇒ 光耦导通 ⇒ **低电平**，  */
+/*     而那恰恰是"正常"，不是"触发"；                                  */
+/*     按下急停 ⇒ 回路**断开** ⇒ INxx 悬空 ⇒ **高电平**。               */
+/*     ⇒ 必须配成高有效，否则"回路完好"会被读成"急停触发"。            */
+/*                                                                     */
+/*    2026-09-30 实车暴露：此处原为 false（沿用防撞条的极性），           */
+/*    导致 `ESTOP` 恒置位、`mv=0`、整车不允许运动。已改正。             */
+/*    ⚠️ 教训：**常闭回路的极性必须单独确认**，不能整表照抄。            */
+/*                                                                     */
+/* 顺带：急停配成高有效后，**断线（悬空=高）= 急停 = fail-safe**，       */
+/*       与下面"断线无信号"那条相反 —— 常闭类天然更安全。               */
+/*                                                                     */
+/* ⚠️ 对**常开类**（限位/防撞条）："断线 = 无信号 = 允许运动"是**已知并  */
+/*    已接受**的风险（用户决定暂时不考虑）。                            */
+/*    此处如实记录，避免将来被当成实现缺陷去查。                        */
 /* ------------------------------------------------------------------ */
 
 static const amr_di_map_t k_map[AMR_DI_COUNT] = {
@@ -39,11 +58,19 @@ static const amr_di_map_t k_map[AMR_DI_COUNT] = {
     { AMR_DI_IN10, AMR_SSRC_BUMPER_FRONT,    false, AMR_DI_NEED_SAMPLES, AMR_DI_WINDOW_SAMPLES, AMR_DI_EDGE_LIMIT },
     { AMR_DI_IN11, AMR_SSRC_BUMPER_REAR,     false, AMR_DI_NEED_SAMPLES, AMR_DI_WINDOW_SAMPLES, AMR_DI_EDGE_LIMIT },
 
-    /* 预留（原厂 DI_CHG_IN，本项目已决定不做） */
-    { AMR_DI_IN12, AMR_SSRC_COUNT,           false, AMR_DI_NEED_SAMPLES, AMR_DI_WINDOW_SAMPLES, AMR_DI_EDGE_LIMIT },
+    /* 开关机（原厂 J2.27，原表的 DI_CHG_IN 已决定不做，此脚改作开关机）。
+       ⚠️ active_high = **true**：与急停同为**常闭**回路（`M24` → 按钮 → INxx），
+          闭合是"未按"，断开（高）才是"按下"。
+       不进表决（`src = AMR_SSRC_COUNT`）—— 它不是安全互锁，只是状态。
+       配成高有效是为了与 `docs/pin-map.md` 的语义一致：
+       **"有信号" = 按下开关机**。 */
+    { AMR_DI_IN12, AMR_SSRC_COUNT,           true,  AMR_DI_NEED_SAMPLES, AMR_DI_WINDOW_SAMPLES, AMR_DI_EDGE_LIMIT },
 
-    /* 急停状态反馈：动力由驱动器硬切，MCU 侧据此做软件保护与上报。 */
-    { AMR_DI_IN13, AMR_SSRC_ESTOP,           false, AMR_DI_NEED_SAMPLES, AMR_DI_WINDOW_SAMPLES, AMR_DI_EDGE_LIMIT },
+    /* 急停状态反馈：动力由驱动器硬切，MCU 侧据此做软件保护与上报。
+       ⚠️ active_high = **true**：急停是**常闭串联**回路，
+          闭合（低电平）是"正常"，断开（高电平）才是"急停"。
+          配反会让回路完好被读成急停，整车动弹不得（2026-09-30 实车踩过）。 */
+    { AMR_DI_IN13, AMR_SSRC_ESTOP,           true,  AMR_DI_NEED_SAMPLES, AMR_DI_WINDOW_SAMPLES, AMR_DI_EDGE_LIMIT },
 };
 
 /* ------------------------------------------------------------------ */

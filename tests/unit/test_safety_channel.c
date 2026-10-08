@@ -9,20 +9,46 @@
 #include "safety_channel.h"
 #include "amr_test.h"
 
-/* 空闲 = 全部引脚为**高**（板上 4.7K 上拉），即 raw_bits 全 1。 */
-#define ALL_IDLE   0xFFu
+/* ==================================================================
+ * 空闲态 —— 必须按**现场器件的常开/常闭**来建，不能一律"全高"
+ * ==================================================================
+ *
+ * 【常开类】限位（IN00/IN01）、防撞条（IN10/IN11）、原点（IN02/IN03）：
+ *   断开 ⇒ 靠板上 4.7K 上拉 ⇒ 空闲为**高**。
+ *
+ * 【常闭类】开关机（IN12）、急停（IN13）：
+ *   回路**闭合**（即空闲/正常）⇒ 被拉到 `M24`(0V) ⇒ 空闲为**低**。
+ *   按下才断开 ⇒ 变高。
+ *
+ * 2026-09-30 修正：此前 ALL_IDLE 一律取 0xFF，只有在"8 路全部低有效"
+ * 的前提下才等价于"全部无信号"。急停改成高有效后该前提不再成立 ——
+ * 0xFF 会让急停被当成"已触发"（实车就是这么暴露的：ESTOP 恒置位、mv=0）。
+ */
+#define AMR_TEST_CLOSED_CHANNELS \
+    ((uint8_t)((1u << (unsigned)AMR_DI_IN12) | (1u << (unsigned)AMR_DI_IN13)))
 
-/* 只把某一路拉低（其余保持高），喂 n 次。 */
+/** 空闲：常开类为高，常闭类为低。 */
+#define ALL_IDLE   ((uint8_t)(0xFFu & ~AMR_TEST_CLOSED_CHANNELS))
+
+/* 只把某一路拉低（常开类的"触发"方式），其余保持空闲。 */
 static void feed_one_low(amr_di_ch_t ch, unsigned n)
 {
     for (unsigned i = 0u; i < n; i++) {
-        /* 空闲时所有引脚为高 (1)，目标通道拉低 (0) */
-        const uint8_t word = (uint8_t)(0xFFu & ~(1u << (unsigned)ch));
+        const uint8_t word = (uint8_t)(ALL_IDLE & ~(1u << (unsigned)ch));
         (void)amr_safety_channel_step(word);
     }
 }
 
-/* 全部引脚回到空闲（高），喂 n 次。 */
+/* 只把某一路拉高（常闭类的"触发"方式，如按下急停/开关机）。 */
+static void feed_one_high(amr_di_ch_t ch, unsigned n)
+{
+    for (unsigned i = 0u; i < n; i++) {
+        const uint8_t word = (uint8_t)(ALL_IDLE | (1u << (unsigned)ch));
+        (void)amr_safety_channel_step(word);
+    }
+}
+
+/* 全部引脚回到空闲，喂 n 次。 */
 static void feed_all_idle(unsigned n)
 {
     for (unsigned i = 0u; i < n; i++) {
@@ -56,12 +82,23 @@ void test_safety_channel(void)
         TEST_EQ((long)map[i].ch, (long)i);
     }
 
-    TEST_BEGIN("当前所有通道都是低有效（app/tasks.c 的读失败兜底依赖这条）");
-    /* 读 GPIO 失败时按 raw_bits=0（全低）喂进去，其语义等价于"全部有信号"——
-       这只在**所有通道都是低有效**时成立。将来若某组 ICOM 改接 0V（PNP），
-       这条会失败，提醒同时改 tasks.c 的兜底写法。 */
-    for (unsigned i = 0u; i < (unsigned)AMR_DI_COUNT; i++) {
-        TEST_CHECK(map[i].active_high == false);
+    TEST_BEGIN("极性：常开类低有效、常闭类高有效（配反会让整车动不了）");
+    /* 极性由**现场器件是常开还是常闭**决定，不是"习惯上低有效"：
+         常开（限位/防撞条/原点）  低电平 = 有信号
+         常闭（开关机/急停）       高电平 = 有信号（闭合是正常，断开才是触发）
+       2026-09-30 实车踩过：急停沿用低有效 ⇒ 回路完好被读成"急停触发"
+       ⇒ ESTOP 恒置位、mv=0、整车不允许运动。 */
+    {
+        static const bool k_expect_high[AMR_DI_COUNT] = {
+            false, false, false, false,   /* IN00~IN03 限位/原点：常开 */
+            false, false,                 /* IN10/IN11 防撞条：常开 */
+            true,                         /* IN12 开关机：常闭 */
+            true,                         /* IN13 急停：常闭串联回路 */
+        };
+
+        for (unsigned i = 0u; i < (unsigned)AMR_DI_COUNT; i++) {
+            TEST_CHECK(map[i].active_high == k_expect_high[i]);
+        }
     }
 
     TEST_BEGIN("每路消抖参数落在硬件文档建议的 5~20ms 区间");
@@ -141,10 +178,12 @@ void test_safety_channel(void)
     TEST_CHECK(amr_safety_channel_active()[AMR_SSRC_BUMPER_REAR]);
     TEST_CHECK(!amr_safety_channel_active()[AMR_SSRC_BUMPER_FRONT]);
 
-    TEST_BEGIN("急停反馈(IN13)映射到 ESTOP");
+    TEST_BEGIN("急停反馈(IN13)映射到 ESTOP —— 常闭回路**断开**（拉高）才触发");
     amr_safety_channel_init();
     feed_all_idle(20u);
-    feed_one_low(AMR_DI_IN13, AMR_DI_NEED_SAMPLES);
+    /* 空闲（回路闭合）时**不得**判为急停 —— 这条正是实车那个 bug 的回归测试 */
+    TEST_CHECK(!amr_safety_channel_active()[AMR_SSRC_ESTOP]);
+    feed_one_high(AMR_DI_IN13, AMR_DI_NEED_SAMPLES);
     TEST_CHECK(amr_safety_channel_active()[AMR_SSRC_ESTOP]);
 
     TEST_BEGIN("举升上下限位(IN00/IN01)分别映射，互不影响");
@@ -155,15 +194,18 @@ void test_safety_channel(void)
     TEST_CHECK(!amr_safety_channel_active()[AMR_SSRC_LIMIT_LIFT_DOWN]);
 
     /* ---------- 未映射的通道：能读，但不进表决 ---------- */
-    TEST_BEGIN("旋转原点(IN02)/限位(IN03)/预留(IN12) 可读但不影响表决");
+    TEST_BEGIN("旋转原点(IN02)/限位(IN03)/开关机(IN12) 可读但不影响表决");
     amr_safety_channel_init();
     feed_all_idle(20u);
-    /* 三路必须**同时**保持低：feed_one_low 会把其余路拉回高 */
+    /* 三路必须**同时**触发：单路辅助函数会把其余路拉回空闲。
+       注意两类的触发方向相反：常开（IN02/IN03）**拉低**，
+       常闭（IN12）**拉高** —— 基准取 ALL_IDLE 而不是 0xFF，
+       否则急停（IN13，同为常闭）会被留在"高"= 已触发，表决被污染。 */
     for (unsigned i = 0u; i < AMR_DI_NEED_SAMPLES; i++) {
-        const uint8_t word = (uint8_t)(0xFFu &
-            ~((1u << (unsigned)AMR_DI_IN02) |
-              (1u << (unsigned)AMR_DI_IN03) |
-              (1u << (unsigned)AMR_DI_IN12)));
+        const uint8_t word = (uint8_t)(
+            (ALL_IDLE & ~((1u << (unsigned)AMR_DI_IN02) |
+                          (1u << (unsigned)AMR_DI_IN03)))
+            | (1u << (unsigned)AMR_DI_IN12));
         (void)amr_safety_channel_step(word);
     }
     TEST_CHECK(amr_safety_channel_di(AMR_DI_IN02));
