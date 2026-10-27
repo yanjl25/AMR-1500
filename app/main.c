@@ -29,6 +29,9 @@
 #include "tasks.h"
 #include "watchdog.h"
 #include "watchdog_if.h"
+#if AMR_OTA_APP
+#include "ota_trial_board.h"
+#endif
 
 /* ------------------------------------------------------------------ */
 /* 配置                                                                */
@@ -170,6 +173,9 @@ int main(void)
      * 时基不该依赖"只在调度器启动后才成立"或"可被屏蔽"的东西。
      * ------------------------------------------------------------------ */
     amr_hal_timebase_init();
+#if AMR_OTA_APP
+    amr_ota_app_early_init();
+#endif
     AMR_BOOT_MARK(AMR_BOOT_TIMEBASE);
 
     /* 事件日志：清空环形缓冲。放在时基之后（日志条目带时间戳），

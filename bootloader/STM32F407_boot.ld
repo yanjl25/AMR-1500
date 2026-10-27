@@ -1,7 +1,7 @@
 ENTRY(Reset_Handler)
 MEMORY {
   FLASH (rx) : ORIGIN = 0x08000000, LENGTH = 64K
-  RAM (rwx) : ORIGIN = 0x20000000, LENGTH = 128K
+  RAM (rwx) : ORIGIN = 0x20000000, LENGTH = 128K - 128
 }
 PHDRS {
   flash PT_LOAD FLAGS(5);
@@ -9,6 +9,7 @@ PHDRS {
   ram_data PT_LOAD FLAGS(6);
 }
 _estack = ORIGIN(RAM) + LENGTH(RAM);
+__amr_handoff_start__ = 0x2001FF80;
 SECTIONS {
   .isr_vector : { KEEP(*(.isr_vector)) . = ALIGN(4); } >FLASH :flash
   .text : { *(.text*) *(.rodata*) *(.glue_7*) KEEP(*(.init)) KEEP(*(.fini)) . = ALIGN(4); } >FLASH :flash

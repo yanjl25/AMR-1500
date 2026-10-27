@@ -18,7 +18,7 @@ C_CHECKER = Path(sys.argv.pop(1)) if len(sys.argv) > 1 else None
 class PackageTests(unittest.TestCase):
     def setUp(self):
         self.image = bytearray(512)
-        struct.pack_into('<II', self.image, 0, 0x20020000, 0x08010101)
+        struct.pack_into('<II', self.image, 0, 0x2001FF80, 0x08010101)
 
     def c_check(self, data, expected):
         if C_CHECKER is None:
@@ -54,8 +54,8 @@ class PackageTests(unittest.TestCase):
             self.c_check(data, False)
 
     def test_legacy_bin_and_invalid_vectors(self):
-        for sp, reset in ((0x20020000, 0x08000101), (0x20020004, 0x08010101),
-                          (0x20020000, 0x08010201), (0x20020000, 0x08010100)):
+        for sp, reset in ((0x2001FF80, 0x08000101), (0x20020004, 0x08010101),
+                          (0x2001FF80, 0x08010201), (0x2001FF80, 0x08010100)):
             struct.pack_into('<II', self.image, 0, sp, reset)
             with self.assertRaises(ValueError):
                 package.build(self.image, 7)
@@ -69,6 +69,17 @@ class PackageTests(unittest.TestCase):
         for invalid in (self.image[:511], self.image + bytes(package.APP_SIZE)):
             with self.assertRaises(ValueError):
                 package.build(invalid, 7)
+
+    def test_abi1_and_old_stack_are_rejected(self):
+        data = bytearray(package.build(self.image, 7))
+        struct.pack_into('<I', data, 12, 1)
+        struct.pack_into('<I', data, 60, zlib.crc32(data[:60]))
+        with self.assertRaises(ValueError):
+            package.inspect(data)
+        self.c_check(data, False)
+        struct.pack_into('<I', self.image, 0, 0x20020000)
+        with self.assertRaises(ValueError):
+            package.build(self.image, 7)
 
     def test_cli_requires_lab_and_exclusive_output(self):
         with tempfile.TemporaryDirectory() as directory:

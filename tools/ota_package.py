@@ -12,6 +12,8 @@ from pathlib import Path
 APP_BASE = 0x08010000
 APP_SIZE = 448 * 1024
 BOARD_CLASS = 0xF4070001
+BOOT_ABI = 2
+HANDOFF_BASE = 0x2001FF80
 INTERFACE = 401
 HEADER_SIZE = 64
 
@@ -20,7 +22,7 @@ def check_vectors(data):
     if not 512 <= len(data) <= APP_SIZE:
         raise ValueError('Image size must be 512..458752 bytes')
     sp, reset = struct.unpack_from('<II', data)
-    if sp & 7 or not (0x20000000 < sp <= 0x20020000 or 0x10000000 < sp <= 0x10010000):
+    if sp & 7 or not (0x20000000 < sp <= HANDOFF_BASE or 0x10000000 < sp <= 0x10010000):
         raise ValueError('Invalid initial stack pointer')
     if not reset & 1 or not APP_BASE <= (reset & ~1) <= APP_BASE + len(data) - 2:
         raise ValueError('Reset vector must be Thumb code inside the offset application')
@@ -32,7 +34,7 @@ def build(data, version):
         raise ValueError('Version must fit uint32')
     header = bytearray(HEADER_SIZE)
     struct.pack_into('<4sHH8I', header, 0, b'AMR1', 1, HEADER_SIZE,
-                     BOARD_CLASS, 1, INTERFACE, APP_BASE, len(data),
+                     BOARD_CLASS, BOOT_ABI, INTERFACE, APP_BASE, len(data),
                      zlib.crc32(data), version, 1)
     struct.pack_into('<I', header, 60, zlib.crc32(header[:60]))
     return bytes(header) + data
@@ -44,7 +46,7 @@ def inspect(package):
     magic, fmt, size, board, abi, interface, base, length, crc, version, flags = struct.unpack_from(
         '<4sHH8I', package)
     if (magic, fmt, size, board, abi, interface, base, flags) != (
-            b'AMR1', 1, HEADER_SIZE, BOARD_CLASS, 1, INTERFACE, APP_BASE, 1):
+            b'AMR1', 1, HEADER_SIZE, BOARD_CLASS, BOOT_ABI, INTERFACE, APP_BASE, 1):
         raise ValueError('Unsupported format/board/ABI/interface/address/flags')
     if any(package[40:60]) or zlib.crc32(package[:60]) != struct.unpack_from('<I', package, 60)[0]:
         raise ValueError('Invalid header CRC or reserved bytes')

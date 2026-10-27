@@ -101,7 +101,9 @@
         "REQ-09",
         "REQ-10",
         "REQ-13",
-        "REQ-15"
+        "REQ-15",
+        "OTA-REQ09",
+        "OTA-REQ10"
       ],
       "interfaces": [],
       "dependencies": [
@@ -349,7 +351,8 @@
         "REQ-09",
         "REQ-10",
         "REQ-13",
-        "REQ-15"
+        "REQ-15",
+        "OTA-REQ09"
       ],
       "interfaces": [],
       "dependencies": [
@@ -4998,7 +5001,8 @@
         "REQ-22",
         "REQ-23",
         "REQ-24",
-        "REQ-27"
+        "REQ-27",
+        "OTA-REQ09"
       ],
       "interfaces": [],
       "dependencies": [
@@ -5749,7 +5753,8 @@
         "OTA-REQ02",
         "OTA-REQ03",
         "OTA-REQ04",
-        "OTA-REQ05"
+        "OTA-REQ05",
+        "OTA-REQ10"
       ],
       "interfaces": [
         "OTA-IF01",
@@ -5768,7 +5773,8 @@
         "OTA-REQ01",
         "OTA-REQ02",
         "OTA-REQ03",
-        "OTA-REQ04"
+        "OTA-REQ04",
+        "OTA-REQ10"
       ],
       "interfaces": [],
       "dependencies": [
@@ -5785,7 +5791,8 @@
         "OTA-REQ01",
         "OTA-REQ02",
         "OTA-REQ03",
-        "OTA-REQ04"
+        "OTA-REQ04",
+        "OTA-REQ10"
       ],
       "interfaces": [],
       "dependencies": [
@@ -5923,7 +5930,8 @@
       "path": "bootloader/boot_main.c",
       "module": "OTA-MOD02",
       "requirements": [
-        "OTA-REQ08"
+        "OTA-REQ08",
+        "OTA-REQ10"
       ],
       "interfaces": [],
       "dependencies": [
@@ -5968,7 +5976,8 @@
       "path": "tests/unit/test_ota_boot.c",
       "module": "OTA-MOD02",
       "requirements": [
-        "OTA-REQ06"
+        "OTA-REQ06",
+        "OTA-REQ10"
       ],
       "interfaces": [],
       "dependencies": [
@@ -5991,6 +6000,133 @@
       "test": "OTA-TC07",
       "action": "新增；仅OTA独立目标或主机模型",
       "kind": "实现或故障注入测试"
+    },
+    {
+      "path": "interfaces/ota_trial.h",
+      "module": "OTA-MOD03",
+      "requirements": [
+        "OTA-REQ09",
+        "OTA-REQ10"
+      ],
+      "interfaces": [],
+      "dependencies": [
+        "ota_update.h"
+      ],
+      "test": "OTA-TC09/10及完整回归",
+      "action": "新增；仅偏移OTA应用与Boot启用",
+      "kind": "公共协议"
+    },
+    {
+      "path": "services/update/ota_trial.c",
+      "module": "OTA-MOD03",
+      "requirements": [
+        "OTA-REQ09",
+        "OTA-REQ10"
+      ],
+      "interfaces": [],
+      "dependencies": [
+        "ota_trial.h"
+      ],
+      "test": "OTA-TC09/10及完整回归",
+      "action": "新增；仅偏移OTA应用与Boot启用",
+      "kind": "应用适配或主机验证"
+    },
+    {
+      "path": "platform/ota_handoff.h",
+      "module": "OTA-MOD03",
+      "requirements": [
+        "OTA-REQ10"
+      ],
+      "interfaces": [],
+      "dependencies": [
+        "ota_trial.h"
+      ],
+      "test": "OTA-TC09/10及完整回归",
+      "action": "新增；仅偏移OTA应用与Boot启用",
+      "kind": "平台私有"
+    },
+    {
+      "path": "platform/ota_handoff.c",
+      "module": "OTA-MOD03",
+      "requirements": [
+        "OTA-REQ10"
+      ],
+      "interfaces": [],
+      "dependencies": [
+        "ota_handoff.h",
+        "stm32f4xx.h"
+      ],
+      "test": "OTA-TC09/10及完整回归",
+      "action": "新增；仅偏移OTA应用与Boot启用",
+      "kind": "平台私有"
+    },
+    {
+      "path": "app/ota_trial_board.h",
+      "module": "OTA-MOD03",
+      "requirements": [
+        "OTA-REQ09",
+        "OTA-REQ10"
+      ],
+      "interfaces": [],
+      "dependencies": [
+        "ota_trial.h"
+      ],
+      "test": "OTA-TC09/10及完整回归",
+      "action": "新增；仅偏移OTA应用与Boot启用",
+      "kind": "应用适配或主机验证"
+    },
+    {
+      "path": "app/ota_trial_board.c",
+      "module": "OTA-MOD03",
+      "requirements": [
+        "OTA-REQ09",
+        "OTA-REQ10"
+      ],
+      "interfaces": [],
+      "dependencies": [
+        "ota_trial_board.h",
+        "ota_handoff.h",
+        "stm32f4xx_hal.h"
+      ],
+      "test": "OTA-TC09/10及完整回归",
+      "action": "新增；仅偏移OTA应用与Boot启用",
+      "kind": "应用适配或主机验证"
+    },
+    {
+      "path": "tests/unit/test_ota_trial.c",
+      "module": "OTA-MOD03",
+      "requirements": [
+        "OTA-REQ09",
+        "OTA-REQ10"
+      ],
+      "interfaces": [],
+      "dependencies": [
+        "ota_trial.h",
+        "ota_trial_board.h",
+        "ota_handoff.h",
+        "startup_supervisor.h",
+        "safety_supervisor.h",
+        "safety_channel.h",
+        "state_snapshot.h",
+        "host_link.h",
+        "bms_motion_guard.h",
+        "mechanism_boot.h"
+      ],
+      "test": "OTA-TC09/10及完整回归",
+      "action": "新增；仅偏移OTA应用与Boot启用",
+      "kind": "应用适配或主机验证"
+    },
+    {
+      "path": "tests/host/ota_trial/stm32f4xx_hal.h",
+      "module": "OTA-MOD03",
+      "requirements": [
+        "OTA-REQ09"
+      ],
+      "interfaces": [],
+      "dependencies": [],
+      "test": "OTA-TC09/10及完整回归",
+      "action": "新增；仅偏移OTA应用与Boot启用",
+      "kind": "应用适配或主机验证"
     }
   ],
   "modules": [
@@ -6009,7 +6145,9 @@
         "REQ-22",
         "REQ-23",
         "REQ-24",
-        "REQ-33"
+        "REQ-33",
+        "OTA-REQ09",
+        "OTA-REQ10"
       ],
       "files": [
         "app/bms_hold.c",
@@ -6449,7 +6587,8 @@
         "REQ-23",
         "REQ-24",
         "REQ-27",
-        "REQ-31"
+        "REQ-31",
+        "OTA-REQ09"
       ],
       "files": [
         "app/startup_board.c",
@@ -6473,7 +6612,8 @@
         "OTA-REQ02",
         "OTA-REQ03",
         "OTA-REQ04",
-        "OTA-REQ05"
+        "OTA-REQ05",
+        "OTA-REQ10"
       ],
       "files": [
         "interfaces/ota_update.h",
@@ -6494,7 +6634,8 @@
       "requirements": [
         "OTA-REQ06",
         "OTA-REQ07",
-        "OTA-REQ08"
+        "OTA-REQ08",
+        "OTA-REQ10"
       ],
       "files": [
         "interfaces/ota_boot.h",
@@ -6511,6 +6652,36 @@
         "bootloader/STM32F407_boot.ld",
         "tools/check_ota_layout.py",
         "tools/build_ota_workspace.ps1"
+      ]
+    },
+    {
+      "id": "OTA-MOD03",
+      "name": "试运行健康确认、禁动门控与跨复位握手",
+      "requirements": [
+        "OTA-REQ09",
+        "OTA-REQ10"
+      ],
+      "files": [
+        "interfaces/ota_trial.h",
+        "services/update/ota_trial.c",
+        "platform/ota_handoff.h",
+        "platform/ota_handoff.c",
+        "app/ota_trial_board.h",
+        "app/ota_trial_board.c",
+        "tests/unit/test_ota_trial.c",
+        "tests/host/ota_trial/stm32f4xx_hal.h",
+        "app/main.c",
+        "app/tasks.c",
+        "app/startup_board.c",
+        "bootloader/boot_main.c",
+        "bootloader/CMakeLists.txt",
+        "bootloader/STM32F407_boot.ld",
+        "ld/STM32F407ZETx.ld",
+        "tools/check_ota_layout.py",
+        "tools/ota_package.py",
+        "tests/unit/test_ota_boot.c",
+        "tests/test_ota_package.py",
+        "docs/ota/05-应用试运行确认与迁移准备.md"
       ]
     }
   ],
@@ -8657,6 +8828,57 @@
         "docs/ota/evidence/20261027-boot/summary.json"
       ],
       "execution_scope": "主机模型/ARM编译/ELF静态验证；未执行实板"
+    },
+    {
+      "id": "OTA-REQ09",
+      "name": "60秒/连续1秒本地健康确认与IN03恢复",
+      "priority": "P0",
+      "source": "2026-10-27用户明确采用60秒/1秒/确认后IN03规则",
+      "modules": [
+        "OTA-MOD03",
+        "MOD-01",
+        "MOD-11"
+      ],
+      "tests": [
+        "OTA-TC09"
+      ],
+      "packages": [
+        "OTA-WP04"
+      ],
+      "files": [
+        "docs/ota/05-应用试运行确认与迁移准备.md"
+      ],
+      "status": "offline_verified_target_pending",
+      "evidence": [
+        "docs/ota/evidence/20261027-trial/summary.json"
+      ],
+      "execution_scope": "主机适配器/门控/故障注入及ARM编译；目标硬件未验证"
+    },
+    {
+      "id": "OTA-REQ10",
+      "name": "ABI2保留SRAM请求绑定、消费与掉电保守恢复",
+      "priority": "P0",
+      "source": "2026-10-27用户明确采用60秒/1秒/确认后IN03规则",
+      "modules": [
+        "OTA-MOD03",
+        "MOD-01",
+        "OTA-MOD01",
+        "OTA-MOD02"
+      ],
+      "tests": [
+        "OTA-TC10"
+      ],
+      "packages": [
+        "OTA-WP04"
+      ],
+      "files": [
+        "docs/ota/05-应用试运行确认与迁移准备.md"
+      ],
+      "status": "offline_verified_target_pending",
+      "evidence": [
+        "docs/ota/evidence/20261027-trial/summary.json"
+      ],
+      "execution_scope": "主机适配器/门控/故障注入及ARM编译；目标硬件未验证"
     }
   ],
   "interfaces": [
@@ -11862,6 +12084,36 @@
         "docs/ota/04-引导执行与Flash驱动设计.md"
       ],
       "status": "development_contract"
+    },
+    {
+      "id": "OTA-IF08",
+      "name": "60秒/连续1秒本地健康确认与IN03恢复",
+      "requirements": [
+        "OTA-REQ09"
+      ],
+      "modules": [
+        "OTA-MOD03"
+      ],
+      "files": [
+        "docs/ota/05-应用试运行确认与迁移准备.md",
+        "interfaces/ota_trial.h"
+      ],
+      "status": "development_contract"
+    },
+    {
+      "id": "OTA-IF09",
+      "name": "ABI2保留SRAM请求绑定、消费与掉电保守恢复",
+      "requirements": [
+        "OTA-REQ10"
+      ],
+      "modules": [
+        "OTA-MOD03"
+      ],
+      "files": [
+        "docs/ota/05-应用试运行确认与迁移准备.md",
+        "interfaces/ota_trial.h"
+      ],
+      "status": "development_contract"
     }
   ],
   "tests": [
@@ -13931,6 +14183,45 @@
         "docs/ota/evidence/20261027-boot/summary.json"
       ],
       "execution_scope": "主机模型/ARM编译/ELF静态验证；未执行实板"
+    },
+    {
+      "id": "OTA-TC09",
+      "name": "60秒/连续1秒本地健康确认与IN03恢复",
+      "requirements": [
+        "OTA-REQ09"
+      ],
+      "status": "passed",
+      "environment": "主机实际应用适配器/状态机/启动门控/Flash模型及ARM ELF",
+      "files": [
+        "docs/ota/05-应用试运行确认与迁移准备.md",
+        "tests/unit/test_ota_trial.c",
+        "tests/unit/test_ota_boot.c"
+      ],
+      "evidence": [
+        "docs/ota/evidence/20261027-trial/summary.json"
+      ],
+      "execution_scope": "主机适配器/门控/故障注入及ARM编译；目标硬件未验证"
+    },
+    {
+      "id": "OTA-TC10",
+      "name": "ABI2保留SRAM请求绑定、消费与掉电保守恢复",
+      "requirements": [
+        "OTA-REQ10"
+      ],
+      "status": "passed",
+      "environment": "主机实际应用适配器/状态机/启动门控/Flash模型及ARM ELF",
+      "files": [
+        "docs/ota/05-应用试运行确认与迁移准备.md",
+        "tests/unit/test_ota_trial.c",
+        "tests/unit/test_ota_boot.c",
+        "tests/test_ota_package.py",
+        "tests/unit/test_ota_update.c",
+        "tools/check_ota_layout.py"
+      ],
+      "evidence": [
+        "docs/ota/evidence/20261027-trial/summary.json"
+      ],
+      "execution_scope": "主机适配器/门控/故障注入及ARM编译；目标硬件未验证"
     }
   ],
   "packages": [
@@ -14955,6 +15246,37 @@
         "design": "complete",
         "code": "implemented_for_defined_scope",
         "host": "65_of_65_passed",
+        "target_build": "4_variants_passed",
+        "target_hardware": "not_run"
+      }
+    },
+    {
+      "id": "OTA-WP04",
+      "name": "偏移应用试运行确认与超时回退",
+      "requirements": [
+        "OTA-REQ09",
+        "OTA-REQ10"
+      ],
+      "tests": [
+        "OTA-TC09",
+        "OTA-TC10"
+      ],
+      "packages": [
+        "OTA-WP03"
+      ],
+      "files": [
+        "docs/ota/05-应用试运行确认与迁移准备.md"
+      ],
+      "status": "offline_scope_complete",
+      "completion_definition": "实际适配器、60秒/1秒策略、readonly/回零/IN03链路、确认IO故障注入、完整主机及四配置编译通过；实板跨复位/时限/禁动仍待现场验收",
+      "evidence": [
+        "docs/ota/evidence/20261027-trial/summary.json"
+      ],
+      "execution_scope": "主机适配器/门控/故障注入及ARM编译；目标硬件未验证",
+      "stage_status": {
+        "design": "complete_user_rule_confirmed",
+        "code": "implemented",
+        "host": "66_of_66_passed",
         "target_build": "4_variants_passed",
         "target_hardware": "not_run"
       }

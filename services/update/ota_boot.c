@@ -177,3 +177,17 @@ amr_ota_rc_t amr_ota_boot_confirm(const amr_ota_boot_io_t *io)
     rc = verify(io, &m.candidate, true, AMR_OTA_APP_BASE);
     return rc == AMR_OTA_OK ? transition(io, &m, AMR_OTA_CONFIRM) : rc;
 }
+
+amr_ota_rc_t amr_ota_boot_accept_request(const amr_ota_boot_io_t *io,
+    const amr_ota_handoff_t *h,const amr_ota_confirm_request_t *request,bool software,bool lab)
+{
+    if(!io_valid(io))return AMR_OTA_INVALID;
+    amr_ota_metadata_t m;unsigned slot;amr_ota_image_t image;
+    amr_ota_rc_t rc=amr_ota_metadata_load(&io->nor,&m,&slot);
+    if(rc!=AMR_OTA_OK)return rc;
+    if(!amr_ota_request_matches(h,request,&m,software))return AMR_OTA_INVALID;
+    rc=candidate(io,lab,&image);
+    if(rc!=AMR_OTA_OK)return rc;
+    if(!same_image(&image,&m.candidate))return AMR_OTA_INVALID;
+    return amr_ota_boot_confirm(io);
+}

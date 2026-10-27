@@ -50,6 +50,9 @@
 #include "watchdog_if.h"
 #include "watchdog.h"
 #include "../config/startup_boot_config.h"
+#if AMR_OTA_APP
+#include "ota_trial_board.h"
+#endif
 #include "watchdog_service.h"
 #include "host_link.h"
 #include "state_snapshot.h"
@@ -4533,12 +4536,20 @@ amr_rc_t amr_tasks_start(void)
 #if defined(AMR_ENABLE_STARTUP_SUPERVISOR) && AMR_ENABLE_STARTUP_SUPERVISOR
     {
         const amr_startup_config_t cfg={
-            .readonly=AMR_STARTUP_READONLY!=0,.in03_enabled=AMR_STARTUP_IN03_ENABLED!=0,
+            .readonly=AMR_STARTUP_READONLY!=0
+#if AMR_OTA_APP
+                || amr_ota_app_readonly()
+#endif
+                ,.in03_enabled=AMR_STARTUP_IN03_ENABLED!=0,
             /* Native velocity integration: normal boot homes locally after
              * self-test. Fault recovery always retains the IN03 requirement. */
 #if defined(AMR_ENABLE_VELOCITY_TOPICS) && AMR_ENABLE_VELOCITY_TOPICS
             .require_manual_boot=
-                amr_startup_manual_boot(amr_watchdog_reset_cause()),
+                amr_startup_manual_boot(amr_watchdog_reset_cause())
+#if AMR_OTA_APP
+                || amr_ota_app_manual_required()
+#endif
+                ,
 #else
             .require_manual_boot=true,
 #endif

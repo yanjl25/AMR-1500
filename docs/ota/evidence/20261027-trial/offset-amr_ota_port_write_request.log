@@ -1,0 +1,21 @@
+
+E:\200 project\45 AMR\firmware-ota\build\ota-offsettarget\amr_firmware.elf:     file format elf32-littlearm
+
+
+Disassembly of section .text:
+
+0802bc38 <amr_ota_port_write_request>:
+ 802bc38:	b580      	push	{r7, lr}
+ 802bc3a:	b082      	sub	sp, #8
+ 802bc3c:	af00      	add	r7, sp, #0
+ 802bc3e:	6078      	str	r0, [r7, #4]
+ 802bc40:	2208      	movs	r2, #8
+ 802bc42:	6879      	ldr	r1, [r7, #4]
+ 802bc44:	4803      	ldr	r0, [pc, #12]	@ (802bc54 <amr_ota_port_write_request+0x1c>)
+ 802bc46:	f7ff ffa2 	bl	802bb8e <write_words>
+ 802bc4a:	bf00      	nop
+ 802bc4c:	3708      	adds	r7, #8
+ 802bc4e:	46bd      	mov	sp, r7
+ 802bc50:	bd80      	pop	{r7, pc}
+ 802bc52:	bf00      	nop
+ 802bc54:	2001ffc0 	.word	0x2001ffc0

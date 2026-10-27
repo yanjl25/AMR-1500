@@ -15,6 +15,9 @@
 #include "task.h"
 #include "microros_task.h"
 #include "../config/startup_boot_config.h"
+#if AMR_OTA_APP
+#include "ota_trial_board.h"
+#endif
 #if AMR_ENABLE_VELOCITY_TOPICS
 #include "mechanism_topics.h"
 #include "../config/startup_light_policy.h"
@@ -121,6 +124,16 @@ void amr_startup_board_tick(amr_time_us_t now, bool system_healthy)
     in->time_synced = amr_startup_remote_clock_gate(false,amr_microros_clock_ready());
 #endif
     in->now_us = (uint32_t)xTaskGetTickCount() * 1000u;
+#if AMR_OTA_APP
+    {
+        const amr_ota_trial_health_t health={
+            .tasks_ok=system_healthy && !s_lift.output_fault && !s_rotate.output_fault,
+            .config_ok=in->config_valid,
+            .io_ok=in->io_valid && (uint32_t)(in->now_us-in->io_stamp_us)<100000u,
+            .drives_ok=in->drives_valid && in->drives_healthy};
+        amr_ota_app_observe((uint32_t)xTaskGetTickCount()*(uint32_t)portTICK_PERIOD_MS,&health);
+    }
+#endif
     (void)amr_startup_update(in);
 #if AMR_ENABLE_VELOCITY_TOPICS
     {

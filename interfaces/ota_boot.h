@@ -1,6 +1,7 @@
 #ifndef AMR_OTA_BOOT_H
 #define AMR_OTA_BOOT_H
 #include "ota_update.h"
+#include "ota_trial.h"
 
 /* Single synchronous maintenance owner. Callbacks own their timeouts; no ISR.
  * Internal callbacks may access ONLY the fixed application area. Erase clears
@@ -33,4 +34,7 @@ amr_ota_boot_result_t amr_ota_boot_run(const amr_ota_boot_io_t *io, bool unsigne
 amr_ota_rc_t amr_ota_boot_initialize(const amr_ota_boot_io_t *io, const amr_ota_image_t *baseline);
 amr_ota_rc_t amr_ota_boot_stage(const amr_ota_boot_io_t *io, bool unsigned_lab);
 amr_ota_rc_t amr_ota_boot_confirm(const amr_ota_boot_io_t *io);
+amr_ota_rc_t amr_ota_boot_accept_request(const amr_ota_boot_io_t *io,
+    const amr_ota_handoff_t *handoff,const amr_ota_confirm_request_t *request,
+    bool software_reset_only,bool unsigned_lab);
 #endif

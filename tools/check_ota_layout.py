@@ -30,7 +30,8 @@ def check(path, offset, objdump, boot=False):
     if vector[3] != base or vector[5] < 0x188:
         raise ValueError('Incorrect vector address/size')
     stack, reset = struct.unpack_from('<II', data, vector[4])
-    if stack != 0x20020000 or not reset & 1:
+    expected_stack = 0x2001FF80 if (offset or boot) else 0x20020000
+    if stack != expected_stack or not reset & 1:
         raise ValueError('Unexpected initial MSP/Reset vector')
     symbols = {}
     for section in sections:
@@ -45,6 +46,13 @@ def check(path, offset, objdump, boot=False):
         raise ValueError('Vector symbol/Reset_Handler mismatch')
     if bool('__wrap_SystemInit' in symbols) != offset:
         raise ValueError('Unexpected SystemInit wrapping mode')
+    if offset or boot:
+        if symbols.get('__amr_handoff_start__') != expected_stack or any(
+                symbols[name] > expected_stack for name in ('_edata','_ebss')):
+            raise ValueError('SRAM handoff overlaps initialized application storage')
+    if offset and ('amr_ota_app_early_init' not in symbols or 'amr_ota_app_observe' not in symbols
+                   or any(name in symbols for name in ('amr_ota_boot_confirm','amr_ota_metadata_store','amr_ota_nor_program'))):
+        raise ValueError('Trial application integration missing or runtime Flash-confirm path linked')
     flash_end = base
     for index in range(header[10]):
         program = struct.unpack_from('<8I', data, header[5] + index * header[9])
@@ -53,6 +61,9 @@ def check(path, offset, objdump, boot=False):
             if not base <= physical < physical + file_size <= limit:
                 raise ValueError('Loadable segment outside allowed application Flash')
             flash_end = max(flash_end, physical + file_size)
+        if (offset or boot) and kind == 1 and 0x20000000 <= program[2] < 0x20020000:
+            if program[2] + program[5] > expected_stack:
+                raise ValueError('RAM LOAD memory overlaps retained handoff area')
     disassembly = subprocess.check_output(
         [str(objdump), '-d', '--disassemble=Reset_Handler', str(path)], text=True)
     if offset:

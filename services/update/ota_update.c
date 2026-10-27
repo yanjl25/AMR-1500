@@ -53,7 +53,7 @@ bool amr_ota_vectors_valid(const amr_ota_image_t *image, const uint8_t bytes[8])
 {
     if (!amr_ota_image_valid(image) || !bytes) return false;
     uint32_t sp = get32(bytes), reset = get32(bytes + 4);
-    bool stack_ok = (sp > UINT32_C(0x20000000) && sp <= UINT32_C(0x20020000)) ||
+    bool stack_ok = (sp > UINT32_C(0x20000000) && sp <= AMR_OTA_HANDOFF_BASE) ||
                     (sp > UINT32_C(0x10000000) && sp <= UINT32_C(0x10010000));
     return stack_ok && (sp & 7u) == 0 && (reset & 1u) != 0 &&
            amr_ota_range_contains(AMR_OTA_APP_BASE, image->size, reset & ~1u, 2u);
@@ -63,7 +63,7 @@ amr_ota_rc_t amr_ota_header_decode(const uint8_t p[AMR_OTA_HEADER_SIZE], bool la
 {
     if (!p || !out) return AMR_OTA_INVALID;
     if (memcmp(p, "AMR1", 4) || get32(p + 4) != UINT32_C(0x00400001) ||
-        get32(p + 8) != AMR_OTA_BOARD_CLASS || get32(p + 12) != 1u ||
+        get32(p + 8) != AMR_OTA_BOARD_CLASS || get32(p + 12) != AMR_OTA_BOOT_ABI ||
         get32(p + 36) != 1u || amr_ota_crc32(p, 60) != get32(p + 60))
         return AMR_OTA_INVALID;
     for (unsigned i = 40; i < 60; ++i) if (p[i]) return AMR_OTA_INVALID;
@@ -128,6 +128,7 @@ amr_ota_rc_t amr_ota_metadata_decode(const uint8_t p[AMR_OTA_RECORD_SIZE], amr_o
 {
     if (!p || !out) return AMR_OTA_INVALID;
     if (memcmp(p, "OTAM", 4) || get32(p + 4) != UINT32_C(0x00800001) ||
+        get32(p + 12) < AMR_OTA_CONFIRMED || get32(p + 12) > AMR_OTA_RESTORING ||
         memcmp(p + 124, "CMIT", 4) || get32(p + 120) != amr_ota_crc32(p, 120)) return AMR_OTA_CORRUPT;
     for (unsigned i = 80; i < 120; ++i) if (p[i]) return AMR_OTA_CORRUPT;
     amr_ota_metadata_t m = {get32(p + 8), (amr_ota_state_t)get32(p + 12), get32(p + 16),

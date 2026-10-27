@@ -9,11 +9,12 @@ set(CMSIS "${ROOT}/vendor/CMSIS/Device/ST/STM32F4xx")
 set(STARTUP "${CMSIS}/Source/Templates/gcc/startup_stm32f407xx.s")
 set_source_files_properties(${STARTUP} PROPERTIES LANGUAGE ASM)
 add_executable(amr_bootloader boot_main.c boot_port.c
+    "${ROOT}/platform/ota_handoff.c" "${ROOT}/services/update/ota_trial.c"
     "${ROOT}/services/update/ota_boot.c" "${ROOT}/services/update/ota_update.c"
     "${ROOT}/drivers/storage/ota_nor.c" ${STARTUP}
     "${CMSIS}/Source/Templates/system_stm32f4xx.c")
 set_target_properties(amr_bootloader PROPERTIES SUFFIX .elf)
-target_include_directories(amr_bootloader PRIVATE . "${ROOT}/interfaces"
+target_include_directories(amr_bootloader PRIVATE . "${ROOT}/interfaces" "${ROOT}/platform"
     "${ROOT}/vendor/CMSIS/Include" "${CMSIS}/Include")
 target_compile_definitions(amr_bootloader PRIVATE STM32F407xx
     AMR_OTA_ALLOW_UNSIGNED_LAB=$<BOOL:${AMR_OTA_ALLOW_UNSIGNED_LAB}>)
@@ -30,10 +31,11 @@ set(identity_files ${identity_headers} "${CMAKE_CURRENT_SOURCE_DIR}/CMakeLists.t
     "${CMAKE_CURRENT_SOURCE_DIR}/STM32F407_boot.ld" "${CMAKE_CURRENT_SOURCE_DIR}/boot_main.c"
     "${CMAKE_CURRENT_SOURCE_DIR}/boot_port.c" "${CMAKE_CURRENT_SOURCE_DIR}/boot_port.h"
     "${ROOT}/services/update/ota_boot.c" "${ROOT}/services/update/ota_update.c"
+    "${ROOT}/services/update/ota_trial.c" "${ROOT}/platform/ota_handoff.c" "${ROOT}/platform/ota_handoff.h"
     "${ROOT}/drivers/storage/ota_nor.c" "${ROOT}/cmake/arm-none-eabi.cmake"
     ${STARTUP} "${CMSIS}/Source/Templates/system_stm32f4xx.c")
 list(SORT identity_files)
-set(identity "boot-v1;${CMAKE_C_COMPILER_VERSION};${AMR_OTA_ALLOW_UNSIGNED_LAB};${CMAKE_C_FLAGS};${CMAKE_EXE_LINKER_FLAGS}")
+set(identity "boot-abi2;${CMAKE_C_COMPILER_VERSION};${AMR_OTA_ALLOW_UNSIGNED_LAB};${CMAKE_C_FLAGS};${CMAKE_EXE_LINKER_FLAGS}")
 foreach(input IN LISTS identity_files)
     file(SHA256 "${input}" digest)
     string(APPEND identity "${digest};")

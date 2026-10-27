@@ -1,0 +1,12 @@
+{
+  "result": "PASS",
+  "mode": "bootloader",
+  "vector_base": "0x8000000",
+  "initial_msp": "0x2001ff80",
+  "reset_handler": "0x8001b4d",
+  "flash_load_bytes": 7524,
+  "flash_capacity": 65536,
+  "system_init_wrapper": false,
+  "ram_busy_bytes": 228,
+  "hardware_executed": false
+}

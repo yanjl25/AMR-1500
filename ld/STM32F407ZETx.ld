@@ -25,6 +25,7 @@ ENTRY(Reset_Handler)
 
 /* 栈顶：RAM 区最高地址 */
 _estack = ORIGIN(RAM) + LENGTH(RAM);
+__amr_handoff_start__ = DEFINED(__amr_ota_app) ? 0x2001FF80 : 0;
 
 /* 堆栈保留量（仅用于 ._user_heap_stack 做溢出保护，不实际占满） */
 _Min_Heap_Size  = 0x200;   /*  512 B */
@@ -35,7 +36,7 @@ MEMORY
   /* Explicit OTA profile reserves sectors 0..3; ordinary builds stay unchanged. */
   FLASH (rx)  : ORIGIN = DEFINED(__amr_ota_app) ? 0x08010000 : 0x08000000,
                LENGTH = DEFINED(__amr_ota_app) ? 448K : 512K
-  RAM   (rwx) : ORIGIN = 0x20000000, LENGTH = 128K
+  RAM   (rwx) : ORIGIN = 0x20000000, LENGTH = DEFINED(__amr_ota_app) ? (128K - 128) : 128K
   CCM   (rwx) : ORIGIN = 0x10000000, LENGTH = 64K
 }
 

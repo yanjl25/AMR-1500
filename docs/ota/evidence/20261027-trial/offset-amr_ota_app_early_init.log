@@ -1,0 +1,93 @@
+
+E:\200 project\45 AMR\firmware-ota\build\ota-offsettarget\amr_firmware.elf:     file format elf32-littlearm
+
+
+Disassembly of section .text:
+
+0802bc80 <amr_ota_app_early_init>:
+ 802bc80:	b580      	push	{r7, lr}
+ 802bc82:	b0ac      	sub	sp, #176	@ 0xb0
+ 802bc84:	af00      	add	r7, sp, #0
+ 802bc86:	f7f9 fc25 	bl	80254d4 <HAL_GetTick>
+ 802bc8a:	f8c7 00a8 	str.w	r0, [r7, #168]	@ 0xa8
+ 802bc8e:	f107 0368 	add.w	r3, r7, #104	@ 0x68
+ 802bc92:	4618      	mov	r0, r3
+ 802bc94:	f7ff ffb0 	bl	802bbf8 <amr_ota_port_read_handoff>
+ 802bc98:	f7ff ffde 	bl	802bc58 <amr_ota_port_clear_request>
+ 802bc9c:	463a      	mov	r2, r7
+ 802bc9e:	f107 0368 	add.w	r3, r7, #104	@ 0x68
+ 802bca2:	4611      	mov	r1, r2
+ 802bca4:	4618      	mov	r0, r3
+ 802bca6:	f001 fcdb 	bl	802d660 <amr_ota_handoff_decode>
+ 802bcaa:	4603      	mov	r3, r0
+ 802bcac:	2b00      	cmp	r3, #0
+ 802bcae:	d008      	beq.n	802bcc2 <amr_ota_app_early_init+0x42>
+ 802bcb0:	f897 3024 	ldrb.w	r3, [r7, #36]	@ 0x24
+ 802bcb4:	f083 0301 	eor.w	r3, r3, #1
+ 802bcb8:	b2db      	uxtb	r3, r3
+ 802bcba:	2b00      	cmp	r3, #0
+ 802bcbc:	d001      	beq.n	802bcc2 <amr_ota_app_early_init+0x42>
+ 802bcbe:	2301      	movs	r3, #1
+ 802bcc0:	e000      	b.n	802bcc4 <amr_ota_app_early_init+0x44>
+ 802bcc2:	2300      	movs	r3, #0
+ 802bcc4:	f887 30af 	strb.w	r3, [r7, #175]	@ 0xaf
+ 802bcc8:	f897 30af 	ldrb.w	r3, [r7, #175]	@ 0xaf
+ 802bccc:	f003 0301 	and.w	r3, r3, #1
+ 802bcd0:	f887 30af 	strb.w	r3, [r7, #175]	@ 0xaf
+ 802bcd4:	f897 30af 	ldrb.w	r3, [r7, #175]	@ 0xaf
+ 802bcd8:	2b00      	cmp	r3, #0
+ 802bcda:	d029      	beq.n	802bd30 <amr_ota_app_early_init+0xb0>
+ 802bcdc:	2301      	movs	r3, #1
+ 802bcde:	f887 3024 	strb.w	r3, [r7, #36]	@ 0x24
+ 802bce2:	f107 0268 	add.w	r2, r7, #104	@ 0x68
+ 802bce6:	463b      	mov	r3, r7
+ 802bce8:	4611      	mov	r1, r2
+ 802bcea:	4618      	mov	r0, r3
+ 802bcec:	f001 fc22 	bl	802d534 <amr_ota_handoff_encode>
+ 802bcf0:	4603      	mov	r3, r0
+ 802bcf2:	f887 30af 	strb.w	r3, [r7, #175]	@ 0xaf
+ 802bcf6:	f897 30af 	ldrb.w	r3, [r7, #175]	@ 0xaf
+ 802bcfa:	2b00      	cmp	r3, #0
+ 802bcfc:	d018      	beq.n	802bd30 <amr_ota_app_early_init+0xb0>
+ 802bcfe:	f107 0368 	add.w	r3, r7, #104	@ 0x68
+ 802bd02:	4618      	mov	r0, r3
+ 802bd04:	f7ff ff88 	bl	802bc18 <amr_ota_port_write_handoff>
+ 802bd08:	f107 0328 	add.w	r3, r7, #40	@ 0x28
+ 802bd0c:	4618      	mov	r0, r3
+ 802bd0e:	f7ff ff73 	bl	802bbf8 <amr_ota_port_read_handoff>
+ 802bd12:	f107 0128 	add.w	r1, r7, #40	@ 0x28
+ 802bd16:	f107 0368 	add.w	r3, r7, #104	@ 0x68
+ 802bd1a:	2240      	movs	r2, #64	@ 0x40
+ 802bd1c:	4618      	mov	r0, r3
+ 802bd1e:	f029 f955 	bl	8054fcc <memcmp>
+ 802bd22:	4603      	mov	r3, r0
+ 802bd24:	2b00      	cmp	r3, #0
+ 802bd26:	bf0c      	ite	eq
+ 802bd28:	2301      	moveq	r3, #1
+ 802bd2a:	2300      	movne	r3, #0
+ 802bd2c:	f887 30af 	strb.w	r3, [r7, #175]	@ 0xaf
+ 802bd30:	f897 30af 	ldrb.w	r3, [r7, #175]	@ 0xaf
+ 802bd34:	2b00      	cmp	r3, #0
+ 802bd36:	d001      	beq.n	802bd3c <amr_ota_app_early_init+0xbc>
+ 802bd38:	463b      	mov	r3, r7
+ 802bd3a:	e000      	b.n	802bd3e <amr_ota_app_early_init+0xbe>
+ 802bd3c:	2300      	movs	r3, #0
+ 802bd3e:	f8d7 20a8 	ldr.w	r2, [r7, #168]	@ 0xa8
+ 802bd42:	4619      	mov	r1, r3
+ 802bd44:	4807      	ldr	r0, [pc, #28]	@ (802bd64 <amr_ota_app_early_init+0xe4>)
+ 802bd46:	f001 fdc9 	bl	802d8dc <amr_ota_trial_begin>
+ 802bd4a:	4b07      	ldr	r3, [pc, #28]	@ (802bd68 <amr_ota_app_early_init+0xe8>)
+ 802bd4c:	2200      	movs	r2, #0
+ 802bd4e:	701a      	strb	r2, [r3, #0]
+ 802bd50:	4b04      	ldr	r3, [pc, #16]	@ (802bd64 <amr_ota_app_early_init+0xe4>)
+ 802bd52:	f893 2028 	ldrb.w	r2, [r3, #40]	@ 0x28
+ 802bd56:	4b05      	ldr	r3, [pc, #20]	@ (802bd6c <amr_ota_app_early_init+0xec>)
+ 802bd58:	701a      	strb	r2, [r3, #0]
+ 802bd5a:	bf00      	nop
+ 802bd5c:	37b0      	adds	r7, #176	@ 0xb0
+ 802bd5e:	46bd      	mov	sp, r7
+ 802bd60:	bd80      	pop	{r7, pc}
+ 802bd62:	bf00      	nop
+ 802bd64:	200117b8 	.word	0x200117b8
+ 802bd68:	2001180c 	.word	0x2001180c
+ 802bd6c:	20011818 	.word	0x20011818

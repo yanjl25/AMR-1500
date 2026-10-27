@@ -312,7 +312,8 @@ endif()
 # ===========================================================================
 # 按目标分派
 # ===========================================================================
-add_library(amr_ota_core STATIC services/update/ota_update.c services/update/ota_boot.c drivers/storage/ota_nor.c)
+add_library(amr_ota_core STATIC services/update/ota_update.c services/update/ota_boot.c
+    services/update/ota_trial.c drivers/storage/ota_nor.c)
 target_include_directories(amr_ota_core PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/interfaces)
 if(NOT MSVC)
     target_compile_options(amr_ota_core PRIVATE -Wall -Wextra -Werror -Wpedantic)
@@ -329,8 +330,13 @@ elseif(AMR_TARGET STREQUAL "target")
 
     add_executable(amr_firmware ${AMR_TARGET_SOURCES})
     if(AMR_OTA_APP)
-        target_sources(amr_firmware PRIVATE platform/ota_vectors.c)
-        set_source_files_properties(platform/ota_vectors.c PROPERTIES
+        if(NOT AMR_ENABLE_STARTUP_SUPERVISOR OR NOT AMR_ENABLE_VELOCITY_TOPICS)
+            message(FATAL_ERROR "OTA application requires the supervised velocity profile")
+        endif()
+        target_sources(amr_firmware PRIVATE platform/ota_vectors.c platform/ota_handoff.c app/ota_trial_board.c)
+        target_compile_definitions(amr_firmware PRIVATE AMR_OTA_APP=1)
+        target_link_libraries(amr_firmware PRIVATE amr_ota_core)
+        set_source_files_properties(platform/ota_vectors.c platform/ota_handoff.c app/ota_trial_board.c PROPERTIES
             COMPILE_OPTIONS "-Wextra;-Werror;-Wpedantic")
         target_link_options(amr_firmware PRIVATE
             -Wl,--defsym=__amr_ota_app=1 -Wl,--wrap=SystemInit)

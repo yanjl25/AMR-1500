@@ -1,0 +1,138 @@
+
+E:\200 project\45 AMR\firmware-ota\build\ota-bootloader-lab\amr_bootloader.elf:     file format elf32-littlearm
+
+
+Disassembly of section .text:
+
+0800018c <main>:
+ 800018c:	e92d 43f0 	stmdb	sp!, {r4, r5, r6, r7, r8, r9, lr}
+ 8000190:	b0e9      	sub	sp, #420	@ 0x1a4
+ 8000192:	a834      	add	r0, sp, #208	@ 0xd0
+ 8000194:	f000 fb10 	bl	80007b8 <amr_ota_port_read_handoff>
+ 8000198:	a80f      	add	r0, sp, #60	@ 0x3c
+ 800019a:	f000 fb1d 	bl	80007d8 <amr_ota_port_read_request>
+ 800019e:	f000 fb23 	bl	80007e8 <amr_ota_port_clear_request>
+ 80001a2:	a920      	add	r1, sp, #128	@ 0x80
+ 80001a4:	a834      	add	r0, sp, #208	@ 0xd0
+ 80001a6:	f000 fbab 	bl	8000900 <amr_ota_handoff_decode>
+ 80001aa:	a909      	add	r1, sp, #36	@ 0x24
+ 80001ac:	4606      	mov	r6, r0
+ 80001ae:	a80f      	add	r0, sp, #60	@ 0x3c
+ 80001b0:	f000 fc24 	bl	80009fc <amr_ota_request_decode>
+ 80001b4:	4b41      	ldr	r3, [pc, #260]	@ (80002bc <main+0x130>)
+ 80001b6:	4f42      	ldr	r7, [pc, #264]	@ (80002c0 <main+0x134>)
+ 80001b8:	f8d3 8074 	ldr.w	r8, [r3, #116]	@ 0x74
+ 80001bc:	4b41      	ldr	r3, [pc, #260]	@ (80002c4 <main+0x138>)
+ 80001be:	4c42      	ldr	r4, [pc, #264]	@ (80002c8 <main+0x13c>)
+ 80001c0:	601f      	str	r7, [r3, #0]
+ 80001c2:	4b42      	ldr	r3, [pc, #264]	@ (80002cc <main+0x140>)
+ 80001c4:	f04f 0901 	mov.w	r9, #1
+ 80001c8:	f8c3 9000 	str.w	r9, [r3]
+ 80001cc:	2300      	movs	r3, #0
+ 80001ce:	7023      	strb	r3, [r4, #0]
+ 80001d0:	4605      	mov	r5, r0
+ 80001d2:	2302      	movs	r3, #2
+ 80001d4:	a917      	add	r1, sp, #92	@ 0x5c
+ 80001d6:	a803      	add	r0, sp, #12
+ 80001d8:	7063      	strb	r3, [r4, #1]
+ 80001da:	f000 f999 	bl	8000510 <amr_boot_port_init>
+ 80001de:	b130      	cbz	r0, 80001ee <main+0x62>
+ 80001e0:	aa02      	add	r2, sp, #8
+ 80001e2:	a944      	add	r1, sp, #272	@ 0x110
+ 80001e4:	a817      	add	r0, sp, #92	@ 0x5c
+ 80001e6:	f001 f987 	bl	80014f8 <amr_ota_metadata_load>
+ 80001ea:	b128      	cbz	r0, 80001f8 <main+0x6c>
+ 80001ec:	7060      	strb	r0, [r4, #1]
+ 80001ee:	2000      	movs	r0, #0
+ 80001f0:	f000 f86e 	bl	80002d0 <amr_boot_feed>
+ 80001f4:	bf00      	nop
+ 80001f6:	e7fa      	b.n	80001ee <main+0x62>
+ 80001f8:	b1b6      	cbz	r6, 8000228 <main+0x9c>
+ 80001fa:	b1b5      	cbz	r5, 800022a <main+0x9e>
+ 80001fc:	f008 437a 	and.w	r3, r8, #4194304000	@ 0xfa000000
+ 8000200:	f103 4270 	add.w	r2, r3, #4026531840	@ 0xf0000000
+ 8000204:	4253      	negs	r3, r2
+ 8000206:	4153      	adcs	r3, r2
+ 8000208:	f8cd 9000 	str.w	r9, [sp]
+ 800020c:	aa09      	add	r2, sp, #36	@ 0x24
+ 800020e:	a920      	add	r1, sp, #128	@ 0x80
+ 8000210:	a817      	add	r0, sp, #92	@ 0x5c
+ 8000212:	f000 fe8b 	bl	8000f2c <amr_ota_boot_accept_request>
+ 8000216:	fab0 f580 	clz	r5, r0
+ 800021a:	2802      	cmp	r0, #2
+ 800021c:	4603      	mov	r3, r0
+ 800021e:	ea4f 1555 	mov.w	r5, r5, lsr #5
+ 8000222:	d102      	bne.n	800022a <main+0x9e>
+ 8000224:	7063      	strb	r3, [r4, #1]
+ 8000226:	e7e2      	b.n	80001ee <main+0x62>
+ 8000228:	4635      	mov	r5, r6
+ 800022a:	2101      	movs	r1, #1
+ 800022c:	a817      	add	r0, sp, #92	@ 0x5c
+ 800022e:	f000 fd3f 	bl	8000cb0 <amr_ota_boot_run>
+ 8000232:	f3c0 2307 	ubfx	r3, r0, #8, #8
+ 8000236:	7020      	strb	r0, [r4, #0]
+ 8000238:	7063      	strb	r3, [r4, #1]
+ 800023a:	f3c0 4307 	ubfx	r3, r0, #16, #8
+ 800023e:	70a3      	strb	r3, [r4, #2]
+ 8000240:	7823      	ldrb	r3, [r4, #0]
+ 8000242:	2b01      	cmp	r3, #1
+ 8000244:	d002      	beq.n	800024c <main+0xc0>
+ 8000246:	7823      	ldrb	r3, [r4, #0]
+ 8000248:	2b04      	cmp	r3, #4
+ 800024a:	d1d0      	bne.n	80001ee <main+0x62>
+ 800024c:	aa02      	add	r2, sp, #8
+ 800024e:	a956      	add	r1, sp, #344	@ 0x158
+ 8000250:	a817      	add	r0, sp, #92	@ 0x5c
+ 8000252:	f001 f951 	bl	80014f8 <amr_ota_metadata_load>
+ 8000256:	2800      	cmp	r0, #0
+ 8000258:	d1c8      	bne.n	80001ec <main+0x60>
+ 800025a:	7823      	ldrb	r3, [r4, #0]
+ 800025c:	2b04      	cmp	r3, #4
+ 800025e:	b2da      	uxtb	r2, r3
+ 8000260:	d021      	beq.n	80002a6 <main+0x11a>
+ 8000262:	bb15      	cbnz	r5, 80002aa <main+0x11e>
+ 8000264:	f89d 3114 	ldrb.w	r3, [sp, #276]	@ 0x114
+ 8000268:	2b01      	cmp	r3, #1
+ 800026a:	bf18      	it	ne
+ 800026c:	2003      	movne	r0, #3
+ 800026e:	f88d 00a8 	strb.w	r0, [sp, #168]	@ 0xa8
+ 8000272:	b1e6      	cbz	r6, 80002ae <main+0x122>
+ 8000274:	9b21      	ldr	r3, [sp, #132]	@ 0x84
+ 8000276:	3301      	adds	r3, #1
+ 8000278:	2a04      	cmp	r2, #4
+ 800027a:	932b      	str	r3, [sp, #172]	@ 0xac
+ 800027c:	9b56      	ldr	r3, [sp, #344]	@ 0x158
+ 800027e:	932c      	str	r3, [sp, #176]	@ 0xb0
+ 8000280:	bf0c      	ite	eq
+ 8000282:	ae5e      	addeq	r6, sp, #376	@ 0x178
+ 8000284:	ae59      	addne	r6, sp, #356	@ 0x164
+ 8000286:	ce0f      	ldmia	r6!, {r0, r1, r2, r3}
+ 8000288:	ad2d      	add	r5, sp, #180	@ 0xb4
+ 800028a:	c50f      	stmia	r5!, {r0, r1, r2, r3}
+ 800028c:	6833      	ldr	r3, [r6, #0]
+ 800028e:	602b      	str	r3, [r5, #0]
+ 8000290:	a934      	add	r1, sp, #208	@ 0xd0
+ 8000292:	2300      	movs	r3, #0
+ 8000294:	a82a      	add	r0, sp, #168	@ 0xa8
+ 8000296:	9732      	str	r7, [sp, #200]	@ 0xc8
+ 8000298:	f88d 30cc 	strb.w	r3, [sp, #204]	@ 0xcc
+ 800029c:	f000 fad6 	bl	800084c <amr_ota_handoff_encode>
+ 80002a0:	b938      	cbnz	r0, 80002b2 <main+0x126>
+ 80002a2:	2301      	movs	r3, #1
+ 80002a4:	e7be      	b.n	8000224 <main+0x98>
+ 80002a6:	2001      	movs	r0, #1
+ 80002a8:	e7e1      	b.n	800026e <main+0xe2>
+ 80002aa:	2002      	movs	r0, #2
+ 80002ac:	e7df      	b.n	800026e <main+0xe2>
+ 80002ae:	2301      	movs	r3, #1
+ 80002b0:	e7e2      	b.n	8000278 <main+0xec>
+ 80002b2:	a834      	add	r0, sp, #208	@ 0xd0
+ 80002b4:	f000 fa88 	bl	80007c8 <amr_ota_port_write_handoff>
+ 80002b8:	f000 fa0c 	bl	80006d4 <amr_boot_jump>
+ 80002bc:	40023800 	.word	0x40023800
+ 80002c0:	dad2c14a 	.word	0xdad2c14a
+ 80002c4:	200000e8 	.word	0x200000e8
+ 80002c8:	200000ec 	.word	0x200000ec
+ 80002cc:	200000e4 	.word	0x200000e4
+
+Disassembly of section .ramfunc:

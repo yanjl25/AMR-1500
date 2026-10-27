@@ -1,0 +1,16 @@
+
+E:\200 project\45 AMR\firmware-ota\build\ota-bootloader-lab\amr_bootloader.elf:     file format elf32-littlearm
+
+
+Disassembly of section .text:
+
+080007e8 <amr_ota_port_clear_request>:
+ 80007e8:	4b03      	ldr	r3, [pc, #12]	@ (80007f8 <amr_ota_port_clear_request+0x10>)
+ 80007ea:	2200      	movs	r2, #0
+ 80007ec:	f8c3 2fc0 	str.w	r2, [r3, #4032]	@ 0xfc0
+ 80007f0:	f3bf 8f4f 	dsb	sy
+ 80007f4:	4770      	bx	lr
+ 80007f6:	bf00      	nop
+ 80007f8:	2001f000 	.word	0x2001f000
+
+Disassembly of section .ramfunc:

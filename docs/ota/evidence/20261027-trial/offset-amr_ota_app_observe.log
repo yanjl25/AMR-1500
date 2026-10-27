@@ -1,0 +1,96 @@
+
+E:\200 project\45 AMR\firmware-ota\build\ota-offsettarget\amr_firmware.elf:     file format elf32-littlearm
+
+
+Disassembly of section .text:
+
+0802bdb0 <amr_ota_app_observe>:
+ 802bdb0:	b580      	push	{r7, lr}
+ 802bdb2:	b08e      	sub	sp, #56	@ 0x38
+ 802bdb4:	af00      	add	r7, sp, #0
+ 802bdb6:	6078      	str	r0, [r7, #4]
+ 802bdb8:	6039      	str	r1, [r7, #0]
+ 802bdba:	4b2e      	ldr	r3, [pc, #184]	@ (802be74 <amr_ota_app_observe+0xc4>)
+ 802bdbc:	f893 3028 	ldrb.w	r3, [r3, #40]	@ 0x28
+ 802bdc0:	2b01      	cmp	r3, #1
+ 802bdc2:	d053      	beq.n	802be6c <amr_ota_app_observe+0xbc>
+ 802bdc4:	f7f9 fb86 	bl	80254d4 <HAL_GetTick>
+ 802bdc8:	4602      	mov	r2, r0
+ 802bdca:	4b2a      	ldr	r3, [pc, #168]	@ (802be74 <amr_ota_app_observe+0xc4>)
+ 802bdcc:	6adb      	ldr	r3, [r3, #44]	@ 0x2c
+ 802bdce:	1ad3      	subs	r3, r2, r3
+ 802bdd0:	637b      	str	r3, [r7, #52]	@ 0x34
+ 802bdd2:	4b29      	ldr	r3, [pc, #164]	@ (802be78 <amr_ota_app_observe+0xc8>)
+ 802bdd4:	781b      	ldrb	r3, [r3, #0]
+ 802bdd6:	f083 0301 	eor.w	r3, r3, #1
+ 802bdda:	b2db      	uxtb	r3, r3
+ 802bddc:	2b00      	cmp	r3, #0
+ 802bdde:	d008      	beq.n	802bdf2 <amr_ota_app_observe+0x42>
+ 802bde0:	4b25      	ldr	r3, [pc, #148]	@ (802be78 <amr_ota_app_observe+0xc8>)
+ 802bde2:	2201      	movs	r2, #1
+ 802bde4:	701a      	strb	r2, [r3, #0]
+ 802bde6:	4a25      	ldr	r2, [pc, #148]	@ (802be7c <amr_ota_app_observe+0xcc>)
+ 802bde8:	687b      	ldr	r3, [r7, #4]
+ 802bdea:	6013      	str	r3, [r2, #0]
+ 802bdec:	4a24      	ldr	r2, [pc, #144]	@ (802be80 <amr_ota_app_observe+0xd0>)
+ 802bdee:	6b7b      	ldr	r3, [r7, #52]	@ 0x34
+ 802bdf0:	6013      	str	r3, [r2, #0]
+ 802bdf2:	4b22      	ldr	r3, [pc, #136]	@ (802be7c <amr_ota_app_observe+0xcc>)
+ 802bdf4:	681b      	ldr	r3, [r3, #0]
+ 802bdf6:	687a      	ldr	r2, [r7, #4]
+ 802bdf8:	1ad2      	subs	r2, r2, r3
+ 802bdfa:	4b21      	ldr	r3, [pc, #132]	@ (802be80 <amr_ota_app_observe+0xd0>)
+ 802bdfc:	681b      	ldr	r3, [r3, #0]
+ 802bdfe:	4413      	add	r3, r2
+ 802be00:	633b      	str	r3, [r7, #48]	@ 0x30
+ 802be02:	6b3a      	ldr	r2, [r7, #48]	@ 0x30
+ 802be04:	6b7b      	ldr	r3, [r7, #52]	@ 0x34
+ 802be06:	429a      	cmp	r2, r3
+ 802be08:	d901      	bls.n	802be0e <amr_ota_app_observe+0x5e>
+ 802be0a:	6b3b      	ldr	r3, [r7, #48]	@ 0x30
+ 802be0c:	637b      	str	r3, [r7, #52]	@ 0x34
+ 802be0e:	4b19      	ldr	r3, [pc, #100]	@ (802be74 <amr_ota_app_observe+0xc4>)
+ 802be10:	6ada      	ldr	r2, [r3, #44]	@ 0x2c
+ 802be12:	6b7b      	ldr	r3, [r7, #52]	@ 0x34
+ 802be14:	4413      	add	r3, r2
+ 802be16:	683a      	ldr	r2, [r7, #0]
+ 802be18:	4619      	mov	r1, r3
+ 802be1a:	4816      	ldr	r0, [pc, #88]	@ (802be74 <amr_ota_app_observe+0xc4>)
+ 802be1c:	f001 fda3 	bl	802d966 <amr_ota_trial_step>
+ 802be20:	4603      	mov	r3, r0
+ 802be22:	f887 302f 	strb.w	r3, [r7, #47]	@ 0x2f
+ 802be26:	4b13      	ldr	r3, [pc, #76]	@ (802be74 <amr_ota_app_observe+0xc4>)
+ 802be28:	f893 2028 	ldrb.w	r2, [r3, #40]	@ 0x28
+ 802be2c:	4b15      	ldr	r3, [pc, #84]	@ (802be84 <amr_ota_app_observe+0xd4>)
+ 802be2e:	701a      	strb	r2, [r3, #0]
+ 802be30:	f897 302f 	ldrb.w	r3, [r7, #47]	@ 0x2f
+ 802be34:	2b01      	cmp	r3, #1
+ 802be36:	d110      	bne.n	802be5a <amr_ota_app_observe+0xaa>
+ 802be38:	f107 030c 	add.w	r3, r7, #12
+ 802be3c:	4619      	mov	r1, r3
+ 802be3e:	4812      	ldr	r0, [pc, #72]	@ (802be88 <amr_ota_app_observe+0xd8>)
+ 802be40:	f001 fcec 	bl	802d81c <amr_ota_request_encode>
+ 802be44:	4603      	mov	r3, r0
+ 802be46:	2b00      	cmp	r3, #0
+ 802be48:	d004      	beq.n	802be54 <amr_ota_app_observe+0xa4>
+ 802be4a:	f107 030c 	add.w	r3, r7, #12
+ 802be4e:	4618      	mov	r0, r3
+ 802be50:	f7ff fef2 	bl	802bc38 <amr_ota_port_write_request>
+ 802be54:	f7ff ff10 	bl	802bc78 <amr_ota_port_reset>
+ 802be58:	e009      	b.n	802be6e <amr_ota_app_observe+0xbe>
+ 802be5a:	f897 302f 	ldrb.w	r3, [r7, #47]	@ 0x2f
+ 802be5e:	2b02      	cmp	r3, #2
+ 802be60:	d105      	bne.n	802be6e <amr_ota_app_observe+0xbe>
+ 802be62:	f7ff fef9 	bl	802bc58 <amr_ota_port_clear_request>
+ 802be66:	f7ff ff07 	bl	802bc78 <amr_ota_port_reset>
+ 802be6a:	e000      	b.n	802be6e <amr_ota_app_observe+0xbe>
+ 802be6c:	bf00      	nop
+ 802be6e:	3738      	adds	r7, #56	@ 0x38
+ 802be70:	46bd      	mov	sp, r7
+ 802be72:	bd80      	pop	{r7, pc}
+ 802be74:	200117b8 	.word	0x200117b8
+ 802be78:	2001180c 	.word	0x2001180c
+ 802be7c:	20011810 	.word	0x20011810
+ 802be80:	20011814 	.word	0x20011814
+ 802be84:	20011818 	.word	0x20011818
+ 802be88:	200117f4 	.word	0x200117f4

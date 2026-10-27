@@ -97,7 +97,7 @@ static void test_images(void)
     CHECK(!amr_ota_range_contains(AMR_OTA_META_A, 0x200000, UINT32_MAX, 2));
     CHECK(!amr_ota_range_contains(AMR_OTA_META_A, 0x200000, AMR_OTA_END - 1, 2));
     uint8_t bytes[512] = {0}, header[64] = {0};
-    put32(bytes, UINT32_C(0x20020000)); put32(bytes + 4, AMR_OTA_APP_BASE + 257u);
+    put32(bytes, AMR_OTA_HANDOFF_BASE); put32(bytes + 4, AMR_OTA_APP_BASE + 257u);
     amr_ota_image_t img = image(2); img.crc32 = amr_ota_crc32(bytes, sizeof bytes);
     CHECK(amr_ota_image_check(&img, bytes, sizeof bytes));
     CHECK(!amr_ota_image_check(&img, bytes, sizeof bytes - 1));
@@ -114,7 +114,7 @@ static void test_images(void)
     put32(bytes + 4, AMR_OTA_APP_BASE + 256u); img.crc32 = amr_ota_crc32(bytes, sizeof bytes);
     CHECK(!amr_ota_image_check(&img, bytes, sizeof bytes));
     memcpy(header, "AMR1", 4); put32(header + 4, 0x00400001);
-    put32(header + 8, AMR_OTA_BOARD_CLASS); put32(header + 12, 1);
+    put32(header + 8, AMR_OTA_BOARD_CLASS); put32(header + 12, AMR_OTA_BOOT_ABI);
     put32(header + 16, AMR_OTA_INTERFACE); put32(header + 20, AMR_OTA_APP_BASE);
     put32(header + 24, 512); put32(header + 28, 123); put32(header + 32, 2);
     put32(header + 36, 1); put32(header + 60, amr_ota_crc32(header, 60));
@@ -181,6 +181,9 @@ static void test_journal(void)
     /* Check every record bit, not just CRC and commit fields. */
     uint8_t record[128]; m = initial();
     CHECK(amr_ota_metadata_encode(&m, record) == AMR_OTA_OK);
+    put32(record+12,0x101);put32(record+120,amr_ota_crc32(record,120));
+    CHECK(amr_ota_metadata_decode(record,&loaded)==AMR_OTA_CORRUPT);
+    CHECK(amr_ota_metadata_encode(&m,record)==AMR_OTA_OK);
     for (unsigned i = 0; i < sizeof record * 8u; ++i) {
         record[i / 8] ^= (uint8_t)(1u << (i % 8));
         CHECK(amr_ota_metadata_decode(record, &loaded) == AMR_OTA_CORRUPT);

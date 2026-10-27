@@ -1,0 +1,73 @@
+{
+  "date": "2026-10-27",
+  "host_passed": 66,
+  "host_failed": 0,
+  "trial_checks": 1362,
+  "install_io_fault_points": 126,
+  "restore_io_fault_points": 69,
+  "confirmation_io_fault_points": 24,
+  "spi_program_fault_points": 83,
+  "request_deadline_ms": 60000,
+  "continuous_health_ms": 1000,
+  "sample_gap_limit_ms": 50,
+  "boot_abi": 2,
+  "ros_interface": 401,
+  "retained_sram": "0x2001FF80..0x2001FFFF",
+  "layouts": {
+    "bootloader": {
+      "result": "PASS",
+      "mode": "bootloader",
+      "vector_base": "0x8000000",
+      "initial_msp": "0x2001ff80",
+      "reset_handler": "0x8001b45",
+      "flash_load_bytes": 7516,
+      "flash_capacity": 65536,
+      "system_init_wrapper": false,
+      "ram_busy_bytes": 228,
+      "hardware_executed": false
+    },
+    "bootloader-lab": {
+      "result": "PASS",
+      "mode": "bootloader",
+      "vector_base": "0x8000000",
+      "initial_msp": "0x2001ff80",
+      "reset_handler": "0x8001b4d",
+      "flash_load_bytes": 7524,
+      "flash_capacity": 65536,
+      "system_init_wrapper": false,
+      "ram_busy_bytes": 228,
+      "hardware_executed": false
+    },
+    "normal": {
+      "result": "PASS",
+      "mode": "normal",
+      "vector_base": "0x8000000",
+      "initial_msp": "0x20020000",
+      "reset_handler": "0x8000ccd",
+      "flash_load_bytes": 307840,
+      "flash_capacity": 524288,
+      "system_init_wrapper": false,
+      "ram_busy_bytes": 0,
+      "hardware_executed": false
+    },
+    "offset": {
+      "result": "PASS",
+      "mode": "offset",
+      "vector_base": "0x8010000",
+      "initial_msp": "0x2001ff80",
+      "reset_handler": "0x8010ccd",
+      "flash_load_bytes": 310952,
+      "flash_capacity": 458752,
+      "system_init_wrapper": true,
+      "ram_busy_bytes": 0,
+      "hardware_executed": false
+    }
+  },
+  "real_abi2_package_c_python": "PASS",
+  "historical_abi1_c_python_rejected": true,
+  "actual_adapter_and_startup_home_in03_host_chain": "PASS",
+  "board_RK_agent_access": false,
+  "hardware_verified": false,
+  "production_signature_implemented": false,
+  "deployable_migration_package": false
+}
