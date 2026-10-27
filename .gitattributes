@@ -31,3 +31,7 @@
 # 让 diff 更可读
 # ---------------------------------------------------------------------------
 *.md     diff=markdown
+
+# OTA pinned SDK inputs retain exact build-time bytes.
+ros_msgs/amr_msgs/msg/*.msg -text
+microros/colcon-velocity-topics.meta -text

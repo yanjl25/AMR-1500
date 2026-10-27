@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "created_date": "2026-10-27",
+  "main_branch": "main",
+  "main_head": "a8b3d9dd64c3310c135071c7f34de8da3aed2ded",
+  "baseline_commit": "0a5d20e1aad3e653ca7c4a49848c8637789786db",
+  "baseline_tag": "codex/ota-base-20261027",
+  "branch": "codex/ota",
+  "worktree": "E:\\200 project\\45 AMR\\firmware-ota",
+  "package": "E:\\200 project\\45 AMR\\deliverables\\开发基线\\OTA并行开发-2026-10-27",
+  "package_relative_to_workspace": "deliverables\\开发基线\\OTA并行开发-2026-10-27",
+  "source_file_count": 2672,
+  "source_raw_bytes": 162403975,
+  "library_sha256": "bb3df7acc4cbc3341931d8741606dc888f598e3fd9cafa2a7cd6418001722e34",
+  "message_package_version": "0.4.1",
+  "interface_version": 401,
+  "main_head_and_staged_contents_and_working_files_preserved": true,
+  "main_index_sha256_after": "68e086dc3153ae4e5bfda6a5ee1cbae8e00baed2dea0f84457adca08d1b5c9d9",
+  "source_snapshot_is_board_identity": false,
+  "scope": "local environment only; no board/RK/Agent access",
+  "snapshot_notes": "Git baseline normalizes text to LF; original raw-byte ZIP and hashes retained. OTA message files retain exact SDK input bytes using scoped gitattributes rule."
+}
