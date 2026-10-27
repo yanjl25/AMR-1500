@@ -1,0 +1,12 @@
+{
+  "firmware_matches": true,
+  "estop_held": true,
+  "build_id": "0x0d92089c",
+  "startup_permits": 0,
+  "HOME_requests": 0,
+  "physical_stationarity": "not_inferred_from_invalid_feedback",
+  "motor_feedback_valid": [
+    true,
+    true
+  ]
+}

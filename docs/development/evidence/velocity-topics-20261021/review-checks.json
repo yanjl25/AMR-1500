@@ -1,0 +1,25 @@
+{
+  "origin": "actual local tool executions during this work session",
+  "traceability": {
+    "exit_code": 0,
+    "requirements": 33,
+    "inventory_source_files": 267
+  },
+  "layering": {
+    "exit_code": 0,
+    "scanned_files": 166,
+    "upward_dependencies": 0
+  },
+  "git_diff_check": {
+    "exit_code": 0,
+    "warnings": [
+      "existing CRLF handling in app/tasks.c and docs/pin-map.md"
+    ],
+    "scope": "tracked diff; does not validate untracked file contents"
+  },
+  "documentation_links": {
+    "missing_local_destinations": 0,
+    "new_delivery_entry_anchor_exists": true
+  },
+  "hardware_tests": "not_run"
+}

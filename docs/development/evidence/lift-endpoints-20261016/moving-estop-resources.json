@@ -1,0 +1,57 @@
+{
+  "pe2_high": false,
+  "gpioe_odr": 1,
+  "stack_report": "safety=130/256 canopen=182/512 motion=362/512 mechanism=144/512 supervisor=468/512 device=345/768 dmx=100/256 diag=69/512 microros=2375/3072 storage=482/512 ",
+  "stacks": {
+    "safety": {
+      "remaining_words": 130,
+      "capacity_words": 256,
+      "remaining_bytes": 520
+    },
+    "canopen": {
+      "remaining_words": 182,
+      "capacity_words": 512,
+      "remaining_bytes": 728
+    },
+    "motion": {
+      "remaining_words": 362,
+      "capacity_words": 512,
+      "remaining_bytes": 1448
+    },
+    "mechanism": {
+      "remaining_words": 144,
+      "capacity_words": 512,
+      "remaining_bytes": 576
+    },
+    "supervisor": {
+      "remaining_words": 468,
+      "capacity_words": 512,
+      "remaining_bytes": 1872
+    },
+    "device": {
+      "remaining_words": 345,
+      "capacity_words": 768,
+      "remaining_bytes": 1380
+    },
+    "dmx": {
+      "remaining_words": 100,
+      "capacity_words": 256,
+      "remaining_bytes": 400
+    },
+    "diag": {
+      "remaining_words": 69,
+      "capacity_words": 512,
+      "remaining_bytes": 276
+    },
+    "microros": {
+      "remaining_words": 2375,
+      "capacity_words": 3072,
+      "remaining_bytes": 9500
+    },
+    "storage": {
+      "remaining_words": 482,
+      "capacity_words": 512,
+      "remaining_bytes": 1928
+    }
+  }
+}

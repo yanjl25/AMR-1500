@@ -1,0 +1,23 @@
+Test project E:/200 project/45 AMR/firmware/build/host_lift_speed10_20261015
+    Start 15: mechanism_action
+1/9 Test #15: mechanism_action .................   Passed    0.15 sec
+    Start 16: lift_runtime
+2/9 Test #16: lift_runtime .....................   Passed    0.08 sec
+    Start 17: lift_powered_hold
+3/9 Test #17: lift_powered_hold ................   Passed    0.07 sec
+    Start 18: lift_commission
+4/9 Test #18: lift_commission ..................   Passed    0.12 sec
+    Start 19: lift_extended_commission
+5/9 Test #19: lift_extended_commission .........   Passed    0.28 sec
+    Start 20: lift_height_map
+6/9 Test #20: lift_height_map ..................   Passed    0.25 sec
+    Start 21: lift_height_speed10
+7/9 Test #21: lift_height_speed10 ..............   Passed    0.26 sec
+    Start 25: lift_action_link
+8/9 Test #25: lift_action_link .................   Passed    0.08 sec
+    Start 34: layering
+9/9 Test #34: layering .........................   Passed    1.13 sec
+
+100% tests passed, 0 tests failed out of 9
+
+Total Test time (real) =   2.43 sec

@@ -1,0 +1,12 @@
+{
+  "passed": false,
+  "scope": "2026-10-16 actual HOME completed internally; host observation timed out",
+  "board_result": 2,
+  "board_reason": 0,
+  "window_width_deg": 6.467444,
+  "center_udeg": -1684774,
+  "final_error_deg": 0.223158,
+  "reference_invalid_after_agent_stop": true,
+  "user_confirmed_tray_correct": true,
+  "error": "No state streams within 20s"
+}

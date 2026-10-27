@@ -1,0 +1,5 @@
+PASS: Goal/SendGoal serialized; no node or commands
+{"scenario": "normal", "passed": true, "goals": [2401], "cancels": [], "client_error": null}
+{"scenario": "no_motion", "passed": true, "goals": [2401], "cancels": [2401], "client_error": "AssertionError: Motion/handoff deadline"}
+{"scenario": "reject", "passed": true, "goals": [2401], "cancels": [], "client_error": "AssertionError: Goal rejected; no retry"}
+{"scenario": "bad_reference", "passed": true, "goals": [2401], "cancels": [2401], "client_error": "AssertionError: Position reference invalid"}

@@ -1,0 +1,109 @@
+{
+  "passed": true,
+  "scope": "node4 upload-only scan and inhibited coexistence; no rotary motion qualification",
+  "firmware": "build/rotate_audit_pc_20261016/amr_firmware.hex",
+  "hex_sha256": "1addf54bfc27ad2f7994ea6846a15b89550ea120ddca32259bb33d33f9e12b43",
+  "audit_node": 4,
+  "audit_fields": 24,
+  "audit_valid": 22,
+  "assessment": {
+    "counts_per_tray_turn": 2312536,
+    "counts_per_drive_rev": 65536,
+    "velocity_units_per_rpm": 17942,
+    "required": {
+      "30": {
+        "drive_rpm": 176.4324951171875,
+        "drive_velocity_raw": 3165551.827392578
+      },
+      "70": {
+        "drive_rpm": 411.6758219401042,
+        "drive_velocity_raw": 7386287.59724935
+      },
+      "100": {
+        "drive_rpm": 588.1083170572916,
+        "drive_velocity_raw": 10551839.424641926
+      }
+    },
+    "max_motor_speed_rpm": 5001,
+    "max_profile_speed_raw": 13653333,
+    "max_profile_speed_rpm": 760.9705161074573,
+    "limits_compatible_with_100_deg_s": true,
+    "mode_is_profile_velocity": true,
+    "target_zero": true,
+    "actual_velocity_zero": true,
+    "unsupported_or_invalid": [
+      {
+        "label": "serial",
+        "index": 4120,
+        "subindex": 4,
+        "rc": -4,
+        "abort": 101253137,
+        "actual_size": 0
+      },
+      {
+        "label": "motion_profile_type",
+        "index": 24710,
+        "subindex": 0,
+        "rc": -4,
+        "abort": 100794368,
+        "actual_size": 0
+      }
+    ],
+    "ready_for_motion": false,
+    "notes": [
+      "Limits check alone does not qualify 100 deg/s, direction, dynamics or loaded holding",
+      "Normal target-zero stopping uses the velocity path; 605A applies when controlword bit2 requests Quick Stop",
+      "6083/6084 are post-startup values; existing initialization writes remain unchanged",
+      "Acceleration raw values are retained; do not derive device-specific units from speed units"
+    ]
+  },
+  "rotate_rejected": 4,
+  "lift_rejected": 2,
+  "accepted_actions": 0,
+  "auto_home_started": false,
+  "coexist_samples": 60,
+  "rotate_probe_samples": 59,
+  "rotate_probe_seconds": 60.05884316901211,
+  "release_samples": 15,
+  "final_di": 4,
+  "final_latches": 1,
+  "final_blocked": 255,
+  "min_free_heap_bytes": 10280,
+  "stack_free_bytes": {
+    "safety": 504,
+    "canopen": 728,
+    "motion": 1448,
+    "mechanism": 992,
+    "supervisor": 1872,
+    "device": 1380,
+    "dmx": 400,
+    "diag": 292,
+    "microros": 9500,
+    "storage": 1928
+  },
+  "pe2_high": false,
+  "final_bms": {
+    "uptime_ms": 361389,
+    "data_valid": true,
+    "bms_online": true,
+    "sample_age_ms": 689,
+    "temperature_age_ms": 1689,
+    "temperature_valid": true,
+    "pack_mv": 49860,
+    "pack_ma": 500,
+    "soc_permille": 970,
+    "temperature_mdegc": 29000,
+    "charging": false
+  },
+  "final_target_failure_counter": 0,
+  "agent_stopped": true,
+  "user_confirmed_stationary_red_flash_released": true,
+  "notes": [
+    "100 deg/s is a configured ceiling, not a tested capability",
+    "1018.04 and 6086.00 unsupported; no default substitution",
+    "Read values follow existing startup writes; no new configuration writes added by audit",
+    "Target-zero stopping differs from controlword Quick Stop/Shutdown paths",
+    "No conclusion about mechanical brake or power-off holding",
+    "Previous startup CAN failure count is not explained by this run"
+  ]
+}

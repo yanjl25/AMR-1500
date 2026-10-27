@@ -1,0 +1,20 @@
+#ifndef AMR_VELOCITY_TOPIC_CONFIG_H
+#define AMR_VELOCITY_TOPIC_CONFIG_H
+#include "mechanism_speed_limits.h"
+/* Use the same compiled ceiling as the chassis controller. */
+#if defined(AMR_CHASSIS_MAX_LINEAR_MM_S)
+#define AMR_VT_CHASSIS_MM_S AMR_CHASSIS_MAX_LINEAR_MM_S
+#elif defined(AMR_RAISED_SPEED_TEST) && AMR_RAISED_SPEED_TEST
+#define AMR_VT_CHASSIS_MM_S 1000
+#else
+#define AMR_VT_CHASSIS_MM_S 100
+#endif
+#ifdef AMR_CHASSIS_MAX_ANGULAR_MRAD_S
+#define AMR_VT_CHASSIS_MRAD_S AMR_CHASSIS_MAX_ANGULAR_MRAD_S
+#else
+#define AMR_VT_CHASSIS_MRAD_S 200
+#endif
+#define AMR_VT_LIFT_UM_S AMR_LIFT_MAX_SPEED_UM_S
+#define AMR_VT_ROTATE_UDEG_S AMR_ROTATE_MAX_SPEED_UDEG_S
+#define AMR_VT_MECHANISM_PUBLISH_MS 50u
+#endif

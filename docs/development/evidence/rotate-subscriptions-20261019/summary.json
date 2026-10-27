@@ -1,0 +1,59 @@
+{
+  "passed": true,
+  "scope": "held-ESTOP subscription transport qualification only; no motion on 2026-10-19",
+  "original_default_transport_received": {
+    "battery": 0,
+    "drive": 0,
+    "mechanism": 0,
+    "safety": 0,
+    "system": 0
+  },
+  "udp_all_stream_latencies_seconds": [
+    1.150377899990417,
+    1.250194200023543
+  ],
+  "udp_counts": [
+    {
+      "battery": 26,
+      "drive": 52,
+      "mechanism": 52,
+      "safety": 101,
+      "system": 52
+    },
+    {
+      "battery": 25,
+      "drive": 52,
+      "mechanism": 51,
+      "safety": 89,
+      "system": 51
+    }
+  ],
+  "firmware_hash": "41f8e6038592230696b6042354ee0ba25e0c23261f5fd443da0107031dc58c37",
+  "firmware_unchanged": true,
+  "no_homing_started": true,
+  "agent_stopped": true,
+  "estop_held": true,
+  "current_bms": {
+    "pack_mv": 49760,
+    "pack_ma": 600,
+    "soc_permille": 945,
+    "temp": 23000,
+    "charging": 0,
+    "online": 1,
+    "data_valid": 1,
+    "temperature_valid": 1,
+    "have_sample": 1,
+    "have_temperature": 1,
+    "have_monitor": 1,
+    "monitor_stamp": 700100000,
+    "sample_stamp": 700100000,
+    "temperature_stamp": 695100000,
+    "sample_ttl": 3000000,
+    "temperature_ttl": 10000000
+  },
+  "limits": [
+    "Default transport sometimes works in separate probes; underlying Fast-DDS failure mechanism not uniquely established",
+    "Only the observation tools changed; no firmware/MCU safety deadlines changed",
+    "No rotary HOME or angle/velocity acceptance is granted by this test"
+  ]
+}

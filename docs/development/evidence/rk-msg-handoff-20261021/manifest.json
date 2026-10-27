@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "date": "2026-10-21",
+  "package": "amr_msgs",
+  "version": "0.4.0",
+  "interface_version": 400,
+  "firmware_build_id": "0x918f99a3",
+  "firmware_hex_sha256": "6fb494dcc2a37beda6acfe2d2f6e0c37c78f61e0c390619783a1b137a7718702",
+  "message_count": 7,
+  "messages": [
+    "MechanismCommand",
+    "FirmwareDiagnostics",
+    "LightCommand",
+    "SafetyState",
+    "MechanismState",
+    "BatteryState",
+    "SystemStatus"
+  ],
+  "message_sha256": {
+    "MechanismCommand": "e5cf62451d95af4d38ccd0507e8f999a42eeae83b3470d86f6962361e89fb68d",
+    "FirmwareDiagnostics": "1c8fff0cadeaa45892c64959776a48541eed5a53fd6f1f6597e53384e1361b06",
+    "LightCommand": "aece204f325d3c84322d5c4bd0b0e04cb4abb8ae17688df1117090889398544e",
+    "SafetyState": "f2bb54e58863d4c1090cd27e7210029847a9e2eb9bf8258121ceda3a1244d6de",
+    "MechanismState": "4bb473dcfee1b8e7eb03443558a89aaedf2486ec12e36538c54469e565d0f528",
+    "BatteryState": "bd5755b605f234ffe8331397afc2cdd81132f1b8aa2d9720f71189279c759dcd",
+    "SystemStatus": "1d0136a5d85bed26703933ee9268968a1c502ade08f2a51fbfe417b00a489359"
+  },
+  "excluded": [
+    "legacy MotionCommand",
+    "Lift/Rotate actions",
+    "Agent",
+    "firmware binaries",
+    "automatic motion scripts"
+  ],
+  "verification": "Same generation inputs as ARM64-verified SDK; target held-ESTOP readonly done; motion/recovery not run; Agent legacy entities unresolved",
+  "business_modified": false,
+  "bundle_includes_derived_current_only_docs": true,
+  "handoff_sdk_import_check": "passed on actual RK existing ARM64 SDK; fresh bundle colcon build not rerun"
+}

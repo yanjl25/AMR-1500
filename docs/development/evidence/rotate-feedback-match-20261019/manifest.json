@@ -1,0 +1,27 @@
+{
+  "date": "2026-10-19",
+  "flashed": true,
+  "motion_retested": false,
+  "image": "build/rotate_feedback_pc_20261019/amr_firmware.hex",
+  "image_sha256": "7d76a434c876c68a7059162fa4c6443aba20104e1f48d0edb2c6779e3a1f99f4",
+  "elf_sha256": "560fb6efe3a2872c5f9c5fabdc1c2c50994fb59b8b5c27e1224e02ba881707a8",
+  "protocol": "unchanged amr_msgs 0.3.0; no static library rebuild",
+  "flash_bytes": 324940,
+  "sram_bytes": 126232,
+  "ccm_bytes": 46096,
+  "source_sha256": {
+    "app/rotate_ros_action.c": "26fe133562c5eb63fe87be7b02855d2a3aeb5a0e94b5fb093929a307201952d8",
+    "app/lift_ros_action.c": "2c89f7e2b6e28544428a2cea83623f7bf2cb236eae5968e45a279e8de581cca5",
+    "tests/ros/rotate_contract_harness.c": "83e0268fe80d096b309522f7cd133e2f6f5e3f5b28a6c825febbbb6fadd0b75b",
+    "tests/ros/lift_contract_harness.c": "c9cf54bab967197f5665d050dd488f3bb6ac820f55d58b11ac6ca1f60fd55d2f",
+    "tests/ros/test_rotate_action_client.py": "0f8e5f297f488a8fc9631255b20046e47c1dd4fd6163602c79312fcc8bc3cce6",
+    "tests/ros/test_lift_action_client.py": "d5e8974b9be6801c54d1065cd0986674e52d28fc679c60a0f726bcd981aba2b5"
+  },
+  "fix": "Only publish feedback when active internal ID matches refreshed runtime; update record and runtime on same post-service snapshot",
+  "rotate_native_cases": 10,
+  "lift_native_cases": 9,
+  "old_logic_failed_regression": true,
+  "hex_readback_matches": true,
+  "readonly_passed": true,
+  "agent_stopped": true
+}

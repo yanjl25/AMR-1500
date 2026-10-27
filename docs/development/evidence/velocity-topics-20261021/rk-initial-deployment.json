@@ -1,0 +1,14 @@
+{
+  "status": "image_and_SDK_validated",
+  "remote_directory": "/home/neardi/amr-debug/0.4.0-20261021-da8642ea",
+  "archive_sha256": "1c74d744dfd15ce01149c38acaa6bfe0d5271b122bc6adcbac553982c634263f",
+  "image": "sha256:bd7fea021d6457e926e279c08ecd077d5c43af4f3390f1b8f8f99147bd55237b arm64\n",
+  "architecture": "arm64",
+  "help": "usage: amr_debug_monitor.py [-h] --build-id BUILD_ID [--seconds SECONDS] --out\n                            OUT\n\nAMR 0.4.0只读监视；先核对独立诊断，再订阅可能改变布局的状态。\n\noptions:\n  -h, --help           show this help message and exit\n  --build-id BUILD_ID  交付清单build_id，例如0x1234abcd\n  --seconds SECONDS\n  --out OUT            新的JSONL记录文件\n",
+  "sdk": "{'lift_velocity': 'double', 'rotate_velocity': 'double'}\n{'uptime_ms': 'uint32', 'interface_version': 'uint16', 'build_id': 'uint32', 'startup_blocks': 'uint32', 'startup_permits': 'uint32', 'last_reset_result': 'uint8', 'reset_accepted': 'uint32', 'reset_rejected': 'uint32', 'command_rx_count': 'uint32[2]', 'command_rejected_count': 'uint32[2]', 'command_clamped_count': 'uint32[2]', 'command_age_ms': 'uint32[2]', 'command_last_reject': 'uint16[2]', 'command_timeout_bits': 'uint8', 'motor_status_valid_bits': 'uint8', 'motor_feedback_valid_bits': 'uint8', 'motor_target_valid_bits': 'uint8', 'motor_status_word': 'uint16[4]', 'motor_target_raw': 'int32[4]', 'motor_velocity_raw': 'int32[4]', 'motor_status_age_ms': 'uint32[4]', 'motor_feedback_age_ms': 'uint32[4]', 'motor_target_age_ms': 'uint32[4]', 'can_rx_dropped': 'uint32', 'can_busoff_count': 'uint32', 'can_tx_failed': 'uint32', 'ethernet_dma_errors': 'uint32', 'watchdog_unhealthy_count': 'uint32', 'free_heap_bytes': 'uint32', 'min_free_heap_bytes': 'uint32', 'stack_measurement_valid': 'boolean', 'minimum_stack_task': 'uint8', 'minimum_stack_free_bytes': 'uint32', 'light_tx_frames': 'uint32', 'light_tx_errors': 'uint32'}\n",
+  "existing_services_unchanged": true,
+  "existing_evidence": "9421bd8f0b10000e8de55cd364f50c1b6f934c5c13131f09f2e6da77a1e8a644  /home/neardi/docker-compose.yml\n30183b5654aaeff2318951708cffcf9f85d8b230494bd759785997df6ed9baae 2026-10-20T09:45:17.229234224Z\n38e22114db36a4a3a2b040e698994e042b9199730bbd15a8404c405d1f6d18e2 2026-10-20T09:45:17.225989568Z\n",
+  "monitoring_started": false,
+  "firmware_flashed": false,
+  "hardware_test": "not_run"
+}

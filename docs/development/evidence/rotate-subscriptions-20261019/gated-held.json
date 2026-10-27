@@ -1,0 +1,39 @@
+{
+  "passed": false,
+  "mode": "held_stream_check",
+  "error": "ExternalShutdownException: ",
+  "samples": [],
+  "dds_initialized": true,
+  "diagnostics": {
+    "missing": [
+      "battery",
+      "drive",
+      "mechanism",
+      "safety",
+      "system"
+    ],
+    "received": [],
+    "counts": {
+      "battery": 0,
+      "drive": 0,
+      "mechanism": 0,
+      "safety": 0,
+      "system": 0
+    },
+    "ages_seconds": {},
+    "stale": []
+  },
+  "publishers": {
+    "system_status": 0,
+    "safety_state": 1,
+    "mechanism_state": 1,
+    "battery_state": 1
+  },
+  "last_states": {},
+  "environment": {
+    "ROS_DOMAIN_ID": "0",
+    "ROS_LOCALHOST_ONLY": "0",
+    "RMW_IMPLEMENTATION": "rmw_fastrtps_cpp",
+    "ROS_DISCOVERY_SERVER": null
+  }
+}

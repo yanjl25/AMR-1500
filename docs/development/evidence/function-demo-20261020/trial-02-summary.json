@@ -1,0 +1,94 @@
+{
+  "result": "failed",
+  "events": [
+    {
+      "event": "preparation",
+      "at": 69944.08245833,
+      "name": "顶升下端HOME；不计入六步演示"
+    },
+    {
+      "event": "goal_accepted",
+      "at": 69944.128654847,
+      "axis": "lift",
+      "goal": {
+        "operation": 0,
+        "action_id": 20001,
+        "stamp": {
+          "sec": 1792459475,
+          "nanosec": 755762184
+        },
+        "valid_for_ms": 1000,
+        "target_height_mm": 0,
+        "max_speed_um_s": 10000,
+        "execution_timeout_ms": 120000
+      }
+    },
+    {
+      "event": "goal_completed",
+      "at": 69957.922527026,
+      "axis": "lift",
+      "result": {
+        "action_id": 20001,
+        "outcome": 2,
+        "reason": 0,
+        "homed": true,
+        "position_valid": true,
+        "final_height_um": 0,
+        "stopped_confirmed": true,
+        "holding_verified": true
+      }
+    },
+    {
+      "event": "step_started",
+      "at": 69958.492097533,
+      "name": "1 前进",
+      "target": 0.5
+    },
+    {
+      "event": "step_completed",
+      "at": 69964.351020633,
+      "name": "1 前进",
+      "measured": 0.498
+    },
+    {
+      "event": "step_started",
+      "at": 69964.428298009,
+      "name": "2 后退",
+      "target": 0.5
+    },
+    {
+      "event": "demo_aborted",
+      "at": 69966.13112321,
+      "reason": "固件拒绝底盘命令"
+    },
+    {
+      "event": "cleanup",
+      "at": 69966.850986882,
+      "errors": [],
+      "physical_estop_required": false
+    }
+  ],
+  "rejection": {
+    "accepted": 501,
+    "rejected": 1,
+    "last_seq": 523,
+    "agent_online": 1,
+    "last_reject_rc": -1,
+    "last_reject_at": 1351047000,
+    "last_reject_epoch_ns": 1792459497786478143,
+    "last_reject_command": {
+      "seq": 470,
+      "stamp_sec": 1792459497,
+      "stamp_nanosec": 745835039,
+      "valid_for_ms": 150,
+      "linear_mm_s": -100,
+      "angular_mrad_s": 0,
+      "mode": 1,
+      "enable": 1
+    },
+    "age_ns": 40643104,
+    "interpretation": "Old/non-newer sequence; valid time and payload; exact previous accepted seq at rejection not recorded"
+  },
+  "evidence_root": "docs/demo-captures/20261020/demo-02",
+  "user_confirmed": "No abnormality; ESTOP held"
+}

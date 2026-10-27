@@ -1,0 +1,46 @@
+{
+  "hex_sha256": "6e09b599877568e2c76fbd5df5ffede552051bca9b1f174ebf718a57889e53e8",
+  "tick_address": 536917164,
+  "layout": {
+    "amr_rotate_config": {
+      "address": 134512528,
+      "size": 200
+    },
+    "amr_lift_config": {
+      "address": 134512728,
+      "size": 280
+    },
+    "snapshot_velocity": {
+      "address": 536988900,
+      "size": 32
+    },
+    "snapshot_bms": {
+      "address": 536988968,
+      "size": 44
+    },
+    "snapshot_safety": {
+      "address": 536989012,
+      "size": 16
+    },
+    "snapshot_mechanism": {
+      "address": 536989076,
+      "size": 36
+    },
+    "snapshot_last_rx_seq": {
+      "address": 536989112,
+      "size": 4
+    },
+    "snapshot_last_exec_seq": {
+      "address": 536989116,
+      "size": 4
+    },
+    "s_action": {
+      "address": 536991768,
+      "size": 352
+    },
+    "s_status": {
+      "address": 536992320,
+      "size": 176
+    }
+  }
+}

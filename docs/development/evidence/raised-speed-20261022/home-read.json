@@ -1,0 +1,147 @@
+{
+  "home_observe": {
+    "rc": 0,
+    "stdout": "等待配套固件诊断；本工具不发布运动命令、不启动Agent。\n接口已核对：0.4.0，build_id=0x18b2bd59；开始只读记录\n",
+    "stderr": ""
+  },
+  "mount": {
+    "rc": 0,
+    "stdout": "/home/neardi/amr-debug/0.4.0-20261021-918f99a3-env-d569ad22/records\n",
+    "stderr": ""
+  },
+  "syntax": {
+    "rc": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "readonly_wrapper": {
+    "rc": 0,
+    "stdout": "等待配套固件诊断；本工具不发布运动命令、不启动Agent。\n接口已核对：0.4.0，build_id=0x18b2bd59；开始只读记录\n",
+    "stderr": ""
+  },
+  "readiness": {
+    "ready": true,
+    "mechanism": {
+      "uptime_ms": 871037,
+      "init_state": 4,
+      "init_reason": 0,
+      "motion_allowed": true,
+      "time_synced": true,
+      "lift_stamp": {
+        "sec": 1792576306,
+        "nanosec": 323719687
+      },
+      "rotate_stamp": {
+        "sec": 1792576306,
+        "nanosec": 326719687
+      },
+      "lift_sample_age_ms": 13,
+      "rotate_sample_age_ms": 10,
+      "lift_velocity": 0.0,
+      "rotate_velocity": 0.0,
+      "lift_height": 0.0,
+      "rotate_angle": 0.0038391309424418473,
+      "lift_velocity_valid": true,
+      "rotate_velocity_valid": true,
+      "lift_position_valid": true,
+      "rotate_position_valid": true,
+      "lift_referenced": true,
+      "rotate_referenced": true,
+      "sensor_bits": 6,
+      "sensor_valid_bits": 7,
+      "drive_status_valid_bits": 3,
+      "lift_fault_code": 0,
+      "rotate_fault_code": 0
+    },
+    "safety": {
+      "uptime_ms": 871027,
+      "data_valid": true,
+      "di_bits": 6,
+      "do_bits": 1,
+      "safety_latches": 0,
+      "blocked_directions": 32
+    },
+    "diagnostics": {
+      "uptime_ms": 870958,
+      "interface_version": 400,
+      "build_id": 414367065,
+      "startup_blocks": 0,
+      "startup_permits": 31,
+      "last_reset_result": 3,
+      "reset_accepted": 1,
+      "reset_rejected": 0,
+      "command_rx_count": [
+        0,
+        0
+      ],
+      "command_rejected_count": [
+        0,
+        0
+      ],
+      "command_clamped_count": [
+        0,
+        0
+      ],
+      "command_age_ms": [
+        4294967295,
+        4294967295
+      ],
+      "command_last_reject": [
+        0,
+        0
+      ],
+      "command_timeout_bits": 0,
+      "motor_status_valid_bits": 15,
+      "motor_feedback_valid_bits": 12,
+      "motor_target_valid_bits": 12,
+      "motor_status_word": [
+        22071,
+        22071,
+        22071,
+        22071
+      ],
+      "motor_target_raw": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "motor_velocity_raw": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "motor_status_age_ms": [
+        484,
+        484,
+        971,
+        434
+      ],
+      "motor_feedback_age_ms": [
+        867955,
+        867954,
+        4,
+        14
+      ],
+      "motor_target_age_ms": [
+        1491,
+        1487,
+        20,
+        31
+      ],
+      "can_rx_dropped": 0,
+      "can_busoff_count": 0,
+      "can_tx_failed": 0,
+      "ethernet_dma_errors": 0,
+      "watchdog_unhealthy_count": 0,
+      "free_heap_bytes": 12912,
+      "min_free_heap_bytes": 12912,
+      "stack_measurement_valid": true,
+      "minimum_stack_task": 3,
+      "minimum_stack_free_bytes": 336,
+      "light_tx_frames": 43549,
+      "light_tx_errors": 0
+    }
+  }
+}

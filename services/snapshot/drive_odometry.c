@@ -1,0 +1,64 @@
+#include "drive_odometry.h"
+#include <string.h>
+static bool fresh(amr_time_us_t now,amr_time_us_t stamp,uint32_t ttl)
+{return amr_time_reached(now,stamp) && amr_time_diff(now,stamp)<ttl;}
+static bool position(const amr_motor_status_t *motor,amr_time_us_t now,int32_t *value,amr_time_us_t *stamp)
+{
+    /* Torque enable is not a prerequisite for measuring manual wheel motion. */
+    if(motor==NULL || !motor->online ||
+       (motor->state!=AMR_MOTOR_ST_READY &&
+        !(motor->state==AMR_MOTOR_ST_WALK_RELEASED && motor->walk_release_inhibited)) ||
+       !fresh(now,motor->last_alive,AMR_MOTOR_ALIVE_TIMEOUT_US)){return false;}
+    const bool tpdo=motor->fb_seen && fresh(now,motor->last_fb,100000u);
+    const bool sdo=motor->position_sdo_seen && fresh(now,motor->last_position_sdo,100000u);
+    if(!tpdo && !sdo){return false;}
+    if(sdo && (!tpdo || amr_time_reached(motor->last_position_sdo,motor->last_fb))){
+        *value=motor->position_sdo;*stamp=motor->last_position_sdo;
+    }else{*value=motor->position_inc;*stamp=motor->last_fb;}
+    return true;
+}
+static bool parameters(const amr_chassis_params_t *p)
+{return p!=NULL && p->measured && p->wheel_radius>0 && p->track_width>0 && p->gear_num!=0u && p->gear_den!=0u;}
+static bool same(const amr_chassis_params_t *a,const amr_chassis_params_t *b)
+{return a->wheel_radius==b->wheel_radius && a->track_width==b->track_width &&
+    a->gear_num==b->gear_num && a->gear_den==b->gear_den && a->measured==b->measured;}
+void amr_drive_odom_capture(amr_drive_odometry_t *c,const amr_motor_status_t *l,
+    const amr_motor_status_t *r,const amr_chassis_params_t *p,amr_time_us_t now,state_drive_odometry_t *out)
+{
+    if(c==NULL || out==NULL){return;}
+    memset(out,0,sizeof(*out));out->sampled=true;out->stamp=now;
+    int32_t positions[2]={0,0};amr_time_us_t stamps[2]={0,0};
+    bool usable=parameters(p) && position(l,now,&positions[0],&stamps[0]) && position(r,now,&positions[1],&stamps[1]);
+    bool paired=usable;
+    if(usable){
+        const int32_t skew=(int32_t)((uint32_t)stamps[0]-(uint32_t)stamps[1]);
+        paired=skew<=30000 && skew>=-30000;
+    }
+    if(!usable){
+        c->warming=false;
+        if(c->initialized && c->pose.baseline){amr_planar_odom_break(&c->pose,6u);}
+    }else if(!c->initialized){
+        if(!c->warming){c->warming=true;c->ready_since=now;c->first_stamp[0]=stamps[0];c->first_stamp[1]=stamps[1];}
+        /* Exclude enable-time dummy positions. Origin begins after fresh READY
+         * feedback on both sides has continued for 200ms, before any test pulse. */
+        if(paired && amr_time_diff(now,c->ready_since)>=200000u && stamps[0]!=c->first_stamp[0] && stamps[1]!=c->first_stamp[1]){
+            c->initialized=amr_planar_odom_init(&c->pose,p);
+        }
+    }
+    if(c->initialized){
+        if(usable && !same(&c->pose.params,p)){amr_planar_odom_break(&c->pose,7u);}
+        if(usable && paired){
+            (void)amr_planar_odom_update(&c->pose,positions,stamps);
+        }
+        if(c->pose.baseline && (!fresh(now,c->pose.stamp[0],100000u) || !fresh(now,c->pose.stamp[1],100000u))){
+            amr_planar_odom_break(&c->pose,6u);
+        }
+        out->x=(int32_t)(c->pose.x_um/1000);out->y=(int32_t)(c->pose.y_um/1000);
+        out->yaw=c->pose.yaw_urad/1000;out->continuous=c->pose.continuous && c->pose.baseline;
+        out->left_stamp=c->pose.stamp[0];out->right_stamp=c->pose.stamp[1];
+        out->updates=c->pose.updates;out->fault=c->pose.fault;
+    }
+}
+bool amr_drive_odom_valid(const state_drive_odometry_t *pose,amr_time_us_t now)
+{return pose!=NULL && pose->sampled && pose->continuous && fresh(now,pose->stamp,100000u) &&
+    fresh(now,pose->left_stamp,100000u) && fresh(now,pose->right_stamp,100000u);}

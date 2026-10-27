@@ -1,0 +1,29 @@
+{
+  "date": "2026-10-19",
+  "host_passed": true,
+  "host_suites": 7,
+  "simulated_minutes": 145,
+  "full_microsecond_wraps": 2,
+  "flashed": true,
+  "image": "build\\hold_clock_pc_20261019\\amr_firmware.hex",
+  "image_sha256": "6e09b599877568e2c76fbd5df5ffede552051bca9b1f174ebf718a57889e53e8",
+  "elf_sha256": "78bbef984c73f1592bd54fa1116e18511e90ef4cebc44c87f059ac55302dcd1c",
+  "flash_bytes": 326068,
+  "sram_bytes": 126272,
+  "ccm_bytes": 46096,
+  "source_sha256": {
+    "control/mechanism/lift_powered_hold.c": "b9c858df2dbda038e61f86868ad05401219490e4bc881ca08d0f4d48091ba9d1",
+    "control/mechanism/lift_runtime.c": "899bd6781395a2a199b5da6d4cebb25039105d2588624ea519208bea2d3335b7",
+    "control/mechanism/rotate_runtime.c": "4d4b9d6c18dc0e0f32eec7341ba860d4359b291e529d0255c56374e9fd1a4234",
+    "interfaces/lift_powered_hold.h": "5e08beb2b8451dbd721a604d607983024fb3b2c2c2cadd2c06cfb06b7d247fcc",
+    "interfaces/lift_runtime.h": "7fca39fc0d96cd32f4af017dfe1d714b019ef3bc6bb2f57f62f8c2bac2df4e22",
+    "tests/unit/test_lift_powered_hold.c": "60c5a42b21c5534952ca1748b20ef97d703d7f21caf2a2b9390b67be8c225293",
+    "tests/unit/test_lift_runtime.c": "b9c1ca6a956e1f9c2865304b7925602bd181ae89117c47061483d08cfaa4a7df",
+    "tests/unit/test_rotate_runtime.c": "4507f818f8a5dcce700260c81500e576b37a85b735cdc8870831a248dda05e0d"
+  },
+  "scope_limit": "Host 145min simulation and ARM build only; target deploy/coexistence and real-time long idle not run",
+  "held_readonly_passed": true,
+  "release_confirmation": "用户已释放，15秒UDP及SWD核对通过",
+  "real_long_time_soak_passed": false,
+  "release_check_passed": true
+}

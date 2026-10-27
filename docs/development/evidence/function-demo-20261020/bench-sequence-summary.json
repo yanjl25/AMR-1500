@@ -1,0 +1,158 @@
+{
+  "result": "bench_sequence_completed_closeout_pending",
+  "actual_setup": "Wheels raised; user clarified after run. Not a floor-motion test.",
+  "operator_observation": "No abnormality; tray lower endpoint height above ground 318mm",
+  "steps": [
+    {
+      "event": "step_completed",
+      "at": 70487.88356365,
+      "name": "1 前进",
+      "measured": 0.497
+    },
+    {
+      "event": "step_completed",
+      "at": 70493.783350852,
+      "name": "2 后退",
+      "measured": 0.497
+    },
+    {
+      "event": "step_completed",
+      "at": 70526.685132827,
+      "name": "3 底盘原地逆时针一圈",
+      "measured": 6.276185307207346
+    },
+    {
+      "event": "step_completed",
+      "at": 70544.321421278,
+      "name": "4 顶升上限位"
+    },
+    {
+      "event": "step_completed",
+      "at": 70562.390693531,
+      "name": "5 托盘逆时针一圈"
+    },
+    {
+      "event": "step_completed",
+      "at": 70577.69977644,
+      "name": "6 下降下限位"
+    }
+  ],
+  "tray_feedback_delta_mrad": 6279,
+  "tray_feedback_turn_deg": 359.7601995626439,
+  "chassis_feedback_turn_deg": 359.59892954499895,
+  "elapsed_including_home_s": 109.87495935200423,
+  "goal_results": [
+    {
+      "event": "goal_completed",
+      "at": 70481.327587877,
+      "axis": "lift",
+      "result": {
+        "action_id": 30001,
+        "outcome": 2,
+        "reason": 0,
+        "homed": true,
+        "position_valid": true,
+        "final_height_um": 0,
+        "stopped_confirmed": true,
+        "holding_verified": true
+      }
+    },
+    {
+      "event": "goal_completed",
+      "at": 70543.713826314,
+      "axis": "lift",
+      "result": {
+        "action_id": 30002,
+        "outcome": 2,
+        "reason": 0,
+        "homed": true,
+        "position_valid": true,
+        "final_height_um": 72000,
+        "stopped_confirmed": true,
+        "holding_verified": true
+      }
+    },
+    {
+      "event": "goal_completed",
+      "at": 70549.770748052,
+      "axis": "rotate",
+      "result": {
+        "action_id": 30003,
+        "outcome": 2,
+        "reason": 0,
+        "homed": true,
+        "position_valid": true,
+        "final_angle_mdeg": 119900,
+        "stopped_confirmed": true,
+        "holding_verified": true
+      }
+    },
+    {
+      "event": "goal_completed",
+      "at": 70555.720810312,
+      "axis": "rotate",
+      "result": {
+        "action_id": 30004,
+        "outcome": 2,
+        "reason": 0,
+        "homed": true,
+        "position_valid": true,
+        "final_angle_mdeg": 239996,
+        "stopped_confirmed": true,
+        "holding_verified": true
+      }
+    },
+    {
+      "event": "goal_completed",
+      "at": 70561.770959195,
+      "axis": "rotate",
+      "result": {
+        "action_id": 30005,
+        "outcome": 2,
+        "reason": 0,
+        "homed": true,
+        "position_valid": true,
+        "final_angle_mdeg": 359925,
+        "stopped_confirmed": true,
+        "holding_verified": true
+      }
+    },
+    {
+      "event": "goal_completed",
+      "at": 70577.069259682,
+      "axis": "lift",
+      "result": {
+        "action_id": 30006,
+        "outcome": 2,
+        "reason": 0,
+        "homed": true,
+        "position_valid": true,
+        "final_height_um": 0,
+        "stopped_confirmed": true,
+        "holding_verified": true
+      }
+    }
+  ],
+  "min_free_heap_bytes": 10288,
+  "scope_limitations": [
+    "Forward/reverse values are wheel-odometry equivalent distances, not floor travel",
+    "Chassis turn is encoder-derived equivalent yaw, not physical vehicle rotation",
+    "Tray turn is feedback-derived; no external angle measurement",
+    "Lift upper/lower switches checked; no fresh physical stroke calibration"
+  ],
+  "evidence_root": "docs/demo-captures/20261020/demo-03",
+  "closeout": {
+    "samples": 10,
+    "physical_estop_released": true,
+    "latch_remained_set": true,
+    "blocked_directions": 255,
+    "all_four_axes_zero_and_held": true,
+    "lift_lower_limit_active": true,
+    "red_alarm_light": true,
+    "agent_stopped": true
+  },
+  "final_runtime_evidence": "docs/demo-captures/20261020/demo-03/final-before-agent-stop-runtime.json",
+  "client_evidence": "docs/demo-captures/20261020/demo-03/client.json",
+  "closeout_ros_evidence": "docs/demo-captures/20261020/demo-03/closeout.json",
+  "firmware_evidence": "docs/demo-captures/20261020/demo-03/trial-manifest.json"
+}

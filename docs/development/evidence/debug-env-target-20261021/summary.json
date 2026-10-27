@@ -1,0 +1,50 @@
+{
+  "status": "passed_held_ESTOP_readonly_with_explicit_source_limitations",
+  "date": "2026-10-21",
+  "container_name": "amr_debug",
+  "image": "amr-debug:0.4.0-918f99a3-env-d569ad22",
+  "image_id": "sha256:41e353cace7b0a33f4bb85645d957c4548f20ca23565ced8c85983c04e808a98",
+  "remote_directory": "/home/neardi/amr-debug/0.4.0-20261021-918f99a3-env-d569ad22",
+  "firmware": {
+    "build_id": "0x918f99a3",
+    "flashed": true,
+    "full_HEX_readback_matches": true,
+    "hex_sha256": "6fb494dcc2a37beda6acfe2d2f6e0c37c78f61e0c390619783a1b137a7718702"
+  },
+  "agent": {
+    "count": 1,
+    "pid": 180098,
+    "owner": "ros2_humble_arm64",
+    "port": 8888,
+    "restarted_by_this_work": false,
+    "business_modified": false
+  },
+  "capture": {
+    "duration_s": 70,
+    "valid_diagnostics_span_s": 67,
+    "motion_published": false,
+    "ESTOP_held": true,
+    "motion_permits": 0,
+    "HOME_requests": 0
+  },
+  "reader_fix": "Skip unavailable optional DWARF stack text buffer; mandatory identity/address checks unchanged.",
+  "assessment": "held-link-assessment.json",
+  "audit": "final-rk-audit.json",
+  "backup": {
+    "path": "build/debug_env_flash_20261021/before-flash-512KB.bin",
+    "sha256": "43397cf92616fc10efda90ede6b50f5e94e9347ca4424830c5883d5f779d76dd"
+  },
+  "not_run": [
+    "HOME",
+    "velocity_motion",
+    "300ms_stop_target_timing",
+    "fault_recovery",
+    "physical_lamp_observation_after_flash",
+    "load_stress"
+  ],
+  "open_items": [
+    "Raw wheel TPDO diagnostic fields stale; fresh wheel SDO used by Odometry.",
+    "Wheel 60FF polling cadence is 2s, not a 100ms target proof.",
+    "Preflash feedback availability varied across reads; cause not diagnosed."
+  ]
+}

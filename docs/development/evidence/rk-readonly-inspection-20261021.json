@@ -1,0 +1,151 @@
+{
+  "host": "192.168.58.2",
+  "home": "/home/neardi",
+  "compose": "/home/neardi/docker-compose.yml",
+  "compose_sha256": "9421bd8f0b10000e8de55cd364f50c1b6f934c5c13131f09f2e6da77a1e8a644",
+  "services": {
+    "amr-base": {
+      "image": "my-ros2-humble-arm64:latest",
+      "container_name": "ros2_humble_arm64",
+      "network_mode": "host",
+      "entrypoint": "/bin/bash",
+      "command": "/amr_ws/startup/amr-base.sh",
+      "volumes": [
+        "/dev:/dev",
+        "/tmp/.X11-unix:/tmp/.X11-unix:rw",
+        "${XAUTHORITY:-$HOME/.Xauthority}:/root/.Xauthority",
+        "./amr_ws:/amr_ws"
+      ]
+    },
+    "amr-lidar": {
+      "image": "my-ros2-humble-arm64:latest",
+      "container_name": "amr-lidar",
+      "network_mode": "host",
+      "entrypoint": "/bin/bash",
+      "command": "/amr_ws/startup/amr-lidar.sh",
+      "volumes": [
+        "/dev:/dev",
+        "/tmp/.X11-unix:/tmp/.X11-unix:rw",
+        "${XAUTHORITY:-$HOME/.Xauthority}:/root/.Xauthority",
+        "./amr_ws:/amr_ws"
+      ]
+    }
+  },
+  "projects": {
+    "/home/neardi/amr_ws/chassis_ws": [],
+    "/home/neardi/amr_ws/joycontrol_ws": [],
+    "/home/neardi/amr_ws/manage_ws": [],
+    "/home/neardi/amr_ws/navigation_ws": [],
+    "/home/neardi/amr_ws/slam_ws": []
+  },
+  "startup": {
+    "/home/neardi/amr_ws/startup/amr-base.sh": {
+      "sha256": "59ae08b00889498d161060fef5d3861bbb6c41e8c1968874cc9e7344bf3ce35c",
+      "content": "#!/bin/bash\n\nsource /opt/ros/humble/setup.bash\nsource /amr_ws/startup/amr.sh\n\nros2 launch chassis_bringup xhbot_amr_launch.py\n#ros2 run xhbot_robot xhbot_robot"
+    },
+    "/home/neardi/amr_ws/startup/amr.sh": {
+      "sha256": "02228b90f67825014323f58a1b8f3aecd06ef01f984081cab0158d37530ee26f",
+      "content": "#source /opt/ros/humble/setup.bash\nsource /amr_ws/chassis_ws/install/local_setup.bash\nsource /amr_ws/slam_ws/install/local_setup.bash\n#source /amr_ws/navigation_ws/install/local_setup.bash\n#source /amr_ws/manage_ws/install/local_setup.bash\nsource /amr_ws/joycontrol_ws/install/local_setup.bash"
+    },
+    "/home/neardi/amr_ws/startup/fastdds.xml": {
+      "sha256": "6c1d6eff458ddb5313c1068418df422405ad34058302f0b97cf747fdc8ebb3f4",
+      "content": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<profiles xmlns=\"http://www.eprosima.com/XMLSchemas/fastRTPS_Profiles\">\n  <transport_descriptors>\n    <transport_descriptor>\n      <transport_id>tcp_local</transport_id>\n      <type>TCPv4</type>\n      <interfaceWhiteList><address>127.0.0.1</address></interfaceWhiteList>\n    </transport_descriptor>\n  </transport_descriptors>\n  <participant profile_name=\"amr_local_dds\" is_default_profile=\"true\">\n    <rtps>\n      <userTransports><transport_id>tcp_local</transport_id></userTransports>\n      <useBuiltinTransports>false</useBuiltinTransports>\n      <builtin>\n        <initialPeersList>\n          <locator><tcpv4><address>127.0.0.1</address><physical_port>5100</physical_port></tcpv4></locator>\n        </initialPeersList>\n      </builtin>\n    </rtps>\n  </participant>\n</profiles>"
+    },
+    "/home/neardi/amr_ws/startup/cyclonedds.xml": {
+      "sha256": "7327992f3811f43e851c75d025292b7a05908e01f4ed9216770a9abe0960c0b9",
+      "content": "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n<CycloneDDS xmlns=\"https://cdds.eclipse.org/config\">\n\n  <Domain id=\"any\">\n    <General>\n      <!-- 允许所有接口，由 Discovery/Peers 限制通信范围 -->\n    </General>\n\n    <Discovery>\n      <!-- 自动分配 participant index -->\n      <ParticipantIndex>auto</ParticipantIndex>\n      <MaxAutoParticipantIndex>100</MaxAutoParticipantIndex>\n\n      <!-- 关闭跨网段自动发现 -->\n      <Peers>\n        <Peer address=\"127.0.0.1\"/>\n      </Peers>\n    </Discovery>\n\n    <Tracing>\n      <Verbosity>none</Verbosity>\n    </Tracing>\n  </Domain>\n\n</CycloneDDS>\n"
+    }
+  },
+  "graph": {
+    "returncode": 0,
+    "stdout": "/NED_odometry [nav_msgs/msg/Odometry]\n/battery_state [amr_msgs/msg/BatteryState]\n/bluesea_node/transition_event [lifecycle_msgs/msg/TransitionEvent]\n/euler_angles [geometry_msgs/msg/Vector3]\n/gps/fix [sensor_msgs/msg/NavSatFix]\n/imu [sensor_msgs/msg/Imu]\n/joint_states [sensor_msgs/msg/JointState]\n/laser_info [hi_ros2/msg/LaserInfo]\n/light_cmd [amr_msgs/msg/LightCommand]\n/mag_pose_2d [geometry_msgs/msg/Pose2D]\n/magnetic [geometry_msgs/msg/Vector3]\n/mechanism_state [amr_msgs/msg/MechanismState]\n/motion_cmd [amr_msgs/msg/MotionCommand]\n/parameter_events [rcl_interfaces/msg/ParameterEvent]\n/robot_description [std_msgs/msg/String]\n/robotics/monitor [diagnostic_msgs/msg/DiagnosticArray]\n/rosout [rcl_interfaces/msg/Log]\n/safety_state [amr_msgs/msg/SafetyState]\n/scan [sensor_msgs/msg/LaserScan]\n/scan_front [sensor_msgs/msg/LaserScan]\n/scan_rear [sensor_msgs/msg/LaserScan]\n/scanlaser [sensor_msgs/msg/PointCloud2]\n/set_area_common [hi_ros2/msg/AreaCom]\n/system_speed [geometry_msgs/msg/Twist]\n/system_status [amr_msgs/msg/SystemStatus]\n/tf [tf2_msgs/msg/TFMessage]\n/tf_static [tf2_msgs/msg/TFMessage]\n/wheel/odom [nav_msgs/msg/Odometry]\n",
+    "stderr": ""
+  },
+  "base_container": {
+    "image_id": "sha256:d82dd4103891f21c2c1e2499bae03415ec08b8af6248031a73e94e6438014b44",
+    "network_mode": "host",
+    "running": true,
+    "ros_env": [
+      "ROS_DOMAIN_ID=0",
+      "RMW_IMPLEMENTATION=rmw_fastrtps_cpp",
+      "CYCLONEDDS_URI=/amr_ws/startup/cyclonedds.xml",
+      "ROS_DISTRO=humble"
+    ]
+  },
+  "observed_date": "2026-10-21",
+  "operation": "read_only_inspection_no_publish_no_service_changes",
+  "followup": {
+    "layout": {
+      "/home/neardi/amr_ws/manage_ws": [
+        "install"
+      ],
+      "/home/neardi/amr_ws/navigation_ws": [
+        ".ra-deploy-1792142076418-81479-0.tar.gz",
+        "install"
+      ],
+      "/home/neardi/amr_ws/joycontrol_ws": [
+        "install",
+        "joycontrol_ws-20261013100630.tar.gz"
+      ],
+      "/home/neardi/amr_ws/chassis_ws": [
+        ".ra-install-backup-1792375896353-9399-0",
+        ".ra-install-backup-1792379116208-85108-1",
+        ".ra-install-backup-1792392045504-29454-0",
+        "chassis_ws-20261012111927.tar.gz",
+        "install"
+      ],
+      "/home/neardi/amr_ws/slam_ws": [
+        "install",
+        "slam_ws-20261012112257.tar.gz"
+      ]
+    },
+    "amr_msgs_source_or_share": {
+      "/home/neardi/amr_ws/chassis_ws/src": false,
+      "/home/neardi/amr_ws/chassis_ws/install/amr_msgs/share/amr_msgs": false
+    },
+    "ros_inspection": {
+      "returncode": 0,
+      "stderr": "",
+      "decoded": {
+        "endpoints": {
+          "/motion_cmd": {
+            "pub": [],
+            "sub": [
+              {
+                "node": "//amr_drive",
+                "type": "amr_msgs/msg/MotionCommand"
+              }
+            ]
+          },
+          "/cmd_vel": {
+            "pub": [],
+            "sub": []
+          },
+          "/system_speed": {
+            "pub": [
+              {
+                "node": "//ahrs_bringup",
+                "type": "geometry_msgs/msg/Twist"
+              }
+            ],
+            "sub": []
+          },
+          "/mechanism_cmd": {
+            "pub": [],
+            "sub": []
+          },
+          "/robotics/monitor": {
+            "pub": [
+              {
+                "node": "//lidar_monitor",
+                "type": "diagnostic_msgs/msg/DiagnosticArray"
+              }
+            ],
+            "sub": []
+          }
+        },
+        "amr_msgs_python_available": false
+      }
+    }
+  }
+}

@@ -1,0 +1,67 @@
+[
+  {
+    "file": "app/microros_task.c",
+    "matches": [
+      {
+        "line": 446,
+        "text": "        if (rclc_support_init(&support, 0, NULL, &allocator) == RCL_RET_OK) {"
+      },
+      {
+        "line": 450,
+        "text": "            (rclc_node_init_default(&node, \"amr_drive\", \"\", &support) == RCL_RET_OK)) {"
+      },
+      {
+        "line": 665,
+        "text": "                (void)rmw_uros_set_context_entity_destroy_session_timeout(context, 0);"
+      },
+      {
+        "line": 702,
+        "text": "        if (node_ready && rcl_node_fini(&node) != RCL_RET_OK) {"
+      },
+      {
+        "line": 705,
+        "text": "        if (support_ready) { (void)rclc_support_fini(&support); }"
+      }
+    ]
+  },
+  {
+    "file": "app/tasks.c",
+    "matches": [
+      {
+        "line": 4679,
+        "text": "        } else if (d->id == AMR_WD_MICROROS) {"
+      }
+    ]
+  },
+  {
+    "file": "services/task_table/task_table.c",
+    "matches": [
+      {
+        "line": 37,
+        "text": "    { AMR_WD_MICROROS,   \"microros\",     0u,         0u,   AMR_PRIO_MICROROS,  3072u  },  /* 12 KB */"
+      }
+    ]
+  },
+  {
+    "file": "comm/microros/udp_transport.c",
+    "matches": [
+      {
+        "line": 40,
+        "text": "    local.sin_port = htons(0u); /* Dedicated ephemeral source port. */"
+      }
+    ]
+  },
+  {
+    "file": "microros/colcon-velocity-topics.meta",
+    "matches": [
+      {
+        "line": 50,
+        "text": "        \"-DRMW_UXRCE_MAX_NODES=1\","
+      },
+      {
+        "line": 56,
+        "text": "        \"-DRMW_UXRCE_MAX_SESSIONS=1\","
+      }
+    ]
+  }
+]

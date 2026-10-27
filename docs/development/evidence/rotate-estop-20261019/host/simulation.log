@@ -1,0 +1,5 @@
+PASS: Humble goal/SendGoal serialization; no node or commands
+{"scenario": "normal", "passed": true, "goals": [2301], "cancels": [], "client_error": null}
+{"scenario": "no_press", "passed": true, "goals": [2301], "cancels": [2301], "client_error": "AssertionError: No physical ESTOP within 8 seconds"}
+{"scenario": "reject", "passed": true, "goals": [2301], "cancels": [], "client_error": "AssertionError: Goal rejected; no retry"}
+{"scenario": "bad_reference", "passed": true, "goals": [2301], "cancels": [2301], "client_error": "AssertionError: Safety caught up without ESTOP"}

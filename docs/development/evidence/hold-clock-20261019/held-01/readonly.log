@@ -1,0 +1,12 @@
+{"event": "preflight_held_estop_and_stationary", "at": 1601.101309838}
+{"event": "goal_rejected", "at": 1601.109048594, "operation": 0, "action_id": 1, "accepted": false}
+{"event": "goal_rejected", "at": 1601.119056539, "operation": 1, "action_id": 2, "accepted": false}
+{"event": "goal_rejected", "at": 1601.130420127, "operation": 1, "action_id": 3, "accepted": false}
+{"event": "goal_rejected", "at": 1601.141341828, "operation": 1, "action_id": 4, "accepted": false}
+{"event": "unknown_result_and_cancel", "at": 1601.159277521, "result_status": 0, "cancel_code": 2}
+{"event": "readonly_coexistence_passed", "at": 1646.959433191, "samples": 45}
+{"event": "preflight_held_estop_and_stationary", "at": 1654.898656047}
+{"event": "goal_rejected", "at": 1654.906351962, "operation": 0, "action_id": 1, "accepted": false}
+{"event": "goal_rejected", "at": 1654.916246389, "operation": 1, "action_id": 2, "accepted": false}
+{"event": "unknown_result_and_cancel", "at": 1654.936463704, "result_status": 0, "cancel_code": 2}
+{"event": "readonly_coexistence_passed", "at": 1660.008554468, "samples": 5}

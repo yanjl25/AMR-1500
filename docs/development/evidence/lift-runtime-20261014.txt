@@ -1,0 +1,30 @@
+顶升任务适配离线证据，2026-10-14（Asia/Shanghai）
+范围：STM32；未烧录、未发机构动作，尚无公共 ROS Action 服务器。
+
+主机命令：
+cmake --build firmware/build/host_retrace_20261012 --target amr_lift_runtime_tests amr_mechanism_action_tests amr_motor_velocity_tests amr_mechanism_status_tests amr_tests
+ctest --test-dir firmware/build/host_retrace_20261012 --output-on-failure -R "^(lift_runtime|mechanism_action|motor_velocity|mechanism_status|amr_unit|layering|traceability|traceability_negative)$"
+本轮最终工具返回：exit_code=0。
+amr_unit、mechanism_status、motor_velocity、mechanism_action、lift_runtime、traceability、traceability_negative、layering 全部通过；8/8，0失败。
+lift_runtime包含8组场景；新增真实来源及时间戳门控，不用默认零值确认停止。
+初次运行lift_runtime在test_lift_runtime.c:130失败，测试误把立即零输出当成已完成失败。修正为STOPPING等待保持取证，最终故障结果仍失败；重测通过，未放宽物理取证判据。
+
+目标配置：
+cmake -S firmware -B firmware/build/lift_runtime_ready_20261014 -G Ninja -DAMR_TARGET=target -DCMAKE_TOOLCHAIN_FILE="E:/200 project/45 AMR/firmware/cmake/arm-none-eabi.cmake" -DAMR_ENABLE_MICROROS=ON -DAMR_ENABLE_BMS_TCP=ON -DAMR_ENABLE_LIGHT_CMD=ON -DAMR_ENABLE_LIFT_ACTION=ON -DAMR_ENABLE_WHEEL_TRACE=OFF -DAMR_ENABLE_ODOM_GAP_BENCH=OFF -DAMR_MICROROS_AGENT_IP="192.168.58.101"
+cmake --build firmware/build/lift_runtime_ready_20261014
+最终工具返回：exit_code=0。
+工具链：Arm GNU Toolchain 13.2.rel1，Cortex-M4 hard float。
+首次配置未将IP整段引用，PowerShell拆开；已更正缓存Agent IP为192.168.58.101后编译。
+FLASH 243720 B / 512 KB，RAM 85960 B / 128 KB，CCM 46096 B / 64 KB。
+相对既有odometry_release_20261013：Flash +9420 B，RAM +1624 B，CCM不变。
+HEX：build/lift_runtime_ready_20261014/amr_firmware.hex
+SHA256：72DF5EF08751A4694EE589557027EECC64DDD204D660D483EEA535092F1B7CD2
+
+编译栈报告：runtime_step264 B，action_step200 B，ramp128 B，task_tick152 B，periodic_task_body56 B。
+这些帧累计800 B，未计辅助调用、ABI和中断开销；机构任务2 KB。未做板上栈水位验证。
+板卡仍是此前的无注入里程计诊断固件，未由本轮重启或改写。
+
+未完成门槛：生产标定、减速/回零/保持参数、真实保持观测来源、公共Action字段/UUID/会话准入/结果容量、配套静态库和目标验证。
+当前动作配置calibrated=false、scale.measured=false、holding_contract_validated=false，任务holding参数NULL；即使编译开关开启，HOME/POSITION仍禁止。
+内部启动代次1不是持久化nonce，不承诺跨重启防重放。
+现有底层stop_verify的重试/Shutdown流程保留；新的运行时单独要求新鲜60FF及TPDO，不以旧流程结束代替自己的停车/保持证据。

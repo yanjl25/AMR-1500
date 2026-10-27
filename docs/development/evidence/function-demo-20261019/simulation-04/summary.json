@@ -1,0 +1,28 @@
+[
+  {
+    "scenario": "normal",
+    "passed": true,
+    "goals": [
+      [
+        "lift",
+        72
+      ],
+      [
+        "rotate",
+        120000
+      ],
+      [
+        "rotate",
+        240000
+      ],
+      [
+        "rotate",
+        0
+      ],
+      [
+        "lift",
+        0
+      ]
+    ]
+  }
+]

@@ -1,0 +1,43 @@
+{
+  "passed": false,
+  "motion_attempted": true,
+  "accepted_goal_ids": [
+    2001
+  ],
+  "completed_positions": 0,
+  "remaining_seven_not_sent": true,
+  "error": "AssertionError: Action feedback reference/fault invalid",
+  "first_feedback": {
+    "uptime_ms": 1577207,
+    "action_id": 2001,
+    "phase": 1,
+    "homed": false,
+    "position_valid": false,
+    "angle_mdeg": 0,
+    "target_angle_mdeg": 90000,
+    "error_mdeg": -198,
+    "faults": 0,
+    "stopped_confirmed": false,
+    "holding_verified": false
+  },
+  "cleanup": {
+    "event": "cleanup_terminal",
+    "wall_time": 1792375324.3098598,
+    "status": 5,
+    "result": {
+      "action_id": 2001,
+      "outcome": 3,
+      "reason": 0,
+      "homed": true,
+      "position_valid": true,
+      "final_angle_mdeg": 207,
+      "stopped_confirmed": true,
+      "holding_verified": true
+    }
+  },
+  "agent_stopped": true,
+  "estop_held": true,
+  "root_cause": "New ROS goal was feedback-published with old runtime phase and zero-initialized record before mechanism task dequeued it",
+  "physical_observation_pending": true,
+  "no_retry": true
+}

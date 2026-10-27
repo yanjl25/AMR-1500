@@ -1,0 +1,9 @@
+{
+  "container_id": "01a65a9183ca1584379fbbd41d1b5f04511fe4bebf4f0a2263a20f228fe71af3",
+  "image_id": "sha256:a0c1d67e114dea5ce080d3e9cc43c4db7e3157d93074fb58d3a1bbc06b16e49b",
+  "network": "none",
+  "ROS_DOMAIN_ID": 97,
+  "state": "exited",
+  "exit_code": 0,
+  "scope": "local isolated SDK/CDR/DDS simulator; fixture build_id 123, not a target firmware observation"
+}

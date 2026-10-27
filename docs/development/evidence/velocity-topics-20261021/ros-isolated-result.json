@@ -1,0 +1,31 @@
+{
+  "status": "passed",
+  "scope": "isolated_DDS_no_hardware",
+  "serialized_bytes": {
+    "MechanismCommand": 20,
+    "MechanismState": 90,
+    "FirmwareDiagnostics": 208,
+    "SystemStatus": 48,
+    "SafetyState": 20,
+    "BatteryState": 44,
+    "LightCommand": 40,
+    "Twist": 52,
+    "Odometry": 724
+  },
+  "checks": [
+    "CDR_roundtrip",
+    "legacy_types_absent",
+    "version_before_state_subscription",
+    "wrong_build_unsubscribes",
+    "stale_diagnostic_unsubscribes",
+    "best_effort_discovery",
+    "six_state_topics",
+    "three_formal_command_topics",
+    "monitor_has_no_publishers",
+    "missing_SDK_clear_failure",
+    "legacy_demo_rejected_before_publisher"
+  ],
+  "qos_requested_depth": 1,
+  "remote_depth_verification": "not_observable_in_Humble_FastDDS_graph",
+  "record": "/project/build/velocity_topics_20261021/ros-isolated/monitor-1792554518433835886.jsonl"
+}

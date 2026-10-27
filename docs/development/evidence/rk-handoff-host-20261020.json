@@ -1,0 +1,21 @@
+{
+  "status": "passed",
+  "date": "2026-10-20",
+  "ctest": "49/49 passed",
+  "extra_python_prehome_guards": "30 tests passed, including single STOP acknowledgement and missing-ack rejection; no physical hardware use",
+  "sdk": "Humble container source build; nine message/Goal roundtrips",
+  "target_resources": {
+    "flash_bytes": 336284,
+    "sram_bytes": 126952,
+    "sram_free_bytes": 4120,
+    "ccm_bytes": 47500
+  },
+  "checks": [
+    "RK lift config equals validated endpoint profile",
+    "Legacy mechanism bench keeps chassis input isolated",
+    "RK input compiled with host_link_receive reference",
+    "Combined linear/angular accepted with 100/200 bounds",
+    "No automatic HOME, SOC injection or demo ownership"
+  ],
+  "scope": "offline and build only; board acceptance pending"
+}

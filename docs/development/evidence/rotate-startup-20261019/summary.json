@@ -1,0 +1,18 @@
+{
+  "passed": false,
+  "motion_attempted": true,
+  "board_home_result": 2,
+  "board_home_reason": 0,
+  "entry_udeg": -3413136,
+  "exit_udeg": 3002937,
+  "center_udeg": -205100,
+  "final_error_deg": 0.195293,
+  "user_confirmed_normal": true,
+  "estop_held": true,
+  "agent_stopped": true,
+  "integrated_failure": "All four publishers discovered, zero callbacks in all five slots within 20 seconds",
+  "firmware_unchanged": true,
+  "reference_invalid_after_agent_stop": true,
+  "no_further_motion_during_diagnostics": true,
+  "dds_mtu_followup": "subscription-05 and subscription-06: held-only passes; HOME not retested"
+}

@@ -46,7 +46,7 @@
 #define LWIP_DNS                    0     /* 全部固定 IP，不需要域名 */
 #define LWIP_AUTOIP                 0
 
-/* [AMR-4] **不启用 TCP**。
+/* [AMR-4] 默认关闭TCP；AMR_ENABLE_BMS_TCP独立构建选项启用AX-RE1连接。
  *   主链路是 UDP（micro_ros_agent udp4），连通性用 ping（ICMP）验证，
  *   两条路都不需要 TCP。关掉可省约 15~20 KB Flash 与 8 KB RAM ——
  *   在 192 KB 的板子上，这笔钱要留给 micro-ROS 静态池（见 5.8）。
@@ -54,7 +54,11 @@
  *   将来若确实需要（例如走 TCP 的调试 shell），把这里改回 1、
  *   并恢复下面「TCP 参数」一节的取值即可。LwIP 的 sanity check 会在
  *   编译期就拦住配错的组合，不会留到运行期才发现。 */
+#if defined(AMR_ENABLE_BMS_TCP) && AMR_ENABLE_BMS_TCP
+#define LWIP_TCP                    1
+#else
 #define LWIP_TCP                    0
+#endif
 
 /* [AMR-5] 固定 IP，关掉 DHCP。依据：5.7「LWIP_DHCP = Disabled」。 */
 #define LWIP_DHCP                   0
@@ -74,15 +78,20 @@
 #define MEMP_NUM_PBUF               12
 #define MEMP_NUM_RAW_PCB            0
 #define MEMP_NUM_UDP_PCB            15            /* [AMR-7] 6 -> 15，5.7 明确要求 */
+#if LWIP_TCP
+#define MEMP_NUM_TCP_PCB            4 /* 单BMS连接，余量用于重连及TIME_WAIT */
+#define MEMP_NUM_TCP_SEG            16
+#else
 #define MEMP_NUM_TCP_PCB            0
-#define MEMP_NUM_TCP_PCB_LISTEN     0
 #define MEMP_NUM_TCP_SEG            0
+#endif
+#define MEMP_NUM_TCP_PCB_LISTEN     0
 #define MEMP_NUM_SYS_TIMEOUT        12            /* RTOS 下 sys_timeouts 也走这里 */
 #define MEMP_NUM_NETBUF             2
 #define MEMP_NUM_NETCONN            4
 
 #define PBUF_POOL_SIZE              16            /* [AMR-6] 8 -> 16，micro-ROS 收发密集 */
-#define PBUF_POOL_BUFSIZE           512           /* 与 micro-ROS 的 MTU 512 对齐 */
+#define PBUF_POOL_BUFSIZE           512           /* 分链pbuf；UDP报文可跨多个pbuf */
 
 #define UDP_TTL                     255
 
@@ -131,7 +140,11 @@
 #define TCPIP_THREAD_PRIO           3
 
 #define DEFAULT_UDP_RECVMBOX_SIZE   6
+#if LWIP_TCP
+#define DEFAULT_TCP_RECVMBOX_SIZE   4
+#else
 #define DEFAULT_TCP_RECVMBOX_SIZE   0
+#endif
 #define DEFAULT_ACCEPTMBOX_SIZE     0
 #define DEFAULT_THREAD_STACKSIZE    512
 #define DEFAULT_THREAD_PRIO         2
@@ -161,7 +174,11 @@
  *   我们既不需要它（UDP 无发送窗口，micro-ROS 只依赖接收超时），
  *   所以关掉即可，无需为此把 TCP 重新打开。 */
 #define LWIP_SO_SNDTIMEO            0
+#if LWIP_TCP
+#define LWIP_SO_LINGER              1 /* BMS socket使用linger=0，关闭不等待待发数据 */
+#else
 #define LWIP_SO_LINGER              0
+#endif
 
 #define LWIP_SO_RCVBUF              1
 

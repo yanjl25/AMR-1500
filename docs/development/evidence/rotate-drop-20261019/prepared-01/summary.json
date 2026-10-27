@@ -1,0 +1,62 @@
+{
+  "prepared": true,
+  "hardware_test_run": false,
+  "guard_test_count": 21,
+  "isolated_scenarios": [
+    {
+      "scenario": "normal",
+      "passed": true,
+      "goals": [
+        2401
+      ],
+      "cancels": [],
+      "client_error": null
+    },
+    {
+      "scenario": "no_motion",
+      "passed": true,
+      "goals": [
+        2401
+      ],
+      "cancels": [
+        2401
+      ],
+      "client_error": "AssertionError: Motion/handoff deadline"
+    },
+    {
+      "scenario": "reject",
+      "passed": true,
+      "goals": [
+        2401
+      ],
+      "cancels": [],
+      "client_error": "AssertionError: Goal rejected; no retry"
+    },
+    {
+      "scenario": "bad_reference",
+      "passed": true,
+      "goals": [
+        2401
+      ],
+      "cancels": [
+        2401
+      ],
+      "client_error": "AssertionError: Position reference invalid"
+    }
+  ],
+  "sha256": {
+    "build/rotate_drop_20261019_01/manifest.json": "13378b320c00cea864fd99442f3251795dd1bd8588c3fc3f55b632ea7c49e89f",
+    "build/rotate_drop_20261019_01/client.py": "e8657ae5d195835dc1ac1cd8414a5e6b3dd83d728e344931f4b231353cf3d1f6",
+    "build/rotate_drop_20261019_01/controller.py": "1d2ec625009d1e13b86aa381a6601101d4d8b1aecc7dfb9f40f769889bbe13eb",
+    "build/rotate_drop_20261019_01/reconnect.py": "d2b64677f4bd51f55573cc496386d00ffe57835c8711368b2594a31321f4aa36",
+    "build/rotate_drop_20261019_01/test_humble.py": "0a4d4496728cb5a1975a43ac53b5c4a8f82e16aa45cc9e02ebf150996cce67cd",
+    "build/rotate_drop_20261019_01/test_isolated.sh": "a0288f94c988a5e02e938c5505a8069dd8a82d404e3f2faa9a8b58614da6e13d",
+    "build/rotate_drop_20261019_01/simulation.log": "4e7a0f00a2d50cf50260831547157a7f50c5545d3844844e3f01da6b43e55039",
+    "build/rotate_drop_20261019_01/simulation-01/summary.json": "da2c7ca65c21bd8ab37db4962a57116cd8e4f3922c7bf8dabf40147100996b44",
+    "build/rotate_drop_20261019_01/test_rotate_drop_guard.py.log": "0ec67eb74f48e8993a39237061dfa1ea813c8d2a13932602ec929a5c86c9afec",
+    "build/rotate_drop_20261019_01/test_rotate_startup_guard.py.log": "58ab61bef8964691dd1f5d61b343021330490a3e559e9b350bbf7e4d1bf9fbf2",
+    "tools/rotate_drop_guard.py": "e1e76e110d99e019e678b02d9ccc67c7f0361189f8639acfcbe6be4b324b9b99",
+    "tests/test_rotate_drop_guard.py": "6c21c5770f51f5d8451bff36ce44cc717813269f7bf8668aef5e5fa95752f9f5",
+    "tools/estop_start_panel.ps1": "22256df9c6e38439f283f1f413920d9516802a3cebf1776218f0ab206590e979"
+  }
+}

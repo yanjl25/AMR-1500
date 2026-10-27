@@ -1,0 +1,149 @@
+{
+  "method": "validated ELF commissioning parameter variant; no relink or instruction changes",
+  "baseline_sha256": {
+    "elf": "2a51c3c8f4604fef3537693716c38a231fb95962d6b1f5fec513496fd05ef298",
+    "hex": "90edfc121bea0fdd69bc96715dc4fbb3c41362c3b5c198e6803d5a7c3f78e5f2",
+    "bin": "658165b71dc0a5c016436412dcea72a7fed4ef875c1db78945ee53d1dd7c9778"
+  },
+  "sha256": {
+    "elf": "5a2a9fdd3fe4d707545412f2bbd631c52edbdebba90d211853f0bd4082b72315",
+    "hex": "52bdf71e43d86e4493c8bf969da9c3798d4f17a445c7b2a85ecb6121a66b127c",
+    "bin": "90acfc5791122a900adffa73f9f44efdc7807e8d1b35a1793c33d11327fd9e1b"
+  },
+  "patches": {
+    "max_speed": {
+      "before": 1000,
+      "after": 10000,
+      "elf_offset": 256104,
+      "bytes": 8
+    },
+    "acceleration": {
+      "before": 500,
+      "after": 2000,
+      "elf_offset": 256112,
+      "bytes": 8
+    },
+    "deceleration": {
+      "before": 1000,
+      "after": 5000,
+      "elf_offset": 256120,
+      "bytes": 8
+    },
+    "max_feedback_speed": {
+      "before": 3000,
+      "after": 15000,
+      "elf_offset": 256280,
+      "bytes": 8
+    }
+  },
+  "config_before": {
+    "action": {
+      "calibrated": 1,
+      "home_active_edge": 1,
+      "minimum": 0,
+      "maximum": 65000,
+      "zero_offset": 0,
+      "max_speed": 1000,
+      "acceleration": 500,
+      "deceleration": 1000,
+      "home_fast_speed": 1000,
+      "home_fine_speed": 500,
+      "home_exit_speed": 500,
+      "home_max_travel": 72000,
+      "home_exit_max_travel": 3000,
+      "home_fine_max_travel": 3000,
+      "position_tolerance": 10000,
+      "position_stop_window": 200,
+      "home_tolerance": 500,
+      "standstill_speed": 10,
+      "feedback_ttl_us": 100000,
+      "home_stage_timeout_us": 110000000,
+      "stop_timeout_us": 3000000,
+      "home_exit_timeout_us": 15000000,
+      "home_fine_timeout_us": 15000000,
+      "debounce_us": 20000,
+      "settle_us": 200000,
+      "home_exit_clearance": 500,
+      "motion_guard_enabled": 1,
+      "motion_min_speed": 500,
+      "minimum_progress": 50,
+      "reverse_tolerance": 100,
+      "max_feedback_speed": 3000,
+      "startup_grace_us": 750000,
+      "progress_window_us": 1000000,
+      "height_map": 134469560
+    },
+    "scale": {
+      "measured": 1,
+      "physical_units_per_rev": 5288,
+      "counts_per_rev": 65536,
+      "velocity_units_per_rpm": 17942,
+      "positive_drive_sign": -1
+    },
+    "holding_contract_validated": 1,
+    "required_holding_kind": 1,
+    "powered_hold": {
+      "feedback_ttl_us": 100000,
+      "status_ttl_us": 1500000,
+      "settle_us": 500000,
+      "max_position_span_counts": 1223
+    }
+  },
+  "config_after": {
+    "action": {
+      "calibrated": 1,
+      "home_active_edge": 1,
+      "minimum": 0,
+      "maximum": 65000,
+      "zero_offset": 0,
+      "max_speed": 10000,
+      "acceleration": 2000,
+      "deceleration": 5000,
+      "home_fast_speed": 1000,
+      "home_fine_speed": 500,
+      "home_exit_speed": 500,
+      "home_max_travel": 72000,
+      "home_exit_max_travel": 3000,
+      "home_fine_max_travel": 3000,
+      "position_tolerance": 10000,
+      "position_stop_window": 200,
+      "home_tolerance": 500,
+      "standstill_speed": 10,
+      "feedback_ttl_us": 100000,
+      "home_stage_timeout_us": 110000000,
+      "stop_timeout_us": 3000000,
+      "home_exit_timeout_us": 15000000,
+      "home_fine_timeout_us": 15000000,
+      "debounce_us": 20000,
+      "settle_us": 200000,
+      "home_exit_clearance": 500,
+      "motion_guard_enabled": 1,
+      "motion_min_speed": 500,
+      "minimum_progress": 50,
+      "reverse_tolerance": 100,
+      "max_feedback_speed": 15000,
+      "startup_grace_us": 750000,
+      "progress_window_us": 1000000,
+      "height_map": 134469560
+    },
+    "scale": {
+      "measured": 1,
+      "physical_units_per_rev": 5288,
+      "counts_per_rev": 65536,
+      "velocity_units_per_rpm": 17942,
+      "positive_drive_sign": -1
+    },
+    "holding_contract_validated": 1,
+    "required_holding_kind": 1,
+    "powered_hold": {
+      "feedback_ttl_us": 100000,
+      "status_ttl_us": 1500000,
+      "settle_us": 500000,
+      "max_position_span_counts": 1223
+    }
+  },
+  "changed_elf_bytes": 8,
+  "executable_sections_unchanged": true,
+  "production_default_unchanged": true,
+  "hardware_tested": false
+}

@@ -1,0 +1,50 @@
+{
+  "date": "2026-10-21",
+  "interface_version": 400,
+  "scope": "firmware interfaces, matching SDK, read-only debug tooling; RK business changes excluded by user",
+  "source_status": "implemented_final_verification_pending",
+  "baseline_ctest": {
+    "passed": 49,
+    "failed": 0
+  },
+  "intermediate_ctest": {
+    "passed": 55,
+    "failed": 0,
+    "current_source_full_rerun": "pending"
+  },
+  "latest_targeted_tests": "latest-targeted-results.json",
+  "library_status": "ABI_and_message_meta_hashes_verified_1368_objects",
+  "isolated_ros_status": "passed_before_UDP_only_profile_and_final_test_wait_refinement",
+  "target_status": "target-candidate.json",
+  "rk_status": "initial ARM64 image built/import/help/config checked; latest transport/tool/docs update not redeployed",
+  "rk_real_monitor_started": false,
+  "rk_business_modified": false,
+  "firmware_flashed": false,
+  "target_hardware_tests": "not_run",
+  "blocked_action": "restart isolated ROS Docker test with UDP-only configuration",
+  "block_reason": "automatic approval review failed due account usage limit; action not executed, not a safety rejection",
+  "next": [
+    "restore approval service availability",
+    "full native host regression",
+    "isolated ROS UDP-only regression",
+    "final target cross-build and identity freeze",
+    "rebuild/redeploy only amr-debug image",
+    "fresh field conditions then flash/read-only/low-speed target acceptance"
+  ],
+  "evidence_sha256": {
+    "host-ctest-intermediate.log": "32159309c4d088a054d6238ca806500860cf1b7c2e11e2e7534e444caf2ad2c9",
+    "host-build-latest.log": "a98d59254512948bd4c0bd19ca1fbc755e9f21fe839f495811bada96395fc72d",
+    "ros-isolated.log": "a080a9ad0d97e196da7c47c92add8fc8559522935817267d4be3940235887de0",
+    "ros-isolated-result.json": "c37bea57c9b09d48bfdf6cf8c28b5f169df595855dd95abd49628517761ecc05",
+    "library-manifest.json": "4d8b73378f5f8f8d2346ad43d6a46dc8ca6aaba53ee500fb24473e71038dc851",
+    "library-build.log": "b6c413e0ea9a07e2b0807268720fc6b895f56cae41b24a6068dc16015a19dba7",
+    "library-build-recipe.sh": "2bb8e37cf4996a8f33eee26430bba66fccb5443c2aea9bb3d090f0da4b1fbf7a",
+    "sdk-negative-result.json": "537946c618dcf64b374abb26e3c79fd781d66385d181bee5affd61da02270c2a",
+    "target-candidate-build.log": "355d2feaae1ee4a486697ca8cad0eefc0cf30c39c5e19d5ae68cbb5900a1d085",
+    "rk-initial-deployment.json": "dd2ecebca6300111816ed6aacffda5b8868e8934bb1df02529e4c0f826d0b182"
+  },
+  "review_checks": "review-checks.json",
+  "review_source_manifest": "review-source-manifest.json",
+  "review_source_archive_files": 324,
+  "historical_artifacts_unchanged": 5
+}

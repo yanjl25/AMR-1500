@@ -1,0 +1,19 @@
+{
+  "passed": true,
+  "error": null,
+  "events": [
+    {
+      "event": "client_preflight_ready",
+      "wall_time": 1792378047.5831034,
+      "raw_speed_limits": {
+        "max_rotation_target": 7386437,
+        "max_rotation_velocity": 11079652
+      }
+    },
+    {
+      "event": "angles_and_final_hold_passed",
+      "wall_time": 1792378126.3292642,
+      "count": 6
+    }
+  ]
+}

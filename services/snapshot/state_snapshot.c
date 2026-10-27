@@ -8,6 +8,7 @@
  */
 #include "state_snapshot.h"
 #include "critical.h"
+#include <string.h>
 
 static state_snapshot_t s_state;
 
@@ -20,25 +21,21 @@ void state_snapshot_init(void)
     s_state.validity.valid_until = 0u;
 
     s_state.fsm = FSM_INIT;
+    s_state.fsm_valid = false;
 
     s_state.chassis.left      = 0;
     s_state.chassis.right     = 0;
     s_state.chassis.odom_x    = 0;
     s_state.chassis.odom_y    = 0;
     s_state.chassis.odom_yaw  = 0;
+    memset(&s_state.velocity, 0, sizeof(s_state.velocity));
 
-    s_state.bms.pack_mv      = 0;
-    s_state.bms.pack_ma      = 0;
-    s_state.bms.soc_permille = 0u;
-    s_state.bms.temp         = 0;
-    s_state.bms.charging     = false;
-    s_state.bms.online       = false;
+    memset(&s_state.bms, 0, sizeof(s_state.bms));
 
-    s_state.safety.di_bits      = 0u;
-    s_state.safety.do_bits      = 0u;
-    s_state.safety.estop        = false;
-    s_state.safety.bumper_front = false;
-    s_state.safety.bumper_rear  = false;
+    memset(&s_state.safety, 0, sizeof(s_state.safety));
+
+    memset(&s_state.dmx, 0, sizeof(s_state.dmx));
+    memset(&s_state.mechanism, 0, sizeof(s_state.mechanism));
 
     s_state.last_rx_seq   = 0u;
     s_state.last_exec_seq = 0u;
@@ -54,6 +51,7 @@ void state_snapshot_set_fsm(fsm_state_t s)
 
     amr_critical_enter();
     s_state.fsm = s;
+    s_state.fsm_valid = true;
     amr_critical_exit();
 }
 
@@ -68,14 +66,27 @@ void state_snapshot_set_chassis(const state_chassis_t *c)
     amr_critical_exit();
 }
 
+void state_snapshot_set_velocity(const state_drive_velocity_t *v)
+{
+    if (v == NULL) { return; }
+    amr_critical_enter();
+    s_state.velocity = *v;
+    amr_critical_exit();
+}
+
 void state_snapshot_set_bms(const state_bms_t *b)
 {
-    if (b == NULL) {
-        return;
-    }
-
+    if (b == NULL) { return; }
     amr_critical_enter();
     s_state.bms = *b;
+    amr_critical_exit();
+}
+
+void state_snapshot_set_odometry(const state_drive_odometry_t *pose)
+{
+    if (pose == NULL) { return; }
+    amr_critical_enter();
+    s_state.odometry = *pose;
     amr_critical_exit();
 }
 
@@ -88,6 +99,43 @@ void state_snapshot_set_safety(const state_safety_t *s)
     amr_critical_enter();
     s_state.safety = *s;
     amr_critical_exit();
+}
+
+void state_snapshot_read_bms(state_bms_t *out)
+{
+    if (out == NULL) { return; }
+    amr_critical_enter();
+    *out = s_state.bms;
+    amr_critical_exit();
+}
+
+void state_snapshot_set_mechanism(const state_mechanism_t *m)
+{
+    if (m == NULL) { return; }
+    amr_critical_enter();
+    s_state.mechanism = *m;
+    amr_critical_exit();
+}
+
+void state_snapshot_set_dmx(const state_dmx_t *d)
+{
+    if (d == NULL) {
+        return;
+    }
+
+    amr_critical_enter();
+    s_state.dmx = *d;
+    amr_critical_exit();
+}
+
+bool state_snapshot_dmx_valid(const state_dmx_t *d, amr_time_us_t now, uint32_t *age_ms)
+{
+    amr_time_us_t age;
+    if (age_ms != NULL) { *age_ms = UINT32_MAX; }
+    if (d == NULL || !d->sampled) { return false; }
+    age = amr_time_diff(now, d->stamp);
+    if (age_ms != NULL) { *age_ms = age / 1000u; }
+    return age < 1000000u;
 }
 
 void state_snapshot_set_seq(uint32_t last_rx, uint32_t last_exec)

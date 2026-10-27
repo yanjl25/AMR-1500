@@ -1,0 +1,32 @@
+{
+  "prepared": true,
+  "motion_attempted": true,
+  "image_sha256": "3d977a64f9806a709287d4d7e2b87d4eaa6dadd9e3a28fd016a5cd38f1eda274",
+  "home_trial": "home-11",
+  "action_ids": [
+    2501,
+    2502,
+    2503,
+    2504
+  ],
+  "targets_deg": [
+    180,
+    0,
+    -180,
+    0
+  ],
+  "speed_limit_deg_s": 100,
+  "feedback_guard_deg_s": 120,
+  "qualification": "Each segment >=90deg/s for >=0.15s from producer timestamps",
+  "no_retry": true,
+  "no_firmware_change": true,
+  "telemetry_passed": true,
+  "physical_confirmation": {
+    "user_reply": "现场正确，急停已按下并释放",
+    "qualitative_observation_passed": true,
+    "independent_mechanical_measurement": false
+  },
+  "passed": true,
+  "release_passed": true,
+  "agent_stopped": true
+}

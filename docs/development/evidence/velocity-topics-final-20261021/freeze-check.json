@@ -1,0 +1,11 @@
+{
+  "status": "passed",
+  "file_checksums_verified": 2173,
+  "source_files_unchanged_since_capture": 2586,
+  "bundle": "deliverables/velocity-topics-0.4.0-20261021-918f99a3",
+  "archive": "deliverables/velocity-topics-0.4.0-20261021-918f99a3.zip",
+  "archive_sha256": "3e8eca07f81a203ba5abc9d74b6f20d41b4f7921d8b7d430b684c062608cb238",
+  "firmware_flashed": false,
+  "target_hardware_tests": "not_run",
+  "packaging_corrections": "Explicit UTF-8 for Chinese SDK filename; append .zip to full versioned directory name. Firmware and test results unchanged."
+}

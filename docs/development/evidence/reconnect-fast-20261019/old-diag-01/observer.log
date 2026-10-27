@@ -1,0 +1,2 @@
+{"state": "waiting", "wall_time": 1792396440.0527852, "elapsed": 0.43981370800065633, "received": ["safety"], "publishers": {"system_status": 1, "safety_state": 1, "mechanism_state": 1, "battery_state": 1}}
+PASS: held reconnect observed 15 seconds, invalid reference and zero motion

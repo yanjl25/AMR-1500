@@ -1,0 +1,29 @@
+1. 前进0.1米
+2. 后退0.1米
+3. 底盘原地逆时针一圈
+4. 托盘顶升至上限位（72mm端点）
+5. 托盘逆时针一圈（三段120°）
+6. 托盘下降至下限位（0mm端点）
+仅限空载，车轮落地、路径及机构全周无遮挡、充电器断开，人员可随时急停。
+现有其他控制客户端须停止；本程序不清锁存、不自动复位。
+准备就绪后输入 START（其他输入退出）：{"event": "step_started", "at": 22294.180783206, "name": "1 前进", "target": 0.1}
+{"event": "demo_aborted", "at": 22295.051648171, "reason": "状态过期/未来：odom"}
+{"event": "cleanup", "at": 22295.570359434, "errors": [], "physical_estop_required": false}
+Traceback (most recent call last):
+  File "/amr/firmware/tools/amr_function_demo.py", line 344, in <module>
+    main()
+  File "/amr/firmware/tools/amr_function_demo.py", line 340, in main
+    Demo(args, cfg).run()
+  File "/amr/firmware/tools/amr_function_demo.py", line 282, in run
+    self.chassis('1 前进')
+  File "/amr/firmware/tools/amr_function_demo.py", line 160, in chassis
+    self.spin(.01, 'chassis')
+  File "/amr/firmware/tools/amr_function_demo.py", line 98, in spin
+    self.guard(moving)
+  File "/amr/firmware/tools/amr_function_demo.py", line 82, in guard
+    check_states(self.latest, time.monotonic(), moving=moving, need_lift=self.need_lift,
+  File "/amr/firmware/tools/amr_demo_plan.py", line 72, in check_states
+    require(0 <= now - latest[key][0] < ttl, f'状态过期/未来：{key}')
+  File "/amr/firmware/tools/amr_demo_plan.py", line 12, in require
+    raise DemoError(message)
+amr_demo_plan.DemoError: 状态过期/未来：odom

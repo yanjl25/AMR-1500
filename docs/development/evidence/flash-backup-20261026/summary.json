@@ -1,0 +1,27 @@
+{
+  "status": "complete_verified_backup_and_content_mapping",
+  "backup_directory": "backups\\外部Flash\\48FE52963630\\2026-10-26",
+  "backup_files": [
+    "pass-1.bin",
+    "pass-2.bin"
+  ],
+  "capacity_bytes": 16777216,
+  "sha256": "9744b018ee4194e04de588f7c52243004e1bb8297a3e2b5b5972698eb75c0d54",
+  "five_vendor_assets_match": true,
+  "touch_calibration": "112-byte AA55 matching structure at0x1000; exact writer provenance unknown",
+  "MBR": "type01/FAT12 marker at0x900000, LBA63/count1729; both candidate boot areas FF; cannot call file system usable",
+  "legacy_layout_conflicts": "manual8MB summary versus119 example9MiB reserved from0x700000; actual MBR0x900000; preserve differences",
+  "blank_OTA_candidate_range": "0x700000..0x8FFFFF",
+  "partition_changes": false,
+  "Flash_written": false,
+  "backup_SRAM_restored": true,
+  "firmware_unchanged": true,
+  "core_running": true,
+  "host_tests": 10,
+  "next": "Confirm AMR abandonment/migration of vendor FatFS mapping before allocating blank candidate or conducting write test",
+  "repository_traceability_check": {
+    "status": "failed_existing_inventory_gap",
+    "reason": "unlisted source config/startup_boot_config.h",
+    "scope": "present before Flash backup work; not modified as part of this task"
+  }
+}

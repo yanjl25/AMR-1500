@@ -1,0 +1,15 @@
+{
+  "telemetry_passed": true,
+  "center": {
+    "entry_udeg": -3155652,
+    "exit_udeg": 3304476,
+    "center_udeg": 74412,
+    "window_width_deg": 6.460128,
+    "final_error_deg": 0.218565
+  },
+  "physical_confirmation": {
+    "user_reply": "现场正确，急停释放"
+  },
+  "image_sha256": "6e09b599877568e2c76fbd5df5ffede552051bca9b1f174ebf718a57889e53e8",
+  "passed": true
+}

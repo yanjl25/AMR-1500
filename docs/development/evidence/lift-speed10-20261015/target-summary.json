@@ -1,0 +1,41 @@
+{
+  "date": "2026-10-15",
+  "scope": "empty-load measured-height 10mm/s nominal-speed representative roundtrip and standard cancel",
+  "hex_sha256": "52bdf71e43d86e4493c8bf969da9c3798d4f17a445c7b2a85ecb6121a66b127c",
+  "passed": [
+    "HOME",
+    "10mm approach at 1mm/s",
+    "60mm and 10mm return at requested 10mm/s",
+    "standard cancel after 5.2s",
+    "stopped/empty-load powered hold",
+    "operator physical observation",
+    "held ESTOP coexistence",
+    "released ESTOP retained latch closeout"
+  ],
+  "mcu_velocity_derivative_peaks_mm_s": {
+    "up": 10.03,
+    "down": 10.04,
+    "cancel": 10.04
+  },
+  "strict_instantaneous_upper_bound_verified": false,
+  "external_velocity_measured": false,
+  "physical_10mm_point": {
+    "ground_height_mm": 328,
+    "prior_zero_ground_height_mm": 317,
+    "inferred_error_mm": 1,
+    "fresh_home_ground_height_not_measured": true
+  },
+  "closeout_complete": true,
+  "agent_stop_requested": true,
+  "not_validated": [
+    "moving physical ESTOP",
+    "moving Agent disconnect",
+    "full 72mm",
+    "constant true speed across all map segments",
+    "load",
+    "power-off/disabled holding",
+    "rotation"
+  ],
+  "agent_stopped": true,
+  "temporary_windows_cleaned": true
+}

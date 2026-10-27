@@ -1,0 +1,82 @@
+{
+  "date": "2026-10-19",
+  "prepared": true,
+  "motion_attempted": false,
+  "passed": null,
+  "kind": "physical_estop",
+  "image": "build/hold_clock_pc_20261019/amr_firmware.hex",
+  "image_sha256": "6e09b599877568e2c76fbd5df5ffede552051bca9b1f174ebf718a57889e53e8",
+  "requires_local_click": true,
+  "no_retry": true,
+  "source_sha256": {
+    "build/rotate_estop_20261019_01/controller.py": "87a22c9bfcbe8e6eaea41c83e018581f6d4d2f95de3182c4743aaeb7d5d46da6",
+    "build/rotate_estop_20261019_01/show_panel.ps1": "7782d5c5ae796f2a648bbb90bace4ad7faa6b453e50387860a61b8da4978fa7d",
+    "build/rotate_estop_20261019_01/launch_panel.ps1": "c402a9d6ee69f0f1a025ac64a58ee7c285c8184d0aa13fa2b0056e74be91eadf",
+    "tools/estop_start_panel.ps1": "142ee8d915b25e1f07ba19fed845be6643e4fbc79d082d64d83e59006a19c0d2",
+    "tools/rotate_startup_guard.py": "6a91dd16e312f7ad915b3d18c76499379c05547fea89469c6596ec831ede6bd5",
+    "tools/fastdds_udp_only.xml": "e2e06a6e4127cee298e2c402d73226e82136d12cc5976b8fe976b2523befee2e",
+    "build/rotate_estop_20261019_01/client.py": "deb504173aa50231b7f69487b5f25d9e826a6bc1ab41d015a4a8da0483c4d2dc",
+    "build/rotate_estop_20261019_01/guard.py": "932c6f3bf885fee40fd06bc646b481183352c086f21ce164ee94aff5cd18f7ea",
+    "build/rotate_estop_20261019_01/test_guard.py": "c1308316afa6e817ce3d9db151cab5a51b83ad3f56358b3b7b0b449bbd346f26",
+    "build/rotate_estop_20261019_01/test_humble.py": "9679f1a6a57962b3572ae1e1fa2638cae2c23955e1d607c540b72467d0e265b3",
+    "build/rotate_estop_20261019_01/test_isolated.sh": "364e3cd555fe9ab1ed1e600d4e77d23327b73dd4ed01c45ab5ebe8aed3acf1cd"
+  },
+  "action_id": 2301,
+  "target_mdeg": 270000,
+  "max_speed_mdeg_s": 30000,
+  "motion_cue_travel_mdeg": 5000,
+  "no_press_cancel_seconds": 8,
+  "independent_no_press_stop_seconds": 10,
+  "execution_timeout_ms": 20000,
+  "terminal_timeout_after_press_seconds": 8,
+  "hold_seconds": 5,
+  "expected_ros_status": 6,
+  "expected_outcome": 4,
+  "expected_reason": 3,
+  "guard_tests": 21,
+  "mock_scenarios": [
+    {
+      "scenario": "normal",
+      "passed": true,
+      "goals": [
+        2301
+      ],
+      "cancels": [],
+      "client_error": null
+    },
+    {
+      "scenario": "no_press",
+      "passed": true,
+      "goals": [
+        2301
+      ],
+      "cancels": [
+        2301
+      ],
+      "client_error": "AssertionError: No physical ESTOP within 8 seconds"
+    },
+    {
+      "scenario": "reject",
+      "passed": true,
+      "goals": [
+        2301
+      ],
+      "cancels": [],
+      "client_error": "AssertionError: Goal rejected; no retry"
+    },
+    {
+      "scenario": "bad_reference",
+      "passed": true,
+      "goals": [
+        2301
+      ],
+      "cancels": [
+        2301
+      ],
+      "client_error": "AssertionError: Safety caught up without ESTOP"
+    }
+  ],
+  "network": "none",
+  "ros_domain": 77,
+  "real_hardware_validation": false
+}

@@ -1,0 +1,8 @@
+{
+  "status": "passed",
+  "environment": "actual RK3576 amr_debug existing ARM64 SDK; inline import/field check only; no ROS node",
+  "rc": 0,
+  "stdout": "PASS: amr_msgs 0.4.0, seven custom messages + Twist/Odometry; no ROS node created\nLoaded package: /opt/amr_sdk/install/amr_msgs/share/amr_msgs\n",
+  "stderr": "",
+  "fresh_bundle_colcon_build": "not_run; byte-identical generation inputs to previously ARM64-built SDK"
+}

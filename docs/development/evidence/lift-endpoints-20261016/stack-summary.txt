@@ -1,0 +1,7 @@
+E:/200 project/45 AMR/firmware/app/tasks.c:3361:13:task_tick	168	static
+E:/200 project/45 AMR/firmware/control/mechanism/lift_runtime.c:114:6:amr_lift_runtime_step	360	static
+E:/200 project/45 AMR/firmware/control/mechanism/mechanism_action.c:267:10:amr_mechanism_action_step	408	static
+E:/200 project/45 AMR/firmware/control/mechanism/lift_endpoint_reference.c:47:10:amr_lift_reference_anchor	168	static
+E:/200 project/45 AMR/firmware/control/mechanism/lift_endpoint_reference.c:27:10:amr_lift_reference_project	152	static
+E:/200 project/45 AMR/firmware/control/mechanism/lift_endpoint_reference.c:9:17:shape	144	static
+Partial C call chain only: excludes division library, task wrapper, RTOS and interrupt context. Board high-water measurement pending.

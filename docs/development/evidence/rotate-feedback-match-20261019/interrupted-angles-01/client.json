@@ -1,0 +1,235 @@
+{
+  "passed": false,
+  "error": "AssertionError: Action feedback reference/fault invalid",
+  "targets_mdeg": [
+    90000,
+    0,
+    -90000,
+    0,
+    180000,
+    0,
+    -180000,
+    0
+  ],
+  "events": [
+    {
+      "event": "preflight_ready_no_goals",
+      "wall_time": 1792374760.3787367
+    },
+    {
+      "event": "accepted",
+      "wall_time": 1792375323.3171408,
+      "action_id": 2001,
+      "target_mdeg": 90000,
+      "route_mdeg": 89828,
+      "uuid": [
+        4,
+        173,
+        60,
+        75,
+        56,
+        1,
+        71,
+        157,
+        162,
+        14,
+        199,
+        13,
+        193,
+        112,
+        219,
+        71
+      ]
+    },
+    {
+      "event": "aborted_no_retry",
+      "wall_time": 1792375323.3235047,
+      "error": "AssertionError: Action feedback reference/fault invalid"
+    },
+    {
+      "event": "cleanup_cancel",
+      "wall_time": 1792375323.3277814,
+      "code": 0,
+      "count": 1
+    },
+    {
+      "event": "cleanup_terminal",
+      "wall_time": 1792375324.3098598,
+      "status": 5,
+      "result": {
+        "action_id": 2001,
+        "outcome": 3,
+        "reason": 0,
+        "homed": true,
+        "position_valid": true,
+        "final_angle_mdeg": 207,
+        "stopped_confirmed": true,
+        "holding_verified": true
+      }
+    }
+  ],
+  "results": [],
+  "feedback": [
+    {
+      "at": 269211.263003244,
+      "data": {
+        "uptime_ms": 1577207,
+        "action_id": 2001,
+        "phase": 1,
+        "homed": false,
+        "position_valid": false,
+        "angle_mdeg": 0,
+        "target_angle_mdeg": 90000,
+        "error_mdeg": -198,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 269211.358586594,
+      "data": {
+        "uptime_ms": 1577309,
+        "action_id": 2001,
+        "phase": 7,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 208,
+        "target_angle_mdeg": 90000,
+        "error_mdeg": 89791,
+        "faults": 0,
+        "stopped_confirmed": true,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 269211.458588754,
+      "data": {
+        "uptime_ms": 1577409,
+        "action_id": 2001,
+        "phase": 7,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 207,
+        "target_angle_mdeg": 90000,
+        "error_mdeg": 89792,
+        "faults": 0,
+        "stopped_confirmed": true,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 269211.558540317,
+      "data": {
+        "uptime_ms": 1577509,
+        "action_id": 2001,
+        "phase": 7,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 207,
+        "target_angle_mdeg": 90000,
+        "error_mdeg": 89792,
+        "faults": 0,
+        "stopped_confirmed": true,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 269211.658439535,
+      "data": {
+        "uptime_ms": 1577609,
+        "action_id": 2001,
+        "phase": 7,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 207,
+        "target_angle_mdeg": 90000,
+        "error_mdeg": 89792,
+        "faults": 0,
+        "stopped_confirmed": true,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 269211.758400862,
+      "data": {
+        "uptime_ms": 1577709,
+        "action_id": 2001,
+        "phase": 7,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 207,
+        "target_angle_mdeg": 90000,
+        "error_mdeg": 89792,
+        "faults": 0,
+        "stopped_confirmed": true,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 269211.85871916,
+      "data": {
+        "uptime_ms": 1577809,
+        "action_id": 2001,
+        "phase": 7,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 207,
+        "target_angle_mdeg": 90000,
+        "error_mdeg": 89792,
+        "faults": 0,
+        "stopped_confirmed": true,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 269211.958540928,
+      "data": {
+        "uptime_ms": 1577909,
+        "action_id": 2001,
+        "phase": 7,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 207,
+        "target_angle_mdeg": 90000,
+        "error_mdeg": 89792,
+        "faults": 0,
+        "stopped_confirmed": true,
+        "holding_verified": true
+      }
+    },
+    {
+      "at": 269212.088631234,
+      "data": {
+        "uptime_ms": 1578039,
+        "action_id": 2001,
+        "phase": 7,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 207,
+        "target_angle_mdeg": 90000,
+        "error_mdeg": 89792,
+        "faults": 0,
+        "stopped_confirmed": true,
+        "holding_verified": true
+      }
+    },
+    {
+      "at": 269212.18937196,
+      "data": {
+        "uptime_ms": 1578139,
+        "action_id": 2001,
+        "phase": 7,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 207,
+        "target_angle_mdeg": 90000,
+        "error_mdeg": 89792,
+        "faults": 0,
+        "stopped_confirmed": true,
+        "holding_verified": true
+      }
+    }
+  ],
+  "samples": []
+}

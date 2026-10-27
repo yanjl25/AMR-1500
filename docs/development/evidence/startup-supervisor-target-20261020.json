@@ -1,0 +1,51 @@
+{
+  "date": "2026-10-20",
+  "scope": "硬件急停保持下的禁动烧录、60秒共存、双Action拒绝；不含运行放行验收",
+  "status": "readonly_target_passed_user_reboot_confirmed",
+  "hex_sha256": "433bcf9a88fff0bd231b7f9d65bccb2b49364bc2f31cd2ece6e2ea5c9b04e712",
+  "ctest": "45/45 passed",
+  "ros_samples": 233,
+  "readonly": true,
+  "in03_enabled": false,
+  "agent_stopped": true,
+  "closeout": {
+    "di_bits": [
+      6,
+      6,
+      6
+    ],
+    "estop_latched": [
+      0,
+      0,
+      0
+    ],
+    "permits": [
+      0,
+      0,
+      0
+    ],
+    "reset_accepted": [
+      0,
+      0,
+      0
+    ],
+    "note": "用户确认两段采样之间重启过；锁存清零符合RAM重初始化。工具未软件清锁存，不能据此验收同次运行中释放后的锁存保留；最新遥测静止且禁动，重启后实物状态未单独确认。",
+    "user_reboot_confirmed": true
+  },
+  "not_verified": [
+    "IN03实物按键恢复",
+    "正常运动放行",
+    "板上SOC低电注入与恢复",
+    "跨复位故障记录"
+  ],
+  "capture_sha256": {
+    "docs/startup-captures/20261020/readonly-01/flash.log": "5fd8a5998665d7e6961230523e2a1690d7d4999bcd16859fa3ae29c81d91f474",
+    "docs/startup-captures/20261020/readonly-01/held-before-flash.json": "12e3b69026b09603928c2bfff79cdbfdd1f251656009b31447e2c423e3931806",
+    "docs/startup-captures/20261020/readonly-01/held-after-flash.json": "399c3c53d92e0d4b6a20b6ca96bb5284fdeb3ea9a59018b6d3dde9f058691550",
+    "docs/startup-captures/20261020/readonly-01/held-agent-coexist.json": "bff25b62413ecd8c37068021ae25076112922c481101546ca527ce2af55d7ff8",
+    "docs/startup-captures/20261020/readonly-01/ros-readonly.json": "a668ce2f676bb1ea0aa97af60d966f70ee1f7cdcdda4d7a2ac2fe5b077c21e55",
+    "docs/startup-captures/20261020/readonly-01/startup-input-evidence.json": "00497953c82aa8096a6e5b837b2eadfbdc5b35c20a9f5e4ad6ec10c5c1572f68",
+    "docs/startup-captures/20261020/readonly-01/agent-stopped.json": "62f85fc54fc710a64f2c33b485bd69bc2bcf05dc5fb1527ca2a95e49c10c6f37",
+    "docs/startup-captures/20261020/readonly-01/continue-closeout.json": "2a06dee11c681955c9023647522ca81e6288279fedac0d0cd512e5a673b7b2f5"
+  }
+}

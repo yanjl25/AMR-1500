@@ -70,8 +70,8 @@ typedef enum {
  * 用别名而不是新增枚举值：通道号不变，只是给 `OUT00` 一个语义名，
  * 免得代码里出现裸的 `AMR_DO_OUT00` 看不出它是干什么的。
  *
- * ⚠️ 它必须在**上电极早期**就吸合（电池只给 2 秒窗口），
- * 详见 app/bms_hold.h。**不要**把它当普通负载挪到"自检之后"去置位。
+ * 2026-10-26改为COM-NC：OUT00关闭时保持供电，开启时断开保持。
+ * 上电/运行/复位期间不得为"保电"而开启该输出。详见app/bms_hold.h。
  */
 #define AMR_DO_BMS_HOLD   AMR_DO_OUT00
 
@@ -99,6 +99,9 @@ amr_rc_t amr_safety_io_init(void);
  * @return AMR_OK / AMR_ERR_PARAM
  */
 amr_rc_t amr_safety_io_read(uint8_t *raw_bits);
+
+/** MCU GPIO输出锁存寄存器回读；不代表继电器/负载已动作，不修改输出。 */
+amr_rc_t amr_safety_io_read_outputs(uint16_t *bits);
 
 /**
  * @brief 写单路 DO。

@@ -1,0 +1,38 @@
+{
+  "date": "2026-10-21",
+  "timezone": "Asia/Shanghai",
+  "scope": "read-only diagnosis of user-reported restart and duplicate nodes; no process restart or target modification",
+  "container_restart_observed": "2026-10-21 15:28:28 +08:00",
+  "agent_start_observed": "2026-10-21 15:28:30 +08:00",
+  "agent_pid": 180098,
+  "container_id": "30183b5654aaeff2318951708cffcf9f85d8b230494bd759785997df6ed9baae",
+  "query_time_UTC": "2026-10-21 08:56:39",
+  "new_firmware_sessions_observed": [
+    "2026-10-21 15:52:10 +08:00",
+    "2026-10-21 15:58:42 +08:00"
+  ],
+  "restart_after_new_firmware_not_observed": true,
+  "amr_drive_count": 2,
+  "old_and_new_endpoint_GIDs_unchanged_since_prior_audit": true,
+  "source_review": {
+    "node_creation": "One rclc_node_init_default in micro-ROS task; one micro-ROS task table entry; RMW_UXRCE_MAX_NODES/MAX_SESSIONS both 1",
+    "compile_branch": "Velocity Topic profile excludes external old MotionCommand/Action entity creation",
+    "cleanup": "Local executor/entity/node/support fini after session exit; entity destroy timeout=0, remote deletion acknowledgment not guaranteed; abrupt reset does not execute cleanup",
+    "client_identity": "No explicit rmw_uros_options_set_client_key in application; different keys observed across resets; transport binds ephemeral local UDP port"
+  },
+  "conclusion": "Same Agent contains old Action client entities and current Topic entities. Observed container restart precedes new firmware connection, not a demonstrated failed post-upgrade cleanup. No evidence of current firmware simultaneously creating two local nodes.",
+  "software_gap": "Deterministic device session identity and ungraceful-reset remote cleanup behavior are not established; repeated reconnection uniqueness needs explicit tests",
+  "pending": [
+    "Verify cleanup after an actual post-upgrade Agent restart under stopped/ESTOP conditions",
+    "Design stable unique device client identity, assess Agent/client liveness cleanup with pinned library versions",
+    "Test abrupt reset, Agent restart, link interruption and repeated reconnect: one node/one odometry endpoint, no old target resumption"
+  ],
+  "modified_runtime": false,
+  "source_hashes": {
+    "app/microros_task.c": "f6d0ae6f19e38642f6bfabe40de341d5e338d96390f8d2531dc6f842d86783b0",
+    "app/tasks.c": "7b019efbe4c135f6586e83c980cf24a50dba964ee4dcc3311017e9e4e1753fd6",
+    "services/task_table/task_table.c": "405de21df782808062aa0bf732e3b25bceae2b08af51c48d5da4dc995d71eb85",
+    "comm/microros/udp_transport.c": "240d01805656de0eb0ed729956d38619fe62034e8433a1315163de6f5697b2c1",
+    "microros/colcon-velocity-topics.meta": "df05e7c75d8d342c512e7893fbcf5eef712d6273dd1014846407da77bb607ad4"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "host_unittest": {
+    "passed": 27,
+    "failed": 0
+  },
+  "related_ctest": {
+    "passed": 4,
+    "failed": 0
+  },
+  "source_sha256": {
+    "amr_demo_plan.py": "0d619f53bf76f2cf78ed657be1a5784c6703f227e44b37b83c8b3d36c31572a2",
+    "amr_function_demo.py": "ed02ca9bed75443d590c4fa937a21471c59a216f12ae4c405e1b4d7871d67eea"
+  },
+  "hardware_test_passed": false,
+  "note": "27 Python checks and 4 related CTests actually executed; isolated ROS results recorded separately when completed."
+}

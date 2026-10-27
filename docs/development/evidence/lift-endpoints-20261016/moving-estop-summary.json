@@ -1,0 +1,71 @@
+{
+  "passed": true,
+  "scope": "empty-load moving physical ESTOP; not Agent-loss or precise stop latency",
+  "action_id": 1202,
+  "physical_press": {
+    "event": "physical_estop_observed",
+    "at": 93870.971571536,
+    "moving_seen": true,
+    "safety": {
+      "uptime_ms": 136599,
+      "data_valid": true,
+      "di_bits": 132,
+      "do_bits": 1,
+      "safety_latches": 1,
+      "blocked_directions": 255
+    },
+    "mechanism": {
+      "uptime_ms": 136549,
+      "lift_valid": false,
+      "lift_position_mm": 0,
+      "rotate_valid": false,
+      "rotate_position_mrad": 0,
+      "lift_state": 2,
+      "rotate_state": 1,
+      "lift_homed": false,
+      "rotate_homed": false,
+      "limit_bits": 0,
+      "lift_fault_code": 0,
+      "rotate_fault_code": 0,
+      "lift_status_valid": true,
+      "rotate_status_valid": true,
+      "limit_valid_bits": 3
+    }
+  },
+  "terminal": {
+    "event": "terminal",
+    "at": 93872.143426589,
+    "action_id": 1202,
+    "status": 6,
+    "result": {
+      "action_id": 1202,
+      "outcome": 4,
+      "reason": 3,
+      "homed": false,
+      "position_valid": false,
+      "final_height_um": 35555,
+      "stopped_confirmed": true,
+      "holding_verified": true
+    }
+  },
+  "original_tool_run_error": "Action feedback stale",
+  "original_failure_after_actual_terminal": true,
+  "separate_hold_snapshots": 275,
+  "raw_nominal_encoder_positions_um": [
+    29397,
+    29397,
+    29397
+  ],
+  "physical_confirmation": "用户确认按下急停后托盘确实停住、无异常，并已完全释放",
+  "released_input_samples": 15,
+  "final_safety": {
+    "uptime_ms": 335799,
+    "data_valid": true,
+    "di_bits": 4,
+    "do_bits": 1,
+    "safety_latches": 1,
+    "blocked_directions": 255
+  },
+  "agent_stopped": true,
+  "automatic_motion_retry": false
+}

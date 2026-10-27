@@ -1,0 +1,5 @@
+Command: python -m unittest discover -s firmware/tests -p 'test_spiflash*.py'
+..........
+Ran 10 tests in 0.048s
+OK
+Scope: host tests only, no USB. Full target read evidence stored separately.

@@ -1,0 +1,48 @@
+日期：2026-10-13
+命令：ctest --test-dir firmware/build/host_planning_20261013 --output-on-failure
+退出码：0
+Test project E:/200 project/45 AMR/firmware/build/host_planning_20261013
+      Start  1: amr_unit
+ 1/20 Test  #1: amr_unit .........................   Passed    0.02 sec
+      Start  2: bms_motion_guard
+ 2/20 Test  #2: bms_motion_guard .................   Passed    0.01 sec
+      Start  3: bms_protocol
+ 3/20 Test  #3: bms_protocol .....................   Passed    0.02 sec
+      Start  4: light_status
+ 4/20 Test  #4: light_status .....................   Passed    0.02 sec
+      Start  5: task_table
+ 5/20 Test  #5: task_table .......................   Passed    0.02 sec
+      Start  6: safety_status
+ 6/20 Test  #6: safety_status ....................   Passed    0.01 sec
+      Start  7: mechanism_status
+ 7/20 Test  #7: mechanism_status .................   Passed    0.02 sec
+      Start  8: drive_status
+ 8/20 Test  #8: drive_status .....................   Passed    0.02 sec
+      Start  9: motor_velocity
+ 9/20 Test  #9: motor_velocity ...................   Passed    0.02 sec
+      Start 10: command_tracking
+10/20 Test #10: command_tracking .................   Passed    0.04 sec
+      Start 11: wheel_trace
+11/20 Test #11: wheel_trace ......................   Passed    0.02 sec
+      Start 12: stop_timing
+12/20 Test #12: stop_timing ......................   Passed    0.02 sec
+      Start 13: planar_odometry
+13/20 Test #13: planar_odometry ..................   Passed    0.02 sec
+      Start 14: odom_gap_bench
+14/20 Test #14: odom_gap_bench ...................   Passed    0.02 sec
+      Start 15: hal_timebase
+15/20 Test #15: hal_timebase .....................   Passed    0.02 sec
+      Start 16: traceability
+16/20 Test #16: traceability .....................   Passed    0.08 sec
+      Start 17: traceability_negative
+17/20 Test #17: traceability_negative ............   Passed    0.12 sec
+      Start 18: raised_stop_settle
+18/20 Test #18: raised_stop_settle ...............   Passed    0.10 sec
+      Start 19: wheel_trace_decode
+19/20 Test #19: wheel_trace_decode ...............   Passed    0.06 sec
+      Start 20: layering
+20/20 Test #20: layering .........................   Passed    0.38 sec
+
+100% tests passed, 0 tests failed out of 20
+
+Total Test time (real) =   1.06 sec

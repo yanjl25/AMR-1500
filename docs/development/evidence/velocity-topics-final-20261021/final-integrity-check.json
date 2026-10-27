@@ -1,0 +1,10 @@
+{
+  "status": "passed",
+  "bundle_files_matched": 2173,
+  "ZIP_members_match_frozen_files": true,
+  "source_snapshot_and_current_files_matched": 2586,
+  "historical_artifacts_unchanged": 5,
+  "broken_main_document_paths": [],
+  "hardware_tests": "not_run",
+  "archive_sha256": "3e8eca07f81a203ba5abc9d74b6f20d41b4f7921d8b7d430b684c062608cb238"
+}

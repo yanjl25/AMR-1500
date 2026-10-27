@@ -1,0 +1,24 @@
+{
+  "passed": false,
+  "error": "No state streams within 20s",
+  "events": [
+    {
+      "event": "observer_listening_agent_stopped",
+      "wall_time": 1792140436.026633
+    },
+    {
+      "event": "local_click_verified_connecting_agent",
+      "wall_time": 1792140487.334561
+    },
+    {
+      "event": "aborted_no_retry",
+      "wall_time": 1792140507.868489,
+      "error": "No state streams within 20s"
+    },
+    {
+      "event": "agent_stopped_after_abort",
+      "wall_time": 1792140511.3084302
+    }
+  ],
+  "agent_started": true
+}

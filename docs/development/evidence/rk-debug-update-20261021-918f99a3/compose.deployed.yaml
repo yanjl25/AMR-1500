@@ -1,0 +1,4 @@
+services:
+  amr-debug:
+    image: amr-debug:0.4.0-918f99a3-ff2ee69d
+    user: "${AMR_DEBUG_UID:?Set records owner UID}:${AMR_DEBUG_GID:?Set records owner GID}"

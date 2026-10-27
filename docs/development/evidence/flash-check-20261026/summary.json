@@ -1,0 +1,57 @@
+{
+  "date": "2026-10-26",
+  "status": "target_JEDEC_and_partial_read_checks_passed_write_and_full_backup_not_run",
+  "sources": {
+    "manual": {
+      "path": "E:\\200 project\\45 AMR\\Documents\\硬石stm32\\1. 开发板手册\\硬石YS-F4STD开发板开发手册.pdf",
+      "sha256": "d8c05e3fba57951eed0c48638f02c0561a8f8696a53ead5c899ebcd116dccfae",
+      "pages": 2028
+    },
+    "schematic": {
+      "path": "E:\\200 project\\45 AMR\\Documents\\硬石stm32\\2. 原理图和库文件\\1. YS-F4STD开发板原理图\\YS-F4STD开发板原理图\\YS_F4STD_V1.1.pdf",
+      "sha256": "b833819bacd7d0223504deedd562cfd81a67527bf45e7d54c9fe7a70fb1a2b19",
+      "pages": 4
+    }
+  },
+  "documented_part": "W25Q128FVSIG, 128Mbit / 16MiB",
+  "pin_map": {
+    "CS": "PD3",
+    "CLK": "PA5",
+    "MISO": "PB4",
+    "MOSI": "PB5",
+    "VCC": "3.3V"
+  },
+  "probe_enumeration": {
+    "command": "python -m pyocd list",
+    "result": "STMicroelectronics CMSIS-DAP-QY051 / 48FE52963630"
+  },
+  "target_core_attached": true,
+  "target_reset": false,
+  "target_flash_programmed": false,
+  "SPI_pins_operated": true,
+  "external_flash_read": true,
+  "external_flash_erased": false,
+  "external_flash_written": false,
+  "blocker": null,
+  "core_halted": false,
+  "configuration_restored": true,
+  "host_tests": "4 passed",
+  "JEDEC": "EF4018 repeated 6/6 across two sessions",
+  "sampled_unique_bytes": 160,
+  "repeat_samples_match": true,
+  "existing_data": "non-FF samples at 0x000000 and 0x00FFF0; do not erase or infer free partition",
+  "status_registers": [
+    "00",
+    "02",
+    "60"
+  ],
+  "full_external_backup": false,
+  "internal_inventory_caveat": "chip flash size register reports1024KiB; current image matches neither retained prior candidate; saved only first512KiB, not a full internal Flash backup; do not enlarge partition by this reading",
+  "next": "full external Flash backup and ownership map before test-region erase/write; power-loss and OTA tests not_run",
+  "tool_sha256": "f7cefc4d61672f970e098bf64792ae5c6d72a808b7f3a3d2f94cdcbd6fde7bd0",
+  "repository_traceability_check": {
+    "status": "failed",
+    "reason": "unlisted source config/startup_boot_config.h",
+    "scope": "file existed before this Flash-check work; no C/H files added or modified by this check; not fixed as unrelated scope"
+  }
+}

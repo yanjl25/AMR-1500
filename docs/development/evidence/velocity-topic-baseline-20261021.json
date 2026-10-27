@@ -1,0 +1,26 @@
+{
+  "date": "2026-10-21",
+  "stage": "before_implementation",
+  "configure": "passed",
+  "build": "passed",
+  "ctest": {
+    "passed": 49,
+    "failed": 0
+  },
+  "logs": {
+    "configure.log": {
+      "path": "build/host_velocity_baseline_20261021/configure.log",
+      "sha256": "596d44a67f137f25517b157c3979b26af9557340e9afe5d9925413b5adfc354c"
+    },
+    "build.log": {
+      "path": "build/host_velocity_baseline_20261021/build.log",
+      "sha256": "35c80f4e7d1b7844053b94f30d7a07e144e865f84b0fb2afb5d604359e004061"
+    },
+    "ctest.log": {
+      "path": "build/host_velocity_baseline_20261021/ctest.log",
+      "sha256": "da1fbcc2e3001e2f3b5bd2490fa8108b9815a9ae88598feb8996ced4e0a725e3"
+    }
+  },
+  "hardware_test": "not_run",
+  "flashed": false
+}

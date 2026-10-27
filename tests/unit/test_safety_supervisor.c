@@ -168,10 +168,10 @@ void test_safety_supervisor(void)
     TEST_EQ(amr_safety_clear(FAULT_BIT_CAN_BUSOFF), AMR_OK);
     TEST_EQ(amr_safety_faults(), FAULT_BIT_ESTOP);      /* 仍然锁存 */
 
-    TEST_BEGIN("owned_mask 恰好是锁存组的三个位");
+    TEST_BEGIN("owned_mask 包含DI锁存与BMS失联锁存");
     TEST_EQ(amr_safety_owned_mask(),
             (fault_bitmap_t)(FAULT_BIT_ESTOP | FAULT_BIT_BUMPER_FRONT |
-                             FAULT_BIT_BUMPER_REAR));
+                             FAULT_BIT_BUMPER_REAR | FAULT_BIT_BMS_OFFLINE | FAULT_BIT_BMS_LOW_SOC));
 
     TEST_BEGIN("重新 init 后回到未收到输入的状态");
     amr_safety_init();

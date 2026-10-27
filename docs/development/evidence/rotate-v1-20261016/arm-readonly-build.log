@@ -1,0 +1,9 @@
+[0/2] Re-checking globbed directories...
+[1/3] Building C object CMakeFiles/amr_firmware.dir/app/rotate_ros_action.c.obj
+[2/3] Linking C executable amr_firmware.elf; 生成 hex / bin 并报告容量
+Memory region         Used Size  Region Size  %age Used
+           FLASH:      323596 B       512 KB     61.72%
+             RAM:      125640 B       128 KB     95.86%
+             CCM:       46096 B        64 KB     70.34%
+   text	   data	    bss	    dec	    hex	filename
+ 309392	  14192	 157528	 481112	  75758	E:/200 project/45 AMR/firmware/build/rotate_readonly_pc_20261016/amr_firmware.elf

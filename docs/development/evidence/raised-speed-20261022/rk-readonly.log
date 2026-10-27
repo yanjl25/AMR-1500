@@ -1,0 +1,47 @@
+$ ps -C micro_ros_agent -o pid=,ppid=,lstart=,args=
+ 231542  231429 Wed Oct 21 09:09:58 2026 /amr_ws/chassis_ws/install/micro_ros_agent/lib/micro_ros_agent/micro_ros_agent udp4 --port 8888 --ros-args -r __node:=micro_ros_agent
+$ docker inspect ros2_humble_arm64 amr-lidar --format '{{.Name}} {{.Id}} {{.State.StartedAt}}'
+/ros2_humble_arm64 57fdf190079568a83a32c1fe1ecb1202b2dbe88d1649637d40fd74f60a0168b7 2026-10-21T09:09:56.518403578Z
+/amr-lidar 76d96067e3eb0fbaf8a5df1ce16be9a1ce0cb7da2f5c254dc44587f2e24726f7 2026-10-21T09:09:56.749275667Z
+$ docker exec amr_debug /bin/bash -c 'python3 -c '"'"'import rclpy,time,json
+rclpy.init();n=rclpy.create_node('"'"'"'"'"'"'"'"'raised_graph_readonly'"'"'"'"'"'"'"'"');end=time.monotonic()+4
+while time.monotonic()<end:rclpy.spin_once(n,timeout_sec=.1)
+d={'"'"'"'"'"'"'"'"'count'"'"'"'"'"'"'"'"':n.get_node_names_and_namespaces().count(('"'"'"'"'"'"'"'"'amr_drive'"'"'"'"'"'"'"'"','"'"'"'"'"'"'"'"'/'"'"'"'"'"'"'"'"'))}
+for t in ['"'"'"'"'"'"'"'"'/wheel/odom'"'"'"'"'"'"'"'"','"'"'"'"'"'"'"'"'/cmd_vel'"'"'"'"'"'"'"'"','"'"'"'"'"'"'"'"'/mechanism_cmd'"'"'"'"'"'"'"'"','"'"'"'"'"'"'"'"'/motion_cmd'"'"'"'"'"'"'"'"']:
+ d[t]=dict(pub=[x.node_name for x in n.get_publishers_info_by_topic(t)],sub=[x.node_name for x in n.get_subscriptions_info_by_topic(t)])
+print(json.dumps(d));n.destroy_node();rclpy.shutdown()
+'"'"''
+{"count": 2, "/wheel/odom": {"pub": ["amr_drive", "amr_drive"], "sub": ["_ros2cli_238"]}, "/cmd_vel": {"pub": ["teleop_twist_keyboard"], "sub": ["amr_drive", "amr_drive"]}, "/mechanism_cmd": {"pub": [], "sub": ["amr_drive", "amr_drive"]}, "/motion_cmd": {"pub": [], "sub": []}}
+$ docker top ros2_humble_arm64 -eo pid,comm
+PID                 COMMAND
+231311              bash
+231429              ros2
+231528              robot_state_pub
+231530              static_transfor
+231532              static_transfor
+231534              static_transfor
+231536              static_transfor
+231539              ahrs_driver_nod
+231542              micro_ros_agent
+231649              bash
+231702              python3
+232013              bash
+233691              ros2
+233810              ros2
+233812              teleop_twist_ke
+$ ps -C micro_ros_agent -o pid=
+ 231542
+$ docker exec ros2_humble_arm64 pgrep -x micro_ros_agent
+49
+$ docker exec ros2_humble_arm64 kill -TERM 49
+$ test -z "$(ps -C micro_ros_agent -o pid=)" && test -z "$(ss -H -lun 'sport = :8888')"
+$ docker exec -d ros2_humble_arm64 /bin/bash --noprofile --norc -c 'source /opt/ros/humble/setup.bash && source /amr_ws/chassis_ws/install/setup.bash && exec /amr_ws/chassis_ws/install/micro_ros_agent/lib/micro_ros_agent/micro_ros_agent udp4 --port 8888 -v --ros-args -r __node:=micro_ros_agent > /tmp/amr-agent-raised-18b2bd59.log 2>&1'
+$ docker exec amr_debug /bin/bash -c 'python3 -c '"'"'import rclpy,time,json
+rclpy.init();n=rclpy.create_node('"'"'"'"'"'"'"'"'raised_graph_readonly'"'"'"'"'"'"'"'"');end=time.monotonic()+4
+while time.monotonic()<end:rclpy.spin_once(n,timeout_sec=.1)
+d={'"'"'"'"'"'"'"'"'count'"'"'"'"'"'"'"'"':n.get_node_names_and_namespaces().count(('"'"'"'"'"'"'"'"'amr_drive'"'"'"'"'"'"'"'"','"'"'"'"'"'"'"'"'/'"'"'"'"'"'"'"'"'))}
+for t in ['"'"'"'"'"'"'"'"'/wheel/odom'"'"'"'"'"'"'"'"','"'"'"'"'"'"'"'"'/cmd_vel'"'"'"'"'"'"'"'"','"'"'"'"'"'"'"'"'/mechanism_cmd'"'"'"'"'"'"'"'"','"'"'"'"'"'"'"'"'/motion_cmd'"'"'"'"'"'"'"'"']:
+ d[t]=dict(pub=[x.node_name for x in n.get_publishers_info_by_topic(t)],sub=[x.node_name for x in n.get_subscriptions_info_by_topic(t)])
+print(json.dumps(d));n.destroy_node();rclpy.shutdown()
+'"'"''
+{"count": 1, "/wheel/odom": {"pub": ["amr_drive"], "sub": ["_ros2cli_238"]}, "/cmd_vel": {"pub": ["teleop_twist_keyboard"], "sub": ["amr_drive"]}, "/mechanism_cmd": {"pub": [], "sub": ["amr_drive"]}, "/motion_cmd": {"pub": [], "sub": []}}

@@ -1,0 +1,73 @@
+{
+  "result": "failed",
+  "events": [
+    {
+      "event": "preparation",
+      "at": 67970.649848179,
+      "name": "顶升下端HOME；不计入六步演示"
+    },
+    {
+      "event": "goal_accepted",
+      "at": 67970.668849843,
+      "axis": "lift",
+      "goal": {
+        "operation": 0,
+        "action_id": 10001,
+        "stamp": {
+          "sec": 1792457502,
+          "nanosec": 320401238
+        },
+        "valid_for_ms": 1000,
+        "target_height_mm": 0,
+        "max_speed_um_s": 10000,
+        "execution_timeout_ms": 120000
+      }
+    },
+    {
+      "event": "goal_completed",
+      "at": 68019.186977062,
+      "axis": "lift",
+      "result": {
+        "action_id": 10001,
+        "outcome": 2,
+        "reason": 0,
+        "homed": true,
+        "position_valid": true,
+        "final_height_um": 0,
+        "stopped_confirmed": true,
+        "holding_verified": true
+      }
+    },
+    {
+      "event": "step_started",
+      "at": 68019.786901328,
+      "name": "1 前进",
+      "target": 0.5
+    },
+    {
+      "event": "step_completed",
+      "at": 68025.66782042,
+      "name": "1 前进",
+      "measured": 0.498
+    },
+    {
+      "event": "step_started",
+      "at": 68025.702821364,
+      "name": "2 后退",
+      "target": 0.5
+    },
+    {
+      "event": "demo_aborted",
+      "at": 68030.855417362,
+      "reason": "固件拒绝底盘命令"
+    },
+    {
+      "event": "cleanup",
+      "at": 68031.573542297,
+      "errors": [],
+      "physical_estop_required": false
+    }
+  ],
+  "evidence_root": "docs/demo-captures/20261020/demo-01",
+  "reason": "Firmware rejected a chassis command during reverse; cleanup confirmed stopped; user confirmed no abnormality and held ESTOP"
+}

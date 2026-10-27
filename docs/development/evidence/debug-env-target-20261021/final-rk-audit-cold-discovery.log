@@ -1,0 +1,51 @@
+$ docker image inspect amr-debug:0.4.0 --format '{{.Id}}'
+sha256:46c7665747215991b909b9142d86432b704f7dc033d07a0e2bcef0423044c0f0
+$ docker tag sha256:46c7665747215991b909b9142d86432b704f7dc033d07a0e2bcef0423044c0f0 amr-debug:before-env-d569ad22
+$ docker tag sha256:41e353cace7b0a33f4bb85645d957c4548f20ca23565ced8c85983c04e808a98 amr-debug:0.4.0
+$ ps -C micro_ros_agent -o pid=,ppid=,args=
+ 180098  180071 /amr_ws/chassis_ws/install/micro_ros_agent/lib/micro_ros_agent/micro_ros_agent udp4 --port 8888 -v --ros-args -r __node:=micro_ros_agent
+$ docker top ros2_humble_arm64 -eo pid,comm | awk '$2 ~ /micro_ros_agent/ {print}'
+180098              micro_ros_agent
+$ docker top amr_debug -eo pid,comm,args
+PID                 COMMAND             COMMAND
+194943              docker-init         /sbin/docker-init -- /bin/bash --noprofile --norc -c source /opt/amr_debug/ros-env.sh && exec sleep infinity
+194954              sleep               sleep infinity
+197589              bash                /bin/bash
+$ ss -H -lun 'sport = :8888'
+UNCONN 0      0      0.0.0.0:8888 0.0.0.0:*
+$ sha256sum /home/neardi/docker-compose.yml
+9421bd8f0b10000e8de55cd364f50c1b6f934c5c13131f09f2e6da77a1e8a644  /home/neardi/docker-compose.yml
+$ docker exec amr_debug /bin/bash -c 'ros2 topic list --no-daemon --spin-time 2'
+/NED_odometry
+/battery_state
+/bluesea_node/transition_event
+/cmd_vel
+/euler_angles
+/firmware_diagnostics
+/gps/fix
+/imu
+/joint_states
+/laser_info
+/light_cmd
+/mag_pose_2d
+/magnetic
+/mechanism_cmd
+/mechanism_state
+/motion_cmd
+/parameter_events
+/robot_description
+/robotics/monitor
+/rosout
+/safety_state
+/scan
+/scan_front
+/scan_rear
+/scanlaser
+/set_area_common
+/system_speed
+/system_status
+/tf
+/tf_static
+/wheel/odom
+$ docker exec amr_debug /bin/bash -c 'ros2 topic info /cmd_vel --no-daemon'
+Unknown topic '/cmd_vel'

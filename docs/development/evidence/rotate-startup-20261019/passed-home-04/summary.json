@@ -1,0 +1,32 @@
+{
+  "passed": true,
+  "scope": "5deg/s startup center HOME, state observation,5s hold and physical confirmation",
+  "user_confirmed_normal": true,
+  "firmware_sha256": "41f8e6038592230696b6042354ee0ba25e0c23261f5fd443da0107031dc58c37",
+  "firmware_unchanged": true,
+  "entry_udeg": -3363164,
+  "exit_udeg": 3053997,
+  "center_udeg": -154584,
+  "window_width_deg": 6.417161,
+  "final_error_deg": 0.198016,
+  "counts": {
+    "battery": 55,
+    "drive": 110,
+    "mechanism": 110,
+    "safety": 220,
+    "system": 109
+  },
+  "rtps_packets": 1310,
+  "rtps_ip_fragments": 0,
+  "max_rtps_ip_length": 616,
+  "agent_left_online_to_preserve_reference": true,
+  "reference_valid": true,
+  "remaining": [
+    "30deg/s common angle positions",
+    "70deg/s positions and Cancel",
+    "motion ESTOP",
+    "motion Agent loss",
+    "mechanical angle accuracy and load"
+  ],
+  "packet_capture_limit": "First captured packet was 3.517s after Agent connection request; this capture does not cover the entire initial discovery phase"
+}

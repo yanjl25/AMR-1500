@@ -1,0 +1,62 @@
+{
+  "date": "2026-10-21",
+  "scope": "planning and read-only deployment survey only",
+  "runtime_code_changed": false,
+  "microros_library_rebuilt": false,
+  "flashed_or_published_motion": false,
+  "functional_test_status": "not_run",
+  "confirmed_command_rate_hz": 10,
+  "confirmed_receive_timeout_ms": 300,
+  "confirmed_home_sequence": [
+    "lift",
+    "rotate"
+  ],
+  "confirmed_recovery": "local IN03 then full HOME",
+  "confirmed_rotation_frame": "relative to chassis, CCW positive, unwrapped angle",
+  "rk_survey_evidence": "rk-readonly-inspection-20261021.json",
+  "traceability_check": {
+    "returncode": 0,
+    "stdout": "traceability: PASS; 33 requirements, 251 source files",
+    "stderr": ""
+  },
+  "new_section_links": {
+    "count": 16,
+    "errors": [],
+    "passed": true
+  },
+  "documents_sha256": {
+    "02-软件需求规格说明.md": "d18b7ec0cc6bfbcb985a02e059e7a04a8377edbe1ac5a5dfc01394f2d9bc9df1",
+    "03-软件架构与上电复位设计.md": "081790566bab82ba0fca8632ab294151d48b3365a1fb7ef0c5d1c3c7c854a9e6",
+    "04-接口契约设计.md": "47d555dfbf3a124a60209a102153517f341b3074a87754f62a1f9ba1cdf9fd8a",
+    "05-模块与源码文件设计.md": "3ea5fc0eff53575ada88288458a12eee0e01cbeddaf2e4bbc58a051a8f43f0a7",
+    "08-验证方案与需求追溯.md": "e6550e3f8bd1ba30394e64502ffa1d2240fa1807995be1c1f113acc63a00b023",
+    "10-开发工作包与进度计划.md": "c9615cf9aa2f722d3b45fafcee0c8ccd43cfdb1c03742cf06aff0e333f3c7c63",
+    "11-开发交付与验证记录.md": "4237631cbce7b070dd28d12725a5747be54f57bd41a5be4c84eb8e96de8d9205"
+  },
+  "new_behavioral_cases": {
+    "TC-VT-01": "not_run",
+    "TC-VT-02": "not_run",
+    "TC-VT-03": "not_run",
+    "TC-VT-04": "not_run",
+    "TC-VT-05": "not_run",
+    "TC-VT-06": "not_run",
+    "TC-VT-07": "not_run",
+    "TC-VT-08": "not_run",
+    "TC-VT-09": "not_run",
+    "TC-VT-10": "not_run"
+  },
+  "design_status": "ready_for_development",
+  "debug_container_plan": {
+    "name": "amr-debug",
+    "profile": "debug",
+    "agent": "reuse existing amr-base Agent",
+    "default_access": "PC SSH to RK debug container",
+    "version_probe_before_changed_layout_subscriptions": true,
+    "built_or_deployed": false
+  },
+  "execution_checkpoint": "build/velocity_topics_20261021/pre-execution-20261021-c316e1/checkpoint.json",
+  "execution_plan_link_check": {
+    "checked": 4,
+    "errors": []
+  }
+}

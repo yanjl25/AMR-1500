@@ -50,9 +50,8 @@ static const amr_di_map_t k_map[AMR_DI_COUNT] = {
     /* 旋转原点：homing 的参考点，**不是安全互锁** —— 撞到它不需要停车。 */
     { AMR_DI_IN02, AMR_SSRC_COUNT,           false, AMR_DI_NEED_SAMPLES, AMR_DI_WINDOW_SAMPLES, AMR_DI_EDGE_LIMIT },
 
-    /* 旋转限位：只有一路 DI，而 safety_supervisor 里 CW/CCW 是两个独立方向。
-       映射到两个方向会导致"到限位后双向都动不了"（正是要避免的 bug），
-       映射到单方向又不知道是哪一个。故**暂不进表决**，等接线确认。 */
+    /* IN03 local reset button: normalized low-active input, never a direction
+       interlock. Startup supervisor separately enables/validates its use. */
     { AMR_DI_IN03, AMR_SSRC_COUNT,           false, AMR_DI_NEED_SAMPLES, AMR_DI_WINDOW_SAMPLES, AMR_DI_EDGE_LIMIT },
 
     { AMR_DI_IN10, AMR_SSRC_BUMPER_FRONT,    false, AMR_DI_NEED_SAMPLES, AMR_DI_WINDOW_SAMPLES, AMR_DI_EDGE_LIMIT },

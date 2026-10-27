@@ -1,0 +1,45 @@
+顶升低速短程实验准备，2026-10-14（Asia/Shanghai）
+用户确认：空载、向下空间至少5mm、人员避开夹点、急停可操作，继续本轮测试。
+当前尚未烧录或发实验请求；板卡保留上一轮lift_audit_ready禁动固件。
+独立实验默认OFF，1次DOWN/MCU启动，+195626raw估算1mm/s，最长2s，300ms心跳TTL，之后新鲜停车200ms及5s伺服位置保持采集。
+正式Action配置继续无效，holding=NULL；不把实验结果自动设置成生产holding_verified。
+保护：原始位置3mm估计上限、反向、超速、无进展、反馈/安全/Agent失效、CAN提交失败、停车超时及漂移。
+主机只写匹配ELF声明16字节邮箱；时间/标记/序号校验，commit最后写。ROS只读订阅，不发布MotionCommand/LightCommand/Lift目标。
+实验固件屏蔽底盘MotionCommand回调，旋转固定零目标，独立MechanismTask输出，保持四驱动原启动流程。
+代码：interfaces/lift_jog_bench.h、control/mechanism/lift_jog_bench.c、app/lift_jog_board.c/h及任务接入，工具lift_jog_controller.py/lift_jog_state_observer.py。
+主机8/8：lift_jog_bench、lift_jog_controller、lift_runtime、mechanism_action、amr_unit、traceability、traceability_negative、layering，0失败。
+初次测试旧序号重发被正确忽略，用例错误认为会重新受理；修正测试顺序，未放宽重复请求保护。
+ARM M4 hard-float编译通过。初版trace段名.ccm_data不匹配项目链接脚本，落SRAM；改用现有.ccmram NOLOAD段后复核布局，未烧录初版。
+最终Flash271448 B、SRAM113656 B、CCM55696 B，400*24B CPU记录在CCM，无覆盖、未写样本不导出。
+HEX build/lift_jog_ready_20261014/amr_firmware.hex
+SHA256 921A51FEE166D53EBC61C132D258E1C870D514A3ECDA5B93361F6C19AB81F399
+工具layout-only（无SWD）核对ELF/HEX，16B邮箱/92B视图/9600B CCM trace成立。
+真实短程动作、方向、位置标度、停车和伺服保持尚未板测；标准Lift Action实际执行仍未验收。
+
+板上只读验证：已烧录，HEX逐段一致；60组急停保持共存通过。实验IDLE/ready0/attempted0/sequence0/trace0，无邮箱请求或Action受理；所有轴零速，DI85/锁存1/blockedFF，BMS/温度/灯带/健康正常。堆11744 B，机制栈330/512字、microROS2503/3072字。Agent停止，实际微动尚未开始。证据docs/lift-action-captures/20261014/jog/，报告docs/开发记录/顶升短程微动与伺服保持-2026-10-14.md。
+
+## 人工重启后的启动工具修正与窗口超时
+
+用户完全释放急停并人工重启后，预检 DI05、无安全锁存，各轴零速，上限位有效，实验 ready=1。
+
+采集工具最初误将状态别名作为 Topic 名，已改为订阅实际五类状态 Topic。随后修复 Windows 对开始状态文件替换的占用错误；异常处理先发送保护 STOP 再更新窗口状态。新增 Windows 禁止删除共享下的50次更新回归通过。WSL 原子替换 ROS 文件时偶发读取被拒绝，读取最多重试50ms，保持原2秒新鲜度和全部运动判据；连续370次真实跨系统读取通过。4个相关CTest通过。输出记录统一显式使用 UTF-8。
+
+最终窗口持续就绪，但120秒内没有收到本地开始按钮请求，已超时退出。五轮均没有发送 START 或任何实验邮箱请求，attempted=0、trace_count=0，各轴零速。本轮没有发生顶升微动，也未取得实际停车/保持证据。窗口、只读观察工具与Agent已停止，等待用户确认窗口可操作后再安排；此次超时不需要额外重启。原始启动记录见 `docs/lift-action-captures/20261014/jog/preflight-*.json`。
+
+## 首次真实向下微动：遥测通过
+
+用户反馈“没有窗口”后，记录可见方式启动的窗口进程：主窗口标题为“顶升短程测试：向下微动”，窗口句柄非零、Responding=true、错误日志为空。此后交互测试窗口采用 `powershell.exe -STA -WindowStyle Normal` 启动，并保留标准输出、错误输出和进程编号。此前隐藏启动方式未可靠显示窗口。
+
+第06轮五状态及板上启动预检通过，收到用户本地按钮点击后只提交一次START，再提交20次心跳；没有ROS运动或Action请求。MCU状态DONE、reason=0、stopped=1、powered_hold_observed=1；trace251条、丢弃0条。
+
+编码器由11到23891，增加23880 count，按历史5.36mm/rev及65536count/rev估算向下1.953mm。此数值是旧标度换算，不作为重新标定后的实际毫米精度验收。停车后5秒相对位置范围[-1,0] count，范围1count（历史换算约0.000082mm）。停车实际速度=0、60FF目标=0、最后提交目标=0。
+
+30ms左右采样记录第一次出现的阶段时间：MOVING 859640000us、STOPPING 861650000us、HOLDING 862130000us、DONE 867130000us；只用于阶段对照，不能当成精确机械制动时延。机构退出上限位，DI由05变为04符合本次向下脱离上限位；旋转感应位保留。
+
+实验后Action接受/拒绝均为0。堆11744B；剩余栈（32位字）机构333/512、CANopen174/512、micro-ROS2485/3072。车轮和旋转遥测始终静止，BMS、灯带及健康正常，无CAN bus-off、看门狗异常。用户已报告急停释放；只读核对DI04、软件安全锁存1、blockedFF，各轴零速。
+
+本轮证明短程控制、反馈停车及带电伺服保持观测可行；不证明机械抱闸闭合、负载/断电保持，也不自动打开生产标定与保持准入。公开Lift Action仍禁动。用户实物方向、停车和有无下滑的回复存在输入法歧义，待补确认。
+
+原始数据：`docs/lift-action-captures/20261014/jog/run-06/`，含控制记录、251条CSV、SWD状态、释放后状态与UDP尾部日志。
+
+最终实物补确认：用户“是现场正确”，方向向下、停住、无下滑/异常声音，车轮和旋转静止。15秒释放后检查通过：DI04/安全锁存1/blockedFF，轴零速，Agent停止。当前板卡lift_jog_ready_20261014实验固件，正式Action禁动；HOME/POSITION/CANCEL与负载/闭闸/断电保持尚未验收。

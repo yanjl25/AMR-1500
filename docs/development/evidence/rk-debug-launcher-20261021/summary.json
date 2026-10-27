@@ -1,0 +1,19 @@
+{
+  "status": "startup_script_and_idle_console_verified",
+  "shortcut": "/home/neardi/amr-debug.sh",
+  "container": "amr-debug-amr-debug-1",
+  "syntax_and_help": "passed",
+  "repeated_start": "same_container",
+  "stop_and_restart": "passed_in_first_attempt",
+  "interactive_shell_SDK": "passed_real_PTY_second_attempt",
+  "invalid_monitor_duration": "0_and_86401_rejected",
+  "real_monitor_started": false,
+  "actual_new_firmware_monitor_60s": "not_run",
+  "business_compose_containers_Agent_unchanged": true,
+  "firmware_flashed": false,
+  "first_attempt_note": "startup/lifecycle/SDK succeeded; ANSI terminal sequence caused a verifier-only marker-format failure; original log retained",
+  "source_files": {
+    "amr-debug.sh": "618d86f7c29281d3917e522cb160cc992de6c449f3d8df6657685fb92a9d52e3",
+    "compose.console.yaml": "25035b3f70731759dc558e4aeca08bb27b923364558218255cdf7c4cc72add2c"
+  }
+}

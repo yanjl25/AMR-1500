@@ -1,0 +1,22 @@
+{
+  "stop_only_keyboard": {
+    "rc": 0,
+    "stdout": "[]\n",
+    "stderr": ""
+  },
+  "syntax": {
+    "rc": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "plan": {
+    "rc": 0,
+    "stdout": "{\n  \"mode\": \"silence_plan_only_no_ROS\",\n  \"steps\": [\n    {\n      \"speed_m_s\": 0.02,\n      \"ramp_s\": 0.03333333333333333,\n      \"hold_s\": 2\n    },\n    {\n      \"speed_m_s\": -0.02,\n      \"ramp_s\": 0.03333333333333333,\n      \"hold_s\": 2\n    },\n    {\n      \"speed_m_s\": 0.5,\n      \"ramp_s\": 0.8333333333333334,\n      \"hold_s\": 2\n    },\n    {\n      \"speed_m_s\": -0.5,\n      \"ramp_s\": 0.8333333333333334,\n      \"hold_s\": 2\n    },\n    {\n      \"speed_m_s\": 1.0,\n      \"ramp_s\": 1.6666666666666667,\n      \"hold_s\": 2\n    },\n    {\n      \"speed_m_s\": -1.0,\n      \"ramp_s\": 1.6666666666666667,\n      \"hold_s\": 2\n    }\n  ]\n}\n",
+    "stderr": ""
+  },
+  "agent": {
+    "rc": 0,
+    "stdout": "   2522 /amr_ws/chassis_ws/install/micro_ros_agent/lib/micro_ros_agent/micro_ros_agent udp4 --port 8888 --ros-args -r __node:=micro_ros_agent\n",
+    "stderr": ""
+  }
+}

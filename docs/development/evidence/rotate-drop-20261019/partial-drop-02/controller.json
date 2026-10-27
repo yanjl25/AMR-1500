@@ -1,0 +1,38 @@
+{
+  "passed": false,
+  "error": "AssertionError: Reconnect observation failed/timeout",
+  "handoff": true,
+  "events": [
+    {
+      "event": "client_ready_waiting_local_click",
+      "wall_time": 1792395976.066116
+    },
+    {
+      "event": "handoff_verified",
+      "wall_time": 1792395994.6549308,
+      "travel_mdeg": 37815
+    },
+    {
+      "event": "agent_killed",
+      "wall_time": 1792395995.0382895
+    },
+    {
+      "event": "independent_udp_zero",
+      "wall_time": 1792395996.6018536,
+      "since_accept_seconds": 3.6931440830230713
+    },
+    {
+      "event": "agent_restarted_readonly",
+      "wall_time": 1792396009.9174197
+    },
+    {
+      "event": "aborted_no_retry",
+      "wall_time": 1792396037.5594447,
+      "error": "AssertionError: Reconnect observation failed/timeout"
+    },
+    {
+      "event": "agent_stopped_after_abort",
+      "wall_time": 1792396037.961626
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "date": "2026-10-13",
+  "sources": [
+    {
+      "source": "Documents/Camel-1000-SP1.1原理图（翼菲仙工）-A.pdf",
+      "sha256": "38cb67e2b28fe01a9cb1e9fc4be731f6e74a7cba9a436f291ab99ddd76fe04a5",
+      "pdf_pages_1_based": [
+        17,
+        18
+      ],
+      "verification": "text extraction and rendered-page inspection; not target hardware test"
+    },
+    {
+      "source": "Documents/硬石stm32/2. 原理图和库文件/1. YS-F4STD开发板原理图/YS-F4STD开发板原理图/YS_F4STD_V1.1.pdf",
+      "sha256": "b833819bacd7d0223504deedd562cfd81a67527bf45e7d54c9fe7a70fb1a2b19",
+      "pdf_pages_1_based": [
+        1
+      ],
+      "verification": "text extraction and rendered-page inspection; not target hardware test"
+    }
+  ]
+}

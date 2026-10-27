@@ -1,0 +1,157 @@
+{
+  "status": "passed_with_source_limitations",
+  "scope": "held-ESTOP real RK existing Agent -> new STM32 firmware observation; no motion acceptance",
+  "build_id": "0x18b2bd59",
+  "issues": [],
+  "topics": {
+    "/firmware_diagnostics": {
+      "count": 70,
+      "span_s": 69.0
+    },
+    "/mechanism_state": {
+      "count": 3482,
+      "span_s": 69.692
+    },
+    "/system_status": {
+      "count": 697,
+      "span_s": 69.597
+    },
+    "/safety_state": {
+      "count": 1395,
+      "span_s": 69.656
+    },
+    "/battery_state": {
+      "count": 348,
+      "span_s": 69.405
+    },
+    "/wheel/odom": {
+      "count": 1394,
+      "span_s": 69.642
+    }
+  },
+  "metrics": {
+    "diagnostic_count": 70,
+    "min_free_heap_bytes": 12912,
+    "min_application_stack_free_bytes": 376,
+    "max_motor_feedback_age_ms": 564955,
+    "max_motor_target_age_ms": 1495,
+    "command_rx_count_start_end": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ]
+    ],
+    "counters_start_end": {
+      "can_rx_dropped": [
+        0,
+        0
+      ],
+      "can_busoff_count": [
+        0,
+        0
+      ],
+      "can_tx_failed": [
+        0,
+        0
+      ],
+      "ethernet_dma_errors": [
+        0,
+        0
+      ],
+      "watchdog_unhealthy_count": [
+        0,
+        0
+      ],
+      "light_tx_frames": [
+        24949,
+        28399
+      ],
+      "light_tx_errors": [
+        0,
+        0
+      ]
+    },
+    "last_lights": {
+      "uptime_ms": 568657,
+      "fsm": 7,
+      "fsm_valid": true,
+      "agent_online": true,
+      "health_valid": true,
+      "reset_cause_bits": 10,
+      "light_state_valid": true,
+      "light_state_age_ms": 15,
+      "light_last_send_ok": true,
+      "light_target_rgb": [
+        255,
+        0,
+        0,
+        255,
+        0,
+        0,
+        255,
+        0,
+        0,
+        255,
+        0,
+        0
+      ],
+      "light_mode": [
+        3,
+        3,
+        3,
+        3
+      ],
+      "light_freq_hz": [
+        2,
+        2,
+        2,
+        2
+      ]
+    },
+    "last_mechanism": {
+      "uptime_ms": 568737,
+      "init_state": 1,
+      "init_reason": 1,
+      "motion_allowed": false,
+      "time_synced": true,
+      "lift_stamp": {
+        "sec": 1792576004,
+        "nanosec": 34004437
+      },
+      "rotate_stamp": {
+        "sec": 1792576004,
+        "nanosec": 32004437
+      },
+      "lift_sample_age_ms": 11,
+      "rotate_sample_age_ms": 13,
+      "lift_velocity": 0.0,
+      "rotate_velocity": 0.0,
+      "lift_height": 0.0,
+      "rotate_angle": 0.0,
+      "lift_velocity_valid": false,
+      "rotate_velocity_valid": true,
+      "lift_position_valid": false,
+      "rotate_position_valid": false,
+      "lift_referenced": false,
+      "rotate_referenced": false,
+      "sensor_bits": 6,
+      "sensor_valid_bits": 7,
+      "drive_status_valid_bits": 3,
+      "lift_fault_code": 0,
+      "rotate_fault_code": 0
+    }
+  },
+  "physical_observation_confirmation": "not_collected_after_flash",
+  "HOME_motion_tests": "not_run",
+  "motion_commands_published": false,
+  "source_limitations": [
+    "Raw wheel TPDO/60FF invalid flags retained; live wheel evidence uses advancing Odometry backed by fresh SDO606C/6063",
+    "Post-capture independent SWD is point-in-time only",
+    "Lift physical speed/reference invalid until HOME; not inferred from cached zero",
+    "No physical lamp confirmation or motion test"
+  ]
+}

@@ -1,0 +1,244 @@
+Start testing: Oct 16 15:27 �й���׼ʱ��
+----------------------------------------------------------
+5/38 Testing: task_table
+5/38 Test: task_table
+Command: "E:/200 project/45 AMR/firmware/build/host_rotate_20261016/tests/amr_task_table_tests.exe"
+Directory: E:/200 project/45 AMR/firmware/build/host_rotate_20261016/tests
+"task_table" start time: Oct 16 15:27 �й���׼ʱ��
+Output:
+----------------------------------------------------------
+=== AMR firmware host unit tests ===
+
+[CASE] 表项数量与看门狗枚举一致
+[CASE] 每个看门狗标识恰好出现一次（无重复、无遗漏）
+[CASE] 每个任务都有非空名字
+[CASE] 栈池容量 == 各任务栈之和
+[CASE] 栈预算总量为 29 KB
+[CASE] 核心不变量：周期与时限同为 0 或同为正
+[CASE] 受监督任务：时限 >= 周期，且不超过周期的 10 倍
+[CASE] 优先级落在合法范围且不超过预留上限
+[CASE] 速率单调：周期越短优先级越高（允许同级并列）
+[CASE] 事件驱动任务的优先级不高于任何周期任务
+[CASE] 访问器取回的时限/名字与表一致
+[CASE] 按标识查找与顺序遍历结果一致
+[CASE] MicroRosTask 与 StorageTask 不参与一级看门狗
+
+=== 174 checks, 0 failures ===
+RESULT: PASS
+<end of output>
+Test time =   0.03 sec
+----------------------------------------------------------
+Test Passed.
+"task_table" end time: Oct 16 15:27 �й���׼ʱ��
+"task_table" time elapsed: 00:00:00
+----------------------------------------------------------
+
+7/38 Testing: mechanism_status
+7/38 Test: mechanism_status
+Command: "E:/200 project/45 AMR/firmware/build/host_rotate_20261016/tests/amr_mechanism_status_tests.exe"
+Directory: E:/200 project/45 AMR/firmware/build/host_rotate_20261016/tests
+"mechanism_status" start time: Oct 16 15:27 �й���׼ʱ��
+Output:
+----------------------------------------------------------
+=== AMR firmware host unit tests ===
+
+[CASE] 未初始化、位置零点与回零不可伪造
+[CASE] 实际速度判定运动，轴独立、命令不影响反馈
+[CASE] 故障分类与历史错误码隔离
+[CASE] DI新鲜限位独立于电机；原点和IN03不冒充旋转方向限位
+[CASE] 时间回绕、未来时间戳与快照复位
+[CASE] 状态字独立过期，持续TPDO不延长故障状态字寿命
+
+=== 47 checks, 0 failures ===
+RESULT: PASS
+<end of output>
+Test time =   0.04 sec
+----------------------------------------------------------
+Test Passed.
+"mechanism_status" end time: Oct 16 15:27 �й���׼ʱ��
+"mechanism_status" time elapsed: 00:00:00
+----------------------------------------------------------
+
+9/38 Testing: motor_velocity
+9/38 Test: motor_velocity
+Command: "E:/200 project/45 AMR/firmware/build/host_rotate_20261016/tests/amr_motor_velocity_tests.exe"
+Directory: E:/200 project/45 AMR/firmware/build/host_rotate_20261016/tests
+"motor_velocity" start time: Oct 16 15:27 �й���׼ʱ��
+Output:
+----------------------------------------------------------
+=== AMR firmware host unit tests ===
+
+[CASE] 默认关闭，不干扰原有初始化和健康读取
+[CASE] 单一SDO消费、只读补采、发送参数只读核对
+[CASE] 新鲜TPDO存在时暂停补采，TPDO停发后恢复补采
+[CASE] 远端中止与错误长度，不污染状态字或TPDO缓存
+[CASE] 超时按原SDO退避，源失效，恢复后重新有效
+[CASE] BUSY尝试限频、可关闭、不会追加配置写入
+[CASE] 发送门禁延后可在下一tick重试，不在50ms的同一相位永久饥饿
+[CASE] 6063静止位置独立补采，与606C共享SDO但不污染TPDO
+[CASE] 6063中止、长度、超时、门控延后均保持原缓存边界
+[CASE] 顶升60FF独立补采只读、原始请求时间、畸形回读不续期
+[CASE] 顶升参数核查默认关闭，单一SDO消费者及有限只读扫描
+[CASE] 远端中止和短回读不污染状态字或停留在失败项
+[CASE] 无响应、发送门控饥饿均有界且扫描继续，跨时钟回绕可工作
+
+=== 185 checks, 0 failures ===
+RESULT: PASS
+<end of output>
+Test time =   0.23 sec
+----------------------------------------------------------
+Test Passed.
+"motor_velocity" end time: Oct 16 15:27 �й���׼ʱ��
+"motor_velocity" time elapsed: 00:00:00
+----------------------------------------------------------
+
+16/38 Testing: lift_runtime
+16/38 Test: lift_runtime
+Command: "E:/200 project/45 AMR/firmware/build/host_rotate_20261016/tests/amr_lift_runtime_tests.exe"
+Directory: E:/200 project/45 AMR/firmware/build/host_rotate_20261016/tests
+"lift_runtime" start time: Oct 16 15:27 �й���׼ʱ��
+Output:
+----------------------------------------------------------
+lift_runtime: 9 safety and handoff scenarios passed
+<end of output>
+Test time =   0.05 sec
+----------------------------------------------------------
+Test Passed.
+"lift_runtime" end time: Oct 16 15:27 �й���׼ʱ��
+"lift_runtime" time elapsed: 00:00:00
+----------------------------------------------------------
+
+22/38 Testing: lift_endpoints
+22/38 Test: lift_endpoints
+Command: "E:/200 project/45 AMR/firmware/build/host_rotate_20261016/tests/amr_lift_endpoint_tests.exe"
+Directory: E:/200 project/45 AMR/firmware/build/host_rotate_20261016/tests
+"lift_endpoints" start time: Oct 16 15:27 �й���׼ʱ��
+Output:
+----------------------------------------------------------
+lift endpoints: nonlinear references, 0/72 limits, repeated trips, 10mm guards, raw encoder stall, cancel, hold, safety and stale inputs passed (simulated plant)
+<end of output>
+Test time =   0.32 sec
+----------------------------------------------------------
+Test Passed.
+"lift_endpoints" end time: Oct 16 15:27 �й���׼ʱ��
+"lift_endpoints" time elapsed: 00:00:00
+----------------------------------------------------------
+
+26/38 Testing: lift_action_link
+26/38 Test: lift_action_link
+Command: "E:/200 project/45 AMR/firmware/build/host_rotate_20261016/tests/amr_lift_action_link_tests.exe"
+Directory: E:/200 project/45 AMR/firmware/build/host_rotate_20261016/tests
+"lift_action_link" start time: Oct 16 15:27 �й���׼ʱ��
+Output:
+----------------------------------------------------------
+lift_action_link: 6 admission/clock/cache/cancel/result/session groups passed
+<end of output>
+Test time =   0.08 sec
+----------------------------------------------------------
+Test Passed.
+"lift_action_link" end time: Oct 16 15:27 �й���׼ʱ��
+"lift_action_link" time elapsed: 00:00:00
+----------------------------------------------------------
+
+27/38 Testing: rotate_action
+27/38 Test: rotate_action
+Command: "E:/200 project/45 AMR/firmware/build/host_rotate_20261016/tests/amr_rotate_action_tests.exe"
+Directory: E:/200 project/45 AMR/firmware/build/host_rotate_20261016/tests
+"rotate_action" start time: Oct 16 15:27 �й���׼ʱ��
+Output:
+----------------------------------------------------------
+rotate_action: 148 checks passed
+<end of output>
+Test time =   0.17 sec
+----------------------------------------------------------
+Test Passed.
+"rotate_action" end time: Oct 16 15:27 �й���׼ʱ��
+"rotate_action" time elapsed: 00:00:00
+----------------------------------------------------------
+
+28/38 Testing: rotate_runtime
+28/38 Test: rotate_runtime
+Command: "E:/200 project/45 AMR/firmware/build/host_rotate_20261016/tests/amr_rotate_runtime_tests.exe"
+Directory: E:/200 project/45 AMR/firmware/build/host_rotate_20261016/tests
+"rotate_runtime" start time: Oct 16 15:27 �й���׼ʱ��
+Output:
+----------------------------------------------------------
+rotate_runtime: readonly/charging/startup/session/cancel/output/wrap/gap passed
+<end of output>
+Test time =   0.12 sec
+----------------------------------------------------------
+Test Passed.
+"rotate_runtime" end time: Oct 16 15:27 �й���׼ʱ��
+"rotate_runtime" time elapsed: 00:00:00
+----------------------------------------------------------
+
+29/38 Testing: rotate_action_link
+29/38 Test: rotate_action_link
+Command: "E:/200 project/45 AMR/firmware/build/host_rotate_20261016/tests/amr_rotate_action_link_tests.exe"
+Directory: E:/200 project/45 AMR/firmware/build/host_rotate_20261016/tests
+"rotate_action_link" start time: Oct 16 15:27 �й���׼ʱ��
+Output:
+----------------------------------------------------------
+rotate_action_link: 6 admission/clock/cache/cancel/result/session groups passed
+<end of output>
+Test time =   0.10 sec
+----------------------------------------------------------
+Test Passed.
+"rotate_action_link" end time: Oct 16 15:27 �й���׼ʱ��
+"rotate_action_link" time elapsed: 00:00:00
+----------------------------------------------------------
+
+32/38 Testing: traceability
+32/38 Test: traceability
+Command: "D:/python/python.exe" "E:/200 project/45 AMR/firmware/tests/../tools/traceability_check.py"
+Directory: E:/200 project/45 AMR/firmware/build/host_rotate_20261016/tests
+"traceability" start time: Oct 16 15:27 �й���׼ʱ��
+Output:
+----------------------------------------------------------
+traceability: PASS; 26 requirements, 225 source files
+<end of output>
+Test time =   0.11 sec
+----------------------------------------------------------
+Test Passed.
+"traceability" end time: Oct 16 15:27 �й���׼ʱ��
+"traceability" time elapsed: 00:00:00
+----------------------------------------------------------
+
+33/38 Testing: traceability_negative
+33/38 Test: traceability_negative
+Command: "D:/python/python.exe" "E:/200 project/45 AMR/firmware/tests/test_traceability_check.py"
+Directory: E:/200 project/45 AMR/firmware/build/host_rotate_20261016/tests
+"traceability_negative" start time: Oct 16 15:27 �й���׼ʱ��
+Output:
+----------------------------------------------------------
+.............
+----------------------------------------------------------------------
+Ran 13 tests in 0.022s
+
+OK
+<end of output>
+Test time =   0.15 sec
+----------------------------------------------------------
+Test Passed.
+"traceability_negative" end time: Oct 16 15:27 �й���׼ʱ��
+"traceability_negative" time elapsed: 00:00:00
+----------------------------------------------------------
+
+38/38 Testing: layering
+38/38 Test: layering
+Command: "D:/python/python.exe" "E:/200 project/45 AMR/firmware/tests/layering_check.py"
+Directory: E:/200 project/45 AMR/firmware/build/host_rotate_20261016/tests
+"layering" start time: Oct 16 15:27 �й���׼ʱ��
+Output:
+----------------------------------------------------------
+layering check: 146 files scanned
+RESULT: PASS  (no upward dependency)
+<end of output>
+Test time =   1.19 sec
+----------------------------------------------------------
+Test Passed.
+"layering" end time: Oct 16 15:27 �й���׼ʱ��
+"layering" time elapsed: 00:00:01
+----------------------------------------------------------
+
+End testing: Oct 16 15:27 �й���׼ʱ��

@@ -1,0 +1,13 @@
+=== AMR firmware host unit tests ===
+
+[CASE] BMS startup without samples inhibits all motion, without loss latch
+[CASE] Fresh monitor permits motion; missing temperature does not mean offline
+[CASE] Producer frozen: TTL boundary is checked locally, loss invalidates command
+[CASE] Reconnect and Agent toggles cannot clear BMS latch or accept commands
+[CASE] Explicit transport loss is immediate, repeated ticks do not roll sessions
+[CASE] Local reset and new loss between ticks cannot retain a pending command
+[CASE] Monitor ages across clock wrap cannot silently restore a loss latch
+[CASE] BMS-free configuration preserves existing DI-only behavior
+
+=== 41 checks, 0 failures ===
+RESULT: PASS

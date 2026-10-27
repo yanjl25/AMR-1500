@@ -1,0 +1,558 @@
+{
+  "status": "passed",
+  "scope": "point-in-time independent SWD source check; does not retroactively prove entire 70s raw source history",
+  "samples": [
+    {
+      "now_us": 586440000,
+      "axes": [
+        {
+          "axis": 0,
+          "online": 1,
+          "source": "SDO606C",
+          "raw_velocity": 0,
+          "ages_us": {
+            "last_fb": 583437000,
+            "last_velocity_sdo": 57000,
+            "last_position_sdo": 65000,
+            "last_target_cmd": 969000
+          },
+          "target_seen": 1,
+          "target_raw": 0,
+          "sdo_reads": 11619,
+          "sdo_errors": 0
+        },
+        {
+          "axis": 1,
+          "online": 1,
+          "source": "SDO606C",
+          "raw_velocity": 0,
+          "ages_us": {
+            "last_fb": 583436000,
+            "last_velocity_sdo": 55000,
+            "last_position_sdo": 61000,
+            "last_target_cmd": 967000
+          },
+          "target_seen": 1,
+          "target_raw": 0,
+          "sdo_reads": 11619,
+          "sdo_errors": 0
+        },
+        {
+          "axis": 2,
+          "online": 1,
+          "source": "TPDO2",
+          "raw_velocity": 0,
+          "ages_us": {
+            "last_fb": 13000,
+            "last_velocity_sdo": 586440000,
+            "last_position_sdo": 586440000,
+            "last_target_cmd": 45000
+          },
+          "target_seen": 1,
+          "target_raw": 0,
+          "sdo_reads": 0,
+          "sdo_errors": 0
+        },
+        {
+          "axis": 3,
+          "online": 1,
+          "source": "TPDO2",
+          "raw_velocity": 0,
+          "ages_us": {
+            "last_fb": 5000,
+            "last_velocity_sdo": 586440000,
+            "last_position_sdo": 586440000,
+            "last_target_cmd": 14000
+          },
+          "target_seen": 1,
+          "target_raw": 0,
+          "sdo_reads": 0,
+          "sdo_errors": 0
+        }
+      ]
+    },
+    {
+      "now_us": 586663000,
+      "axes": [
+        {
+          "axis": 0,
+          "online": 1,
+          "source": "SDO606C",
+          "raw_velocity": 0,
+          "ages_us": {
+            "last_fb": 583660000,
+            "last_velocity_sdo": 30000,
+            "last_position_sdo": 38000,
+            "last_target_cmd": 1192000
+          },
+          "target_seen": 1,
+          "target_raw": 0,
+          "sdo_reads": 11624,
+          "sdo_errors": 0
+        },
+        {
+          "axis": 1,
+          "online": 1,
+          "source": "SDO606C",
+          "raw_velocity": 0,
+          "ages_us": {
+            "last_fb": 583659000,
+            "last_velocity_sdo": 28000,
+            "last_position_sdo": 34000,
+            "last_target_cmd": 1190000
+          },
+          "target_seen": 1,
+          "target_raw": 0,
+          "sdo_reads": 11624,
+          "sdo_errors": 0
+        },
+        {
+          "axis": 2,
+          "online": 1,
+          "source": "TPDO2",
+          "raw_velocity": 0,
+          "ages_us": {
+            "last_fb": 16000,
+            "last_velocity_sdo": 586663000,
+            "last_position_sdo": 586663000,
+            "last_target_cmd": 68000
+          },
+          "target_seen": 1,
+          "target_raw": 0,
+          "sdo_reads": 0,
+          "sdo_errors": 0
+        },
+        {
+          "axis": 3,
+          "online": 1,
+          "source": "TPDO2",
+          "raw_velocity": 0,
+          "ages_us": {
+            "last_fb": 19000,
+            "last_velocity_sdo": 586663000,
+            "last_position_sdo": 586663000,
+            "last_target_cmd": 37000
+          },
+          "target_seen": 1,
+          "target_raw": 0,
+          "sdo_reads": 0,
+          "sdo_errors": 0
+        }
+      ]
+    },
+    {
+      "now_us": 586883000,
+      "axes": [
+        {
+          "axis": 0,
+          "online": 1,
+          "source": "SDO606C",
+          "raw_velocity": 0,
+          "ages_us": {
+            "last_fb": 583880000,
+            "last_velocity_sdo": 50000,
+            "last_position_sdo": 58000,
+            "last_target_cmd": 1412000
+          },
+          "target_seen": 1,
+          "target_raw": 0,
+          "sdo_reads": 11628,
+          "sdo_errors": 0
+        },
+        {
+          "axis": 1,
+          "online": 1,
+          "source": "SDO606C",
+          "raw_velocity": 0,
+          "ages_us": {
+            "last_fb": 583879000,
+            "last_velocity_sdo": 48000,
+            "last_position_sdo": 54000,
+            "last_target_cmd": 1410000
+          },
+          "target_seen": 1,
+          "target_raw": 0,
+          "sdo_reads": 11628,
+          "sdo_errors": 0
+        },
+        {
+          "axis": 2,
+          "online": 1,
+          "source": "TPDO2",
+          "raw_velocity": 0,
+          "ages_us": {
+            "last_fb": 10000,
+            "last_velocity_sdo": 586883000,
+            "last_position_sdo": 586883000,
+            "last_target_cmd": 38000
+          },
+          "target_seen": 1,
+          "target_raw": 0,
+          "sdo_reads": 0,
+          "sdo_errors": 0
+        },
+        {
+          "axis": 3,
+          "online": 1,
+          "source": "TPDO2",
+          "raw_velocity": 0,
+          "ages_us": {
+            "last_fb": 9000,
+            "last_velocity_sdo": 586883000,
+            "last_position_sdo": 586883000,
+            "last_target_cmd": 57000
+          },
+          "target_seen": 1,
+          "target_raw": 0,
+          "sdo_reads": 0,
+          "sdo_errors": 0
+        }
+      ]
+    },
+    {
+      "now_us": 587106000,
+      "axes": [
+        {
+          "axis": 0,
+          "online": 1,
+          "source": "SDO606C",
+          "raw_velocity": 0,
+          "ages_us": {
+            "last_fb": 584103000,
+            "last_velocity_sdo": 73000,
+            "last_position_sdo": 31000,
+            "last_target_cmd": 1635000
+          },
+          "target_seen": 1,
+          "target_raw": 0,
+          "sdo_reads": 11632,
+          "sdo_errors": 0
+        },
+        {
+          "axis": 1,
+          "online": 1,
+          "source": "SDO606C",
+          "raw_velocity": 0,
+          "ages_us": {
+            "last_fb": 584102000,
+            "last_velocity_sdo": 71000,
+            "last_position_sdo": 27000,
+            "last_target_cmd": 1633000
+          },
+          "target_seen": 1,
+          "target_raw": 0,
+          "sdo_reads": 11632,
+          "sdo_errors": 0
+        },
+        {
+          "axis": 2,
+          "online": 1,
+          "source": "TPDO2",
+          "raw_velocity": 0,
+          "ages_us": {
+            "last_fb": 21000,
+            "last_velocity_sdo": 587106000,
+            "last_position_sdo": 587106000,
+            "last_target_cmd": 61000
+          },
+          "target_seen": 1,
+          "target_raw": 0,
+          "sdo_reads": 0,
+          "sdo_errors": 0
+        },
+        {
+          "axis": 3,
+          "online": 1,
+          "source": "TPDO2",
+          "raw_velocity": 0,
+          "ages_us": {
+            "last_fb": 12000,
+            "last_velocity_sdo": 587106000,
+            "last_position_sdo": 587106000,
+            "last_target_cmd": 30000
+          },
+          "target_seen": 1,
+          "target_raw": 0,
+          "sdo_reads": 0,
+          "sdo_errors": 0
+        }
+      ]
+    },
+    {
+      "now_us": 587329000,
+      "axes": [
+        {
+          "axis": 0,
+          "online": 1,
+          "source": "SDO606C",
+          "raw_velocity": 0,
+          "ages_us": {
+            "last_fb": 584326000,
+            "last_velocity_sdo": 46000,
+            "last_position_sdo": 54000,
+            "last_target_cmd": 1858000
+          },
+          "target_seen": 1,
+          "target_raw": 0,
+          "sdo_reads": 11637,
+          "sdo_errors": 0
+        },
+        {
+          "axis": 1,
+          "online": 1,
+          "source": "SDO606C",
+          "raw_velocity": 0,
+          "ages_us": {
+            "last_fb": 584325000,
+            "last_velocity_sdo": 44000,
+            "last_position_sdo": 50000,
+            "last_target_cmd": 1856000
+          },
+          "target_seen": 1,
+          "target_raw": 0,
+          "sdo_reads": 11637,
+          "sdo_errors": 0
+        },
+        {
+          "axis": 2,
+          "online": 1,
+          "source": "TPDO2",
+          "raw_velocity": 0,
+          "ages_us": {
+            "last_fb": 16000,
+            "last_velocity_sdo": 587329000,
+            "last_position_sdo": 587329000,
+            "last_target_cmd": 34000
+          },
+          "target_seen": 1,
+          "target_raw": 0,
+          "sdo_reads": 0,
+          "sdo_errors": 0
+        },
+        {
+          "axis": 3,
+          "online": 1,
+          "source": "TPDO2",
+          "raw_velocity": 0,
+          "ages_us": {
+            "last_fb": 15000,
+            "last_velocity_sdo": 587329000,
+            "last_position_sdo": 587329000,
+            "last_target_cmd": 53000
+          },
+          "target_seen": 1,
+          "target_raw": 0,
+          "sdo_reads": 0,
+          "sdo_errors": 0
+        }
+      ]
+    },
+    {
+      "now_us": 587551000,
+      "axes": [
+        {
+          "axis": 0,
+          "online": 1,
+          "source": "SDO606C",
+          "raw_velocity": 0,
+          "ages_us": {
+            "last_fb": 584548000,
+            "last_velocity_sdo": 68000,
+            "last_position_sdo": 26000,
+            "last_target_cmd": 80000
+          },
+          "target_seen": 1,
+          "target_raw": 0,
+          "sdo_reads": 11641,
+          "sdo_errors": 0
+        },
+        {
+          "axis": 1,
+          "online": 1,
+          "source": "SDO606C",
+          "raw_velocity": 0,
+          "ages_us": {
+            "last_fb": 584547000,
+            "last_velocity_sdo": 66000,
+            "last_position_sdo": 22000,
+            "last_target_cmd": 78000
+          },
+          "target_seen": 1,
+          "target_raw": 0,
+          "sdo_reads": 11641,
+          "sdo_errors": 0
+        },
+        {
+          "axis": 2,
+          "online": 1,
+          "source": "TPDO2",
+          "raw_velocity": 0,
+          "ages_us": {
+            "last_fb": 16000,
+            "last_velocity_sdo": 587551000,
+            "last_position_sdo": 587551000,
+            "last_target_cmd": 56000
+          },
+          "target_seen": 1,
+          "target_raw": 0,
+          "sdo_reads": 0,
+          "sdo_errors": 0
+        },
+        {
+          "axis": 3,
+          "online": 1,
+          "source": "TPDO2",
+          "raw_velocity": 0,
+          "ages_us": {
+            "last_fb": 17000,
+            "last_velocity_sdo": 587551000,
+            "last_position_sdo": 587551000,
+            "last_target_cmd": 25000
+          },
+          "target_seen": 1,
+          "target_raw": 0,
+          "sdo_reads": 0,
+          "sdo_errors": 0
+        }
+      ]
+    },
+    {
+      "now_us": 587773000,
+      "axes": [
+        {
+          "axis": 0,
+          "online": 1,
+          "source": "SDO606C",
+          "raw_velocity": 0,
+          "ages_us": {
+            "last_fb": 584770000,
+            "last_velocity_sdo": 40000,
+            "last_position_sdo": 48000,
+            "last_target_cmd": 302000
+          },
+          "target_seen": 1,
+          "target_raw": 0,
+          "sdo_reads": 11646,
+          "sdo_errors": 0
+        },
+        {
+          "axis": 1,
+          "online": 1,
+          "source": "SDO606C",
+          "raw_velocity": 0,
+          "ages_us": {
+            "last_fb": 584769000,
+            "last_velocity_sdo": 38000,
+            "last_position_sdo": 44000,
+            "last_target_cmd": 300000
+          },
+          "target_seen": 1,
+          "target_raw": 0,
+          "sdo_reads": 11646,
+          "sdo_errors": 0
+        },
+        {
+          "axis": 2,
+          "online": 1,
+          "source": "TPDO2",
+          "raw_velocity": 0,
+          "ages_us": {
+            "last_fb": 9000,
+            "last_velocity_sdo": 587773000,
+            "last_position_sdo": 587773000,
+            "last_target_cmd": 28000
+          },
+          "target_seen": 1,
+          "target_raw": 0,
+          "sdo_reads": 0,
+          "sdo_errors": 0
+        },
+        {
+          "axis": 3,
+          "online": 1,
+          "source": "TPDO2",
+          "raw_velocity": 0,
+          "ages_us": {
+            "last_fb": 19000,
+            "last_velocity_sdo": 587773000,
+            "last_position_sdo": 587773000,
+            "last_target_cmd": 47000
+          },
+          "target_seen": 1,
+          "target_raw": 0,
+          "sdo_reads": 0,
+          "sdo_errors": 0
+        }
+      ]
+    },
+    {
+      "now_us": 587995000,
+      "axes": [
+        {
+          "axis": 0,
+          "online": 1,
+          "source": "SDO606C",
+          "raw_velocity": 0,
+          "ages_us": {
+            "last_fb": 584992000,
+            "last_velocity_sdo": 62000,
+            "last_position_sdo": 70000,
+            "last_target_cmd": 524000
+          },
+          "target_seen": 1,
+          "target_raw": 0,
+          "sdo_reads": 11650,
+          "sdo_errors": 0
+        },
+        {
+          "axis": 1,
+          "online": 1,
+          "source": "SDO606C",
+          "raw_velocity": 0,
+          "ages_us": {
+            "last_fb": 584991000,
+            "last_velocity_sdo": 60000,
+            "last_position_sdo": 66000,
+            "last_target_cmd": 522000
+          },
+          "target_seen": 1,
+          "target_raw": 0,
+          "sdo_reads": 11650,
+          "sdo_errors": 0
+        },
+        {
+          "axis": 2,
+          "online": 1,
+          "source": "TPDO2",
+          "raw_velocity": 0,
+          "ages_us": {
+            "last_fb": 11000,
+            "last_velocity_sdo": 587995000,
+            "last_position_sdo": 587995000,
+            "last_target_cmd": 50000
+          },
+          "target_seen": 1,
+          "target_raw": 0,
+          "sdo_reads": 0,
+          "sdo_errors": 0
+        },
+        {
+          "axis": 3,
+          "online": 1,
+          "source": "TPDO2",
+          "raw_velocity": 0,
+          "ages_us": {
+            "last_fb": 10000,
+            "last_velocity_sdo": 587995000,
+            "last_position_sdo": 587995000,
+            "last_target_cmd": 19000
+          },
+          "target_seen": 1,
+          "target_raw": 0,
+          "sdo_reads": 0,
+          "sdo_errors": 0
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "status": "failed",
+  "remote_directory": "/home/neardi/amr-debug/0.4.0-20261021-918f99a3-b6fbe711",
+  "image_tag": "amr-debug:0.4.0-918f99a3-b6fbe711",
+  "firmware_build_id": "0x918f99a3",
+  "frozen_manifest_sha256": "a08246b5d67258533dd1eec8c2e519f384237e74ab4f9f607dd26b335f59f26f",
+  "payload_sha256": "d820fbcdd2447231975e7916d3062fb6a5289964cbed8c9611b4ec9cfe67a40e",
+  "monitoring_real_domain_started": false,
+  "firmware_flashed": false,
+  "rk_business_modified": false,
+  "before": {
+    "compose": "9421bd8f0b10000e8de55cd364f50c1b6f934c5c13131f09f2e6da77a1e8a644  /home/neardi/docker-compose.yml\n",
+    "containers": "30183b5654aaeff2318951708cffcf9f85d8b230494bd759785997df6ed9baae true 2026-10-20T09:45:17.229234224Z 0\n38e22114db36a4a3a2b040e698994e042b9199730bbd15a8404c405d1f6d18e2 true 2026-10-20T09:45:17.225989568Z 0\n",
+    "agent_process": "2516                micro_ros_agent\n"
+  },
+  "disk_before": "Filesystem     1024-blocks     Used Available Capacity Mounted on\n/dev/root         59492672 26181412  30826524      46% /\n",
+  "previous_image_id": "sha256:bd7fea021d6457e926e279c08ecd077d5c43af4f3390f1b8f8f99147bd55237b",
+  "rollback_image_tag": "amr-debug:before-918f99a3-b6fbe711",
+  "error": "remote command failed with code 1",
+  "after_failure": {
+    "compose": "9421bd8f0b10000e8de55cd364f50c1b6f934c5c13131f09f2e6da77a1e8a644  /home/neardi/docker-compose.yml\n",
+    "containers": "30183b5654aaeff2318951708cffcf9f85d8b230494bd759785997df6ed9baae true 2026-10-20T09:45:17.229234224Z 0\n38e22114db36a4a3a2b040e698994e042b9199730bbd15a8404c405d1f6d18e2 true 2026-10-20T09:45:17.225989568Z 0\n",
+    "agent_process": "2516                micro_ros_agent\n"
+  }
+}

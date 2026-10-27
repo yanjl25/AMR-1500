@@ -1,0 +1,37 @@
+-- AMR 工具链根目录 : F:/Program Files/13.2 Rel1
+-- AMR 编译器       : arm-none-eabi-gcc.exe (Arm GNU Toolchain 13.2.rel1 (Build arm-13.7)) 13.2.1 20231009
+-- Configuring done (0.1s)
+-- Generating done (0.0s)
+-- Build files have been written to: E:/200 project/45 AMR/firmware/build/lift_limit_reference_pc_20261016
+[0/2] Re-checking globbed directories...
+[1/4] Building C object CMakeFiles/amr_core.dir/control/mechanism/mechanism_action.c.obj
+[2/4] Linking C static library libamr_core.a
+[3/4] Linking C executable amr_firmware.elf; 生成 hex / bin 并报告容量
+Memory region         Used Size  Region Size  %age Used
+           FLASH:      295668 B       512 KB     56.39%
+             RAM:      117960 B       128 KB     90.00%
+             CCM:       46096 B        64 KB     70.34%
+   text	   data	    bss	    dec	    hex	filename
+ 284292	  11364	 152664	 448320	  6d740	E:/200 project/45 AMR/firmware/build/lift_limit_reference_pc_20261016/amr_firmware.elf
+
+Algorithm       Hash                                                                   Path                            
+---------       ----                                                                   ----                            
+SHA256          5B52B458C211EDE21F14FC5077027CE2589A863C92CE583F57B1334712A97EE6       E:\200 project\45 AMR\firmwar...
+-- AMR 工具链根目录 : F:/Program Files/13.2 Rel1
+-- AMR 编译器       : arm-none-eabi-gcc.exe (Arm GNU Toolchain 13.2.rel1 (Build arm-13.7)) 13.2.1 20231009
+-- Configuring done (0.0s)
+-- Generating done (0.0s)
+-- Build files have been written to: E:/200 project/45 AMR/firmware/build/lift_limit_reference_rk3576_20261016
+[0/2] Re-checking globbed directories...
+[1/4] Building C object CMakeFiles/amr_core.dir/control/mechanism/mechanism_action.c.obj
+[2/4] Linking C static library libamr_core.a
+[3/4] Linking C executable amr_firmware.elf; 生成 hex / bin 并报告容量
+Memory region         Used Size  Region Size  %age Used
+           FLASH:      295668 B       512 KB     56.39%
+             RAM:      117960 B       128 KB     90.00%
+             CCM:       46096 B        64 KB     70.34%
+   text	   data	    bss	    dec	    hex	filename
+ 284292	  11364	 152664	 448320	  6d740	E:/200 project/45 AMR/firmware/build/lift_limit_reference_rk3576_20261016/amr_firmware.elf
+SHA256          415B5A05E414735B1A6A4BDD2F8F958E96EA4568EE478332C7B0BB47B9B655E2       E:\200 project\45 AMR\firmwar...
+
+

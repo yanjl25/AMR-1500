@@ -1,0 +1,39 @@
+{
+  "date": "2026-10-21",
+  "scope": "read-only graph/process/launch/log/sample inspection; no restart or motion",
+  "duplicate_amr_drive_count": 2,
+  "agent_process_count": 1,
+  "agent_pid": 180098,
+  "agent_owner": "ros2_humble_arm64",
+  "wheel_odom_discovered_publishers": 2,
+  "legacy_motion_subscribers": 1,
+  "current_cmd_vel_subscribers": 1,
+  "current_mechanism_cmd_subscribers": 1,
+  "root_cause_assessment": "Strong evidence of old client entities retained by the same Agent across abrupt reset/firmware replacement with changed client keys. Not a second Agent or CLI daemon-only artifact. Per-session live state not queried; no cleanup attempted.",
+  "agent_keys_log": "old 0x0E201B9D; pre-reset new 0x1EC9FBDD deleted; latest 0x36777AF1 created; no deletion of old 0x0E201B9D in collected lifecycle log",
+  "NED_odometry": {
+    "publisher": "/ahrs_bringup",
+    "executable": "fdilink_ahrs/ahrs_driver_node",
+    "type": "nav_msgs/msg/Odometry",
+    "subscribers_snapshot": 0,
+    "messages_in_12s": 0,
+    "frame_and_payload": "not_observed",
+    "semantics": "NED convention North/East/Down inertial navigation output; exact payload, validity and conversion require driver source/manual, unavailable in installed workspace"
+  },
+  "wheel_odom": {
+    "publisher": "/amr_drive",
+    "actual_messages_in_12s": 240,
+    "frame_id": "odom",
+    "child_frame_id": "base_link",
+    "source": "STM32 encoder-based differential-drive odometry",
+    "sample_writer_gid": "not available in installed rclpy message metadata; do not infer one live writer from count alone"
+  },
+  "not_changed": [
+    "firmware",
+    "RK business",
+    "Agent",
+    "launch configuration",
+    "IMU configuration"
+  ],
+  "followup": "Before motion integration, coordinate held-ESTOP restart of only existing Agent and verify one amr_drive, one wheel/odom publisher, no legacy motion_cmd or Action endpoints. Inspect disconnected-client cleanup configuration as separate change."
+}

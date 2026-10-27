@@ -27,6 +27,7 @@
 #include "task.h"
 
 #include "stm32f4xx_hal.h"
+#include "hal_timebase.h"
 
 #include <string.h>
 
@@ -39,8 +40,8 @@
  * （configKERNEL_INTERRUPT_PRIORITY）。
  *
  * 两边都配的结果是隐蔽故障：可能表现为调度抖动，也可能表现为某些时刻
- * 优先级违例断言。所以让 HAL 彻底不要碰 SysTick，uwTick 改由独立的
- * TIM7 递增 —— 见 platform/hal_timebase.c。
+ * 优先级违例断言。所以让 HAL 不配置 SysTick，毫秒时基改由 DWT
+ * 周期差累计 —— 见 platform/hal_timebase.c。
  *
  * ⚠️ 曾经的做法是"由 vApplicationTickHook() 递增 uwTick"，那是错的：
  *    tick hook 只在调度器启动后才执行，于是启动阶段 uwTick 恒为 0，
@@ -52,6 +53,13 @@ HAL_StatusTypeDef HAL_InitTick(uint32_t TickPriority)
 {
     (void)TickPriority;
     return HAL_OK;
+}
+
+/* 定期采样以免空闲期间漏掉 DWT 回绕；HAL_GetTick 在启动阶段和
+ * 屏蔽中断时仍自行推进，不依赖本钩子才能工作。 */
+void vApplicationTickHook(void)
+{
+    (void)HAL_GetTick();
 }
 
 /* ------------------------------------------------------------------ */

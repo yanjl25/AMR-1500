@@ -1,0 +1,42 @@
+{
+  "status": "launcher_installed_lifecycle_verified_idle_console_running",
+  "remote_script": "/home/neardi/amr-debug/0.4.0-20261021-918f99a3-ff2ee69d/rk3576/debug/amr-debug.sh",
+  "real_monitor_started": false,
+  "firmware_flashed": false,
+  "RK_business_modified": false,
+  "before": {
+    "compose": "9421bd8f0b10000e8de55cd364f50c1b6f934c5c13131f09f2e6da77a1e8a644  /home/neardi/docker-compose.yml\n",
+    "containers": "30183b5654aaeff2318951708cffcf9f85d8b230494bd759785997df6ed9baae true 2026-10-20T09:45:17.229234224Z 0\n38e22114db36a4a3a2b040e698994e042b9199730bbd15a8404c405d1f6d18e2 true 2026-10-20T09:45:17.225989568Z 0\n",
+    "agent": "2516                micro_ros_agent\n"
+  },
+  "shortcut": "/home/neardi/amr-debug.sh",
+  "stop_start_verified": "not_run_to_preserve_existing_console",
+  "after": {
+    "compose": "9421bd8f0b10000e8de55cd364f50c1b6f934c5c13131f09f2e6da77a1e8a644  /home/neardi/docker-compose.yml\n",
+    "containers": "30183b5654aaeff2318951708cffcf9f85d8b230494bd759785997df6ed9baae true 2026-10-20T09:45:17.229234224Z 0\n38e22114db36a4a3a2b040e698994e042b9199730bbd15a8404c405d1f6d18e2 true 2026-10-20T09:45:17.225989568Z 0\n",
+    "agent": "2516                micro_ros_agent\n"
+  },
+  "repeated_start_same_container": true,
+  "SDK_environment_check": "passed_no_ROS_node",
+  "interactive_shell_check": "passed_real_PTY",
+  "duration_rejection": "0_and_86401_rejected",
+  "container": {
+    "id": "bd358f1d310d4866aa382bf4de4c3e2aba386008b671bc9bf900a60b62e3deb6",
+    "image": "sha256:46c7665747215991b909b9142d86432b704f7dc033d07a0e2bcef0423044c0f0",
+    "running": true,
+    "path": "/bin/bash",
+    "args": [
+      "--noprofile",
+      "--norc",
+      "-c",
+      "exec sleep infinity"
+    ],
+    "readonly": true,
+    "user": "1000:1000",
+    "caps_dropped": [
+      "ALL"
+    ]
+  },
+  "script_sha256": "618d86f7c29281d3917e522cb160cc992de6c449f3d8df6657685fb92a9d52e3",
+  "overlay_sha256": "25035b3f70731759dc558e4aeca08bb27b923364558218255cdf7c4cc72add2c"
+}

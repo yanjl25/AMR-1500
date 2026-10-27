@@ -1,0 +1,49 @@
+{
+  "passed": true,
+  "scope": "one empty-load moving Agent-loss trial and readonly reconnect",
+  "action_ids": [
+    1301,
+    1302
+  ],
+  "drop_height_mm": 23,
+  "controller_checks": {
+    "five_stationary_motor_records": true,
+    "mechanisms_stationary": true,
+    "fresh_motor_records": true,
+    "lift_encoder_stable": true,
+    "no_physical_estop_or_bumper": true,
+    "healthy_offline": true
+  },
+  "agent_exit_code": 137,
+  "offline_stop_reason": "runtime SAFETY=3, not execution TIMEOUT=6; no Goal/Cancel after handoff",
+  "first_zero_udp_local": "2026-10-16T13:38:40+08:00",
+  "fallback_deadline_local": "2026-10-16T13:38:45.471027+08:00",
+  "nominal_encoder_positions_um": [
+    30374,
+    30374,
+    30374,
+    30374,
+    30374,
+    30374
+  ],
+  "encoder_cross_range_um": 0,
+  "reconnect_seconds": 15,
+  "old_motion_resumed": false,
+  "origin_restored": false,
+  "mcu_reset": false,
+  "physical_confirmation": "用户确认失联停车、重连不再运动，无异常，并完成急停按下后完全释放",
+  "final_safety": {
+    "uptime_ms": 928999,
+    "data_valid": true,
+    "di_bits": 4,
+    "do_bits": 1,
+    "safety_latches": 9,
+    "blocked_directions": 255
+  },
+  "agent_stopped": true,
+  "automatic_motion_retry": false,
+  "closeout_observation": "Original noncharging closeout failed when BMS reported charging; separate 15s static closeout with latch9 passed. User then reported charger disconnected; latest data valid/online/not charging. Cause of the BMS-loss latch is not established.",
+  "additional_bms_offline_latch_after_completed_reconnect": true,
+  "noncharging_closeout_15s_passed": false,
+  "limitations": "No precise stop-latency claim; 12-second Goal deadline retained as backup; no load or power-loss holding qualification."
+}

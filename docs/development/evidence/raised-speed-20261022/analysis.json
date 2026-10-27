@@ -1,0 +1,116 @@
+{
+  "status": "completed_raised_functional_checks",
+  "issues": [],
+  "measurements": [
+    {
+      "target_m_s": 0.02,
+      "command_hold_observed_s": 2.0115922769982717,
+      "last_half_second_count": 24,
+      "last_half_second_mean_m_s": 0.0195,
+      "last_half_second_min_m_s": 0.018,
+      "last_half_second_max_m_s": 0.02,
+      "first_sustained_near_zero_feedback_after_zero_s": 0.04530265900393715,
+      "stop_observation_including_confirmation_s": 0.5661985990009271,
+      "entire_hold_mean_m_s": 0.01910752688172043
+    },
+    {
+      "target_m_s": -0.02,
+      "command_hold_observed_s": 1.998763693998626,
+      "last_half_second_count": 22,
+      "last_half_second_mean_m_s": -0.01959090909090909,
+      "last_half_second_min_m_s": -0.021,
+      "last_half_second_max_m_s": -0.018,
+      "first_sustained_near_zero_feedback_after_zero_s": 0.06706921900331508,
+      "stop_observation_including_confirmation_s": 0.5871198319946416,
+      "entire_hold_mean_m_s": -0.01935227272727273
+    },
+    {
+      "target_m_s": 0.5,
+      "command_hold_observed_s": 2.0023595199963893,
+      "last_half_second_count": 23,
+      "last_half_second_mean_m_s": 0.49921739130434784,
+      "last_half_second_min_m_s": 0.498,
+      "last_half_second_max_m_s": 0.5,
+      "first_sustained_near_zero_feedback_after_zero_s": 0.6673452500035637,
+      "stop_observation_including_confirmation_s": 1.1751660329973674,
+      "entire_hold_mean_m_s": 0.49422222222222223
+    },
+    {
+      "target_m_s": -0.5,
+      "command_hold_observed_s": 2.0005713409991586,
+      "last_half_second_count": 22,
+      "last_half_second_mean_m_s": -0.4988181818181818,
+      "last_half_second_min_m_s": -0.5,
+      "last_half_second_max_m_s": -0.498,
+      "first_sustained_near_zero_feedback_after_zero_s": 0.6507270140064065,
+      "stop_observation_including_confirmation_s": 1.1663456300011603,
+      "entire_hold_mean_m_s": -0.49075824175824173
+    },
+    {
+      "target_m_s": 1.0,
+      "command_hold_observed_s": 2.001699776999885,
+      "last_half_second_count": 23,
+      "last_half_second_mean_m_s": 0.9993913043478261,
+      "last_half_second_min_m_s": 0.999,
+      "last_half_second_max_m_s": 1.0,
+      "first_sustained_near_zero_feedback_after_zero_s": 1.2848774430021876,
+      "stop_observation_including_confirmation_s": 1.809627044996887,
+      "entire_hold_mean_m_s": 0.9759213483146068
+    },
+    {
+      "target_m_s": -1.0,
+      "command_hold_observed_s": 2.0130577939999057,
+      "last_half_second_count": 23,
+      "last_half_second_mean_m_s": -1.0003478260869565,
+      "last_half_second_min_m_s": -1.001,
+      "last_half_second_max_m_s": -1.0,
+      "first_sustained_near_zero_feedback_after_zero_s": 1.2877334099975997,
+      "stop_observation_including_confirmation_s": 1.8045566250002594,
+      "entire_hold_mean_m_s": -0.9800112359550561
+    }
+  ],
+  "row_count": 4397,
+  "diagnostic_samples": 45,
+  "odometry_samples": 1268,
+  "min_free_heap_bytes": 12912,
+  "min_application_stack_free_bytes": 336,
+  "command_rx_count_end": [
+    333,
+    0
+  ],
+  "error_counters": {
+    "can_rx_dropped": [
+      0,
+      0
+    ],
+    "can_busoff_count": [
+      0,
+      0
+    ],
+    "can_tx_failed": [
+      0,
+      0
+    ],
+    "ethernet_dma_errors": [
+      0,
+      0
+    ],
+    "watchdog_unhealthy_count": [
+      0,
+      0
+    ],
+    "light_tx_errors": [
+      0,
+      0
+    ]
+  },
+  "user_observation": "User confirmed the remaining START steps completed and appeared normal on 2026-10-22; first pair also confirmed normal.",
+  "speed_accuracy_acceptance": "pending agreed tolerance and external calibration",
+  "limits": [
+    "Encoder-derived raised-wheel observations only; no ground distance/speed/braking qualification",
+    "Near-zero delay includes ROS acquisition/delivery and 2mm/s threshold; not independent mechanical stop measurement",
+    "Tool stop observation includes additional 0.5s confirmation",
+    "No 300ms command-loss, Agent loss, BMS loss or emergency-stop fault injection in these six steps",
+    "Manual START waits do not continuously spin/record; evidence is not uninterrupted long-duration monitoring"
+  ]
+}

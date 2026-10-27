@@ -1,0 +1,94 @@
+[
+  {
+    "scenario": "normal",
+    "passed": true,
+    "goals": [
+      [
+        "lift",
+        72
+      ],
+      [
+        "rotate",
+        120000
+      ],
+      [
+        "rotate",
+        240000
+      ],
+      [
+        "rotate",
+        0
+      ],
+      [
+        "lift",
+        0
+      ]
+    ]
+  },
+  {
+    "scenario": "old_packet",
+    "passed": true,
+    "goals": [
+      [
+        "lift",
+        72
+      ],
+      [
+        "rotate",
+        120000
+      ],
+      [
+        "rotate",
+        240000
+      ],
+      [
+        "rotate",
+        0
+      ],
+      [
+        "lift",
+        0
+      ]
+    ]
+  },
+  {
+    "scenario": "no_ack",
+    "passed": true,
+    "goals": []
+  },
+  {
+    "scenario": "ack_stall",
+    "passed": true,
+    "goals": []
+  },
+  {
+    "scenario": "no_exec",
+    "passed": true,
+    "goals": []
+  },
+  {
+    "scenario": "reject_upper",
+    "passed": true,
+    "goals": [
+      [
+        "lift",
+        72
+      ]
+    ]
+  },
+  {
+    "scenario": "missing_limit",
+    "passed": true,
+    "goals": [
+      [
+        "lift",
+        72
+      ]
+    ]
+  },
+  {
+    "scenario": "stale_odom",
+    "passed": true,
+    "goals": []
+  }
+]

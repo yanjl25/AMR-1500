@@ -1,0 +1,194 @@
+{
+  "date": "2026-10-19",
+  "telemetry_passed": true,
+  "physical_confirmation": {
+    "user_reply": "现场正确，急停已释放",
+    "observation": "Combined HOME and 30deg/s group correct; no abnormality reported",
+    "angle_measurement": "Qualitative observation only, no external angle gauge",
+    "estop_released": true
+  },
+  "image_sha256": "7d76a434c876c68a7059162fa4c6443aba20104e1f48d0edb2c6779e3a1f99f4",
+  "motion_attempted": true,
+  "completed": 8,
+  "speed_deg_s": 30,
+  "hold_seconds": 5,
+  "max_encoder_angle_error_deg": 0.12,
+  "rows": [
+    {
+      "action_id": 2101,
+      "target_deg": 90.0,
+      "final_deg": 89.993,
+      "error_deg": -0.007,
+      "travel_deg": 89.782,
+      "first_feedback": {
+        "uptime_ms": 350139,
+        "action_id": 2101,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 194,
+        "target_angle_mdeg": 90000,
+        "error_mdeg": 89805,
+        "faults": 0,
+        "stopped_confirmed": true,
+        "holding_verified": true
+      },
+      "feedback_count": 43
+    },
+    {
+      "action_id": 2102,
+      "target_deg": 0.0,
+      "final_deg": 359.953,
+      "error_deg": -0.047,
+      "travel_deg": -89.954,
+      "first_feedback": {
+        "uptime_ms": 355579,
+        "action_id": 2102,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 89993,
+        "target_angle_mdeg": 0,
+        "error_mdeg": -89993,
+        "faults": 0,
+        "stopped_confirmed": true,
+        "holding_verified": true
+      },
+      "feedback_count": 45
+    },
+    {
+      "action_id": 2103,
+      "target_deg": -90.0,
+      "final_deg": 270.115,
+      "error_deg": 0.115,
+      "travel_deg": -89.84,
+      "first_feedback": {
+        "uptime_ms": 361199,
+        "action_id": 2103,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 359953,
+        "target_angle_mdeg": -90000,
+        "error_mdeg": -89953,
+        "faults": 0,
+        "stopped_confirmed": true,
+        "holding_verified": true
+      },
+      "feedback_count": 42
+    },
+    {
+      "action_id": 2104,
+      "target_deg": 0.0,
+      "final_deg": 359.942,
+      "error_deg": -0.058,
+      "travel_deg": 89.783,
+      "first_feedback": {
+        "uptime_ms": 366579,
+        "action_id": 2104,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 270115,
+        "target_angle_mdeg": 0,
+        "error_mdeg": 89884,
+        "faults": 0,
+        "stopped_confirmed": true,
+        "holding_verified": true
+      },
+      "feedback_count": 47
+    },
+    {
+      "action_id": 2105,
+      "target_deg": 180.0,
+      "final_deg": 179.988,
+      "error_deg": -0.012,
+      "travel_deg": 180.023,
+      "first_feedback": {
+        "uptime_ms": 372439,
+        "action_id": 2105,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 359942,
+        "target_angle_mdeg": 180000,
+        "error_mdeg": 180057,
+        "faults": 0,
+        "stopped_confirmed": true,
+        "holding_verified": true
+      },
+      "feedback_count": 73
+    },
+    {
+      "action_id": 2106,
+      "target_deg": 0.0,
+      "final_deg": 359.972,
+      "error_deg": -0.028,
+      "travel_deg": -179.966,
+      "first_feedback": {
+        "uptime_ms": 380902,
+        "action_id": 2106,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 179988,
+        "target_angle_mdeg": 0,
+        "error_mdeg": -179988,
+        "faults": 0,
+        "stopped_confirmed": true,
+        "holding_verified": true
+      },
+      "feedback_count": 79
+    },
+    {
+      "action_id": 2107,
+      "target_deg": -180.0,
+      "final_deg": 179.88,
+      "error_deg": -0.12,
+      "travel_deg": -180.081,
+      "first_feedback": {
+        "uptime_ms": 389979,
+        "action_id": 2107,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 359972,
+        "target_angle_mdeg": -180000,
+        "error_mdeg": -179972,
+        "faults": 0,
+        "stopped_confirmed": true,
+        "holding_verified": true
+      },
+      "feedback_count": 73
+    },
+    {
+      "action_id": 2108,
+      "target_deg": 0.0,
+      "final_deg": 0.031,
+      "error_deg": 0.031,
+      "travel_deg": -179.851,
+      "first_feedback": {
+        "uptime_ms": 398439,
+        "action_id": 2108,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 179880,
+        "target_angle_mdeg": 0,
+        "error_mdeg": -179880,
+        "faults": 0,
+        "stopped_confirmed": true,
+        "holding_verified": true
+      },
+      "feedback_count": 72
+    }
+  ],
+  "no_retries": true,
+  "source_capture": "docs\\rotate-action-captures\\20261019\\angles-02",
+  "scope_limit": "Empty-load encoder-referenced positioning; external mechanical precision and 70/100deg/s not verified",
+  "passed": true,
+  "closeout_passed": true,
+  "agent_stopped": true,
+  "safety_latch_retained": true,
+  "no_further_commands": true
+}

@@ -1,0 +1,29 @@
+{
+  "passed": true,
+  "events": [
+    {
+      "event": "prepared_no_dds_context",
+      "wall_time": 1792373454.1445715
+    },
+    {
+      "event": "agent_started_held",
+      "wall_time": 1792373460.3864594
+    },
+    {
+      "event": "all_streams_received",
+      "wall_time": 1792373466.8402164,
+      "seconds": 6.453756599978078
+    },
+    {
+      "event": "held_stream_check_passed",
+      "wall_time": 1792373472.0134652,
+      "counts": {
+        "battery": 26,
+        "drive": 51,
+        "mechanism": 51,
+        "safety": 103,
+        "system": 51
+      }
+    }
+  ]
+}

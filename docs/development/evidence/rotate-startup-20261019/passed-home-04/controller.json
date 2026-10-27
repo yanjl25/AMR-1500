@@ -1,0 +1,24 @@
+{
+  "passed": true,
+  "error": null,
+  "events": [
+    {
+      "event": "observer_prepared_no_dds_agent_stopped",
+      "wall_time": 1792373798.6338687
+    },
+    {
+      "event": "local_click_verified_connecting_agent",
+      "wall_time": 1792373843.0160687
+    },
+    {
+      "event": "home_and_hold_passed",
+      "wall_time": 1792373862.8532631,
+      "entry_udeg": -3363164,
+      "exit_udeg": 3053997,
+      "center_udeg": -154584,
+      "window_width_deg": 6.417161,
+      "final_error_deg": 0.198016
+    }
+  ],
+  "agent_started": true
+}

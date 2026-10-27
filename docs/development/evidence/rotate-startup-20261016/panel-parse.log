@@ -1,0 +1,3 @@
+PASS: firmware/tools/estop_start_panel.ps1
+PASS: firmware/build/rotate_home_20261016_01/show_panel.ps1
+PASS: firmware/build/rotate_home_20261016_01/launch_panel.ps1

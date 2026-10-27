@@ -1,0 +1,41 @@
+{
+  "date": "2026-10-26",
+  "probe": "48FE52963630",
+  "JEDEC": "EF4018",
+  "capacity_bytes": 16777216,
+  "status": "verified_complete",
+  "two_independent_full_reads": true,
+  "comparison": "bytewise identical; SHA256 identical",
+  "sha256": "9744b018ee4194e04de588f7c52243004e1bb8297a3e2b5b5972698eb75c0d54",
+  "files": [
+    "pass-1.bin",
+    "pass-2.bin"
+  ],
+  "Flash_written": false,
+  "core_halted": false,
+  "core_reset": false,
+  "temporary_backup_SRAM_used": true,
+  "backup_SRAM_restored": true,
+  "application_RAM_overwritten": false,
+  "post_board_check": "passed",
+  "known_current_firmware_build_id": "0x52d80bb6",
+  "known_current_firmware_matched": "first512KiB snapshot matches target_mechanism_fix_20261022 HEX segments",
+  "existing_resource_matches": 5,
+  "legacy_MBR_address": "0x900000",
+  "OTA_candidate_blank_range": "0x700000..0x8FFFFF; ownership decision pending; not allocated",
+  "full_capacity_address_uniqueness": "not proven by read-only mirror",
+  "host_tests": "10 passed",
+  "tools": {
+    "analyze_spiflash_backup.py": "db8a630d04ae59b8fb99c3e39063171408ab24d2e392c09f9d340dba2d5dbdb2",
+    "requirements.txt": "41011970d92eb1c424ce62765fe719189cdb66cb454d3b2fe06fb2d1e65e814b",
+    "spiflash_backup.py": "88cb61c7855e8dc3d99abd032209157bfd9fc9ebc0d2e10fce33c9642ab06620",
+    "spiflash_dma_reader.py": "d13c1d811b102116860adece7f6f6a24fd649be0f8e083dc683e20743fbbf1b5",
+    "spiflash_read_probe.py": "f7cefc4d61672f970e098bf64792ae5c6d72a808b7f3a3d2f94cdcbd6fde7bd0",
+    "swd_readonly.py": "f7b0ad7d11653875c2162211ab60e6a1b71768afb60848a1d47a35b5a53be28e"
+  },
+  "runtime": {
+    "pyocd": "0.45.1",
+    "intelhex": "2.3.0",
+    "pyelftools": "0.33"
+  }
+}

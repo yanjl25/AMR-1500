@@ -1,0 +1,10 @@
+{
+  "status": "passed",
+  "verified_elf_objects": 1368,
+  "hashes": "library/meta/7msg_matched",
+  "compiler_comments": [
+    "GCC: (15:10.3-2021.07-4) 10.3.1 20210621 (release)"
+  ],
+  "micro_ros_object_has_both_velocity_callbacks": true,
+  "micro_ros_object_has_no_ROS_Action_symbols": true
+}

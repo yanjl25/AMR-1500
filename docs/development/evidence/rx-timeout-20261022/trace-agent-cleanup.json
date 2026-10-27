@@ -1,0 +1,69 @@
+{
+  "agent_before": {
+    "rc": 0,
+    "stdout": "   2522    2421 Thu Oct 22 00:38:20 2026 /amr_ws/chassis_ws/install/micro_ros_agent/lib/micro_ros_agent/micro_ros_agent udp4 --port 8888 --ros-args -r __node:=micro_ros_agent\n",
+    "stderr": ""
+  },
+  "before_agent": "   2522    2421 Thu Oct 22 00:38:20 2026 /amr_ws/chassis_ws/install/micro_ros_agent/lib/micro_ros_agent/micro_ros_agent udp4 --port 8888 --ros-args -r __node:=micro_ros_agent\n",
+  "business_before": {
+    "rc": 0,
+    "stdout": "/ros2_humble_arm64 57fdf190079568a83a32c1fe1ecb1202b2dbe88d1649637d40fd74f60a0168b7 2026-10-21T09:46:02.959130251Z\n/amr-lidar 76d96067e3eb0fbaf8a5df1ce16be9a1ce0cb7da2f5c254dc44587f2e24726f7 2026-10-21T09:46:02.956799552Z\n",
+    "stderr": ""
+  },
+  "graph_before": {
+    "rc": 0,
+    "stdout": "{\"count\": 2, \"/wheel/odom\": {\"pub\": [\"amr_drive\", \"amr_drive\"], \"sub\": []}, \"/cmd_vel\": {\"pub\": [], \"sub\": [\"amr_drive\", \"amr_drive\"]}, \"/mechanism_cmd\": {\"pub\": [], \"sub\": [\"amr_drive\", \"amr_drive\"]}, \"/motion_cmd\": {\"pub\": [], \"sub\": []}}\n",
+    "stderr": ""
+  },
+  "owner": {
+    "rc": 0,
+    "stdout": "PID                 COMMAND\n2181                bash\n2421                ros2\n2510                robot_state_pub\n2512                static_transfor\n2514                static_transfor\n2516                static_transfor\n2518                static_transfor\n2520                ahrs_driver_nod\n2522                micro_ros_agent\n14387               bash\n14439               python3\n18834               bash\n21610               bash\n27444               ros2\n",
+    "stderr": ""
+  },
+  "one_agent_guard": {
+    "rc": 0,
+    "stdout": "   2522\n",
+    "stderr": ""
+  },
+  "container_agent_pid": {
+    "rc": 0,
+    "stdout": "49\n",
+    "stderr": ""
+  },
+  "stop_existing_agent": {
+    "rc": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "port_empty": {
+    "rc": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "restart_existing_agent": {
+    "rc": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "agent_restart": "only Agent process; launch parent/business container not restarted; next full base-container start uses original launch normally",
+  "graph_after": {
+    "rc": 0,
+    "stdout": "{\"count\": 1, \"/wheel/odom\": {\"pub\": [\"amr_drive\"], \"sub\": []}, \"/cmd_vel\": {\"pub\": [], \"sub\": [\"amr_drive\"]}, \"/mechanism_cmd\": {\"pub\": [], \"sub\": [\"amr_drive\"]}, \"/motion_cmd\": {\"pub\": [], \"sub\": []}}\n",
+    "stderr": ""
+  },
+  "agent_after": {
+    "rc": 0,
+    "stdout": "  38372    2121 Thu Oct 22 01:57:15 2026 /amr_ws/chassis_ws/install/micro_ros_agent/lib/micro_ros_agent/micro_ros_agent udp4 --port 8888 -v --ros-args -r __node:=micro_ros_agent\n",
+    "stderr": ""
+  },
+  "port_after": {
+    "rc": 0,
+    "stdout": "UNCONN 0      0      0.0.0.0:8888 0.0.0.0:*\n",
+    "stderr": ""
+  },
+  "business_after": {
+    "rc": 0,
+    "stdout": "/ros2_humble_arm64 57fdf190079568a83a32c1fe1ecb1202b2dbe88d1649637d40fd74f60a0168b7 2026-10-21T09:46:02.959130251Z\n/amr-lidar 76d96067e3eb0fbaf8a5df1ce16be9a1ce0cb7da2f5c254dc44587f2e24726f7 2026-10-21T09:46:02.956799552Z\n",
+    "stderr": ""
+  }
+}

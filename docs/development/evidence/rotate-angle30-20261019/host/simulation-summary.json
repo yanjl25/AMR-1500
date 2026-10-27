@@ -1,0 +1,38 @@
+[
+  {
+    "scenario": "normal",
+    "passed": true,
+    "goals": [
+      2001,
+      2002,
+      2003,
+      2004,
+      2005,
+      2006,
+      2007,
+      2008
+    ],
+    "cancels": [],
+    "client_error": null
+  },
+  {
+    "scenario": "reject",
+    "passed": true,
+    "goals": [
+      2001
+    ],
+    "cancels": [],
+    "client_error": "AssertionError: Goal rejected; no retry"
+  },
+  {
+    "scenario": "no_feedback",
+    "passed": true,
+    "goals": [
+      2001
+    ],
+    "cancels": [
+      2001
+    ],
+    "client_error": "AssertionError: Active goal feedback stale/missing"
+  }
+]

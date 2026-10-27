@@ -131,6 +131,20 @@ amr_rc_t amr_safety_io_write(amr_do_ch_t ch, bool on)
     return AMR_OK;
 }
 
+amr_rc_t amr_safety_io_read_outputs(uint16_t *bits)
+{
+    unsigned i;
+    uint16_t value = 0u;
+    if (bits == NULL) { return AMR_ERR_PARAM; }
+    for (i = 0u; i < (unsigned)AMR_DO_COUNT; ++i) {
+        if ((s_do_pin[i].port->ODR & s_do_pin[i].pin) != 0u) {
+            value |= (uint16_t)(1u << i);
+        }
+    }
+    *bits = value;
+    return AMR_OK;
+}
+
 amr_rc_t amr_safety_io_write_all(uint16_t mask)
 {
     unsigned i;

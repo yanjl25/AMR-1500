@@ -1,0 +1,92 @@
+{
+  "schema": 1,
+  "date": "2026-10-21",
+  "status": "offline_verified_target_not_run",
+  "firmware": {
+    "interface_version": 400,
+    "package_version": "0.4.0",
+    "build_id": "0x918f99a3",
+    "source_config_identity": "918f99a3c08415d8d74f54596b9e1967584686e761d46ecccbf6bfad234be481",
+    "artifacts": {
+      "amr_firmware.bin": {
+        "bytes": 302696,
+        "sha256": "9afa2503097be9e7ba5fa4fd5c568eeadc58ef8f84ed33c8e061e8c26aa24ef7"
+      },
+      "amr_firmware.elf": {
+        "bytes": 1292892,
+        "sha256": "3f06cda113497bf26ed22eb4d84514e628e22372ceff8a5a1004e070781af09b"
+      },
+      "amr_firmware.hex": {
+        "bytes": 851468,
+        "sha256": "6fb494dcc2a37beda6acfe2d2f6e0c37c78f61e0c390619783a1b137a7718702"
+      },
+      "amr_firmware.map": {
+        "bytes": 2518930,
+        "sha256": "201adf951d01ca80acef87154276a476394f5c34d7e74b4d786116a1a388d71b"
+      }
+    },
+    "memory_bytes": {
+      "FLASH": 302696,
+      "RAM": 100592,
+      "CCM": 47520
+    },
+    "application_compiler": "Arm GNU 13.2.1 20231009"
+  },
+  "SDK": {
+    "package": "amr_msgs",
+    "version": "0.4.0",
+    "source": "ros_msgs/amr_msgs",
+    "messages": {
+      "msg/MechanismCommand.msg": "e5cf62451d95af4d38ccd0507e8f999a42eeae83b3470d86f6962361e89fb68d",
+      "msg/FirmwareDiagnostics.msg": "1c8fff0cadeaa45892c64959776a48541eed5a53fd6f1f6597e53384e1361b06",
+      "msg/LightCommand.msg": "aece204f325d3c84322d5c4bd0b0e04cb4abb8ae17688df1117090889398544e",
+      "msg/SafetyState.msg": "f2bb54e58863d4c1090cd27e7210029847a9e2eb9bf8258121ceda3a1244d6de",
+      "msg/MechanismState.msg": "4bb473dcfee1b8e7eb03443558a89aaedf2486ec12e36538c54469e565d0f528",
+      "msg/BatteryState.msg": "bd5755b605f234ffe8331397afc2cdd81132f1b8aa2d9720f71189279c759dcd",
+      "msg/SystemStatus.msg": "1d0136a5d85bed26703933ee9268968a1c502ade08f2a51fbfe417b00a489359"
+    },
+    "native_command": "geometry_msgs/msg/Twist",
+    "legacy_types_generated": false,
+    "latest_SDK_verified_architecture": "x86_64 Humble isolated container",
+    "ARM64_types": "same unchanged message hashes as prior successful RK SDK; latest debug image update not performed"
+  },
+  "library": {
+    "path": "microros/libmicroros/libmicroros.a",
+    "sha256": "c831fa5f1abafac46e4039bf35d9e516cc3f9db0f079ce7bb59341f09e0a9173",
+    "meta_sha256": "df05e7c75d8d342c512e7893fbcf5eef712d6273dd1014846407da77bb607ad4",
+    "abi": {
+      "verified_elf_objects": 1368,
+      "cpu": "ARMv7E-M",
+      "thumb": 2,
+      "fp_arch_attribute": 6,
+      "vfp_args_attribute": 1
+    },
+    "compiler_comments": [
+      "GCC: (15:10.3-2021.07-4) 10.3.1 20210621 (release)"
+    ]
+  },
+  "validation": {
+    "host_tests": 55,
+    "host_failures": 0,
+    "host_skipped": 0,
+    "isolated_ros": "passed_UDPv4_only_domain97_network_none",
+    "target_cross_build": "passed",
+    "current_library_ABI_and_matching_hashes": "passed",
+    "product_case_exhaustiveness": "not_claimed"
+  },
+  "integration_envelope": {
+    "chassis_linear_m_s": 0.1,
+    "chassis_angular_rad_s": 0.2,
+    "lift_m_s": 0.01,
+    "rotate_deg_s": 100,
+    "received_command_timeout_ms": 300
+  },
+  "deployment": {
+    "firmware_flashed": false,
+    "target_hardware_tests": "not_run",
+    "rk_business_modified": false,
+    "latest_RK_debug_image_updated": false,
+    "runtime_motion_command_published": false
+  },
+  "historical_candidate": "fb40b06b superseded; do not mix its firmware with the current freeze"
+}

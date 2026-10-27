@@ -1,0 +1,49 @@
+{
+  "status": "low_speed_two_steps_preserved_followup_cancelled_then_readiness_gate_rejected",
+  "host_tests": 8,
+  "isolated_cases": 6,
+  "held_estop": false,
+  "publishers_empty": true,
+  "agent_restarted": false,
+  "motion_published_by_this_work": false,
+  "firmware": "0x18b2bd59",
+  "wheel_feedback": "PDO diagnostic age stale; actual SDO-backed velocity valid and zero in all 113 coherent samples of 3-second SWD observation",
+  "baseline_change": "accepted RX and local reset counters changed between two read-only observations; cause not attributed",
+  "precise_timing": "not_run; dry-run observer only",
+  "next": "operator hold ESTOP and describe accidental input/physical state; investigate invalidated reference before local recovery; no automatic retry",
+  "local_operations_report": "user confirmed IN03 and ESTOP operated; reset increase explained, prior accepted RX source not attributed",
+  "interference": "teleop publisher reappeared; unique PID422 gracefully SIGINTed under prior authorization; user coordinated pause; final graph has no motion publishers",
+  "latest_counters": {
+    "rx": [
+      172,
+      0
+    ],
+    "rejected": [
+      345,
+      29
+    ],
+    "reset_accepted": 2
+  },
+  "executed_speeds_m_s": [
+    0.02,
+    -0.02
+  ],
+  "high_speed_silence_test": "not_run",
+  "actual_zero_submission": "all CAN paths HAL-success: +.02 left304/right303ms; -.02 left301/right300ms; gap1ms; no claim of bus ACK",
+  "clear_timing": "SWD observed bounds 283..317ms / 285..315ms; insufficient to certify <=305ms",
+  "operator_report": "tool exited and ESTOP held; physical abnormality report not supplied",
+  "safe_finish": "latest no motion publishers and permits0; ESTOP input not active; awaiting operator confirmation",
+  "current_board_build_id": "0x0d92089c",
+  "diagnostic_candidate": "all-path HAL-success target trace enabled; no changes to control/messages/library; actual moving transition verification pending",
+  "agent_restart": "existing only; stale graph2->1; business/lidar container identity and started time preserved",
+  "trace_held_summary": {
+    "diagnostic_samples": 60,
+    "safety_samples": 1189,
+    "first_uptime_ms": 112130,
+    "last_uptime_ms": 171128
+  },
+  "post_home_SWD": "78/78 coherent velocity snapshots valid and zero",
+  "earlier_100ms_finding": "control-layer repeat trace only; not a 100ms actual double-wheel zero delay",
+  "physical_observation": "user reports retest no abnormality",
+  "higher_speed_silence_test": "not_run; screenshot third input not START; later restarted run aborted at readiness gate before publishing"
+}

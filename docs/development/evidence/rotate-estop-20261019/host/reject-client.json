@@ -1,0 +1,24 @@
+{
+  "passed": false,
+  "error": "AssertionError: Goal rejected; no retry",
+  "events": [
+    {
+      "event": "preflight_ready_no_goal",
+      "wall_time": 1792392151.7810972
+    },
+    {
+      "event": "aborted_no_retry",
+      "wall_time": 1792392152.0425928,
+      "error": "AssertionError: Goal rejected; no retry"
+    },
+    {
+      "event": "cleanup_cancel",
+      "wall_time": 1792392152.111587,
+      "code": 2,
+      "count": 0
+    }
+  ],
+  "result": null,
+  "feedback": [],
+  "samples": []
+}

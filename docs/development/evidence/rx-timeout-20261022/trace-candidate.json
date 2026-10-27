@@ -1,0 +1,16 @@
+{
+  "bundle": "E:\\200 project\\45 AMR\\deliverables\\CAN-stop-trace-20261022-0d92089c",
+  "build_id": "0x0d92089c",
+  "only_changes": [
+    "CMake diagnostic option",
+    "CAN HAL-success trace conditional",
+    "CAN trace contract comment"
+  ],
+  "control_logic_changes": false,
+  "messages_changed": false,
+  "microros_rebuilt": false,
+  "can_trace_bytes": 84,
+  "additional_trace_buffer_bytes": 0,
+  "host_checks": "8 existing unchanged baseline tests passed; target HAL branch verified by ARM build, not host execution",
+  "target_flash": false
+}

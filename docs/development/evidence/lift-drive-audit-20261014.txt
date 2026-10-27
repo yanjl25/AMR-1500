@@ -1,0 +1,64 @@
+顶升驱动参数只读核查准备，2026-10-14，Asia/Shanghai
+状态：代码、导出工具、主机验证和ARM产物完成；尚未烧录或做真实机构动作。
+板卡仍为上一轮Action禁动版本，Agent未由本阶段启动。
+
+资料：Documents/电机/Kinco iSMK一体机使用手册(IO升级版本)   20260707.pdf
+已阅读完整相关页65～67，并渲染/核对66页表5-17及图5-6。
+使能开闸、撤使能闭闸时序与605A/6410.17/6410.11/6410.12相关；现车值和型号适配未验证。
+历史两限位892347count用73mm算5361.287um/rev；用户工作范围72mm不自动替代物理测距，未改生产标定。
+
+实现：AMR_ENABLE_LIFT_AUDIT默认OFF，独立核查构建ON。
+MotorTask唯一SDO消费者，一次20个node3标量，不做任何新增SDO写入。
+原四驱动启动序列保留，包括原有6083/6084写107374；采集是启动后值。
+上传健康及60FF优先，缓存目标/速度非零或停止监督进行时扫描暂停。
+每20ms最多尝试一次、发送准入每项500ms上限；响应沿用CANopen有界超时。
+中止/短长度/无响应/BUSY记无效值并继续，不污染SW，不使配置/保持有效。
+驱动重启作废旧快照并改变generation。OUT5和输出位只提供原始候选，不推导机械抱闸闭合。
+
+命令：
+cmake --build firmware/build/host_retrace_20261012 --target amr_motor_velocity_tests amr_tests
+ctest --test-dir firmware/build/host_retrace_20261012 --output-on-failure -R "^(motor_velocity|lift_runtime|mechanism_action|amr_unit|lift_audit_decode|traceability|traceability_negative|layering)$"
+最终8/8通过、0失败。
+新增扫描/非零反馈暂停、正常扫描20项、静止后不重读、只读写数不增、单节点、原健康和60FF正常；中止/短长度、无响应、持续BUSY、重启失效及回绕通过。
+导出解码1/2/4字节负rc枚举场景通过。本ARM DWARF的rc大小为1字节，读取工具按实际宽度解码。
+工具layout-only不访问SWD，匹配本次ELF/HEX及488字节快照、24字节单项布局检查通过。
+初版工具误把ELF load段对齐空洞与HEX FF填充比较导致不匹配；已改成文件中实际ALLOC节（含.data LMA），板上仍逐个实际HEX段比较。
+
+ARM：build/lift_audit_ready_20261014，M4 hard-float，现有names64 micro-ROS库。
+启用MICROROS/BMS_TCP/LIGHT_CMD/LIFT_ACTION/LIFT_ROS_ACTION/LIFT_AUDIT；WHEEL_TRACE和ODOM_GAP_BENCH关闭，Agent192.168.58.101。
+Flash269096 B、RAM113424 B、CCM46096 B，SRAM剩17648 B；相对上一轮增加Flash976 B、RAM504 B。
+HEX SHA256 FBB274597C3A35C2AE419405A029BB5AD7A18AA14DB89A4330927DC17A81C2B5
+仍calibrated=false、scale.measured=false、holding_contract_validated=false，holding=NULL。
+不新增ROS字段，不必重新生成micro-ROS库。
+
+计划板轮：用户保持硬件急停、车轮架空、防撞无遮挡，烧录后只读20项核查并做状态/BMS/灯带/资源共存；不发动作命令，不清锁存，不撤使能或试重力。
+实际参数、位宽/型号适配、核查增量总线压力与栈/堆余量等待本轮板测，不宣称已通过。
+
+板轮追加（上述准备状态为历史）：
+用户确认“急停已按下并保持，准备顶升参数核查”，DI85已只读确认后烧录。
+初版扫描20项完成，19项有效，1018.04中止0x06090011。初版60秒只读状态通过。
+发现CANopen通用数值读取包含未使用高字节，2010.01/0D两字节数被导出FFFFFFFF。
+新增响应有效长度2而高字节FF的回归，185检查中2项按预期失败；核查分支按size1/2掩码后8套件重新全部通过。没有放宽有效长度判据，没有修改共享CANopen其他对象行为。
+占空比标签改为raw，不将1751作为百分数。
+保持同一物理急停条件完成修正版烧录，未询问或清软件锁存。
+最终HEX SHA256 19E5BDA12CF21BFAB1B73E0589707002825B22B15DCFE637F8AE9252C6421FA3
+最终Flash269120 B、RAM113424 B、CCM46096 B；SRAM17648 B余量。
+ELF SHA256 b835575ef2c27cee643f3d904749e82bebab656907020bc1c30a7c8b742ce35c
+工具核对实际HEX段匹配、核心运行；generation2、complete=true、next20、valid_count19。
+回读：6410.17=1、6410.11=1751raw、6410.12=150ms、605A=0；6083/84=107374、6085=654980、607F=89478484；CW001F、SW5637。
+IO极性FFFF/FFFF、输出仿真0000、OUT5功能候选0010、实际输出0015、60FD=0；不推导机械抱闸闭合。
+身份1018.01/02/03=768/17988/0；序列号子项不支持，不将0当有效序列号。
+20项扫描469ms，单项本地时间戳4～9ms，不是机械停止/闭闸实测。
+共存结束再次读取所有核查代次/值/时间戳与首读一致，未自动反复扫描。
+修正版60条每秒只读状态全部通过：双轮有效零速、odom有效且不变；两机构IDLE/状态有效/无故障，BMS基础与温度有效；DI85/锁存1/禁止方向FF；四红闪2Hz、灯光错误0；Agent在线、看门狗0。
+当前/最低堆11744 B；SWD Action受理/拒绝0，micro-ROS剩2487/3072字、机构326/512字、CANopen184/512字。
+扫描完成于启动后5.5～6.0秒，Agent之后启动：60秒证明采集后共存，未证明扫描与ROS实体初始化同时压力。
+真实方向、标度、伺服保持、机械闭闸保持和HOME/POSITION/CANCEL仍未验收，生产参数继续禁动。
+当前等待用户实物确认及释放急停后的IN13/锁存收尾；没有发送动作命令。
+源PDF SHA256 64ede2d9637840b18592bedb969271287aa8e75c64d597013f29e033de56d4bc
+
+收尾追加：用户确认“实物正确，急停已释放”。15条只读后续采样全部DI05/锁存1/方向禁止FF；双轮有效零速、机构IDLE/无故障、BMS/温度/灯带/健康有效。
+Agent已停止，所有采集客户端退出；本轮未发ROS Action目标、MotionCommand或LightCommand，未清锁存、撤使能/试重力。
+板卡保留最终lift_audit_ready_20261014禁动固件，核查一次完成后不重复读，下一次MCU/驱动重启可重新核查。
+原始证据（含初版采样和位宽修正版、布局、共存及释放、Agent/UDP日志）保存于项目docs/lift-action-captures/20261014/drive-audit/。
+初次收尾脚本CRLF令bash启动失败，未创建ROS客户端或发送命令；换为LF后只读采集15条成功。

@@ -1,0 +1,4 @@
+{"event": "ready_no_goal", "wall_time": 1792394647.9129982}
+{"event": "accepted", "wall_time": 1792394665.942049, "uuid": [59, 66, 198, 155, 236, 135, 79, 148, 172, 51, 179, 187, 110, 216, 61, 218]}
+{"event": "motion_observed", "wall_time": 1792394666.3311808, "travel_mdeg": 7448}
+{"event": "handoff_no_cancel", "wall_time": 1792394667.3728004, "travel_mdeg": 37815}

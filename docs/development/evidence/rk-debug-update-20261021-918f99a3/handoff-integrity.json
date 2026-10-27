@@ -1,0 +1,8 @@
+{
+  "status": "passed",
+  "files": 42,
+  "checksum_line_endings": "LF",
+  "archive": "deliverables/rk-debug-deployment-20261021-918f99a3.zip",
+  "archive_sha256": "3cb7e9daefd4bcb59d4f7d9b9dad69d1169c36feb32f8520a4a24900027f6fe2",
+  "hardware_tests": "not_run"
+}

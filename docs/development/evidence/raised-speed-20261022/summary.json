@@ -1,0 +1,109 @@
+{
+  "date": "2026-10-22",
+  "status": "raised_chassis_six_steps_completed_reviewed",
+  "testcase": "TC-VT-09A",
+  "parent_case": "TC-VT-09 remains partial: other axes/yaw/composite/floor not run",
+  "firmware_build_id": "0x18b2bd59",
+  "profile": "raised-speed-test",
+  "original_record": "/home/neardi/amr-velocity-test/18b2bd59/records/execute-20261021-095419-252501.jsonl",
+  "raw_record_sha256": "35c6e941c8c7cce78dca5d758da8f02dc37ec9c43adef235c05eacfbb7ff9dd2",
+  "step_count": 6,
+  "measurements": [
+    {
+      "target_m_s": 0.02,
+      "command_hold_observed_s": 2.0115922769982717,
+      "last_half_second_count": 24,
+      "last_half_second_mean_m_s": 0.0195,
+      "last_half_second_min_m_s": 0.018,
+      "last_half_second_max_m_s": 0.02,
+      "first_sustained_near_zero_feedback_after_zero_s": 0.04530265900393715,
+      "stop_observation_including_confirmation_s": 0.5661985990009271,
+      "entire_hold_mean_m_s": 0.01910752688172043
+    },
+    {
+      "target_m_s": -0.02,
+      "command_hold_observed_s": 1.998763693998626,
+      "last_half_second_count": 22,
+      "last_half_second_mean_m_s": -0.01959090909090909,
+      "last_half_second_min_m_s": -0.021,
+      "last_half_second_max_m_s": -0.018,
+      "first_sustained_near_zero_feedback_after_zero_s": 0.06706921900331508,
+      "stop_observation_including_confirmation_s": 0.5871198319946416,
+      "entire_hold_mean_m_s": -0.01935227272727273
+    },
+    {
+      "target_m_s": 0.5,
+      "command_hold_observed_s": 2.0023595199963893,
+      "last_half_second_count": 23,
+      "last_half_second_mean_m_s": 0.49921739130434784,
+      "last_half_second_min_m_s": 0.498,
+      "last_half_second_max_m_s": 0.5,
+      "first_sustained_near_zero_feedback_after_zero_s": 0.6673452500035637,
+      "stop_observation_including_confirmation_s": 1.1751660329973674,
+      "entire_hold_mean_m_s": 0.49422222222222223
+    },
+    {
+      "target_m_s": -0.5,
+      "command_hold_observed_s": 2.0005713409991586,
+      "last_half_second_count": 22,
+      "last_half_second_mean_m_s": -0.4988181818181818,
+      "last_half_second_min_m_s": -0.5,
+      "last_half_second_max_m_s": -0.498,
+      "first_sustained_near_zero_feedback_after_zero_s": 0.6507270140064065,
+      "stop_observation_including_confirmation_s": 1.1663456300011603,
+      "entire_hold_mean_m_s": -0.49075824175824173
+    },
+    {
+      "target_m_s": 1.0,
+      "command_hold_observed_s": 2.001699776999885,
+      "last_half_second_count": 23,
+      "last_half_second_mean_m_s": 0.9993913043478261,
+      "last_half_second_min_m_s": 0.999,
+      "last_half_second_max_m_s": 1.0,
+      "first_sustained_near_zero_feedback_after_zero_s": 1.2848774430021876,
+      "stop_observation_including_confirmation_s": 1.809627044996887,
+      "entire_hold_mean_m_s": 0.9759213483146068
+    },
+    {
+      "target_m_s": -1.0,
+      "command_hold_observed_s": 2.0130577939999057,
+      "last_half_second_count": 23,
+      "last_half_second_mean_m_s": -1.0003478260869565,
+      "last_half_second_min_m_s": -1.001,
+      "last_half_second_max_m_s": -1.0,
+      "first_sustained_near_zero_feedback_after_zero_s": 1.2877334099975997,
+      "stop_observation_including_confirmation_s": 1.8045566250002594,
+      "entire_hold_mean_m_s": -0.9800112359550561
+    }
+  ],
+  "speed_accuracy_acceptance": "pending agreed tolerance/external calibration",
+  "host_regression": "57/57 passed",
+  "isolated_ROS": "seven cases passed on ARM64 network-none domain97",
+  "no_new_motion_on_review_date": true,
+  "current_state": {
+    "new_boot_observed": true,
+    "startup_permits": 0,
+    "init_state": 1,
+    "references_valid": false,
+    "chassis_actual_velocity": 0.0,
+    "agent_process_count": 1,
+    "amr_drive_count": 1,
+    "formal_command_publishers": 0,
+    "amr_debug": "stopped; not restarted by reviewer; temporary readonly container removed on exit"
+  },
+  "not_run": [
+    "ground speed/distance/braking",
+    "300ms command-loss stop timing",
+    "Agent/BMS loss recovery",
+    "new velocity Topic lift/rotate/yaw/composite motion"
+  ],
+  "prior_actions": {
+    "Agent": "2026-10-21 expressly authorized, only existing process restarted; container and lidar not restarted by us",
+    "keyboard": "expressly authorized, one matched teleop_twist_keyboard process stopped with SIGINT",
+    "original_auto_review": "initial Agent restart rejected; user subsequently explicitly approved and action succeeded"
+  },
+  "readme": "使用说明.md",
+  "reusable_entry": "bash ~/amr_velocity_test.sh --execute",
+  "archive": "E:\\200 project\\45 AMR\\deliverables\\架空底盘速度验证-20261021-18b2bd59.zip",
+  "archive_sha256": "1a1d80cae292188aa9f7e49a19ff372694b741ec6e869583547470818db187a0"
+}

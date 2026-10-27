@@ -1,0 +1,1 @@
+AssertionError: Missing state topics: battery, drive, mechanism, safety, system

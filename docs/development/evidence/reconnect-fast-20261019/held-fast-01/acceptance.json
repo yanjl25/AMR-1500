@@ -1,0 +1,18 @@
+{
+  "held_only_passed": true,
+  "firmware_matches": true,
+  "agent_stopped": true,
+  "physical_confirmation": {
+    "user_reply": "现场正常  急停释放"
+  },
+  "old_first_state_seconds": 56.885434284999974,
+  "new_first_state_seconds": 1.0603128100001413,
+  "no_auto_home": true,
+  "no_motion": true,
+  "no_latch_clear": true,
+  "reference_unhomed": true,
+  "raw_encoder_stable": true,
+  "min_heap_bytes": 10280,
+  "scope_limit": "Held only; original moving loss-stop telemetry passed on prior HEX. Full moving-loss/reconnect qualification on new HEX still pending.",
+  "release_closeout_passed": true
+}

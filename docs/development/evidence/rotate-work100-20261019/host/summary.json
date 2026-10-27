@@ -1,0 +1,59 @@
+{
+  "prepared": true,
+  "hardware_test_run": false,
+  "unit_tests": 21,
+  "isolated_scenarios": [
+    {
+      "scenario": "normal",
+      "passed": true,
+      "goals": [
+        2501,
+        2502,
+        2503,
+        2504
+      ],
+      "cancels": [],
+      "client_error": null
+    },
+    {
+      "scenario": "reject",
+      "passed": true,
+      "goals": [
+        2501
+      ],
+      "cancels": [],
+      "client_error": "AssertionError: Goal rejected; no retry"
+    },
+    {
+      "scenario": "no_feedback",
+      "passed": true,
+      "goals": [
+        2501
+      ],
+      "cancels": [
+        2501
+      ],
+      "client_error": "AssertionError: Active goal feedback stale/missing"
+    },
+    {
+      "scenario": "underspeed",
+      "passed": true,
+      "goals": [
+        2501
+      ],
+      "cancels": [],
+      "client_error": "AssertionError: No sustained >=90deg/s segment for 0.15s"
+    }
+  ],
+  "fixture_note": "First simulator run used a 40ms encoder staircase against 50ms timestamps; fixed simulator update to 5ms, original failure retained under simulation-01. Physical feedback guards unchanged.",
+  "sha256": {
+    "client.py": "e96030c68d3accf3eb4f6f52959bdb73d80038d8dced9c2e3674d01a6af7df25",
+    "controller.py": "5ddf5c72779b822ab239b8490e3f6a82d01ef1d56091681183ec49307bc315a0",
+    "speed_window.py": "b683dbb3318e48ec59f56f19af05f4c669498f5d2ed886e44df9471c1c60f905",
+    "test_speed_window.py": "6a6fe45cb52f83b5a11a176ace7b6e1c88de91a79a5cb1e3ff59199424a6c792",
+    "test_humble_client.py": "84460c536f63737b6eecc5fc7258db9457a0794666a07e4901bb630839648e00",
+    "test_isolated.sh": "c987ea5a0df46b71e13698db597ccf3e10361ae84c3414677e7420b3cdb297c6",
+    "simulation.log": "fea641953684e86e96bf4eaee374ba5b7241f61fe0b6c2fa856dcbf6c20aef5d",
+    "manifest.json": "9d44bade6b34b9e9bbaf9844ae8a7f0eb2b3a8b37228d261fe4c1284f221fba3"
+  }
+}

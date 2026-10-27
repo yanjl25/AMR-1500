@@ -1,0 +1,31 @@
+{
+  "archive": "Documents\\硬石stm32\\3. 例程\\03. 液晶触摸屏例程\\1. 硬石3.5寸ILI9488液晶屏\\YSF4STD_HAL_3.5LCD-005. USB-烧写字库.rar",
+  "assets": [
+    {
+      "file": "GBK_HZ1616.FON",
+      "bytes": 261698,
+      "sha256": "c4923a733cb320d120b92d5a2119bc233ae8f50596223b1136e8a3d72354541b"
+    },
+    {
+      "file": "GBK_HZ2424.FON",
+      "bytes": 588818,
+      "sha256": "49953db39f3f690285bb27afd0a0c9696099158f4de94c1f56ca399cda659ce7"
+    },
+    {
+      "file": "UNIGBK.BIN",
+      "bytes": 174344,
+      "sha256": "e02a92053d267aeb61e5854785afbe9d6fd5bc4ef9a0ea6a0615704475835ce9"
+    },
+    {
+      "file": "stxihei16.xbf",
+      "bytes": 1266598,
+      "sha256": "4fb332e7cca9975f98277c483e0490ce324c80bd107178296a2e341dd8dccc59"
+    },
+    {
+      "file": "kaiti24.xbf",
+      "bytes": 2558466,
+      "sha256": "65b871c58f6c9942795df4ff688a2c3cd44e61c284e165109b0025d39b966991"
+    }
+  ],
+  "archive_sha256": "7a47122f722cb8f17760482653797ae413617111ed06154bbfc39ce430302fc1"
+}

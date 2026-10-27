@@ -1,0 +1,47 @@
+{
+  "status": "low_speed_silence_observed_precision_and_zero_paths_need_review",
+  "steps": [
+    {
+      "target_m_s": 0.02,
+      "last_receive_us": 3574362000,
+      "lease_ms": 300.0,
+      "target_clear_observation_bound_ms": [
+        283.0,
+        317.0
+      ],
+      "motion_path_first_observed_zero_submission_ms": [
+        303.0,
+        403.0
+      ],
+      "motion_path_side_gap_ms": 100.0,
+      "wheel_feedback_near_zero": {
+        "first_near_zero_observation_ms": 439.0,
+        "confirmed_ms": 986.0
+      },
+      "timing_status": "clear_observation_bound_does_not_certify_305ms; all_CAN_paths_not_traced",
+      "normal_observation_no_command_or_rescue": true
+    },
+    {
+      "target_m_s": -0.02,
+      "last_receive_us": 3584742000,
+      "lease_ms": 300.0,
+      "target_clear_observation_bound_ms": [
+        285.0,
+        315.0
+      ],
+      "motion_path_first_observed_zero_submission_ms": [
+        403.0,
+        303.0
+      ],
+      "motion_path_side_gap_ms": 100.0,
+      "wheel_feedback_near_zero": {
+        "first_near_zero_observation_ms": 347.0,
+        "confirmed_ms": 890.0
+      },
+      "timing_status": "clear_observation_bound_does_not_certify_305ms; all_CAN_paths_not_traced",
+      "normal_observation_no_command_or_rescue": true
+    }
+  ],
+  "scope": "wheels raised; CAN submission is not bus ACK; no claim of complete TC-VT-10 acceptance",
+  "max_sample_start_gap_ms": 28.76689995173365
+}

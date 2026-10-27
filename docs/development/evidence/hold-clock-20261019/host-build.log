@@ -1,0 +1,73 @@
+[  0%] Building C object CMakeFiles/amr_core.dir/services/snapshot/cmd_snapshot.c.o
+[  3%] Building C object CMakeFiles/amr_core.dir/services/host_link/host_link.c.o
+[  7%] Building C object CMakeFiles/amr_core.dir/services/host_link/lift_action_link.c.o
+[  7%] Building C object CMakeFiles/amr_core.dir/services/host_link/rotate_action_link.c.o
+[ 11%] Building C object CMakeFiles/amr_core.dir/services/host_link/light_command.c.o
+[ 11%] Building C object CMakeFiles/amr_core.dir/services/snapshot/state_snapshot.c.o
+[ 14%] Building C object CMakeFiles/amr_core.dir/services/snapshot/mechanism_status.c.o
+[ 18%] Building C object CMakeFiles/amr_core.dir/services/snapshot/drive_status.c.o
+[ 18%] Building C object CMakeFiles/amr_core.dir/services/snapshot/drive_odometry.c.o
+[ 22%] Building C object CMakeFiles/amr_core.dir/services/snapshot/wheel_odom_message.c.o
+[ 22%] Building C object CMakeFiles/amr_core.dir/control/chassis/planar_odometry.c.o
+[ 25%] Building C object CMakeFiles/amr_core.dir/services/watchdog/watchdog_service.c.o
+[ 29%] Building C object CMakeFiles/amr_core.dir/services/task_table/task_table.c.o
+[ 29%] Building C object CMakeFiles/amr_core.dir/services/safety/di_filter.c.o
+[ 33%] Building C object CMakeFiles/amr_core.dir/services/safety/safety_supervisor.c.o
+[ 37%] Building C object CMakeFiles/amr_core.dir/services/safety/bms_motion_guard.c.o
+[ 37%] Building C object CMakeFiles/amr_core.dir/services/safety/safety_channel.c.o
+[ 40%] Building C object CMakeFiles/amr_core.dir/services/safety/safety_status.c.o
+[ 40%] Building C object CMakeFiles/amr_core.dir/services/log/log_service.c.o
+[ 44%] Building C object CMakeFiles/amr_core.dir/control/chassis/chassis_control.c.o
+[ 48%] Building C object CMakeFiles/amr_core.dir/control/arbiter/cmd_arbiter.c.o
+[ 48%] Building C object CMakeFiles/amr_core.dir/control/mechanism/mechanism_control.c.o
+[ 51%] Building C object CMakeFiles/amr_core.dir/control/mechanism/mechanism_action.c.o
+[ 51%] Building C object CMakeFiles/amr_core.dir/control/mechanism/lift_height_map.c.o
+[ 55%] Building C object CMakeFiles/amr_core.dir/control/mechanism/lift_endpoint_reference.c.o
+[ 59%] Building C object CMakeFiles/amr_core.dir/control/mechanism/lift_runtime.c.o
+[ 59%] Building C object CMakeFiles/amr_core.dir/control/mechanism/rotate_action.c.o
+[ 62%] Building C object CMakeFiles/amr_core.dir/control/mechanism/rotate_runtime.c.o
+[ 62%] Building C object CMakeFiles/amr_core.dir/control/mechanism/lift_powered_hold.c.o
+[ 66%] Building C object CMakeFiles/amr_core.dir/control/mechanism/lift_jog_bench.c.o
+[ 70%] Building C object CMakeFiles/amr_core.dir/control/mechanism/lift_lower_home_bench.c.o
+[ 70%] Building C object CMakeFiles/amr_core.dir/drivers/canopen/canopen.c.o
+[ 74%] Building C object CMakeFiles/amr_core.dir/drivers/motor/motor_device.c.o
+[ 74%] Building C object CMakeFiles/amr_core.dir/drivers/can_bus/can_tx_gate.c.o
+[ 77%] Building C object CMakeFiles/amr_core.dir/control/arbiter/zero_retry.c.o
+[ 81%] Building C object CMakeFiles/amr_core.dir/drivers/dmx/dmx_device.c.o
+[ 81%] Building C object CMakeFiles/amr_core.dir/drivers/bms/bms_device.c.o
+[ 85%] Building C object CMakeFiles/amr_core.dir/drivers/bms/bms_client.c.o
+[ 85%] Building C object CMakeFiles/amr_core.dir/control/bms/bms_status.c.o
+[ 88%] Building C object CMakeFiles/amr_core.dir/control/motion/motion_control.c.o
+[ 92%] Building C object CMakeFiles/amr_core.dir/app/lift_autohome.c.o
+[ 92%] Linking C static library libamr_core.a
+[ 92%] Built target amr_core
+[ 96%] Building C object tests/CMakeFiles/amr_lift_runtime_tests.dir/unit/test_lift_runtime.c.o
+[ 96%] Building C object tests/CMakeFiles/amr_lift_runtime_tests.dir/host/critical_host.c.o
+[100%] Linking C executable amr_lift_runtime_tests
+[100%] Built target amr_lift_runtime_tests
+Consolidate compiler generated dependencies of target amr_core
+[ 96%] Built target amr_core
+[ 96%] Building C object tests/CMakeFiles/amr_lift_powered_hold_tests.dir/unit/test_lift_powered_hold.c.o
+[100%] Linking C executable amr_lift_powered_hold_tests
+[100%] Built target amr_lift_powered_hold_tests
+[ 92%] Built target amr_core
+[ 96%] Building C object tests/CMakeFiles/amr_rotate_runtime_tests.dir/unit/test_rotate_runtime.c.o
+[100%] Building C object tests/CMakeFiles/amr_rotate_runtime_tests.dir/host/critical_host.c.o
+[100%] Linking C executable amr_rotate_runtime_tests
+[100%] Built target amr_rotate_runtime_tests
+[ 96%] Built target amr_core
+[ 96%] Building C object tests/CMakeFiles/amr_mechanism_action_tests.dir/unit/test_mechanism_action.c.o
+[100%] Linking C executable amr_mechanism_action_tests
+[100%] Built target amr_mechanism_action_tests
+[ 96%] Built target amr_core
+[100%] Building C object tests/CMakeFiles/amr_rotate_action_tests.dir/unit/test_rotate_action.c.o
+[100%] Linking C executable amr_rotate_action_tests
+[100%] Built target amr_rotate_action_tests
+[ 96%] Built target amr_core
+[100%] Building C object tests/CMakeFiles/amr_lift_action_link_tests.dir/unit/test_lift_action_link.c.o
+[100%] Linking C executable amr_lift_action_link_tests
+[100%] Built target amr_lift_action_link_tests
+[ 96%] Built target amr_core
+[100%] Building C object tests/CMakeFiles/amr_rotate_action_link_tests.dir/unit/test_rotate_action_link.c.o
+[100%] Linking C executable amr_rotate_action_link_tests
+[100%] Built target amr_rotate_action_link_tests

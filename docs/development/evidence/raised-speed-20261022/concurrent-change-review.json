@@ -1,0 +1,25 @@
+{
+  "changed_since_918f99a3": [
+    "CMakeLists.txt",
+    "cmake/rk-velocity-topics.cmake",
+    "config/velocity_topic_config.h",
+    "ros_msgs/amr_msgs/msg/MechanismState.msg",
+    "ros_msgs/amr_msgs/msg/SystemStatus.msg"
+  ],
+  "runtime_C_changes_outside_this_task": false,
+  "msg_changes": "Comments only; fields/types/order identical to frozen version",
+  "resolution": "Separate source snapshot with frozen exact matching msg generation inputs; annotated workspace preserved; no library-manifest bypass",
+  "staging_source": "E:\\200 project\\45 AMR\\firmware\\build\\raised_speed_20261021\\source",
+  "overlaid_files": [
+    "CMakeLists.txt",
+    "config/velocity_topic_config.h",
+    "cmake/rk-velocity-topics.cmake",
+    "cmake/rk-velocity-raised-speed.cmake",
+    "tests/CMakeLists.txt",
+    "tests/unit/test_raised_speed_profile.c",
+    "tests/test_amr_velocity_test.py",
+    "tools/amr_velocity_test.py",
+    "tools/run_velocity_test.sh",
+    "tests/ros/test_velocity_publisher_isolated.py"
+  ]
+}

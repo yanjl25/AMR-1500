@@ -1,0 +1,185 @@
+{
+  "status": "JEDEC_and_partial_repeat_reads_passed_not_write_or_full_capacity_qualification",
+  "transactions": [
+    {
+      "opcode": "0x5",
+      "address": null,
+      "length": 1
+    },
+    {
+      "opcode": "0x9f",
+      "address": null,
+      "length": 3
+    },
+    {
+      "opcode": "0x9f",
+      "address": null,
+      "length": 3
+    },
+    {
+      "opcode": "0x9f",
+      "address": null,
+      "length": 3
+    },
+    {
+      "opcode": "0x3",
+      "address": 0,
+      "length": 32
+    },
+    {
+      "opcode": "0x3",
+      "address": 0,
+      "length": 32
+    },
+    {
+      "opcode": "0x3",
+      "address": 65520,
+      "length": 32
+    },
+    {
+      "opcode": "0x3",
+      "address": 65520,
+      "length": 32
+    },
+    {
+      "opcode": "0x3",
+      "address": 1048576,
+      "length": 32
+    },
+    {
+      "opcode": "0x3",
+      "address": 1048576,
+      "length": 32
+    },
+    {
+      "opcode": "0x3",
+      "address": 8388352,
+      "length": 32
+    },
+    {
+      "opcode": "0x3",
+      "address": 8388352,
+      "length": 32
+    },
+    {
+      "opcode": "0x3",
+      "address": 16776960,
+      "length": 32
+    },
+    {
+      "opcode": "0x3",
+      "address": 16776960,
+      "length": 32
+    },
+    {
+      "opcode": "0x5",
+      "address": null,
+      "length": 1
+    }
+  ],
+  "Flash_written": false,
+  "core_halted": false,
+  "core_reset": false,
+  "scope": "SPI/GPIO temporarily configured, only external Flash read commands; partial address samples",
+  "gpio_before": [
+    {
+      "port": "0x40020000",
+      "pin": 5,
+      "registers": {
+        "0x0": "0xa8008069",
+        "0x4": "0x0",
+        "0x8": "0xc00c03c",
+        "0xc": "0x64000000",
+        "0x14": "0x8",
+        "0x20": "0xb0000bb0"
+      }
+    },
+    {
+      "port": "0x40020400",
+      "pin": 4,
+      "registers": {
+        "0x0": "0x1a0290",
+        "0x4": "0x0",
+        "0x8": "0x3f00e0",
+        "0xc": "0x100",
+        "0x14": "0x404",
+        "0x20": "0x0"
+      }
+    },
+    {
+      "port": "0x40020400",
+      "pin": 5,
+      "registers": {
+        "0x0": "0x1a0290",
+        "0x4": "0x0",
+        "0x8": "0x3f00e0",
+        "0xc": "0x100",
+        "0x14": "0x404",
+        "0x20": "0x0"
+      }
+    },
+    {
+      "port": "0x40020c00",
+      "pin": 3,
+      "registers": {
+        "0x0": "0x0",
+        "0x4": "0x0",
+        "0x8": "0x0",
+        "0xc": "0x0",
+        "0x14": "0x0",
+        "0x20": "0x0"
+      }
+    }
+  ],
+  "configuration_restored": true,
+  "status_register_1": "0x0",
+  "jedec_reads": [
+    "ef4018",
+    "ef4018",
+    "ef4018"
+  ],
+  "samples": [
+    {
+      "address": "0x0",
+      "bytes": 32,
+      "sha256": "66687aadf862bd776c8fc18b8e9f8e20089714856ee233b3902a591d0d5f2925",
+      "hex": "0000000000000000000000000000000000000000000000000000000000000000",
+      "all_ff": false,
+      "repeat_matches": true
+    },
+    {
+      "address": "0xfff0",
+      "bytes": 32,
+      "sha256": "acfdb7755032670e1b279d8f005e7a643c9c69a04584c05981f5d450efede4d3",
+      "hex": "80ff8001800180018001800180018001000000000000000000000000000080ff",
+      "all_ff": false,
+      "repeat_matches": true
+    },
+    {
+      "address": "0x100000",
+      "bytes": 32,
+      "sha256": "af9613760f72635fbdb44a5a0a63c39f12af30f950a6ee5c971be188e89c4051",
+      "hex": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "all_ff": true,
+      "repeat_matches": true
+    },
+    {
+      "address": "0x7fff00",
+      "bytes": 32,
+      "sha256": "af9613760f72635fbdb44a5a0a63c39f12af30f950a6ee5c971be188e89c4051",
+      "hex": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "all_ff": true,
+      "repeat_matches": true
+    },
+    {
+      "address": "0xffff00",
+      "bytes": 32,
+      "sha256": "af9613760f72635fbdb44a5a0a63c39f12af30f950a6ee5c971be188e89c4051",
+      "hex": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "all_ff": true,
+      "repeat_matches": true
+    }
+  ],
+  "status_register_1_after": "0x0",
+  "core_still_running": true
+}

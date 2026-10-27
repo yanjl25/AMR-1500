@@ -1,0 +1,27 @@
+1. 前进0.1米
+2. 后退0.1米
+3. 底盘原地逆时针一圈
+4. 托盘顶升至上限位（72mm端点）
+5. 托盘逆时针一圈（三段120°）
+6. 托盘下降至下限位（0mm端点）
+仅限空载，车轮落地、路径及机构全周无遮挡、充电器断开，人员可随时急停。
+现有其他控制客户端须停止；本程序不清锁存、不自动复位。
+准备就绪后输入 START（其他输入退出）：{"event": "step_started", "at": 22209.520172164, "name": "1 前进", "target": 0.1}
+{"event": "step_completed", "at": 22211.250638826, "name": "1 前进", "measured": 0.09522688765078055}
+{"event": "step_started", "at": 22211.261015615, "name": "2 后退", "target": 0.1}
+{"event": "step_completed", "at": 22212.990690052, "name": "2 后退", "measured": 0.0952136219821514}
+{"event": "step_started", "at": 22213.007819269, "name": "3 底盘原地逆时针一圈", "target": 6.283185307179586}
+{"event": "step_completed", "at": 22245.510875338, "name": "3 底盘原地逆时针一圈", "measured": 6.273393080606803}
+{"event": "step_started", "at": 22245.539772968, "name": "4 顶升上限位"}
+{"event": "demo_aborted", "at": 22245.579951112, "reason": "lift目标拒绝，不自动重试"}
+{"event": "cleanup", "at": 22246.120934788, "errors": [], "physical_estop_required": false}
+Traceback (most recent call last):
+  File "/amr/firmware/tools/amr_function_demo.py", line 337, in <module>
+    main()
+  File "/amr/firmware/tools/amr_function_demo.py", line 333, in main
+    Demo(args, cfg).run()
+  File "/amr/firmware/tools/amr_function_demo.py", line 283, in run
+    self.action('lift', 72)
+  File "/amr/firmware/tools/amr_function_demo.py", line 191, in action
+    raise DemoError(f'{axis}目标拒绝，不自动重试')
+amr_demo_plan.DemoError: lift目标拒绝，不自动重试

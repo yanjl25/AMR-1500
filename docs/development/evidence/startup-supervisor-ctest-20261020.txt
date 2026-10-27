@@ -1,0 +1,95 @@
+Test project E:/200 project/45 AMR/firmware/build/host_startup_supervisor_20261020
+      Start  1: amr_unit
+ 1/45 Test  #1: amr_unit .........................   Passed    0.34 sec
+      Start  2: startup_supervisor
+ 2/45 Test  #2: startup_supervisor ...............   Passed    0.44 sec
+      Start  3: startup_supervisor_core
+ 3/45 Test  #3: startup_supervisor_core ..........   Passed    0.10 sec
+      Start  4: bms_motion_guard
+ 4/45 Test  #4: bms_motion_guard .................   Passed    0.03 sec
+      Start  5: bms_protocol
+ 5/45 Test  #5: bms_protocol .....................   Passed    0.05 sec
+      Start  6: light_status
+ 6/45 Test  #6: light_status .....................   Passed    0.03 sec
+      Start  7: task_table
+ 7/45 Test  #7: task_table .......................   Passed    0.05 sec
+      Start  8: safety_status
+ 8/45 Test  #8: safety_status ....................   Passed    0.04 sec
+      Start  9: mechanism_status
+ 9/45 Test  #9: mechanism_status .................   Passed    0.03 sec
+      Start 10: drive_status
+10/45 Test #10: drive_status .....................   Passed    0.07 sec
+      Start 11: motor_velocity
+11/45 Test #11: motor_velocity ...................   Passed    0.20 sec
+      Start 12: command_tracking
+12/45 Test #12: command_tracking .................   Passed    0.05 sec
+      Start 13: wheel_trace
+13/45 Test #13: wheel_trace ......................   Passed    0.03 sec
+      Start 14: stop_timing
+14/45 Test #14: stop_timing ......................   Passed    0.06 sec
+      Start 15: planar_odometry
+15/45 Test #15: planar_odometry ..................   Passed    0.20 sec
+      Start 16: odom_gap_bench
+16/45 Test #16: odom_gap_bench ...................   Passed    0.08 sec
+      Start 17: mechanism_action
+17/45 Test #17: mechanism_action .................   Passed    0.05 sec
+      Start 18: lift_runtime
+18/45 Test #18: lift_runtime .....................   Passed    0.27 sec
+      Start 19: lift_powered_hold
+19/45 Test #19: lift_powered_hold ................   Passed    0.31 sec
+      Start 20: lift_commission
+20/45 Test #20: lift_commission ..................   Passed    0.08 sec
+      Start 21: lift_extended_commission
+21/45 Test #21: lift_extended_commission .........   Passed    0.29 sec
+      Start 22: lift_height_map
+22/45 Test #22: lift_height_map ..................   Passed    0.33 sec
+      Start 23: lift_height_speed10
+23/45 Test #23: lift_height_speed10 ..............   Passed    0.33 sec
+      Start 24: lift_endpoints
+24/45 Test #24: lift_endpoints ...................   Passed    0.41 sec
+      Start 25: wheel_odom_message
+25/45 Test #25: wheel_odom_message ...............   Passed    0.05 sec
+      Start 26: lift_jog_bench
+26/45 Test #26: lift_jog_bench ...................   Passed    0.05 sec
+      Start 27: lift_lower_home_bench
+27/45 Test #27: lift_lower_home_bench ............   Passed    0.21 sec
+      Start 28: lift_action_link
+28/45 Test #28: lift_action_link .................   Passed    0.08 sec
+      Start 29: rotate_action
+29/45 Test #29: rotate_action ....................   Passed    0.16 sec
+      Start 30: rotate_runtime
+30/45 Test #30: rotate_runtime ...................   Passed    0.35 sec
+      Start 31: rotate_action_link
+31/45 Test #31: rotate_action_link ...............   Passed    0.10 sec
+      Start 32: lift_autohome
+32/45 Test #32: lift_autohome ....................   Passed    0.07 sec
+      Start 33: hal_timebase
+33/45 Test #33: hal_timebase .....................   Passed    0.26 sec
+      Start 34: function_demo_config
+34/45 Test #34: function_demo_config .............   Passed    0.05 sec
+      Start 35: function_demo_plan
+35/45 Test #35: function_demo_plan ...............   Passed    0.33 sec
+      Start 36: lift_action_guard
+36/45 Test #36: lift_action_guard ................   Passed    0.10 sec
+      Start 37: traceability
+37/45 Test #37: traceability .....................   Passed    0.11 sec
+      Start 38: traceability_negative
+38/45 Test #38: traceability_negative ............   Passed    0.14 sec
+      Start 39: raised_stop_settle
+39/45 Test #39: raised_stop_settle ...............   Passed    0.11 sec
+      Start 40: wheel_trace_decode
+40/45 Test #40: wheel_trace_decode ...............   Passed    0.06 sec
+      Start 41: lift_audit_decode
+41/45 Test #41: lift_audit_decode ................   Passed    0.11 sec
+      Start 42: rotate_audit_decode
+42/45 Test #42: rotate_audit_decode ..............   Passed    0.12 sec
+      Start 43: rotate_startup_guard
+43/45 Test #43: rotate_startup_guard .............   Passed    0.11 sec
+      Start 44: lift_jog_controller
+44/45 Test #44: lift_jog_controller ..............   Passed    0.27 sec
+      Start 45: layering
+45/45 Test #45: layering .........................   Passed    1.18 sec
+
+100% tests passed, 0 tests failed out of 45
+
+Total Test time (real) =   7.96 sec

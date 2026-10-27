@@ -1,0 +1,89 @@
+$ docker exec ros2_humble_arm64 python3 -c 'import os,signal,time,json; matches=[]
+for x in os.listdir('"'"'/proc'"'"'):
+ if x.isdigit():
+  try:
+   args=open('"'"'/proc/'"'"'+x+'"'"'/cmdline'"'"','"'"'rb'"'"').read().split(b'"'"'\0'"'"'); args=[v.decode() for v in args if v]
+   if any(a.endswith('"'"'/teleop_twist_keyboard/teleop_twist_keyboard'"'"') for a in args):matches.append((int(x),args))
+  except (FileNotFoundError,PermissionError):pass
+print(json.dumps(matches),flush=True)
+assert len(matches)==1,matches
+pid=matches[0][0];os.kill(pid,signal.SIGINT)
+for _ in range(50):
+ if not os.path.exists('"'"'/proc/'"'"'+str(pid)):break
+ time.sleep(.1)
+assert not os.path.exists('"'"'/proc/'"'"'+str(pid)),'"'"'Keyboard process did not exit; no force-kill attempted'"'"'
+'
+[[256, ["/usr/bin/python3", "/opt/ros/humble/lib/teleop_twist_keyboard/teleop_twist_keyboard"]]]
+$ ps -C micro_ros_agent -o pid=,ppid=,lstart=,args=
+ 246750  231286 Wed Oct 21 09:42:06 2026 /amr_ws/chassis_ws/install/micro_ros_agent/lib/micro_ros_agent/micro_ros_agent udp4 --port 8888 -v --ros-args -r __node:=micro_ros_agent
+$ docker inspect ros2_humble_arm64 amr-lidar --format '{{.Name}} {{.Id}} {{.State.StartedAt}}'
+/ros2_humble_arm64 57fdf190079568a83a32c1fe1ecb1202b2dbe88d1649637d40fd74f60a0168b7 2026-10-21T09:09:56.518403578Z
+/amr-lidar 76d96067e3eb0fbaf8a5df1ce16be9a1ce0cb7da2f5c254dc44587f2e24726f7 2026-10-21T09:09:56.749275667Z
+$ docker exec amr_debug /bin/bash -c 'python3 -c '"'"'import rclpy,time,json
+rclpy.init();n=rclpy.create_node('"'"'"'"'"'"'"'"'raised_graph_readonly'"'"'"'"'"'"'"'"');end=time.monotonic()+4
+while time.monotonic()<end:rclpy.spin_once(n,timeout_sec=.1)
+d={'"'"'"'"'"'"'"'"'count'"'"'"'"'"'"'"'"':n.get_node_names_and_namespaces().count(('"'"'"'"'"'"'"'"'amr_drive'"'"'"'"'"'"'"'"','"'"'"'"'"'"'"'"'/'"'"'"'"'"'"'"'"'))}
+for t in ['"'"'"'"'"'"'"'"'/wheel/odom'"'"'"'"'"'"'"'"','"'"'"'"'"'"'"'"'/cmd_vel'"'"'"'"'"'"'"'"','"'"'"'"'"'"'"'"'/mechanism_cmd'"'"'"'"'"'"'"'"','"'"'"'"'"'"'"'"'/motion_cmd'"'"'"'"'"'"'"'"']:
+ d[t]=dict(pub=[x.node_name for x in n.get_publishers_info_by_topic(t)],sub=[x.node_name for x in n.get_subscriptions_info_by_topic(t)])
+print(json.dumps(d));n.destroy_node();rclpy.shutdown()
+'"'"''
+{"count": 1, "/wheel/odom": {"pub": ["amr_drive"], "sub": ["_ros2cli_238"]}, "/cmd_vel": {"pub": [], "sub": ["amr_drive"]}, "/mechanism_cmd": {"pub": [], "sub": ["amr_drive"]}, "/motion_cmd": {"pub": [], "sub": []}}
+$ docker exec amr_debug /bin/bash -c 'python3 -c '"'"'import rclpy,time,json
+rclpy.init();n=rclpy.create_node('"'"'"'"'"'"'"'"'raised_graph_readonly'"'"'"'"'"'"'"'"');end=time.monotonic()+4
+while time.monotonic()<end:rclpy.spin_once(n,timeout_sec=.1)
+d={'"'"'"'"'"'"'"'"'count'"'"'"'"'"'"'"'"':n.get_node_names_and_namespaces().count(('"'"'"'"'"'"'"'"'amr_drive'"'"'"'"'"'"'"'"','"'"'"'"'"'"'"'"'/'"'"'"'"'"'"'"'"'))}
+for t in ['"'"'"'"'"'"'"'"'/wheel/odom'"'"'"'"'"'"'"'"','"'"'"'"'"'"'"'"'/cmd_vel'"'"'"'"'"'"'"'"','"'"'"'"'"'"'"'"'/mechanism_cmd'"'"'"'"'"'"'"'"','"'"'"'"'"'"'"'"'/motion_cmd'"'"'"'"'"'"'"'"']:
+ d[t]=dict(pub=[x.node_name for x in n.get_publishers_info_by_topic(t)],sub=[x.node_name for x in n.get_subscriptions_info_by_topic(t)])
+print(json.dumps(d));n.destroy_node();rclpy.shutdown()
+'"'"''
+{"count": 1, "/wheel/odom": {"pub": ["amr_drive"], "sub": ["_ros2cli_238"]}, "/cmd_vel": {"pub": [], "sub": ["amr_drive"]}, "/mechanism_cmd": {"pub": [], "sub": ["amr_drive"]}, "/motion_cmd": {"pub": [], "sub": []}}
+$ ps -C micro_ros_agent -o pid=,ppid=,lstart=,args=
+ 246750  231286 Wed Oct 21 09:42:06 2026 /amr_ws/chassis_ws/install/micro_ros_agent/lib/micro_ros_agent/micro_ros_agent udp4 --port 8888 -v --ros-args -r __node:=micro_ros_agent
+$ ss -H -lun 'sport = :8888'
+UNCONN 0      0      0.0.0.0:8888 0.0.0.0:*
+$ docker inspect ros2_humble_arm64 amr-lidar --format '{{.Name}} {{.Id}} {{.State.StartedAt}}'
+/ros2_humble_arm64 57fdf190079568a83a32c1fe1ecb1202b2dbe88d1649637d40fd74f60a0168b7 2026-10-21T09:09:56.518403578Z
+/amr-lidar 76d96067e3eb0fbaf8a5df1ce16be9a1ce0cb7da2f5c254dc44587f2e24726f7 2026-10-21T09:09:56.749275667Z
+$ bash -n /home/neardi/amr-velocity-test/18b2bd59/tools/run_velocity_test.sh
+$ bash /home/neardi/amr_velocity_test.sh
+{
+  "mode": "plan_only_no_ROS",
+  "steps": [
+    {
+      "speed_m_s": 0.02,
+      "ramp_s": 0.03333333333333333,
+      "hold_s": 2
+    },
+    {
+      "speed_m_s": -0.02,
+      "ramp_s": 0.03333333333333333,
+      "hold_s": 2
+    },
+    {
+      "speed_m_s": 0.5,
+      "ramp_s": 0.8333333333333334,
+      "hold_s": 2
+    },
+    {
+      "speed_m_s": -0.5,
+      "ramp_s": 0.8333333333333334,
+      "hold_s": 2
+    },
+    {
+      "speed_m_s": 1.0,
+      "ramp_s": 1.6666666666666667,
+      "hold_s": 2
+    },
+    {
+      "speed_m_s": -1.0,
+      "ramp_s": 1.6666666666666667,
+      "hold_s": 2
+    }
+  ],
+  "ramp_m_s2": 0.6
+}
+$ docker exec amr_debug /bin/bash -c 'python3 /opt/amr_debug/amr_debug_monitor.py --build-id 0x18b2bd59 --seconds 70 --out /records/raised-readonly-18b2bd59-1792575930.jsonl'
+等待配套固件诊断；本工具不发布运动命令、不启动Agent。
+接口已核对：0.4.0，build_id=0x18b2bd59；开始只读记录
+$ docker inspect amr_debug --format '{{range .Mounts}}{{if eq .Destination "/records"}}{{.Source}}{{end}}{{end}}'
+/home/neardi/amr-debug/0.4.0-20261021-918f99a3-env-d569ad22/records

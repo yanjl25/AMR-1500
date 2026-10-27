@@ -1,0 +1,1 @@
+hold-before: tests/unit/test_lift_powered_hold.c:48: main: Assertion `state.inputs_valid && state.observed' failed.

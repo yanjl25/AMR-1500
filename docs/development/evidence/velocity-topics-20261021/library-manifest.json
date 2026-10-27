@@ -1,0 +1,25 @@
+{
+  "interface_version": 400,
+  "package_version": "0.4.0",
+  "message_files": {
+    "msg/MechanismCommand.msg": "e5cf62451d95af4d38ccd0507e8f999a42eeae83b3470d86f6962361e89fb68d",
+    "msg/FirmwareDiagnostics.msg": "1c8fff0cadeaa45892c64959776a48541eed5a53fd6f1f6597e53384e1361b06",
+    "msg/LightCommand.msg": "aece204f325d3c84322d5c4bd0b0e04cb4abb8ae17688df1117090889398544e",
+    "msg/SafetyState.msg": "f2bb54e58863d4c1090cd27e7210029847a9e2eb9bf8258121ceda3a1244d6de",
+    "msg/MechanismState.msg": "4bb473dcfee1b8e7eb03443558a89aaedf2486ec12e36538c54469e565d0f528",
+    "msg/BatteryState.msg": "bd5755b605f234ffe8331397afc2cdd81132f1b8aa2d9720f71189279c759dcd",
+    "msg/SystemStatus.msg": "1d0136a5d85bed26703933ee9268968a1c502ade08f2a51fbfe417b00a489359"
+  },
+  "meta_sha256": "df05e7c75d8d342c512e7893fbcf5eef712d6273dd1014846407da77bb607ad4",
+  "library_sha256": "c831fa5f1abafac46e4039bf35d9e516cc3f9db0f079ce7bb59341f09e0a9173",
+  "abi": {
+    "verified_elf_objects": 1368,
+    "cpu": "ARMv7E-M",
+    "thumb": 2,
+    "fp_arch_attribute": 6,
+    "vfp_args_attribute": 1
+  },
+  "compiler_comments": [
+    "GCC: (15:10.3-2021.07-4) 10.3.1 20210621 (release)"
+  ]
+}

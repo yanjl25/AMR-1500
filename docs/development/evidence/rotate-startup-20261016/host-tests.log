@@ -1,0 +1,23 @@
+Test project E:/200 project/45 AMR/firmware/build/host_rotate_20261016
+    Start  9: motor_velocity
+1/9 Test  #9: motor_velocity ...................   Passed    0.26 sec
+    Start 16: lift_runtime
+2/9 Test #16: lift_runtime .....................   Passed    0.05 sec
+    Start 22: lift_endpoints
+3/9 Test #22: lift_endpoints ...................   Passed    0.33 sec
+    Start 27: rotate_action
+4/9 Test #27: rotate_action ....................   Passed    0.09 sec
+    Start 28: rotate_runtime
+5/9 Test #28: rotate_runtime ...................   Passed    0.07 sec
+    Start 29: rotate_action_link
+6/9 Test #29: rotate_action_link ...............   Passed    0.04 sec
+    Start 36: lift_audit_decode
+7/9 Test #36: lift_audit_decode ................   Passed    0.13 sec
+    Start 37: rotate_audit_decode
+8/9 Test #37: rotate_audit_decode ..............   Passed    0.14 sec
+    Start 38: rotate_startup_guard
+9/9 Test #38: rotate_startup_guard .............   Passed    0.12 sec
+
+100% tests passed, 0 tests failed out of 9
+
+Total Test time (real) =   1.27 sec

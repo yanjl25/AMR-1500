@@ -1,0 +1,57 @@
+顶升Action v1实施与验证，2026-10-14，Asia/Shanghai
+
+已授权范围：STM32顶升接口，首轮保持物理急停的禁动烧录/请求拒绝/共存验证。
+生产calibrated=false、scale.measured=false、holding_contract_validated=false，holding观测NULL。
+不执行回零/定位，不下发MotionCommand/LightCommand，不清安全锁存。
+
+离线：9个相关CTest全部通过：amr_unit、mechanism_status、motor_velocity、mechanism_action、lift_runtime、lift_action_link、traceability、traceability_negative、layering。
+标准Humble ActionClient独立进程模拟：8组通过，记录build/lift-action-native-20261014.json。
+模拟使用真实C端点及假机构运行时，无MCU/CAN/Agent；额外CycloneDDS测试镜像，Domain81。
+原构建镜像普通Python Trigger独立进程RPC也失败，不宣称FastDDS根因已修复。
+
+初版静态库：build/microros_lift_20261014/libmicroros/libmicroros.a
+SHA256 87FFC0F26CAF26592962D2A995C40013D450A4CCC4268B5A40C6B8C86EB44945
+初版HEX：build/lift_action_ready_20261014/amr_firmware.hex
+SHA256 DC461641CBB6B1B0C8590E0187633FBDA5603AA818862DD52D57C5B410B6876B
+Flash268088 B、RAM112344 B、CCM46096 B。
+
+2026-10-14约11:29：用户确认急停按下保持后，pyocd指定48FE52963630、stm32f407zetx全片擦写成功。
+SWD只读HEX两个写入段校验一致、核心运行，记录build/lift-action-flash-check-20261014.json。
+DI85、mv0、四驱动目标/实际速度0，BMS/灯带仍运行。
+首次probe失败：Lift Action not discovered，没有发任何Goal。
+Agent不断重建已有7Topic实体；首个Action服务创建失败。
+发现RMW_UXRCE_TOPIC_NAME_MAX_LENGTH=32无法容纳标准DDS服务请求名（含NUL需33/34/35字节）。
+meta改64、C源增加_Static_assert至少35；旧库目标编译按预期失败，证明门禁生效。
+Agent已停止，板卡仍禁动，修正版库在独立build/microros_lift_names64_20261014生成。
+以上为初轮失败记录；修正版最终结论见下文，不以初轮失败宣称通过。
+
+后续修正/最终验证：
+名字容量64库70个包编译完成，源码仓库built_packages与初版相同。
+库SHA256 E5CB2E61B6F3FC5923F5DF2B804F7AD38DC0BCB3930DEEF45F432B12FA9E279C
+三服务/二Topic创建成功后，无条件空Service take令Micro XRCE-DDS返回ERROR，连接反复重建。
+修正app/lift_ros_action.c为只消费等待集就绪服务。真实错误仍失败退出，不将反序列化错误吞掉。
+最终标准ActionClient独立进程模拟8组回归通过。
+最终ARM编译通过，Flash268120 B、RAM112920 B、CCM46096 B；SRAM剩18152 B。
+最终HEX build/lift_action_names64_ready_20261014/amr_firmware.hex
+SHA256 01E94570856B3307CF394BDEA5C76BE8AD6CC33ADA7BBCCEC060F27E00E54532
+指定探针烧录成功，两个实际HEX段SWD校验一致，核心持续运行。
+
+CycloneDDS客户端跨现有FastDDS Agent RPC超时，板上出现一次协议拒绝100，无动作受理；原因未定位。
+最终板测客户端FastDDS、Domain0，Agent原容器/配置不变。
+Action发现通过；HOME ID1、POSITION20mm ID2均accepted=false。
+未知UUID GetResult STATUS_UNKNOWN=0，Cancel ERROR_UNKNOWN_GOAL_ID=2。
+60秒/60条状态采样通过；DI85、锁存1、禁止方向FF，双轮有效零速和有效静止里程计，两机构IDLE/状态有效/无故障，原点/绝对位置仍无效。
+BMS基础和温度持续有效，四红闪2Hz、本地灯光发送错误0、Agent在线、健康有效、看门狗异常0。
+空闲堆11744 B，历史最低11744 B，60秒无下降。
+SWD计数accepted0/rejected3（含一次跨RMW试验），active=-1、内部ID0，最终拒绝原因104 NOT_READY。
+底盘SystemStatus命令统计不代表Action统计。
+板测期间micro-ROS栈剩2503/3072字、机构330/512字；收尾后micro-ROS2485/3072字、机构326/512字。
+这些水位只覆盖初始化、拒绝和空闲，不证明真实动作/满缓存/长稳容量。
+
+用户确认现场正确、急停已释放。
+15条后续只读采样全部DI05、锁存1、禁止方向FF；车轮/机构静止、BMS及灯光健康有效。
+没有清锁存、人工重启、MotionCommand/LightCommand发布或实际机构动作。
+Agent已停止、所有请求/发布客户端已退出；板卡保留上述最终禁动固件。
+本轮初版失败、名字修正版失败、跨RMW失败记录均保留；不以失败轮次宣称通过。
+原始证据副本：项目docs/lift-action-captures/20261014/，包括标准客户端结果、板测60采样、HEX校验、SWD计数/栈、释放15采样、Agent/UDP日志及各失败记录。
+真实回零/定位/取消、抱闸保持及调试参数仍未验收；后续先完成标定/停车保持取证，再准备受控动作测试。

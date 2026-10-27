@@ -55,9 +55,16 @@ extern uint32_t SystemCoreClock;
 #define configSUPPORT_STATIC_ALLOCATION         1
 #define configSUPPORT_DYNAMIC_ALLOCATION        1
 
-/* [AMR-6]：任务栈与 TCB 静态分配后，堆只服务队列/互斥量/软件定时器 */
+/* [AMR-6]：任务栈与 TCB 静态分配；堆服务 LwIP 内核对象和 micro-ROS 初始化。 */
+#ifdef AMR_ENABLE_MICROROS
+/* The ROS allocator shares FreeRTOS heap_4 with LwIP. Keep CPU-only heap
+ * storage in CCM, leaving DMA-reachable SRAM for ETH and RMW static pools. */
+#define configTOTAL_HEAP_SIZE                   ( ( size_t ) ( 16 * 1024 ) )
+#define configAPPLICATION_ALLOCATED_HEAP        1
+#else
 #define configTOTAL_HEAP_SIZE                   ( ( size_t ) ( 8 * 1024 ) )
 #define configAPPLICATION_ALLOCATED_HEAP        0
+#endif
 
 /* [AMR-4] */
 #define configUSE_MALLOC_FAILED_HOOK            1
@@ -71,17 +78,9 @@ extern uint32_t SystemCoreClock;
 
 #define configUSE_IDLE_HOOK                     0
 
-/* [AMR-9 -> AMR-12] configUSE_TICK_HOOK  1 -> 0
- *
- *   原先用 tick hook 递增 HAL 的 uwTick，理由是"FreeRTOS 独占 SysTick，
- *   HAL 的时基没人管"。这个理由只对了一半 —— **tick hook 在调度器启动
- *   之前不会执行**，于是启动阶段 uwTick 恒为 0，而 HAL 里所有带超时的
- *   等待循环都变成无限阻塞。实测卡死在 HAL_ETH_Init -> HAL_Delay()。
- *
- *   现在uwTick 改由独立的 TIM7 递增（platform/hal_timebase.c），
- *   调度器启动前后都正常，tick hook 已无用处，故关闭。
- *   将来若要在每个 tick 做事（如软件定时器、统计采样）可重新打开。 */
-#define configUSE_TICK_HOOK                     0
+/* 定期采样 DWT，防止长时间无 HAL 调用时漏掉周期计数回绕。
+ * HAL_GetTick 自行推进，启动阶段不依赖 tick hook。 */
+#define configUSE_TICK_HOOK                     1
 #define configUSE_DAEMON_TASK_STARTUP_HOOK      0
 
 /* ------------------------------------------------------------------ */

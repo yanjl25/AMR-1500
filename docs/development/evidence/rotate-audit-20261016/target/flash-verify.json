@@ -1,0 +1,44 @@
+{
+  "options": {
+    "connect_mode": "attach",
+    "resume_on_disconnect": false,
+    "auto_unlock": false
+  },
+  "samples": [
+    {
+      "round": 1,
+      "utc": "2026-10-16T08:15:54.102477+00:00",
+      "running": true,
+      "demcr": 16777216,
+      "dwt_ctrl": 1073741825,
+      "cyccnt": 27952425,
+      "hex_segments": [
+        {
+          "start": 134217728,
+          "end": 134218120,
+          "bytes": 392,
+          "expected_sha256": "077be56b2fa36effd5844c3a6fb49cad729f1ab64e669e51b539bf3391dbf4a9",
+          "actual_sha256": "077be56b2fa36effd5844c3a6fb49cad729f1ab64e669e51b539bf3391dbf4a9",
+          "matches": true
+        },
+        {
+          "start": 134218128,
+          "end": 134506020,
+          "bytes": 287892,
+          "expected_sha256": "5b9948df59703b1092aaa00883dc4ed2f83c2b414962a74cf3c1f75cdcde044c",
+          "actual_sha256": "5b9948df59703b1092aaa00883dc4ed2f83c2b414962a74cf3c1f75cdcde044c",
+          "matches": true
+        },
+        {
+          "start": 134506024,
+          "end": 134542460,
+          "bytes": 36436,
+          "expected_sha256": "80eceb02c56c1b35f642e88c150e78eba176542fec450432a0f07beff99580f0",
+          "actual_sha256": "80eceb02c56c1b35f642e88c150e78eba176542fec450432a0f07beff99580f0",
+          "matches": true
+        }
+      ],
+      "firmware_matches": true
+    }
+  ]
+}

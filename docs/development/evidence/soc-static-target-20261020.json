@@ -1,0 +1,39 @@
+{
+  "date": "2026-10-20",
+  "status": "passed",
+  "scope": "静止板上SOC保护与IN03恢复；无运动/HOME请求",
+  "results": {
+    "threshold_permille": 50,
+    "low_fault_bit": 22,
+    "low_reset_rejected": true,
+    "recovery_permille": 51,
+    "recovered_still_latched": true,
+    "manual_reset_clears_latch": true,
+    "injection_revoked": true,
+    "non_injection_firmware_restored": true,
+    "restored_held_samples": 55,
+    "agent_stopped": true,
+    "restored_soc_permille": 688,
+    "final_release_closeout_passed": true,
+    "user_confirmed_static": true
+  },
+  "limits": [
+    "无运动中实际停车或负载保持验证",
+    "本轮低电上报只核查生产快照，未接收ROS低电Topic",
+    "不包含活动旧Goal恢复测试"
+  ],
+  "capture_sha256": {
+    "docs/startup-captures/20261020/soc-01/held-baseline.json": "0baf440adfa2457c10026a21503de8a4bb5b7e3fd5c94b26e6e77f9737dcd41b",
+    "docs/startup-captures/20261020/soc-01/before-low-local-ack.json": "64aceacd9f740d27af9ead9ffa4fc8c883c63deb37cb1549bb52e4c83892f331",
+    "docs/startup-captures/20261020/soc-01/inject-50.json": "91ba7230cb57d76531882bb2a16784efe2b4ad546f4ad16424a80fd53e35585a",
+    "docs/startup-captures/20261020/soc-01/low-50-latched.json": "a92736052d073a1ed9ecfcf966cd6c9e16d72f8c605f09ef76b14cd05a40ef46",
+    "docs/startup-captures/20261020/soc-01/low-reset-rejected.json": "7ad3749909fc8342472d65b3c5bf83bd38a83c7995f9afd537d99095ca999a7c",
+    "docs/startup-captures/20261020/soc-01/inject-51.json": "e1f82595f0aa81750170a8e6fbc7a2da11e16a5199f810f2c98a14534b8d9a9c",
+    "docs/startup-captures/20261020/soc-01/recovered-51-still-latched.json": "701854e5cc47d1d98ff97337abe4c8157d6a7eac8ea438f2115ec44230dc0fdc",
+    "docs/startup-captures/20261020/soc-01/manual-recovery-cleared.json": "42c7e288630848d161370a697133455a7302f5d42bea3b1ab3d3c7ab08e80195",
+    "docs/startup-captures/20261020/soc-01/revoke-injection.json": "40ccd6630169591986dbfe4cfaea1d0b4766141f65c326f609a674ed6a3581b6",
+    "docs/startup-captures/20261020/soc-01/real-soc-restored.json": "1a21aa81a3b06949858858e99cd7e65276c5400f73d6fb3c794b205c7a9f4dad",
+    "docs/startup-captures/20261020/soc-01/restore/held-baseline.json": "d197efa1a27e7d669d68eb2ff87236ec3d54c8a5b5c6d014bf0ee00c256e838d",
+    "docs/startup-captures/20261020/soc-01/restore/final-released-latched.json": "221a1a8e9a3eab925e743897873748056bb8172b4d6c4e706123639fa73045c9"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "passed": false,
+  "error": "{'error': 'State streams incomplete after 20s', 'diagnostics': {'missing': ['battery', 'drive', 'mechanism', 'safety', 'system'], 'received': [], 'counts': {'battery': 0, 'drive': 0, 'mechanism': 0, 'safety': 0, 'system': 0}, 'ages_seconds': {}, 'stale': []}, 'publishers': {'system_status': 1, 'safety_state': 1, 'mechanism_state': 1, 'battery_state': 1}}",
+  "events": [
+    {
+      "event": "observer_prepared_no_dds_agent_stopped",
+      "wall_time": 1792372384.5506537
+    },
+    {
+      "event": "local_click_verified_connecting_agent",
+      "wall_time": 1792372427.4115841
+    },
+    {
+      "event": "aborted_no_retry",
+      "wall_time": 1792372447.9434211,
+      "error": "{'error': 'State streams incomplete after 20s', 'diagnostics': {'missing': ['battery', 'drive', 'mechanism', 'safety', 'system'], 'received': [], 'counts': {'battery': 0, 'drive': 0, 'mechanism': 0, 'safety': 0, 'system': 0}, 'ages_seconds': {}, 'stale': []}, 'publishers': {'system_status': 1, 'safety_state': 1, 'mechanism_state': 1, 'battery_state': 1}}"
+    },
+    {
+      "event": "agent_stopped_after_abort",
+      "wall_time": 1792372451.3646572
+    }
+  ],
+  "agent_started": true
+}

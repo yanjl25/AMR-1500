@@ -1,0 +1,345 @@
+{
+  "hex_sha256": "3d977a64f9806a709287d4d7e2b87d4eaa6dadd9e3a28fd016a5cd38f1eda274",
+  "tick_address": 536917164,
+  "layout": {
+    "amr_rotate_config": {
+      "address": 134512608,
+      "size": 200
+    },
+    "amr_lift_config": {
+      "address": 134512808,
+      "size": 280
+    },
+    "snapshot_velocity": {
+      "address": 536988900,
+      "size": 32
+    },
+    "snapshot_bms": {
+      "address": 536988968,
+      "size": 44
+    },
+    "snapshot_safety": {
+      "address": 536989012,
+      "size": 16
+    },
+    "snapshot_mechanism": {
+      "address": 536989076,
+      "size": 36
+    },
+    "snapshot_last_rx_seq": {
+      "address": 536989112,
+      "size": 4
+    },
+    "snapshot_last_exec_seq": {
+      "address": 536989116,
+      "size": 4
+    },
+    "s_action": {
+      "address": 536991768,
+      "size": 352
+    },
+    "s_status": {
+      "address": 536992320,
+      "size": 176
+    }
+  },
+  "amr_rotate_config": {
+    "action": {
+      "calibrated": 1,
+      "max_speed": 100000000,
+      "acceleration": 100000000,
+      "deceleration": 100000000,
+      "scan_speed": 5000000,
+      "exit_speed": 5000000,
+      "exit_clearance": 500000,
+      "window_min": 200000,
+      "window_max": 180000000,
+      "search_max": 450000000,
+      "exit_max": 180000000,
+      "position_tolerance": 3000000,
+      "stop_window": 300000,
+      "minimum_progress": 200000,
+      "reverse_tolerance": 2000000,
+      "max_feedback_speed": 120000000,
+      "feedback_ttl_us": 100000,
+      "settle_us": 300000,
+      "stop_timeout_us": 5000000,
+      "progress_window_us": 1000000,
+      "startup_grace_us": 750000
+    },
+    "motion_enabled": 1,
+    "auto_home": 1,
+    "counts_per_turn": 2312536,
+    "scale": {
+      "measured": 1,
+      "physical_units_per_rev": 10202,
+      "counts_per_rev": 65536,
+      "velocity_units_per_rpm": 17942,
+      "positive_drive_sign": -1
+    },
+    "powered_hold": {
+      "feedback_ttl_us": 100000,
+      "status_ttl_us": 1500000,
+      "settle_us": 500000,
+      "max_position_span_counts": 321
+    }
+  },
+  "amr_lift_config": {
+    "action": {
+      "calibrated": 0,
+      "home_active_edge": 0,
+      "minimum": 0,
+      "maximum": 72000,
+      "zero_offset": 0,
+      "max_speed": 10000,
+      "acceleration": 0,
+      "deceleration": 0,
+      "home_fast_speed": 2000,
+      "home_fine_speed": 500,
+      "home_exit_speed": 1000,
+      "home_max_travel": 0,
+      "home_exit_max_travel": 0,
+      "home_fine_max_travel": 0,
+      "position_tolerance": 10000,
+      "position_stop_window": 0,
+      "home_tolerance": 0,
+      "standstill_speed": 0,
+      "feedback_ttl_us": 100000,
+      "home_stage_timeout_us": 0,
+      "stop_timeout_us": 0,
+      "home_exit_timeout_us": 0,
+      "home_fine_timeout_us": 0,
+      "debounce_us": 0,
+      "settle_us": 0,
+      "home_exit_clearance": 0,
+      "motion_guard_enabled": 0,
+      "motion_min_speed": 0,
+      "minimum_progress": 0,
+      "reverse_tolerance": 0,
+      "max_feedback_speed": 0,
+      "startup_grace_us": 0,
+      "progress_window_us": 0,
+      "height_map": 0,
+      "limit_reference_enabled": 0,
+      "overtravel_margin": 0
+    },
+    "scale": {
+      "measured": 0,
+      "physical_units_per_rev": 5360,
+      "counts_per_rev": 65536,
+      "velocity_units_per_rpm": 17942,
+      "positive_drive_sign": -1
+    },
+    "holding_contract_validated": 0,
+    "required_holding_kind": 0,
+    "powered_hold": {
+      "feedback_ttl_us": 100000,
+      "status_ttl_us": 1500000,
+      "settle_us": 5000000,
+      "max_position_span_counts": 1223
+    }
+  },
+  "snapshot_velocity": {
+    "left": 0,
+    "right": 0,
+    "linear": 0,
+    "angular": 0,
+    "sampled": 1,
+    "converted": 1,
+    "stamp": 305470000,
+    "left_stamp": 305430000,
+    "right_stamp": 305434000
+  },
+  "snapshot_bms": {
+    "pack_mv": 49790,
+    "pack_ma": 500,
+    "soc_permille": 885,
+    "temp": 25000,
+    "charging": 0,
+    "online": 1,
+    "data_valid": 1,
+    "temperature_valid": 1,
+    "have_sample": 1,
+    "have_temperature": 1,
+    "have_monitor": 1,
+    "monitor_stamp": 304700000,
+    "sample_stamp": 304700000,
+    "temperature_stamp": 299700000,
+    "sample_ttl": 3000000,
+    "temperature_ttl": 10000000
+  },
+  "snapshot_safety": {
+    "di_bits": 0,
+    "do_bits": 1,
+    "estop": 0,
+    "bumper_front": 0,
+    "bumper_rear": 0,
+    "bms_offline": 0,
+    "blocked_directions": 0,
+    "sampled": 1,
+    "io_valid": 1,
+    "stamp": 305478000
+  },
+  "snapshot_mechanism": {
+    "lift": {
+      "position_valid": 0,
+      "status_valid": 1,
+      "homed": 0,
+      "position": 0,
+      "state": 1,
+      "fault_code": 0
+    },
+    "rotate": {
+      "position_valid": 0,
+      "status_valid": 1,
+      "homed": 0,
+      "position": 0,
+      "state": 1,
+      "fault_code": 0
+    },
+    "limit_bits": 0,
+    "limit_valid_bits": 0,
+    "sampled": 1,
+    "stamp": 305480000
+  },
+  "snapshot_last_rx_seq": 0,
+  "snapshot_last_exec_seq": 0,
+  "s_action": {
+    "config": {
+      "calibrated": 1,
+      "max_speed": 100000000,
+      "acceleration": 100000000,
+      "deceleration": 100000000,
+      "scan_speed": 5000000,
+      "exit_speed": 5000000,
+      "exit_clearance": 500000,
+      "window_min": 200000,
+      "window_max": 180000000,
+      "search_max": 450000000,
+      "exit_max": 180000000,
+      "position_tolerance": 3000000,
+      "stop_window": 300000,
+      "minimum_progress": 200000,
+      "reverse_tolerance": 2000000,
+      "max_feedback_speed": 120000000,
+      "feedback_ttl_us": 100000,
+      "settle_us": 300000,
+      "stop_timeout_us": 5000000,
+      "progress_window_us": 1000000,
+      "startup_grace_us": 750000
+    },
+    "status": {
+      "phase": 0,
+      "result": 0,
+      "reason": 0,
+      "action_id": 0,
+      "boot_generation": 1,
+      "interrupted_action_id": 0,
+      "interrupted_result": 0,
+      "homed": 0,
+      "position_valid": 0,
+      "stop_requested": 1,
+      "target": 0,
+      "position": 0,
+      "velocity_intent": 0
+    },
+    "request": {
+      "op": 0,
+      "action_id": 0,
+      "boot_generation": 0,
+      "cancel_action_id": 0,
+      "target": 0,
+      "speed_limit": 0,
+      "accepted_at": 0,
+      "timeout_us": 0
+    },
+    "configured": 1,
+    "have_request": 0,
+    "have_step": 1,
+    "stable": 0,
+    "have_entry": 0,
+    "have_exit": 0,
+    "clear_seen": 0,
+    "homing": 0,
+    "progress_started": 0,
+    "last_step": 305490000,
+    "phase_at": 0,
+    "stable_at": 0,
+    "progress_at": 0,
+    "origin": 0,
+    "entry_encoder": 0,
+    "exit_encoder": 0,
+    "center_encoder": 0,
+    "phase_position": 0,
+    "clear_position": 0,
+    "absolute_target": 0,
+    "progress_anchor": 0,
+    "progress_peak": 0,
+    "progress_direction": 0,
+    "after_stop": 0,
+    "after_result": 0
+  },
+  "s_status": {
+    "action": {
+      "phase": 0,
+      "result": 0,
+      "reason": 0,
+      "action_id": 0,
+      "boot_generation": 1,
+      "interrupted_action_id": 0,
+      "interrupted_result": 0,
+      "homed": 0,
+      "position_valid": 0,
+      "stop_requested": 1,
+      "target": 0,
+      "position": 0,
+      "velocity_intent": 0
+    },
+    "feedback": {
+      "boot_generation": 1,
+      "sampled_at": 305485000,
+      "position": 0,
+      "velocity": 0,
+      "position_valid": 1,
+      "zero_sensor_valid": 1,
+      "zero_active": 0,
+      "lower_valid": 1,
+      "upper_valid": 1,
+      "lower_active": 0,
+      "upper_active": 0,
+      "stopped_confirmed": 1,
+      "holding_verified": 1,
+      "faults": 0
+    },
+    "powered_hold": {
+      "inputs_valid": 1,
+      "observed": 1,
+      "boot_generation": 1,
+      "stamp": 305485000,
+      "stable_since": 5543000,
+      "position_min": -2850318,
+      "position_max": -2850318
+    },
+    "submission_id": 0,
+    "session_generation": 0,
+    "submission_rc": -5,
+    "last_output_rc": 0,
+    "motion_configured": 1,
+    "motion_permitted": 0,
+    "online": 0,
+    "begin_stop_check": 0,
+    "output_fault": 0,
+    "output_attempted": 1,
+    "auto_home_started": 0,
+    "drive_target": 0,
+    "last_submitted_target": 0,
+    "remaining_udeg": 0,
+    "entry_encoder": 0,
+    "exit_encoder": 0,
+    "center_encoder": 0
+  },
+  "pe2_high": false,
+  "running": true,
+  "firmware_matches": true,
+  "now_us": 305505000
+}

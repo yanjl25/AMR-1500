@@ -1,0 +1,16 @@
+[Unit]
+Description=AMR micro-ROS Agent over wired UDP
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=simple
+User=%i
+WorkingDirectory=/opt/amr-rk
+EnvironmentFile=-/etc/amr/micro_ros_agent.env
+ExecStart=/bin/bash /opt/amr-rk/scripts/start_agent.sh
+Restart=always
+RestartSec=2
+
+[Install]
+WantedBy=multi-user.target

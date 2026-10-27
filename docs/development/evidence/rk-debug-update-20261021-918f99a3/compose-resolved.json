@@ -1,0 +1,54 @@
+{
+  "name": "amr-debug",
+  "services": {
+    "amr-debug": {
+      "profiles": [
+        "debug"
+      ],
+      "restart": "no",
+      "cap_drop": [
+        "ALL"
+      ],
+      "command": [
+        "--build-id",
+        "0x918f99a3",
+        "--seconds",
+        "60",
+        "--out",
+        "/records/configuration-only.jsonl"
+      ],
+      "entrypoint": null,
+      "environment": {
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "RMW_IMPLEMENTATION": "rmw_fastrtps_cpp",
+        "ROS_DOMAIN_ID": "0",
+        "ROS_LOCALHOST_ONLY": "0",
+        "ROS_LOG_DIR": "/tmp/ros_logs"
+      },
+      "image": "amr-debug:0.4.0-918f99a3-ff2ee69d",
+      "init": true,
+      "network_mode": "host",
+      "platform": "linux/arm64",
+      "read_only": true,
+      "security_opt": [
+        "no-new-privileges:true"
+      ],
+      "tmpfs": [
+        "/tmp:size=64m"
+      ],
+      "user": "1000:1000",
+      "volumes": [
+        {
+          "type": "bind",
+          "source": "/home/neardi/amr-debug/0.4.0-20261021-918f99a3-ff2ee69d/records",
+          "target": "/records",
+          "bind": {}
+        }
+      ],
+      "build": {
+        "context": "/home/neardi/amr-debug/0.4.0-20261021-918f99a3-ff2ee69d",
+        "dockerfile": "rk3576/debug/Dockerfile"
+      }
+    }
+  }
+}

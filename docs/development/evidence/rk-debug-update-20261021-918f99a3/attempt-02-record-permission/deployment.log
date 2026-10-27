@@ -1,0 +1,145 @@
+$ sha256sum /home/neardi/docker-compose.yml
+9421bd8f0b10000e8de55cd364f50c1b6f934c5c13131f09f2e6da77a1e8a644  /home/neardi/docker-compose.yml
+$ docker inspect ros2_humble_arm64 amr-lidar --format '{{.Id}} {{.State.Running}} {{.State.StartedAt}} {{.RestartCount}}'
+30183b5654aaeff2318951708cffcf9f85d8b230494bd759785997df6ed9baae true 2026-10-20T09:45:17.229234224Z 0
+38e22114db36a4a3a2b040e698994e042b9199730bbd15a8404c405d1f6d18e2 true 2026-10-20T09:45:17.225989568Z 0
+$ docker top ros2_humble_arm64 -eo pid,comm | awk '$2 ~ /micro_ros_agent/ {print}'
+2516                micro_ros_agent
+$ df -Pk /home/neardi
+Filesystem     1024-blocks     Used Available Capacity Mounted on
+/dev/root         59492672 26181652  30826284      46% /
+$ awk '/MemAvailable/ {print $2}' /proc/meminfo
+7196548
+$ uname -m
+aarch64
+$ docker image inspect amr-debug:0.4.0 --format '{{.Id}}'
+sha256:bd7fea021d6457e926e279c08ecd077d5c43af4f3390f1b8f8f99147bd55237b
+$ docker tag sha256:bd7fea021d6457e926e279c08ecd077d5c43af4f3390f1b8f8f99147bd55237b amr-debug:before-918f99a3-4996e6ad
+$ mkdir -p /home/neardi/amr-debug/0.4.0-20261021-918f99a3-4996e6ad
+$ sha256sum /home/neardi/amr-debug/0.4.0-20261021-918f99a3-4996e6ad/payload.tar.gz
+94b1d92c90b9699f39cf8e804e5dfa8e1b86e2998ce344e77185c7a810da4876  /home/neardi/amr-debug/0.4.0-20261021-918f99a3-4996e6ad/payload.tar.gz
+$ tar -xzf /home/neardi/amr-debug/0.4.0-20261021-918f99a3-4996e6ad/payload.tar.gz -C /home/neardi/amr-debug/0.4.0-20261021-918f99a3-4996e6ad
+$ cd /home/neardi/amr-debug/0.4.0-20261021-918f99a3-4996e6ad && sha256sum -c PAYLOAD_SHA256SUMS
+arm64_check.py: OK
+manifest.json: OK
+rk3576/debug/Dockerfile: OK
+rk3576/debug/compose.debug.yaml: OK
+rk3576/debug/compose.deployed.yaml: OK
+rk3576/debug/entrypoint.sh: OK
+ros_msgs/amr_msgs/BatteryState.md: OK
+ros_msgs/amr_msgs/CMakeLists.txt: OK
+ros_msgs/amr_msgs/LightCommand.md: OK
+ros_msgs/amr_msgs/MechanismState.md: OK
+ros_msgs/amr_msgs/SafetyState.md: OK
+ros_msgs/amr_msgs/SystemStatus.md: OK
+ros_msgs/amr_msgs/WheelOdometry.md: OK
+ros_msgs/amr_msgs/msg/BatteryState.msg: OK
+ros_msgs/amr_msgs/msg/FirmwareDiagnostics.msg: OK
+ros_msgs/amr_msgs/msg/LightCommand.msg: OK
+ros_msgs/amr_msgs/msg/MechanismCommand.msg: OK
+ros_msgs/amr_msgs/msg/MechanismState.msg: OK
+ros_msgs/amr_msgs/msg/SafetyState.msg: OK
+ros_msgs/amr_msgs/msg/SystemStatus.msg: OK
+ros_msgs/amr_msgs/package.xml: OK
+ros_msgs/amr_msgs/接口规划.md: OK
+tests/ros/test_velocity_topics_isolated.py: OK
+tools/amr_debug_monitor.py: OK
+tools/amr_demo_plan.py: OK
+tools/amr_function_demo.py: OK
+tools/fastdds_udp_only.xml: OK
+$ docker build --network host --build-arg ROS_IMAGE=my-ros2-humble-arm64:latest -t amr-debug:0.4.0-918f99a3-4996e6ad -f /home/neardi/amr-debug/0.4.0-20261021-918f99a3-4996e6ad/rk3576/debug/Dockerfile /home/neardi/amr-debug/0.4.0-20261021-918f99a3-4996e6ad
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 1.40kB done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/my-ros2-humble-arm64:latest
+#2 DONE 0.1s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [internal] load build context
+#4 transferring context: 46.63kB 0.0s done
+#4 DONE 0.1s
+
+#5 [sdk 1/5] FROM docker.io/library/my-ros2-humble-arm64:latest@sha256:d82dd4103891f21c2c1e2499bae03415ec08b8af6248031a73e94e6438014b44
+#5 resolve docker.io/library/my-ros2-humble-arm64:latest@sha256:d82dd4103891f21c2c1e2499bae03415ec08b8af6248031a73e94e6438014b44 0.1s done
+#5 DONE 0.1s
+
+#6 [sdk 2/5] RUN if ! command -v colcon >/dev/null || [ ! -d /opt/ros/humble/share/rosidl_default_generators ]; then     apt-get update && apt-get install -y --no-install-recommends     python3-colcon-common-extensions ros-humble-rosidl-default-generators     ros-humble-geometry-msgs ros-humble-nav-msgs && rm -rf /var/lib/apt/lists/*; fi
+#6 CACHED
+
+#7 [sdk 3/5] WORKDIR /opt/amr_sdk
+#7 CACHED
+
+#8 [sdk 4/5] COPY ros_msgs/amr_msgs src/amr_msgs
+#8 DONE 0.1s
+
+#9 [sdk 5/5] RUN source /opt/ros/humble/setup.bash && colcon build --packages-select amr_msgs     --cmake-args -DBUILD_TESTING=OFF
+#9 2.331 Starting >>> amr_msgs
+#9 34.47 [Processing: amr_msgs]
+#9 34.47 Finished <<< amr_msgs [32.1s]
+#9 34.56 
+#9 34.56 Summary: 1 package finished [33.1s]
+#9 DONE 34.9s
+
+#10 [stage-1 2/6] RUN source /opt/ros/humble/setup.bash &&     if ! python3 -c 'import rclpy; from nav_msgs.msg import Odometry; from geometry_msgs.msg import Twist; import rosidl_runtime_py'; then     apt-get update && apt-get install -y --no-install-recommends     ros-humble-rclpy ros-humble-nav-msgs ros-humble-geometry-msgs ros-humble-rosidl-runtime-py     && rm -rf /var/lib/apt/lists/*; fi
+#10 CACHED
+
+#11 [stage-1 3/6] COPY --from=sdk /opt/amr_sdk/install /opt/amr_sdk/install
+#11 DONE 0.2s
+
+#12 [stage-1 4/6] COPY tools/amr_debug_monitor.py /opt/amr_debug/amr_debug_monitor.py
+#12 DONE 0.1s
+
+#13 [stage-1 5/6] COPY tools/fastdds_udp_only.xml /opt/amr_debug/fastdds_udp_only.xml
+#13 DONE 0.1s
+
+#14 [stage-1 6/6] COPY rk3576/debug/entrypoint.sh /opt/amr_debug/entrypoint.sh
+#14 DONE 0.1s
+
+#15 exporting to image
+#15 exporting layers
+#15 exporting layers 0.7s done
+#15 exporting manifest sha256:9413e11522f7021591cf6fd92d1c4456abfd94f02579bb74968692d04be46fb2 0.0s done
+#15 exporting config sha256:86d1913972a9b825e7533ca80270d82e73cdae76d4602d7ad7185dc9cdb8a599 0.0s done
+#15 exporting attestation manifest sha256:2b65f48bbbe4abbab9f025246a53ece1cfc66194f7a79fd385011ea557dac552 0.0s done
+#15 exporting manifest list sha256:a2cf5f714590c0a60398410a8377f67412c4409c3dbf9cde6e1ebeb5e87c9d11
+#15 exporting manifest list sha256:a2cf5f714590c0a60398410a8377f67412c4409c3dbf9cde6e1ebeb5e87c9d11 0.0s done
+#15 naming to docker.io/library/amr-debug:0.4.0-918f99a3-4996e6ad done
+#15 unpacking to docker.io/library/amr-debug:0.4.0-918f99a3-4996e6ad
+#15 unpacking to docker.io/library/amr-debug:0.4.0-918f99a3-4996e6ad 0.6s done
+#15 DONE 1.9s
+$ docker image inspect amr-debug:0.4.0-918f99a3-4996e6ad --format '{{.Id}} {{.Architecture}}'
+sha256:a2cf5f714590c0a60398410a8377f67412c4409c3dbf9cde6e1ebeb5e87c9d11 arm64
+$ docker run --rm --network none --read-only --cap-drop ALL --security-opt no-new-privileges --tmpfs /tmp:size=64m amr-debug:0.4.0-918f99a3-4996e6ad --help
+usage: amr_debug_monitor.py [-h] --build-id BUILD_ID [--seconds SECONDS] --out
+                            OUT
+
+AMR 0.4.0只读监视；先核对独立诊断，再订阅可能改变布局的状态。
+
+options:
+  -h, --help           show this help message and exit
+  --build-id BUILD_ID  交付清单build_id，例如0x1234abcd
+  --seconds SECONDS
+  --out OUT            新的JSONL记录文件
+$ mkdir -p /home/neardi/amr-debug/0.4.0-20261021-918f99a3-4996e6ad/validation /home/neardi/amr-debug/0.4.0-20261021-918f99a3-4996e6ad/records
+$ docker run --rm --network none --read-only --cap-drop ALL --security-opt no-new-privileges --tmpfs /tmp:size=64m --mount type=bind,source=/home/neardi/amr-debug/0.4.0-20261021-918f99a3-4996e6ad,target=/project,readonly --mount type=bind,source=/home/neardi/amr-debug/0.4.0-20261021-918f99a3-4996e6ad/validation,target=/records -e ROS_DOMAIN_ID=97 -e ROS_LOCALHOST_ONLY=1 -e RMW_IMPLEMENTATION=rmw_fastrtps_cpp -e FASTRTPS_DEFAULT_PROFILES_FILE=/opt/amr_debug/fastdds_udp_only.xml -e AMR_VELOCITY_TEST_OUT=/records/ros-isolated -e PYTHONDONTWRITEBYTECODE=1 --entrypoint /bin/bash amr-debug:0.4.0-918f99a3-4996e6ad -c 'source /opt/ros/humble/setup.bash && source /opt/amr_sdk/install/setup.bash && python3 /project/arm64_check.py && python3 /project/tests/ros/test_velocity_topics_isolated.py'
+Traceback (most recent call last):
+  File "/project/arm64_check.py", line 33, in <module>
+    Path('/records/arm64-sdk-check.json').write_text(json.dumps(result,indent=2)+'\n')
+  File "/usr/lib/python3.10/pathlib.py", line 1154, in write_text
+    with self.open(mode='w', encoding=encoding, errors=errors, newline=newline) as f:
+  File "/usr/lib/python3.10/pathlib.py", line 1119, in open
+    return self._accessor.open(self, mode, buffering, encoding, errors,
+PermissionError: [Errno 13] Permission denied: '/records/arm64-sdk-check.json'
+$ sha256sum /home/neardi/docker-compose.yml
+9421bd8f0b10000e8de55cd364f50c1b6f934c5c13131f09f2e6da77a1e8a644  /home/neardi/docker-compose.yml
+$ docker inspect ros2_humble_arm64 amr-lidar --format '{{.Id}} {{.State.Running}} {{.State.StartedAt}} {{.RestartCount}}'
+30183b5654aaeff2318951708cffcf9f85d8b230494bd759785997df6ed9baae true 2026-10-20T09:45:17.229234224Z 0
+38e22114db36a4a3a2b040e698994e042b9199730bbd15a8404c405d1f6d18e2 true 2026-10-20T09:45:17.225989568Z 0
+$ docker top ros2_humble_arm64 -eo pid,comm | awk '$2 ~ /micro_ros_agent/ {print}'
+2516                micro_ros_agent

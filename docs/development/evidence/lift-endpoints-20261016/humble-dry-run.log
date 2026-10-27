@@ -1,0 +1,17 @@
+..........
+----------------------------------------------------------------------
+Ran 10 tests in 0.001s
+
+OK
+.........
+----------------------------------------------------------------------
+Ran 9 tests in 0.002s
+
+OK
+....
+----------------------------------------------------------------------
+Ran 4 tests in 0.001s
+
+OK
+PASS: limit-home, 1 actual Humble goals serialized; no node or command
+PASS: limit-roundtrip, 7 actual Humble goals serialized; no node or command

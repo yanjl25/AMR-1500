@@ -1,0 +1,30 @@
+{
+  "status": "passed",
+  "date": "2026-10-20",
+  "firmware_hex_sha256": "2edf804aa6740c4361f15976a54fb8c0bfac5ac087de858bcb51a691e7b2ba83",
+  "environment": "开发电脑192.168.58.2替代RK；Humble；托盘空载、车轮架空；非地面标定",
+  "action_goals_succeeded": 6,
+  "chassis_peak_linear_mm_s": 50,
+  "chassis_peak_angular_mrad_s": 49,
+  "minimum_ros_heap_bytes": 10280,
+  "physical_closeout": {
+    "confirmed": true,
+    "user_confirmation": "现场正确，急停已按下并完全释放",
+    "date": "2026-10-20"
+  },
+  "network_cleanup": {
+    "windows_alias_removed": true,
+    "wsl_alias_removed": true,
+    "wsl_host_route_removed": true,
+    "temporary_firewall_rule_removed": true,
+    "original_address_retained": "192.168.58.101"
+  },
+  "evidence_directory": "docs/rk-captures/20261020",
+  "tool_abort": "首轮STOP高频换序号导致回执中止，未发非零命令；工具修复后单次复测通过，原始失败记录保留",
+  "boundaries": [
+    "RK原生部署与算法命令流待同事验证",
+    "地面里程计标定移交后进行",
+    "活动Goal中断后IN03恢复不续跑专项按用户要求不追加",
+    "载荷、并发与长时压力未纳入本轮"
+  ]
+}

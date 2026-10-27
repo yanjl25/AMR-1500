@@ -1,0 +1,5 @@
+amr_startup_core_tests.exe
+PASS: 12 scenario groups, 18446 assertions
+
+amr_startup_supervisor_tests.exe
+PASS: startup integration, 4506177 assertions

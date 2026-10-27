@@ -1,0 +1,79 @@
+{
+  "passed": true,
+  "image_sha256": "6e09b599877568e2c76fbd5df5ffede552051bca9b1f174ebf718a57889e53e8",
+  "flashed": true,
+  "readback_matches": true,
+  "no_motion": true,
+  "auto_home_started": false,
+  "agent_stopped": true,
+  "rotate_rejected": 4,
+  "lift_rejected": 2,
+  "rotate_state_groups": 45,
+  "lift_state_groups": 5,
+  "snapshot_interval_seconds": 76.796,
+  "min_free_heap_bytes": 10280,
+  "resources": {
+    "pe2_high": false,
+    "stack_report": "safety=128/256 canopen=172/512 motion=360/512 mechanism=253/512 supervisor=478/512 device=379/768 dmx=98/256 diag=71/512 microros=2375/3072 storage=482/512 ",
+    "stacks": {
+      "safety": {
+        "remaining_words": 128,
+        "capacity_words": 256,
+        "remaining_bytes": 512
+      },
+      "canopen": {
+        "remaining_words": 172,
+        "capacity_words": 512,
+        "remaining_bytes": 688
+      },
+      "motion": {
+        "remaining_words": 360,
+        "capacity_words": 512,
+        "remaining_bytes": 1440
+      },
+      "mechanism": {
+        "remaining_words": 253,
+        "capacity_words": 512,
+        "remaining_bytes": 1012
+      },
+      "supervisor": {
+        "remaining_words": 478,
+        "capacity_words": 512,
+        "remaining_bytes": 1912
+      },
+      "device": {
+        "remaining_words": 379,
+        "capacity_words": 768,
+        "remaining_bytes": 1516
+      },
+      "dmx": {
+        "remaining_words": 98,
+        "capacity_words": 256,
+        "remaining_bytes": 392
+      },
+      "diag": {
+        "remaining_words": 71,
+        "capacity_words": 512,
+        "remaining_bytes": 284
+      },
+      "microros": {
+        "remaining_words": 2375,
+        "capacity_words": 3072,
+        "remaining_bytes": 9500
+      },
+      "storage": {
+        "remaining_words": 482,
+        "capacity_words": 512,
+        "remaining_bytes": 1928
+      }
+    }
+  },
+  "physical_release_confirmation": "用户回复：急停已释放",
+  "actual_long_time_soak_passed": false,
+  "scope_limit": "Held-ESTOP deployment and initial coexistence only; host 145min simulation is not target long-time observation",
+  "release_check_passed": true,
+  "release_no_commands": true,
+  "hardware_estop_released": true,
+  "safety_latch_retained": true,
+  "release_observed_uptime_seconds": 383.73
+}

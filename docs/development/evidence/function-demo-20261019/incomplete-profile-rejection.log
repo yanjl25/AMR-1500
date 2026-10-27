@@ -1,0 +1,14 @@
+-- The C compiler identification is GNU 8.1.0
+-- The ASM compiler identification is GNU
+-- Found assembler: C:/Program Files/mingw64/bin/gcc.exe
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: C:/Program Files/mingw64/bin/gcc.exe - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+CMake Error at CMakeLists.txt:107 (message):
+  Function demo requires BMS, both enabled Actions and endpoint lift profile;
+  incompatible benches must be OFF
+
+
+-- Configuring incomplete, errors occurred!

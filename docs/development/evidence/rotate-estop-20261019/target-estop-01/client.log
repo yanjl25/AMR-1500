@@ -1,0 +1,6 @@
+{"event": "preflight_ready_no_goal", "wall_time": 1792392927.7167318}
+{"event": "accepted", "wall_time": 1792392970.1833532, "uuid": [187, 244, 206, 185, 197, 44, 69, 240, 171, 71, 220, 123, 138, 47, 105, 236]}
+{"event": "motion_observed_cue", "wall_time": 1792392970.494227, "travel_mdeg": 5328}
+{"event": "physical_estop_observed", "wall_time": 1792392972.3273811, "travel_mdeg": 56436, "safety": {"uptime_ms": 229705, "data_valid": true, "di_bits": 128, "do_bits": 1, "safety_latches": 1, "blocked_directions": 255}}
+{"event": "safety_terminal", "wall_time": 1792392973.5155268, "status": 6, "result": {"action_id": 2301, "outcome": 4, "reason": 3, "homed": false, "position_valid": false, "final_angle_mdeg": 0, "stopped_confirmed": true, "holding_verified": true}}
+{"event": "estop_and_hold_passed", "wall_time": 1792392978.5565498}

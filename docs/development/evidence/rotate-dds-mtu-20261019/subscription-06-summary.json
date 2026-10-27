@@ -1,0 +1,17 @@
+{
+  "passed": true,
+  "scope": "held ESTOP subscriptions only; no HOME acceptance",
+  "all_streams_seconds": 6.453756599978078,
+  "counts": {
+    "battery": 26,
+    "drive": 51,
+    "mechanism": 51,
+    "safety": 103,
+    "system": 51
+  },
+  "rtps_packets": 1178,
+  "rtps_ip_fragments": 0,
+  "max_rtps_ip_length": 1104,
+  "transport_limit_bytes": 1200,
+  "agent_stopped": true
+}

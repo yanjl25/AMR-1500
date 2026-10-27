@@ -1,0 +1,20 @@
+{
+  "status": "passed",
+  "architecture": "ARM64",
+  "SDK_version": "0.4.0",
+  "seven_installed_messages_hashes_matched": true,
+  "installed_monitor_profile_entrypoint_match_frozen_source": true,
+  "serialized_bytes": {
+    "MechanismCommand": 20,
+    "MechanismState": 90,
+    "FirmwareDiagnostics": 208,
+    "SystemStatus": 48,
+    "SafetyState": 20,
+    "BatteryState": 44,
+    "LightCommand": 40,
+    "Twist": 52,
+    "Odometry": 724
+  },
+  "installed_monitor_version_gate": "passed",
+  "hardware_connected": false
+}

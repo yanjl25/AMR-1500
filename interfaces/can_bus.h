@@ -73,6 +73,12 @@ typedef struct {
     uint8_t  data[AMR_CAN_DLC_MAX]; /**< 未用到的字节为 0，不做保留     */
 } amr_can_frame_t;
 
+typedef struct {
+    amr_rc_t rc;
+    uint8_t submitted; /**< bit0/1：对应帧已交给硬件发送口 */
+    bool deferred;    /**< 邮箱预留门禁拒绝，没有调用HAL提交 */
+} amr_can_tx_result_t;
+
 /**
  * @brief 总线统计（只用于诊断，**不做原子快照**）。
  *
@@ -83,7 +89,8 @@ typedef struct {
     uint32_t rx_frames;   /**< 已入队的帧数                              */
     uint32_t rx_dropped;  /**< 因环形缓冲满而**丢弃**的帧数（>0 即任务侧太慢） */
     uint32_t tx_frames;   /**< 成功交给发送邮箱的帧数                    */
-    uint32_t tx_failed;   /**< 三个邮箱全满而没发出去的次数              */
+    uint32_t tx_failed;   /**< HAL添加发送消息失败次数（不只邮箱满）     */
+    uint32_t tx_deferred; /**< 邮箱预留门禁拒绝次数；不同于HAL失败 */
     uint32_t errors;      /**< HAL 错误回调次数（含仲裁丢失、格式错误等）*/
     uint32_t busoff;      /**< 进入 bus-off 的次数（已开自动恢复）       */
 } amr_can_stats_t;
@@ -112,7 +119,7 @@ bool amr_can_bus_is_ready(void);
  * @param data 数据指针；dlc=0 时可为 NULL
  * @param dlc  0~8
  * @return AMR_OK         已放进发送邮箱（**不代表已上线**）
- *         AMR_ERR_BUSY   三个邮箱全满
+ *         AMR_ERR_BUSY   发送门禁延后，或HAL添加发送消息失败
  *         AMR_ERR_NOT_READY 总线未启动
  *         AMR_ERR_PARAM  id 越界 / dlc > 8 / data 为 NULL（dlc>0 时）
  *
@@ -121,6 +128,13 @@ bool amr_can_bus_is_ready(void);
  *    宁可让它看到失败并按自己的策略处理（丢帧 / 降级 / 报警）。
  */
 amr_rc_t amr_can_bus_send(uint32_t id, const uint8_t *data, uint8_t dlc);
+amr_can_tx_result_t amr_can_bus_send_result(uint32_t id, const uint8_t *data, uint8_t dlc);
+/** 两侧RPDO即时批量提交；容量不足时一帧都不提交，不排队。
+ * HAL异常仍可能只提交一侧，submitted位图如实返回；成功不代表已上线。
+ */
+amr_can_tx_result_t amr_can_bus_send_pair(const amr_can_frame_t frames[2]);
+/** 启动前注入单调时钟，用于最长10ms的批量提交临时预留。 */
+void amr_can_bus_set_tx_clock(amr_time_us_t (*clock_us)(void));
 
 /**
  * @brief 取出一帧（任务上下文调用）。
@@ -135,6 +149,26 @@ bool amr_can_bus_recv(amr_can_frame_t *out);
  * @brief 取一份统计快照（任务上下文调用，不可在 ISR 里调）。
  */
 void amr_can_bus_get_stats(amr_can_stats_t *out);
+
+typedef struct {
+    uint32_t seq, id, hal_status, error_code;
+    uint32_t free_mailboxes, tsr, esr;
+} amr_can_tx_failure_t;
+/** 最近一次HAL发送失败后的快照；错误码可能包含HAL累积错误。 */
+void amr_can_bus_get_tx_failure(amr_can_tx_failure_t *out);
+
+typedef struct {
+    uint32_t valid_mask;
+    int32_t value[4];
+    amr_time_us_t at[4];
+    uint32_t count[4];
+    amr_time_us_t zero_at[4]; /**< Latest nonzero-to-zero HAL-success transition. */
+    uint32_t zero_count[4];
+} amr_can_target_submit_t;
+/** Diagnostic-build RPDO3 HAL-success history; mailbox admission, not bus ACK.
+ * Invalid unless AMR_ENABLE_WHEEL_TRACE or AMR_ENABLE_TARGET_SUBMIT_TRACE is on.
+ * Records successful HAL admission from every target-sending path, not bus ACK. */
+void amr_can_bus_get_target_submit(amr_can_target_submit_t *out);
 
 /**
  * @brief 中断入口 —— 由 platform/stm32f4xx_it.c 的 CAN1_RX0/SCE 转发。

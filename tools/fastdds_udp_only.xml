@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!-- Match the micro-ROS Agent UDP transport for container bench observers.
+     This host configuration changes no MCU control or safety parameters. -->
+<profiles xmlns="http://www.eprosima.com/XMLSchemas/fastRTPS_Profiles">
+    <transport_descriptors>
+        <transport_descriptor>
+            <transport_id>CustomUdpTransport</transport_id>
+            <type>UDPv4</type>
+            <!-- WSL mirrored networking has a 1500-byte path MTU even on
+                 local DDS traffic. Keep RTPS datagrams below that boundary;
+                 larger DDS samples use RTPS fragmentation instead of IP. -->
+            <maxMessageSize>1200</maxMessageSize>
+        </transport_descriptor>
+    </transport_descriptors>
+    <participant profile_name="participant_profile" is_default_profile="true">
+        <rtps>
+            <userTransports>
+                <transport_id>CustomUdpTransport</transport_id>
+            </userTransports>
+            <useBuiltinTransports>false</useBuiltinTransports>
+        </rtps>
+    </participant>
+</profiles>

@@ -1,0 +1,806 @@
+{
+  "passed": true,
+  "agent_stopped": true,
+  "samples": [
+    {
+      "positions": [
+        21,
+        -2594666
+      ],
+      "velocity": -3166912,
+      "target": -3165614,
+      "amr": "[15:46:34] [amr] rx=2358 dmaerr=0 tx=11585 | wd_bad=0 | logs=2196/9662 | di=00 act=00 mv=1 bms=1 hold=0 | can=71593/95159/0 bo=0 hb=0 | heap=10288/10288 | safety=124/256 canopen=180/512 motion=360/512 mechanism=250/512 supervisor=478/512 device=379/768 dmx=98/256 di",
+      "mechanism": "[15:46:34] [mech] LIFT st=2 sw=5637 md=3 on=1 vf=0 f=0 pos=21 fb=1 vel=0 tgt=0 ROT st=2 sw=4637 md=3 on=1 vf=0 f=0 pos=-2594666 fb=1 vel=-3166912 tgt=-3165614 | MECH RUN lift=0 rot=0 rpdo3=45478 fail=0 | op_lost=0",
+      "motor": "[15:46:34] [motor] L st=2 sw=5637 md=3 on=1 vf=0 f=0 pos=0 fb=1 vel=0 R st=2 sw=5637 md=3 on=1 vf=0 f=0 pos=0 fb=1 vel=0 | NOCMD run=0 od=0 th=0 cmd=0,0",
+      "wall_time": 1792395995.0396638
+    },
+    {
+      "positions": [
+        21,
+        -2594666
+      ],
+      "velocity": -3166912,
+      "target": -3165614,
+      "amr": "[15:46:34] [amr] rx=2358 dmaerr=0 tx=11585 | wd_bad=0 | logs=2196/9662 | di=00 act=00 mv=1 bms=1 hold=0 | can=71593/95159/0 bo=0 hb=0 | heap=10288/10288 | safety=124/256 canopen=180/512 motion=360/512 mechanism=250/512 supervisor=478/512 device=379/768 dmx=98/256 di",
+      "mechanism": "[15:46:34] [mech] LIFT st=2 sw=5637 md=3 on=1 vf=0 f=0 pos=21 fb=1 vel=0 tgt=0 ROT st=2 sw=4637 md=3 on=1 vf=0 f=0 pos=-2594666 fb=1 vel=-3166912 tgt=-3165614 | MECH RUN lift=0 rot=0 rpdo3=45478 fail=0 | op_lost=0",
+      "motor": "[15:46:34] [motor] L st=2 sw=5637 md=3 on=1 vf=0 f=0 pos=0 fb=1 vel=0 R st=2 sw=5637 md=3 on=1 vf=0 f=0 pos=0 fb=1 vel=0 | NOCMD run=0 od=0 th=0 cmd=0,0",
+      "wall_time": 1792395995.1402485
+    },
+    {
+      "positions": [
+        21,
+        -2594666
+      ],
+      "velocity": -3166912,
+      "target": -3165614,
+      "amr": "[15:46:34] [amr] rx=2358 dmaerr=0 tx=11585 | wd_bad=0 | logs=2196/9662 | di=00 act=00 mv=1 bms=1 hold=0 | can=71593/95159/0 bo=0 hb=0 | heap=10288/10288 | safety=124/256 canopen=180/512 motion=360/512 mechanism=250/512 supervisor=478/512 device=379/768 dmx=98/256 di",
+      "mechanism": "[15:46:34] [mech] LIFT st=2 sw=5637 md=3 on=1 vf=0 f=0 pos=21 fb=1 vel=0 tgt=0 ROT st=2 sw=4637 md=3 on=1 vf=0 f=0 pos=-2594666 fb=1 vel=-3166912 tgt=-3165614 | MECH RUN lift=0 rot=0 rpdo3=45478 fail=0 | op_lost=0",
+      "motor": "[15:46:34] [motor] L st=2 sw=5637 md=3 on=1 vf=0 f=0 pos=0 fb=1 vel=0 R st=2 sw=5637 md=3 on=1 vf=0 f=0 pos=0 fb=1 vel=0 | NOCMD run=0 od=0 th=0 cmd=0,0",
+      "wall_time": 1792395995.241532
+    },
+    {
+      "positions": [
+        21,
+        -2594666
+      ],
+      "velocity": -3166912,
+      "target": -3165614,
+      "amr": "[15:46:34] [amr] rx=2358 dmaerr=0 tx=11585 | wd_bad=0 | logs=2196/9662 | di=00 act=00 mv=1 bms=1 hold=0 | can=71593/95159/0 bo=0 hb=0 | heap=10288/10288 | safety=124/256 canopen=180/512 motion=360/512 mechanism=250/512 supervisor=478/512 device=379/768 dmx=98/256 di",
+      "mechanism": "[15:46:34] [mech] LIFT st=2 sw=5637 md=3 on=1 vf=0 f=0 pos=21 fb=1 vel=0 tgt=0 ROT st=2 sw=4637 md=3 on=1 vf=0 f=0 pos=-2594666 fb=1 vel=-3166912 tgt=-3165614 | MECH RUN lift=0 rot=0 rpdo3=45478 fail=0 | op_lost=0",
+      "motor": "[15:46:34] [motor] L st=2 sw=5637 md=3 on=1 vf=0 f=0 pos=0 fb=1 vel=0 R st=2 sw=5637 md=3 on=1 vf=0 f=0 pos=0 fb=1 vel=0 | NOCMD run=0 od=0 th=0 cmd=0,0",
+      "wall_time": 1792395995.3421538
+    },
+    {
+      "positions": [
+        21,
+        -2594666
+      ],
+      "velocity": -3166912,
+      "target": -3165614,
+      "amr": "[15:46:34] [amr] rx=2358 dmaerr=0 tx=11585 | wd_bad=0 | logs=2196/9662 | di=00 act=00 mv=1 bms=1 hold=0 | can=71593/95159/0 bo=0 hb=0 | heap=10288/10288 | safety=124/256 canopen=180/512 motion=360/512 mechanism=250/512 supervisor=478/512 device=379/768 dmx=98/256 di",
+      "mechanism": "[15:46:34] [mech] LIFT st=2 sw=5637 md=3 on=1 vf=0 f=0 pos=21 fb=1 vel=0 tgt=0 ROT st=2 sw=4637 md=3 on=1 vf=0 f=0 pos=-2594666 fb=1 vel=-3166912 tgt=-3165614 | MECH RUN lift=0 rot=0 rpdo3=45478 fail=0 | op_lost=0",
+      "motor": "[15:46:34] [motor] L st=2 sw=5637 md=3 on=1 vf=0 f=0 pos=0 fb=1 vel=0 R st=2 sw=5637 md=3 on=1 vf=0 f=0 pos=0 fb=1 vel=0 | NOCMD run=0 od=0 th=0 cmd=0,0",
+      "wall_time": 1792395995.443163
+    },
+    {
+      "positions": [
+        21,
+        -2787849
+      ],
+      "velocity": -3164416,
+      "target": -3165614,
+      "amr": "[15:46:35] [amr] rx=2373 dmaerr=0 tx=11629 | wd_bad=0 | logs=2206/9709 | di=00 act=00 mv=1 bms=1 hold=0 | can=71921/95597/0 bo=0 hb=0 | heap=10288/10288 | safety=124/256 canopen=180/512 motion=360/512 mechanism=250/512 supervisor=478/512 device=379/768 dmx=98/256 di",
+      "mechanism": "[15:46:35] [mech] LIFT st=2 sw=5637 md=3 on=1 vf=0 f=0 pos=21 fb=1 vel=0 tgt=0 ROT st=2 sw=4637 md=3 on=1 vf=0 f=0 pos=-2787849 fb=1 vel=-3164416 tgt=-3165614 | MECH RUN lift=0 rot=0 rpdo3=45688 fail=0 | op_lost=0",
+      "motor": "[15:46:35] [motor] L st=2 sw=5637 md=3 on=1 vf=0 f=0 pos=0 fb=1 vel=0 R st=2 sw=5637 md=3 on=1 vf=0 f=0 pos=0 fb=1 vel=0 | NOCMD run=0 od=0 th=0 cmd=0,0",
+      "wall_time": 1792395995.5587943
+    },
+    {
+      "positions": [
+        21,
+        -2787849
+      ],
+      "velocity": -3164416,
+      "target": -3165614,
+      "amr": "[15:46:35] [amr] rx=2373 dmaerr=0 tx=11629 | wd_bad=0 | logs=2206/9709 | di=00 act=00 mv=1 bms=1 hold=0 | can=71921/95597/0 bo=0 hb=0 | heap=10288/10288 | safety=124/256 canopen=180/512 motion=360/512 mechanism=250/512 supervisor=478/512 device=379/768 dmx=98/256 di",
+      "mechanism": "[15:46:35] [mech] LIFT st=2 sw=5637 md=3 on=1 vf=0 f=0 pos=21 fb=1 vel=0 tgt=0 ROT st=2 sw=4637 md=3 on=1 vf=0 f=0 pos=-2787849 fb=1 vel=-3164416 tgt=-3165614 | MECH RUN lift=0 rot=0 rpdo3=45688 fail=0 | op_lost=0",
+      "motor": "[15:46:35] [motor] L st=2 sw=5637 md=3 on=1 vf=0 f=0 pos=0 fb=1 vel=0 R st=2 sw=5637 md=3 on=1 vf=0 f=0 pos=0 fb=1 vel=0 | NOCMD run=0 od=0 th=0 cmd=0,0",
+      "wall_time": 1792395995.6721334
+    },
+    {
+      "positions": [
+        21,
+        -2787849
+      ],
+      "velocity": -3164416,
+      "target": -3165614,
+      "amr": "[15:46:35] [amr] rx=2373 dmaerr=0 tx=11629 | wd_bad=0 | logs=2206/9709 | di=00 act=00 mv=1 bms=1 hold=0 | can=71921/95597/0 bo=0 hb=0 | heap=10288/10288 | safety=124/256 canopen=180/512 motion=360/512 mechanism=250/512 supervisor=478/512 device=379/768 dmx=98/256 di",
+      "mechanism": "[15:46:35] [mech] LIFT st=2 sw=5637 md=3 on=1 vf=0 f=0 pos=21 fb=1 vel=0 tgt=0 ROT st=2 sw=4637 md=3 on=1 vf=0 f=0 pos=-2787849 fb=1 vel=-3164416 tgt=-3165614 | MECH RUN lift=0 rot=0 rpdo3=45688 fail=0 | op_lost=0",
+      "motor": "[15:46:35] [motor] L st=2 sw=5637 md=3 on=1 vf=0 f=0 pos=0 fb=1 vel=0 R st=2 sw=5637 md=3 on=1 vf=0 f=0 pos=0 fb=1 vel=0 | NOCMD run=0 od=0 th=0 cmd=0,0",
+      "wall_time": 1792395995.7728531
+    },
+    {
+      "positions": [
+        21,
+        -2787849
+      ],
+      "velocity": -3164416,
+      "target": -3165614,
+      "amr": "[15:46:35] [amr] rx=2373 dmaerr=0 tx=11629 | wd_bad=0 | logs=2206/9709 | di=00 act=00 mv=1 bms=1 hold=0 | can=71921/95597/0 bo=0 hb=0 | heap=10288/10288 | safety=124/256 canopen=180/512 motion=360/512 mechanism=250/512 supervisor=478/512 device=379/768 dmx=98/256 di",
+      "mechanism": "[15:46:35] [mech] LIFT st=2 sw=5637 md=3 on=1 vf=0 f=0 pos=21 fb=1 vel=0 tgt=0 ROT st=2 sw=4637 md=3 on=1 vf=0 f=0 pos=-2787849 fb=1 vel=-3164416 tgt=-3165614 | MECH RUN lift=0 rot=0 rpdo3=45688 fail=0 | op_lost=0",
+      "motor": "[15:46:35] [motor] L st=2 sw=5637 md=3 on=1 vf=0 f=0 pos=0 fb=1 vel=0 R st=2 sw=5637 md=3 on=1 vf=0 f=0 pos=0 fb=1 vel=0 | NOCMD run=0 od=0 th=0 cmd=0,0",
+      "wall_time": 1792395995.873784
+    },
+    {
+      "positions": [
+        21,
+        -2787849
+      ],
+      "velocity": -3164416,
+      "target": -3165614,
+      "amr": "[15:46:35] [amr] rx=2373 dmaerr=0 tx=11629 | wd_bad=0 | logs=2206/9709 | di=00 act=00 mv=1 bms=1 hold=0 | can=71921/95597/0 bo=0 hb=0 | heap=10288/10288 | safety=124/256 canopen=180/512 motion=360/512 mechanism=250/512 supervisor=478/512 device=379/768 dmx=98/256 di",
+      "mechanism": "[15:46:35] [mech] LIFT st=2 sw=5637 md=3 on=1 vf=0 f=0 pos=21 fb=1 vel=0 tgt=0 ROT st=2 sw=4637 md=3 on=1 vf=0 f=0 pos=-2787849 fb=1 vel=-3164416 tgt=-3165614 | MECH RUN lift=0 rot=0 rpdo3=45688 fail=0 | op_lost=0",
+      "motor": "[15:46:35] [motor] L st=2 sw=5637 md=3 on=1 vf=0 f=0 pos=0 fb=1 vel=0 R st=2 sw=5637 md=3 on=1 vf=0 f=0 pos=0 fb=1 vel=0 | NOCMD run=0 od=0 th=0 cmd=0,0",
+      "wall_time": 1792395995.974638
+    },
+    {
+      "positions": [
+        21,
+        -2787849
+      ],
+      "velocity": -3164416,
+      "target": -3165614,
+      "amr": "[15:46:35] [amr] rx=2373 dmaerr=0 tx=11629 | wd_bad=0 | logs=2206/9709 | di=00 act=00 mv=1 bms=1 hold=0 | can=71921/95597/0 bo=0 hb=0 | heap=10288/10288 | safety=124/256 canopen=180/512 motion=360/512 mechanism=250/512 supervisor=478/512 device=379/768 dmx=98/256 di",
+      "mechanism": "[15:46:35] [mech] LIFT st=2 sw=5637 md=3 on=1 vf=0 f=0 pos=21 fb=1 vel=0 tgt=0 ROT st=2 sw=4637 md=3 on=1 vf=0 f=0 pos=-2787849 fb=1 vel=-3164416 tgt=-3165614 | MECH RUN lift=0 rot=0 rpdo3=45688 fail=0 | op_lost=0",
+      "motor": "[15:46:35] [motor] L st=2 sw=5637 md=3 on=1 vf=0 f=0 pos=0 fb=1 vel=0 R st=2 sw=5637 md=3 on=1 vf=0 f=0 pos=0 fb=1 vel=0 | NOCMD run=0 od=0 th=0 cmd=0,0",
+      "wall_time": 1792395996.0752141
+    },
+    {
+      "positions": [
+        21,
+        -2787849
+      ],
+      "velocity": -3164416,
+      "target": -3165614,
+      "amr": "[15:46:35] [amr] rx=2373 dmaerr=0 tx=11629 | wd_bad=0 | logs=2206/9709 | di=00 act=00 mv=1 bms=1 hold=0 | can=71921/95597/0 bo=0 hb=0 | heap=10288/10288 | safety=124/256 canopen=180/512 motion=360/512 mechanism=250/512 supervisor=478/512 device=379/768 dmx=98/256 di",
+      "mechanism": "[15:46:35] [mech] LIFT st=2 sw=5637 md=3 on=1 vf=0 f=0 pos=21 fb=1 vel=0 tgt=0 ROT st=2 sw=4637 md=3 on=1 vf=0 f=0 pos=-2787849 fb=1 vel=-3164416 tgt=-3165614 | MECH RUN lift=0 rot=0 rpdo3=45688 fail=0 | op_lost=0",
+      "motor": "[15:46:35] [motor] L st=2 sw=5637 md=3 on=1 vf=0 f=0 pos=0 fb=1 vel=0 R st=2 sw=5637 md=3 on=1 vf=0 f=0 pos=0 fb=1 vel=0 | NOCMD run=0 od=0 th=0 cmd=0,0",
+      "wall_time": 1792395996.1756377
+    },
+    {
+      "positions": [
+        21,
+        -2787849
+      ],
+      "velocity": -3164416,
+      "target": -3165614,
+      "amr": "[15:46:35] [amr] rx=2373 dmaerr=0 tx=11629 | wd_bad=0 | logs=2206/9709 | di=00 act=00 mv=1 bms=1 hold=0 | can=71921/95597/0 bo=0 hb=0 | heap=10288/10288 | safety=124/256 canopen=180/512 motion=360/512 mechanism=250/512 supervisor=478/512 device=379/768 dmx=98/256 di",
+      "mechanism": "[15:46:35] [mech] LIFT st=2 sw=5637 md=3 on=1 vf=0 f=0 pos=21 fb=1 vel=0 tgt=0 ROT st=2 sw=4637 md=3 on=1 vf=0 f=0 pos=-2787849 fb=1 vel=-3164416 tgt=-3165614 | MECH RUN lift=0 rot=0 rpdo3=45688 fail=0 | op_lost=0",
+      "motor": "[15:46:35] [motor] L st=2 sw=5637 md=3 on=1 vf=0 f=0 pos=0 fb=1 vel=0 R st=2 sw=5637 md=3 on=1 vf=0 f=0 pos=0 fb=1 vel=0 | NOCMD run=0 od=0 th=0 cmd=0,0",
+      "wall_time": 1792395996.276279
+    },
+    {
+      "positions": [
+        21,
+        -2787849
+      ],
+      "velocity": -3164416,
+      "target": -3165614,
+      "amr": "[15:46:35] [amr] rx=2373 dmaerr=0 tx=11629 | wd_bad=0 | logs=2206/9709 | di=00 act=00 mv=1 bms=1 hold=0 | can=71921/95597/0 bo=0 hb=0 | heap=10288/10288 | safety=124/256 canopen=180/512 motion=360/512 mechanism=250/512 supervisor=478/512 device=379/768 dmx=98/256 di",
+      "mechanism": "[15:46:35] [mech] LIFT st=2 sw=5637 md=3 on=1 vf=0 f=0 pos=21 fb=1 vel=0 tgt=0 ROT st=2 sw=4637 md=3 on=1 vf=0 f=0 pos=-2787849 fb=1 vel=-3164416 tgt=-3165614 | MECH RUN lift=0 rot=0 rpdo3=45688 fail=0 | op_lost=0",
+      "motor": "[15:46:35] [motor] L st=2 sw=5637 md=3 on=1 vf=0 f=0 pos=0 fb=1 vel=0 R st=2 sw=5637 md=3 on=1 vf=0 f=0 pos=0 fb=1 vel=0 | NOCMD run=0 od=0 th=0 cmd=0,0",
+      "wall_time": 1792395996.3769112
+    },
+    {
+      "positions": [
+        21,
+        -2787849
+      ],
+      "velocity": -3164416,
+      "target": -3165614,
+      "amr": "[15:46:35] [amr] rx=2373 dmaerr=0 tx=11629 | wd_bad=0 | logs=2206/9709 | di=00 act=00 mv=1 bms=1 hold=0 | can=71921/95597/0 bo=0 hb=0 | heap=10288/10288 | safety=124/256 canopen=180/512 motion=360/512 mechanism=250/512 supervisor=478/512 device=379/768 dmx=98/256 di",
+      "mechanism": "[15:46:35] [mech] LIFT st=2 sw=5637 md=3 on=1 vf=0 f=0 pos=21 fb=1 vel=0 tgt=0 ROT st=2 sw=4637 md=3 on=1 vf=0 f=0 pos=-2787849 fb=1 vel=-3164416 tgt=-3165614 | MECH RUN lift=0 rot=0 rpdo3=45688 fail=0 | op_lost=0",
+      "motor": "[15:46:35] [motor] L st=2 sw=5637 md=3 on=1 vf=0 f=0 pos=0 fb=1 vel=0 R st=2 sw=5637 md=3 on=1 vf=0 f=0 pos=0 fb=1 vel=0 | NOCMD run=0 od=0 th=0 cmd=0,0",
+      "wall_time": 1792395996.4773836
+    },
+    {
+      "positions": [
+        21,
+        -2850318
+      ],
+      "velocity": 0,
+      "target": 0,
+      "amr": "[15:46:36] [amr] rx=2377 dmaerr=0 tx=11652 | wd_bad=0 | logs=2216/9756 | di=00 act=00 mv=1 bms=1 hold=0 | can=72249/96037/0 bo=0 hb=0 | heap=10752/10288 | safety=124/256 canopen=180/512 motion=360/512 mechanism=250/512 supervisor=478/512 device=379/768 dmx=98/256 di",
+      "mechanism": "[15:46:36] [mech] LIFT st=2 sw=5637 md=3 on=1 vf=0 f=0 pos=21 fb=1 vel=0 tgt=0 ROT st=2 sw=5637 md=3 on=1 vf=0 f=0 pos=-2850318 fb=1 vel=0 tgt=0 | MECH RUN lift=0 rot=0 rpdo3=45900 fail=0 | op_lost=0",
+      "motor": "[15:46:36] [motor] L st=2 sw=5637 md=3 on=1 vf=0 f=0 pos=0 fb=1 vel=0 R st=2 sw=5637 md=3 on=1 vf=0 f=0 pos=0 fb=1 vel=0 | NOCMD run=0 od=0 th=0 cmd=0,0",
+      "wall_time": 1792395996.6018486
+    },
+    {
+      "positions": [
+        21,
+        -2850318
+      ],
+      "velocity": 0,
+      "target": 0,
+      "amr": "[15:46:36] [amr] rx=2377 dmaerr=0 tx=11652 | wd_bad=0 | logs=2216/9756 | di=00 act=00 mv=1 bms=1 hold=0 | can=72249/96037/0 bo=0 hb=0 | heap=10752/10288 | safety=124/256 canopen=180/512 motion=360/512 mechanism=250/512 supervisor=478/512 device=379/768 dmx=98/256 di",
+      "mechanism": "[15:46:36] [mech] LIFT st=2 sw=5637 md=3 on=1 vf=0 f=0 pos=21 fb=1 vel=0 tgt=0 ROT st=2 sw=5637 md=3 on=1 vf=0 f=0 pos=-2850318 fb=1 vel=0 tgt=0 | MECH RUN lift=0 rot=0 rpdo3=45900 fail=0 | op_lost=0",
+      "motor": "[15:46:36] [motor] L st=2 sw=5637 md=3 on=1 vf=0 f=0 pos=0 fb=1 vel=0 R st=2 sw=5637 md=3 on=1 vf=0 f=0 pos=0 fb=1 vel=0 | NOCMD run=0 od=0 th=0 cmd=0,0",
+      "wall_time": 1792395996.7167828
+    },
+    {
+      "positions": [
+        21,
+        -2850318
+      ],
+      "velocity": 0,
+      "target": 0,
+      "amr": "[15:46:36] [amr] rx=2377 dmaerr=0 tx=11652 | wd_bad=0 | logs=2216/9756 | di=00 act=00 mv=1 bms=1 hold=0 | can=72249/96037/0 bo=0 hb=0 | heap=10752/10288 | safety=124/256 canopen=180/512 motion=360/512 mechanism=250/512 supervisor=478/512 device=379/768 dmx=98/256 di",
+      "mechanism": "[15:46:36] [mech] LIFT st=2 sw=5637 md=3 on=1 vf=0 f=0 pos=21 fb=1 vel=0 tgt=0 ROT st=2 sw=5637 md=3 on=1 vf=0 f=0 pos=-2850318 fb=1 vel=0 tgt=0 | MECH RUN lift=0 rot=0 rpdo3=45900 fail=0 | op_lost=0",
+      "motor": "[15:46:36] [motor] L st=2 sw=5637 md=3 on=1 vf=0 f=0 pos=0 fb=1 vel=0 R st=2 sw=5637 md=3 on=1 vf=0 f=0 pos=0 fb=1 vel=0 | NOCMD run=0 od=0 th=0 cmd=0,0",
+      "wall_time": 1792395996.8178642
+    },
+    {
+      "positions": [
+        21,
+        -2850318
+      ],
+      "velocity": 0,
+      "target": 0,
+      "amr": "[15:46:36] [amr] rx=2377 dmaerr=0 tx=11652 | wd_bad=0 | logs=2216/9756 | di=00 act=00 mv=1 bms=1 hold=0 | can=72249/96037/0 bo=0 hb=0 | heap=10752/10288 | safety=124/256 canopen=180/512 motion=360/512 mechanism=250/512 supervisor=478/512 device=379/768 dmx=98/256 di",
+      "mechanism": "[15:46:36] [mech] LIFT st=2 sw=5637 md=3 on=1 vf=0 f=0 pos=21 fb=1 vel=0 tgt=0 ROT st=2 sw=5637 md=3 on=1 vf=0 f=0 pos=-2850318 fb=1 vel=0 tgt=0 | MECH RUN lift=0 rot=0 rpdo3=45900 fail=0 | op_lost=0",
+      "motor": "[15:46:36] [motor] L st=2 sw=5637 md=3 on=1 vf=0 f=0 pos=0 fb=1 vel=0 R st=2 sw=5637 md=3 on=1 vf=0 f=0 pos=0 fb=1 vel=0 | NOCMD run=0 od=0 th=0 cmd=0,0",
+      "wall_time": 1792395996.9185307
+    },
+    {
+      "positions": [
+        21,
+        -2850318
+      ],
+      "velocity": 0,
+      "target": 0,
+      "amr": "[15:46:36] [amr] rx=2377 dmaerr=0 tx=11652 | wd_bad=0 | logs=2216/9756 | di=00 act=00 mv=1 bms=1 hold=0 | can=72249/96037/0 bo=0 hb=0 | heap=10752/10288 | safety=124/256 canopen=180/512 motion=360/512 mechanism=250/512 supervisor=478/512 device=379/768 dmx=98/256 di",
+      "mechanism": "[15:46:36] [mech] LIFT st=2 sw=5637 md=3 on=1 vf=0 f=0 pos=21 fb=1 vel=0 tgt=0 ROT st=2 sw=5637 md=3 on=1 vf=0 f=0 pos=-2850318 fb=1 vel=0 tgt=0 | MECH RUN lift=0 rot=0 rpdo3=45900 fail=0 | op_lost=0",
+      "motor": "[15:46:36] [motor] L st=2 sw=5637 md=3 on=1 vf=0 f=0 pos=0 fb=1 vel=0 R st=2 sw=5637 md=3 on=1 vf=0 f=0 pos=0 fb=1 vel=0 | NOCMD run=0 od=0 th=0 cmd=0,0",
+      "wall_time": 1792395997.0191965
+    },
+    {
+      "positions": [
+        21,
+        -2850318
+      ],
+      "velocity": 0,
+      "target": 0,
+      "amr": "[15:46:36] [amr] rx=2377 dmaerr=0 tx=11652 | wd_bad=0 | logs=2216/9756 | di=00 act=00 mv=1 bms=1 hold=0 | can=72249/96037/0 bo=0 hb=0 | heap=10752/10288 | safety=124/256 canopen=180/512 motion=360/512 mechanism=250/512 supervisor=478/512 device=379/768 dmx=98/256 di",
+      "mechanism": "[15:46:36] [mech] LIFT st=2 sw=5637 md=3 on=1 vf=0 f=0 pos=21 fb=1 vel=0 tgt=0 ROT st=2 sw=5637 md=3 on=1 vf=0 f=0 pos=-2850318 fb=1 vel=0 tgt=0 | MECH RUN lift=0 rot=0 rpdo3=45900 fail=0 | op_lost=0",
+      "motor": "[15:46:36] [motor] L st=2 sw=5637 md=3 on=1 vf=0 f=0 pos=0 fb=1 vel=0 R st=2 sw=5637 md=3 on=1 vf=0 f=0 pos=0 fb=1 vel=0 | NOCMD run=0 od=0 th=0 cmd=0,0",
+      "wall_time": 1792395997.1198552
+    },
+    {
+      "positions": [
+        21,
+        -2850318
+      ],
+      "velocity": 0,
+      "target": 0,
+      "amr": "[15:46:36] [amr] rx=2377 dmaerr=0 tx=11652 | wd_bad=0 | logs=2216/9756 | di=00 act=00 mv=1 bms=1 hold=0 | can=72249/96037/0 bo=0 hb=0 | heap=10752/10288 | safety=124/256 canopen=180/512 motion=360/512 mechanism=250/512 supervisor=478/512 device=379/768 dmx=98/256 di",
+      "mechanism": "[15:46:36] [mech] LIFT st=2 sw=5637 md=3 on=1 vf=0 f=0 pos=21 fb=1 vel=0 tgt=0 ROT st=2 sw=5637 md=3 on=1 vf=0 f=0 pos=-2850318 fb=1 vel=0 tgt=0 | MECH RUN lift=0 rot=0 rpdo3=45900 fail=0 | op_lost=0",
+      "motor": "[15:46:36] [motor] L st=2 sw=5637 md=3 on=1 vf=0 f=0 pos=0 fb=1 vel=0 R st=2 sw=5637 md=3 on=1 vf=0 f=0 pos=0 fb=1 vel=0 | NOCMD run=0 od=0 th=0 cmd=0,0",
+      "wall_time": 1792395997.220798
+    },
+    {
+      "positions": [
+        21,
+        -2850318
+      ],
+      "velocity": 0,
+      "target": 0,
+      "amr": "[15:46:36] [amr] rx=2377 dmaerr=0 tx=11652 | wd_bad=0 | logs=2216/9756 | di=00 act=00 mv=1 bms=1 hold=0 | can=72249/96037/0 bo=0 hb=0 | heap=10752/10288 | safety=124/256 canopen=180/512 motion=360/512 mechanism=250/512 supervisor=478/512 device=379/768 dmx=98/256 di",
+      "mechanism": "[15:46:36] [mech] LIFT st=2 sw=5637 md=3 on=1 vf=0 f=0 pos=21 fb=1 vel=0 tgt=0 ROT st=2 sw=5637 md=3 on=1 vf=0 f=0 pos=-2850318 fb=1 vel=0 tgt=0 | MECH RUN lift=0 rot=0 rpdo3=45900 fail=0 | op_lost=0",
+      "motor": "[15:46:36] [motor] L st=2 sw=5637 md=3 on=1 vf=0 f=0 pos=0 fb=1 vel=0 R st=2 sw=5637 md=3 on=1 vf=0 f=0 pos=0 fb=1 vel=0 | NOCMD run=0 od=0 th=0 cmd=0,0",
+      "wall_time": 1792395997.321713
+    },
+    {
+      "positions": [
+        21,
+        -2850318
+      ],
+      "velocity": 0,
+      "target": 0,
+      "amr": "[15:46:36] [amr] rx=2377 dmaerr=0 tx=11652 | wd_bad=0 | logs=2216/9756 | di=00 act=00 mv=1 bms=1 hold=0 | can=72249/96037/0 bo=0 hb=0 | heap=10752/10288 | safety=124/256 canopen=180/512 motion=360/512 mechanism=250/512 supervisor=478/512 device=379/768 dmx=98/256 di",
+      "mechanism": "[15:46:36] [mech] LIFT st=2 sw=5637 md=3 on=1 vf=0 f=0 pos=21 fb=1 vel=0 tgt=0 ROT st=2 sw=5637 md=3 on=1 vf=0 f=0 pos=-2850318 fb=1 vel=0 tgt=0 | MECH RUN lift=0 rot=0 rpdo3=45900 fail=0 | op_lost=0",
+      "motor": "[15:46:36] [motor] L st=2 sw=5637 md=3 on=1 vf=0 f=0 pos=0 fb=1 vel=0 R st=2 sw=5637 md=3 on=1 vf=0 f=0 pos=0 fb=1 vel=0 | NOCMD run=0 od=0 th=0 cmd=0,0",
+      "wall_time": 1792395997.4224236
+    },
+    {
+      "positions": [
+        21,
+        -2850318
+      ],
+      "velocity": 0,
+      "target": 0,
+      "amr": "[15:46:37] [amr] rx=2381 dmaerr=0 tx=11674 | wd_bad=0 | logs=2226/9803 | di=00 act=00 mv=1 bms=1 hold=0 | can=72577/96475/0 bo=0 hb=0 | heap=10752/10288 | safety=124/256 canopen=180/512 motion=360/512 mechanism=250/512 supervisor=478/512 device=379/768 dmx=98/256 di",
+      "mechanism": "[15:46:37] [mech] LIFT st=2 sw=5637 md=3 on=1 vf=0 f=0 pos=21 fb=1 vel=0 tgt=0 ROT st=2 sw=5637 md=3 on=1 vf=0 f=0 pos=-2850318 fb=1 vel=0 tgt=0 | MECH RUN lift=0 rot=0 rpdo3=46110 fail=0 | op_lost=0",
+      "motor": "[15:46:37] [motor] L st=2 sw=5637 md=3 on=1 vf=0 f=0 pos=0 fb=1 vel=0 R st=2 sw=5637 md=3 on=1 vf=0 f=0 pos=0 fb=1 vel=0 | NOCMD run=0 od=0 th=0 cmd=0,0",
+      "wall_time": 1792395997.5336235
+    },
+    {
+      "positions": [
+        21,
+        -2850318
+      ],
+      "velocity": 0,
+      "target": 0,
+      "amr": "[15:46:37] [amr] rx=2381 dmaerr=0 tx=11674 | wd_bad=0 | logs=2226/9803 | di=00 act=00 mv=1 bms=1 hold=0 | can=72577/96475/0 bo=0 hb=0 | heap=10752/10288 | safety=124/256 canopen=180/512 motion=360/512 mechanism=250/512 supervisor=478/512 device=379/768 dmx=98/256 di",
+      "mechanism": "[15:46:37] [mech] LIFT st=2 sw=5637 md=3 on=1 vf=0 f=0 pos=21 fb=1 vel=0 tgt=0 ROT st=2 sw=5637 md=3 on=1 vf=0 f=0 pos=-2850318 fb=1 vel=0 tgt=0 | MECH RUN lift=0 rot=0 rpdo3=46110 fail=0 | op_lost=0",
+      "motor": "[15:46:37] [motor] L st=2 sw=5637 md=3 on=1 vf=0 f=0 pos=0 fb=1 vel=0 R st=2 sw=5637 md=3 on=1 vf=0 f=0 pos=0 fb=1 vel=0 | NOCMD run=0 od=0 th=0 cmd=0,0",
+      "wall_time": 1792395997.6477835
+    },
+    {
+      "positions": [
+        21,
+        -2850318
+      ],
+      "velocity": 0,
+      "target": 0,
+      "amr": "[15:46:37] [amr] rx=2381 dmaerr=0 tx=11674 | wd_bad=0 | logs=2226/9803 | di=00 act=00 mv=1 bms=1 hold=0 | can=72577/96475/0 bo=0 hb=0 | heap=10752/10288 | safety=124/256 canopen=180/512 motion=360/512 mechanism=250/512 supervisor=478/512 device=379/768 dmx=98/256 di",
+      "mechanism": "[15:46:37] [mech] LIFT st=2 sw=5637 md=3 on=1 vf=0 f=0 pos=21 fb=1 vel=0 tgt=0 ROT st=2 sw=5637 md=3 on=1 vf=0 f=0 pos=-2850318 fb=1 vel=0 tgt=0 | MECH RUN lift=0 rot=0 rpdo3=46110 fail=0 | op_lost=0",
+      "motor": "[15:46:37] [motor] L st=2 sw=5637 md=3 on=1 vf=0 f=0 pos=0 fb=1 vel=0 R st=2 sw=5637 md=3 on=1 vf=0 f=0 pos=0 fb=1 vel=0 | NOCMD run=0 od=0 th=0 cmd=0,0",
+      "wall_time": 1792395997.7483656
+    },
+    {
+      "positions": [
+        21,
+        -2850318
+      ],
+      "velocity": 0,
+      "target": 0,
+      "amr": "[15:46:37] [amr] rx=2381 dmaerr=0 tx=11674 | wd_bad=0 | logs=2226/9803 | di=00 act=00 mv=1 bms=1 hold=0 | can=72577/96475/0 bo=0 hb=0 | heap=10752/10288 | safety=124/256 canopen=180/512 motion=360/512 mechanism=250/512 supervisor=478/512 device=379/768 dmx=98/256 di",
+      "mechanism": "[15:46:37] [mech] LIFT st=2 sw=5637 md=3 on=1 vf=0 f=0 pos=21 fb=1 vel=0 tgt=0 ROT st=2 sw=5637 md=3 on=1 vf=0 f=0 pos=-2850318 fb=1 vel=0 tgt=0 | MECH RUN lift=0 rot=0 rpdo3=46110 fail=0 | op_lost=0",
+      "motor": "[15:46:37] [motor] L st=2 sw=5637 md=3 on=1 vf=0 f=0 pos=0 fb=1 vel=0 R st=2 sw=5637 md=3 on=1 vf=0 f=0 pos=0 fb=1 vel=0 | NOCMD run=0 od=0 th=0 cmd=0,0",
+      "wall_time": 1792395997.8494148
+    },
+    {
+      "positions": [
+        21,
+        -2850318
+      ],
+      "velocity": 0,
+      "target": 0,
+      "amr": "[15:46:37] [amr] rx=2381 dmaerr=0 tx=11674 | wd_bad=0 | logs=2226/9803 | di=00 act=00 mv=1 bms=1 hold=0 | can=72577/96475/0 bo=0 hb=0 | heap=10752/10288 | safety=124/256 canopen=180/512 motion=360/512 mechanism=250/512 supervisor=478/512 device=379/768 dmx=98/256 di",
+      "mechanism": "[15:46:37] [mech] LIFT st=2 sw=5637 md=3 on=1 vf=0 f=0 pos=21 fb=1 vel=0 tgt=0 ROT st=2 sw=5637 md=3 on=1 vf=0 f=0 pos=-2850318 fb=1 vel=0 tgt=0 | MECH RUN lift=0 rot=0 rpdo3=46110 fail=0 | op_lost=0",
+      "motor": "[15:46:37] [motor] L st=2 sw=5637 md=3 on=1 vf=0 f=0 pos=0 fb=1 vel=0 R st=2 sw=5637 md=3 on=1 vf=0 f=0 pos=0 fb=1 vel=0 | NOCMD run=0 od=0 th=0 cmd=0,0",
+      "wall_time": 1792395997.9502695
+    },
+    {
+      "positions": [
+        21,
+        -2850318
+      ],
+      "velocity": 0,
+      "target": 0,
+      "amr": "[15:46:37] [amr] rx=2381 dmaerr=0 tx=11674 | wd_bad=0 | logs=2226/9803 | di=00 act=00 mv=1 bms=1 hold=0 | can=72577/96475/0 bo=0 hb=0 | heap=10752/10288 | safety=124/256 canopen=180/512 motion=360/512 mechanism=250/512 supervisor=478/512 device=379/768 dmx=98/256 di",
+      "mechanism": "[15:46:37] [mech] LIFT st=2 sw=5637 md=3 on=1 vf=0 f=0 pos=21 fb=1 vel=0 tgt=0 ROT st=2 sw=5637 md=3 on=1 vf=0 f=0 pos=-2850318 fb=1 vel=0 tgt=0 | MECH RUN lift=0 rot=0 rpdo3=46110 fail=0 | op_lost=0",
+      "motor": "[15:46:37] [motor] L st=2 sw=5637 md=3 on=1 vf=0 f=0 pos=0 fb=1 vel=0 R st=2 sw=5637 md=3 on=1 vf=0 f=0 pos=0 fb=1 vel=0 | NOCMD run=0 od=0 th=0 cmd=0,0",
+      "wall_time": 1792395998.051278
+    },
+    {
+      "positions": [
+        21,
+        -2850318
+      ],
+      "velocity": 0,
+      "target": 0,
+      "amr": "[15:46:37] [amr] rx=2381 dmaerr=0 tx=11674 | wd_bad=0 | logs=2226/9803 | di=00 act=00 mv=1 bms=1 hold=0 | can=72577/96475/0 bo=0 hb=0 | heap=10752/10288 | safety=124/256 canopen=180/512 motion=360/512 mechanism=250/512 supervisor=478/512 device=379/768 dmx=98/256 di",
+      "mechanism": "[15:46:37] [mech] LIFT st=2 sw=5637 md=3 on=1 vf=0 f=0 pos=21 fb=1 vel=0 tgt=0 ROT st=2 sw=5637 md=3 on=1 vf=0 f=0 pos=-2850318 fb=1 vel=0 tgt=0 | MECH RUN lift=0 rot=0 rpdo3=46110 fail=0 | op_lost=0",
+      "motor": "[15:46:37] [motor] L st=2 sw=5637 md=3 on=1 vf=0 f=0 pos=0 fb=1 vel=0 R st=2 sw=5637 md=3 on=1 vf=0 f=0 pos=0 fb=1 vel=0 | NOCMD run=0 od=0 th=0 cmd=0,0",
+      "wall_time": 1792395998.1519995
+    },
+    {
+      "positions": [
+        21,
+        -2850318
+      ],
+      "velocity": 0,
+      "target": 0,
+      "amr": "[15:46:37] [amr] rx=2381 dmaerr=0 tx=11674 | wd_bad=0 | logs=2226/9803 | di=00 act=00 mv=1 bms=1 hold=0 | can=72577/96475/0 bo=0 hb=0 | heap=10752/10288 | safety=124/256 canopen=180/512 motion=360/512 mechanism=250/512 supervisor=478/512 device=379/768 dmx=98/256 di",
+      "mechanism": "[15:46:37] [mech] LIFT st=2 sw=5637 md=3 on=1 vf=0 f=0 pos=21 fb=1 vel=0 tgt=0 ROT st=2 sw=5637 md=3 on=1 vf=0 f=0 pos=-2850318 fb=1 vel=0 tgt=0 | MECH RUN lift=0 rot=0 rpdo3=46110 fail=0 | op_lost=0",
+      "motor": "[15:46:37] [motor] L st=2 sw=5637 md=3 on=1 vf=0 f=0 pos=0 fb=1 vel=0 R st=2 sw=5637 md=3 on=1 vf=0 f=0 pos=0 fb=1 vel=0 | NOCMD run=0 od=0 th=0 cmd=0,0",
+      "wall_time": 1792395998.2528715
+    },
+    {
+      "positions": [
+        21,
+        -2850318
+      ],
+      "velocity": 0,
+      "target": 0,
+      "amr": "[15:46:37] [amr] rx=2381 dmaerr=0 tx=11674 | wd_bad=0 | logs=2226/9803 | di=00 act=00 mv=1 bms=1 hold=0 | can=72577/96475/0 bo=0 hb=0 | heap=10752/10288 | safety=124/256 canopen=180/512 motion=360/512 mechanism=250/512 supervisor=478/512 device=379/768 dmx=98/256 di",
+      "mechanism": "[15:46:37] [mech] LIFT st=2 sw=5637 md=3 on=1 vf=0 f=0 pos=21 fb=1 vel=0 tgt=0 ROT st=2 sw=5637 md=3 on=1 vf=0 f=0 pos=-2850318 fb=1 vel=0 tgt=0 | MECH RUN lift=0 rot=0 rpdo3=46110 fail=0 | op_lost=0",
+      "motor": "[15:46:37] [motor] L st=2 sw=5637 md=3 on=1 vf=0 f=0 pos=0 fb=1 vel=0 R st=2 sw=5637 md=3 on=1 vf=0 f=0 pos=0 fb=1 vel=0 | NOCMD run=0 od=0 th=0 cmd=0,0",
+      "wall_time": 1792395998.3535557
+    },
+    {
+      "positions": [
+        21,
+        -2850318
+      ],
+      "velocity": 0,
+      "target": 0,
+      "amr": "[15:46:37] [amr] rx=2381 dmaerr=0 tx=11674 | wd_bad=0 | logs=2226/9803 | di=00 act=00 mv=1 bms=1 hold=0 | can=72577/96475/0 bo=0 hb=0 | heap=10752/10288 | safety=124/256 canopen=180/512 motion=360/512 mechanism=250/512 supervisor=478/512 device=379/768 dmx=98/256 di",
+      "mechanism": "[15:46:37] [mech] LIFT st=2 sw=5637 md=3 on=1 vf=0 f=0 pos=21 fb=1 vel=0 tgt=0 ROT st=2 sw=5637 md=3 on=1 vf=0 f=0 pos=-2850318 fb=1 vel=0 tgt=0 | MECH RUN lift=0 rot=0 rpdo3=46110 fail=0 | op_lost=0",
+      "motor": "[15:46:37] [motor] L st=2 sw=5637 md=3 on=1 vf=0 f=0 pos=0 fb=1 vel=0 R st=2 sw=5637 md=3 on=1 vf=0 f=0 pos=0 fb=1 vel=0 | NOCMD run=0 od=0 th=0 cmd=0,0",
+      "wall_time": 1792395998.454376
+    },
+    {
+      "positions": [
+        21,
+        -2850318
+      ],
+      "velocity": 0,
+      "target": 0,
+      "amr": "[15:46:38] [amr] rx=2385 dmaerr=0 tx=11696 | wd_bad=0 | logs=2236/9850 | di=00 act=00 mv=1 bms=1 hold=0 | can=72905/96913/0 bo=0 hb=0 | heap=10752/10288 | safety=124/256 canopen=180/512 motion=360/512 mechanism=250/512 supervisor=478/512 device=379/768 dmx=98/256 di",
+      "mechanism": "[15:46:38] [mech] LIFT st=2 sw=5637 md=3 on=1 vf=0 f=0 pos=21 fb=1 vel=0 tgt=0 ROT st=2 sw=5637 md=3 on=1 vf=0 f=0 pos=-2850318 fb=1 vel=0 tgt=0 | MECH RUN lift=0 rot=0 rpdo3=46320 fail=0 | op_lost=0",
+      "motor": "[15:46:38] [motor] L st=2 sw=5637 md=3 on=1 vf=0 f=0 pos=0 fb=1 vel=0 R st=2 sw=5637 md=3 on=1 vf=0 f=0 pos=0 fb=1 vel=0 | NOCMD run=0 od=0 th=0 cmd=0,0",
+      "wall_time": 1792395998.5651505
+    },
+    {
+      "positions": [
+        21,
+        -2850318
+      ],
+      "velocity": 0,
+      "target": 0,
+      "amr": "[15:46:38] [amr] rx=2385 dmaerr=0 tx=11696 | wd_bad=0 | logs=2236/9850 | di=00 act=00 mv=1 bms=1 hold=0 | can=72905/96913/0 bo=0 hb=0 | heap=10752/10288 | safety=124/256 canopen=180/512 motion=360/512 mechanism=250/512 supervisor=478/512 device=379/768 dmx=98/256 di",
+      "mechanism": "[15:46:38] [mech] LIFT st=2 sw=5637 md=3 on=1 vf=0 f=0 pos=21 fb=1 vel=0 tgt=0 ROT st=2 sw=5637 md=3 on=1 vf=0 f=0 pos=-2850318 fb=1 vel=0 tgt=0 | MECH RUN lift=0 rot=0 rpdo3=46320 fail=0 | op_lost=0",
+      "motor": "[15:46:38] [motor] L st=2 sw=5637 md=3 on=1 vf=0 f=0 pos=0 fb=1 vel=0 R st=2 sw=5637 md=3 on=1 vf=0 f=0 pos=0 fb=1 vel=0 | NOCMD run=0 od=0 th=0 cmd=0,0",
+      "wall_time": 1792395998.6820354
+    },
+    {
+      "positions": [
+        21,
+        -2850318
+      ],
+      "velocity": 0,
+      "target": 0,
+      "amr": "[15:46:38] [amr] rx=2385 dmaerr=0 tx=11696 | wd_bad=0 | logs=2236/9850 | di=00 act=00 mv=1 bms=1 hold=0 | can=72905/96913/0 bo=0 hb=0 | heap=10752/10288 | safety=124/256 canopen=180/512 motion=360/512 mechanism=250/512 supervisor=478/512 device=379/768 dmx=98/256 di",
+      "mechanism": "[15:46:38] [mech] LIFT st=2 sw=5637 md=3 on=1 vf=0 f=0 pos=21 fb=1 vel=0 tgt=0 ROT st=2 sw=5637 md=3 on=1 vf=0 f=0 pos=-2850318 fb=1 vel=0 tgt=0 | MECH RUN lift=0 rot=0 rpdo3=46320 fail=0 | op_lost=0",
+      "motor": "[15:46:38] [motor] L st=2 sw=5637 md=3 on=1 vf=0 f=0 pos=0 fb=1 vel=0 R st=2 sw=5637 md=3 on=1 vf=0 f=0 pos=0 fb=1 vel=0 | NOCMD run=0 od=0 th=0 cmd=0,0",
+      "wall_time": 1792395998.7830966
+    },
+    {
+      "positions": [
+        21,
+        -2850318
+      ],
+      "velocity": 0,
+      "target": 0,
+      "amr": "[15:46:38] [amr] rx=2385 dmaerr=0 tx=11696 | wd_bad=0 | logs=2236/9850 | di=00 act=00 mv=1 bms=1 hold=0 | can=72905/96913/0 bo=0 hb=0 | heap=10752/10288 | safety=124/256 canopen=180/512 motion=360/512 mechanism=250/512 supervisor=478/512 device=379/768 dmx=98/256 di",
+      "mechanism": "[15:46:38] [mech] LIFT st=2 sw=5637 md=3 on=1 vf=0 f=0 pos=21 fb=1 vel=0 tgt=0 ROT st=2 sw=5637 md=3 on=1 vf=0 f=0 pos=-2850318 fb=1 vel=0 tgt=0 | MECH RUN lift=0 rot=0 rpdo3=46320 fail=0 | op_lost=0",
+      "motor": "[15:46:38] [motor] L st=2 sw=5637 md=3 on=1 vf=0 f=0 pos=0 fb=1 vel=0 R st=2 sw=5637 md=3 on=1 vf=0 f=0 pos=0 fb=1 vel=0 | NOCMD run=0 od=0 th=0 cmd=0,0",
+      "wall_time": 1792395998.8836303
+    },
+    {
+      "positions": [
+        21,
+        -2850318
+      ],
+      "velocity": 0,
+      "target": 0,
+      "amr": "[15:46:38] [amr] rx=2385 dmaerr=0 tx=11696 | wd_bad=0 | logs=2236/9850 | di=00 act=00 mv=1 bms=1 hold=0 | can=72905/96913/0 bo=0 hb=0 | heap=10752/10288 | safety=124/256 canopen=180/512 motion=360/512 mechanism=250/512 supervisor=478/512 device=379/768 dmx=98/256 di",
+      "mechanism": "[15:46:38] [mech] LIFT st=2 sw=5637 md=3 on=1 vf=0 f=0 pos=21 fb=1 vel=0 tgt=0 ROT st=2 sw=5637 md=3 on=1 vf=0 f=0 pos=-2850318 fb=1 vel=0 tgt=0 | MECH RUN lift=0 rot=0 rpdo3=46320 fail=0 | op_lost=0",
+      "motor": "[15:46:38] [motor] L st=2 sw=5637 md=3 on=1 vf=0 f=0 pos=0 fb=1 vel=0 R st=2 sw=5637 md=3 on=1 vf=0 f=0 pos=0 fb=1 vel=0 | NOCMD run=0 od=0 th=0 cmd=0,0",
+      "wall_time": 1792395998.9843793
+    },
+    {
+      "positions": [
+        21,
+        -2850318
+      ],
+      "velocity": 0,
+      "target": 0,
+      "amr": "[15:46:38] [amr] rx=2385 dmaerr=0 tx=11696 | wd_bad=0 | logs=2236/9850 | di=00 act=00 mv=1 bms=1 hold=0 | can=72905/96913/0 bo=0 hb=0 | heap=10752/10288 | safety=124/256 canopen=180/512 motion=360/512 mechanism=250/512 supervisor=478/512 device=379/768 dmx=98/256 di",
+      "mechanism": "[15:46:38] [mech] LIFT st=2 sw=5637 md=3 on=1 vf=0 f=0 pos=21 fb=1 vel=0 tgt=0 ROT st=2 sw=5637 md=3 on=1 vf=0 f=0 pos=-2850318 fb=1 vel=0 tgt=0 | MECH RUN lift=0 rot=0 rpdo3=46320 fail=0 | op_lost=0",
+      "motor": "[15:46:38] [motor] L st=2 sw=5637 md=3 on=1 vf=0 f=0 pos=0 fb=1 vel=0 R st=2 sw=5637 md=3 on=1 vf=0 f=0 pos=0 fb=1 vel=0 | NOCMD run=0 od=0 th=0 cmd=0,0",
+      "wall_time": 1792395999.0854168
+    },
+    {
+      "positions": [
+        21,
+        -2850318
+      ],
+      "velocity": 0,
+      "target": 0,
+      "amr": "[15:46:38] [amr] rx=2385 dmaerr=0 tx=11696 | wd_bad=0 | logs=2236/9850 | di=00 act=00 mv=1 bms=1 hold=0 | can=72905/96913/0 bo=0 hb=0 | heap=10752/10288 | safety=124/256 canopen=180/512 motion=360/512 mechanism=250/512 supervisor=478/512 device=379/768 dmx=98/256 di",
+      "mechanism": "[15:46:38] [mech] LIFT st=2 sw=5637 md=3 on=1 vf=0 f=0 pos=21 fb=1 vel=0 tgt=0 ROT st=2 sw=5637 md=3 on=1 vf=0 f=0 pos=-2850318 fb=1 vel=0 tgt=0 | MECH RUN lift=0 rot=0 rpdo3=46320 fail=0 | op_lost=0",
+      "motor": "[15:46:38] [motor] L st=2 sw=5637 md=3 on=1 vf=0 f=0 pos=0 fb=1 vel=0 R st=2 sw=5637 md=3 on=1 vf=0 f=0 pos=0 fb=1 vel=0 | NOCMD run=0 od=0 th=0 cmd=0,0",
+      "wall_time": 1792395999.186133
+    },
+    {
+      "positions": [
+        21,
+        -2850318
+      ],
+      "velocity": 0,
+      "target": 0,
+      "amr": "[15:46:38] [amr] rx=2385 dmaerr=0 tx=11696 | wd_bad=0 | logs=2236/9850 | di=00 act=00 mv=1 bms=1 hold=0 | can=72905/96913/0 bo=0 hb=0 | heap=10752/10288 | safety=124/256 canopen=180/512 motion=360/512 mechanism=250/512 supervisor=478/512 device=379/768 dmx=98/256 di",
+      "mechanism": "[15:46:38] [mech] LIFT st=2 sw=5637 md=3 on=1 vf=0 f=0 pos=21 fb=1 vel=0 tgt=0 ROT st=2 sw=5637 md=3 on=1 vf=0 f=0 pos=-2850318 fb=1 vel=0 tgt=0 | MECH RUN lift=0 rot=0 rpdo3=46320 fail=0 | op_lost=0",
+      "motor": "[15:46:38] [motor] L st=2 sw=5637 md=3 on=1 vf=0 f=0 pos=0 fb=1 vel=0 R st=2 sw=5637 md=3 on=1 vf=0 f=0 pos=0 fb=1 vel=0 | NOCMD run=0 od=0 th=0 cmd=0,0",
+      "wall_time": 1792395999.2867303
+    },
+    {
+      "positions": [
+        21,
+        -2850318
+      ],
+      "velocity": 0,
+      "target": 0,
+      "amr": "[15:46:38] [amr] rx=2385 dmaerr=0 tx=11696 | wd_bad=0 | logs=2236/9850 | di=00 act=00 mv=1 bms=1 hold=0 | can=72905/96913/0 bo=0 hb=0 | heap=10752/10288 | safety=124/256 canopen=180/512 motion=360/512 mechanism=250/512 supervisor=478/512 device=379/768 dmx=98/256 di",
+      "mechanism": "[15:46:38] [mech] LIFT st=2 sw=5637 md=3 on=1 vf=0 f=0 pos=21 fb=1 vel=0 tgt=0 ROT st=2 sw=5637 md=3 on=1 vf=0 f=0 pos=-2850318 fb=1 vel=0 tgt=0 | MECH RUN lift=0 rot=0 rpdo3=46320 fail=0 | op_lost=0",
+      "motor": "[15:46:38] [motor] L st=2 sw=5637 md=3 on=1 vf=0 f=0 pos=0 fb=1 vel=0 R st=2 sw=5637 md=3 on=1 vf=0 f=0 pos=0 fb=1 vel=0 | NOCMD run=0 od=0 th=0 cmd=0,0",
+      "wall_time": 1792395999.3876705
+    },
+    {
+      "positions": [
+        21,
+        -2850318
+      ],
+      "velocity": 0,
+      "target": 0,
+      "amr": "[15:46:38] [amr] rx=2385 dmaerr=0 tx=11696 | wd_bad=0 | logs=2236/9850 | di=00 act=00 mv=1 bms=1 hold=0 | can=72905/96913/0 bo=0 hb=0 | heap=10752/10288 | safety=124/256 canopen=180/512 motion=360/512 mechanism=250/512 supervisor=478/512 device=379/768 dmx=98/256 di",
+      "mechanism": "[15:46:38] [mech] LIFT st=2 sw=5637 md=3 on=1 vf=0 f=0 pos=21 fb=1 vel=0 tgt=0 ROT st=2 sw=5637 md=3 on=1 vf=0 f=0 pos=-2850318 fb=1 vel=0 tgt=0 | MECH RUN lift=0 rot=0 rpdo3=46320 fail=0 | op_lost=0",
+      "motor": "[15:46:38] [motor] L st=2 sw=5637 md=3 on=1 vf=0 f=0 pos=0 fb=1 vel=0 R st=2 sw=5637 md=3 on=1 vf=0 f=0 pos=0 fb=1 vel=0 | NOCMD run=0 od=0 th=0 cmd=0,0",
+      "wall_time": 1792395999.4885917
+    },
+    {
+      "positions": [
+        21,
+        -2850318
+      ],
+      "velocity": 0,
+      "target": 0,
+      "amr": "[15:46:39] [amr] rx=2391 dmaerr=0 tx=11719 | wd_bad=0 | logs=2246/9897 | di=00 act=00 mv=1 bms=1 hold=0 | can=73233/97351/0 bo=0 hb=0 | heap=10968/10288 | safety=124/256 canopen=180/512 motion=360/512 mechanism=250/512 supervisor=478/512 device=379/768 dmx=98/256 di",
+      "mechanism": "[15:46:39] [mech] LIFT st=2 sw=5637 md=3 on=1 vf=0 f=0 pos=21 fb=1 vel=0 tgt=0 ROT st=2 sw=5637 md=3 on=1 vf=0 f=0 pos=-2850318 fb=1 vel=0 tgt=0 | MECH RUN lift=0 rot=0 rpdo3=46530 fail=0 | op_lost=0",
+      "motor": "[15:46:39] [motor] L st=2 sw=5637 md=3 on=1 vf=0 f=0 pos=0 fb=1 vel=0 R st=2 sw=5637 md=3 on=1 vf=0 f=0 pos=0 fb=1 vel=0 | NOCMD run=0 od=0 th=0 cmd=0,0",
+      "wall_time": 1792395999.6029716
+    },
+    {
+      "positions": [
+        21,
+        -2850318
+      ],
+      "velocity": 0,
+      "target": 0,
+      "amr": "[15:46:39] [amr] rx=2391 dmaerr=0 tx=11719 | wd_bad=0 | logs=2246/9897 | di=00 act=00 mv=1 bms=1 hold=0 | can=73233/97351/0 bo=0 hb=0 | heap=10968/10288 | safety=124/256 canopen=180/512 motion=360/512 mechanism=250/512 supervisor=478/512 device=379/768 dmx=98/256 di",
+      "mechanism": "[15:46:39] [mech] LIFT st=2 sw=5637 md=3 on=1 vf=0 f=0 pos=21 fb=1 vel=0 tgt=0 ROT st=2 sw=5637 md=3 on=1 vf=0 f=0 pos=-2850318 fb=1 vel=0 tgt=0 | MECH RUN lift=0 rot=0 rpdo3=46530 fail=0 | op_lost=0",
+      "motor": "[15:46:39] [motor] L st=2 sw=5637 md=3 on=1 vf=0 f=0 pos=0 fb=1 vel=0 R st=2 sw=5637 md=3 on=1 vf=0 f=0 pos=0 fb=1 vel=0 | NOCMD run=0 od=0 th=0 cmd=0,0",
+      "wall_time": 1792395999.70358
+    },
+    {
+      "positions": [
+        21,
+        -2850318
+      ],
+      "velocity": 0,
+      "target": 0,
+      "amr": "[15:46:39] [amr] rx=2391 dmaerr=0 tx=11719 | wd_bad=0 | logs=2246/9897 | di=00 act=00 mv=1 bms=1 hold=0 | can=73233/97351/0 bo=0 hb=0 | heap=10968/10288 | safety=124/256 canopen=180/512 motion=360/512 mechanism=250/512 supervisor=478/512 device=379/768 dmx=98/256 di",
+      "mechanism": "[15:46:39] [mech] LIFT st=2 sw=5637 md=3 on=1 vf=0 f=0 pos=21 fb=1 vel=0 tgt=0 ROT st=2 sw=5637 md=3 on=1 vf=0 f=0 pos=-2850318 fb=1 vel=0 tgt=0 | MECH RUN lift=0 rot=0 rpdo3=46530 fail=0 | op_lost=0",
+      "motor": "[15:46:39] [motor] L st=2 sw=5637 md=3 on=1 vf=0 f=0 pos=0 fb=1 vel=0 R st=2 sw=5637 md=3 on=1 vf=0 f=0 pos=0 fb=1 vel=0 | NOCMD run=0 od=0 th=0 cmd=0,0",
+      "wall_time": 1792395999.804247
+    },
+    {
+      "positions": [
+        21,
+        -2850318
+      ],
+      "velocity": 0,
+      "target": 0,
+      "amr": "[15:46:39] [amr] rx=2391 dmaerr=0 tx=11719 | wd_bad=0 | logs=2246/9897 | di=00 act=00 mv=1 bms=1 hold=0 | can=73233/97351/0 bo=0 hb=0 | heap=10968/10288 | safety=124/256 canopen=180/512 motion=360/512 mechanism=250/512 supervisor=478/512 device=379/768 dmx=98/256 di",
+      "mechanism": "[15:46:39] [mech] LIFT st=2 sw=5637 md=3 on=1 vf=0 f=0 pos=21 fb=1 vel=0 tgt=0 ROT st=2 sw=5637 md=3 on=1 vf=0 f=0 pos=-2850318 fb=1 vel=0 tgt=0 | MECH RUN lift=0 rot=0 rpdo3=46530 fail=0 | op_lost=0",
+      "motor": "[15:46:39] [motor] L st=2 sw=5637 md=3 on=1 vf=0 f=0 pos=0 fb=1 vel=0 R st=2 sw=5637 md=3 on=1 vf=0 f=0 pos=0 fb=1 vel=0 | NOCMD run=0 od=0 th=0 cmd=0,0",
+      "wall_time": 1792395999.9047875
+    },
+    {
+      "positions": [
+        21,
+        -2850318
+      ],
+      "velocity": 0,
+      "target": 0,
+      "amr": "[15:46:39] [amr] rx=2391 dmaerr=0 tx=11719 | wd_bad=0 | logs=2246/9897 | di=00 act=00 mv=1 bms=1 hold=0 | can=73233/97351/0 bo=0 hb=0 | heap=10968/10288 | safety=124/256 canopen=180/512 motion=360/512 mechanism=250/512 supervisor=478/512 device=379/768 dmx=98/256 di",
+      "mechanism": "[15:46:39] [mech] LIFT st=2 sw=5637 md=3 on=1 vf=0 f=0 pos=21 fb=1 vel=0 tgt=0 ROT st=2 sw=5637 md=3 on=1 vf=0 f=0 pos=-2850318 fb=1 vel=0 tgt=0 | MECH RUN lift=0 rot=0 rpdo3=46530 fail=0 | op_lost=0",
+      "motor": "[15:46:39] [motor] L st=2 sw=5637 md=3 on=1 vf=0 f=0 pos=0 fb=1 vel=0 R st=2 sw=5637 md=3 on=1 vf=0 f=0 pos=0 fb=1 vel=0 | NOCMD run=0 od=0 th=0 cmd=0,0",
+      "wall_time": 1792396000.0056417
+    },
+    {
+      "positions": [
+        21,
+        -2850318
+      ],
+      "velocity": 0,
+      "target": 0,
+      "amr": "[15:46:39] [amr] rx=2391 dmaerr=0 tx=11719 | wd_bad=0 | logs=2246/9897 | di=00 act=00 mv=1 bms=1 hold=0 | can=73233/97351/0 bo=0 hb=0 | heap=10968/10288 | safety=124/256 canopen=180/512 motion=360/512 mechanism=250/512 supervisor=478/512 device=379/768 dmx=98/256 di",
+      "mechanism": "[15:46:39] [mech] LIFT st=2 sw=5637 md=3 on=1 vf=0 f=0 pos=21 fb=1 vel=0 tgt=0 ROT st=2 sw=5637 md=3 on=1 vf=0 f=0 pos=-2850318 fb=1 vel=0 tgt=0 | MECH RUN lift=0 rot=0 rpdo3=46530 fail=0 | op_lost=0",
+      "motor": "[15:46:39] [motor] L st=2 sw=5637 md=3 on=1 vf=0 f=0 pos=0 fb=1 vel=0 R st=2 sw=5637 md=3 on=1 vf=0 f=0 pos=0 fb=1 vel=0 | NOCMD run=0 od=0 th=0 cmd=0,0",
+      "wall_time": 1792396000.1061633
+    },
+    {
+      "positions": [
+        21,
+        -2850318
+      ],
+      "velocity": 0,
+      "target": 0,
+      "amr": "[15:46:39] [amr] rx=2391 dmaerr=0 tx=11719 | wd_bad=0 | logs=2246/9897 | di=00 act=00 mv=1 bms=1 hold=0 | can=73233/97351/0 bo=0 hb=0 | heap=10968/10288 | safety=124/256 canopen=180/512 motion=360/512 mechanism=250/512 supervisor=478/512 device=379/768 dmx=98/256 di",
+      "mechanism": "[15:46:39] [mech] LIFT st=2 sw=5637 md=3 on=1 vf=0 f=0 pos=21 fb=1 vel=0 tgt=0 ROT st=2 sw=5637 md=3 on=1 vf=0 f=0 pos=-2850318 fb=1 vel=0 tgt=0 | MECH RUN lift=0 rot=0 rpdo3=46530 fail=0 | op_lost=0",
+      "motor": "[15:46:39] [motor] L st=2 sw=5637 md=3 on=1 vf=0 f=0 pos=0 fb=1 vel=0 R st=2 sw=5637 md=3 on=1 vf=0 f=0 pos=0 fb=1 vel=0 | NOCMD run=0 od=0 th=0 cmd=0,0",
+      "wall_time": 1792396000.2065492
+    },
+    {
+      "positions": [
+        21,
+        -2850318
+      ],
+      "velocity": 0,
+      "target": 0,
+      "amr": "[15:46:39] [amr] rx=2391 dmaerr=0 tx=11719 | wd_bad=0 | logs=2246/9897 | di=00 act=00 mv=1 bms=1 hold=0 | can=73233/97351/0 bo=0 hb=0 | heap=10968/10288 | safety=124/256 canopen=180/512 motion=360/512 mechanism=250/512 supervisor=478/512 device=379/768 dmx=98/256 di",
+      "mechanism": "[15:46:39] [mech] LIFT st=2 sw=5637 md=3 on=1 vf=0 f=0 pos=21 fb=1 vel=0 tgt=0 ROT st=2 sw=5637 md=3 on=1 vf=0 f=0 pos=-2850318 fb=1 vel=0 tgt=0 | MECH RUN lift=0 rot=0 rpdo3=46530 fail=0 | op_lost=0",
+      "motor": "[15:46:39] [motor] L st=2 sw=5637 md=3 on=1 vf=0 f=0 pos=0 fb=1 vel=0 R st=2 sw=5637 md=3 on=1 vf=0 f=0 pos=0 fb=1 vel=0 | NOCMD run=0 od=0 th=0 cmd=0,0",
+      "wall_time": 1792396000.307116
+    },
+    {
+      "positions": [
+        21,
+        -2850318
+      ],
+      "velocity": 0,
+      "target": 0,
+      "amr": "[15:46:39] [amr] rx=2391 dmaerr=0 tx=11719 | wd_bad=0 | logs=2246/9897 | di=00 act=00 mv=1 bms=1 hold=0 | can=73233/97351/0 bo=0 hb=0 | heap=10968/10288 | safety=124/256 canopen=180/512 motion=360/512 mechanism=250/512 supervisor=478/512 device=379/768 dmx=98/256 di",
+      "mechanism": "[15:46:39] [mech] LIFT st=2 sw=5637 md=3 on=1 vf=0 f=0 pos=21 fb=1 vel=0 tgt=0 ROT st=2 sw=5637 md=3 on=1 vf=0 f=0 pos=-2850318 fb=1 vel=0 tgt=0 | MECH RUN lift=0 rot=0 rpdo3=46530 fail=0 | op_lost=0",
+      "motor": "[15:46:39] [motor] L st=2 sw=5637 md=3 on=1 vf=0 f=0 pos=0 fb=1 vel=0 R st=2 sw=5637 md=3 on=1 vf=0 f=0 pos=0 fb=1 vel=0 | NOCMD run=0 od=0 th=0 cmd=0,0",
+      "wall_time": 1792396000.4079723
+    },
+    {
+      "positions": [
+        21,
+        -2850318
+      ],
+      "velocity": 0,
+      "target": 0,
+      "amr": "[15:46:40] [amr] rx=2395 dmaerr=0 tx=11741 | wd_bad=0 | logs=2256/9944 | di=00 act=00 mv=1 bms=1 hold=0 | can=73561/97789/0 bo=0 hb=0 | heap=10968/10288 | safety=124/256 canopen=180/512 motion=360/512 mechanism=250/512 supervisor=478/512 device=379/768 dmx=98/256 di",
+      "mechanism": "[15:46:40] [mech] LIFT st=2 sw=5637 md=3 on=1 vf=0 f=0 pos=21 fb=1 vel=0 tgt=0 ROT st=2 sw=5637 md=3 on=1 vf=0 f=0 pos=-2850318 fb=1 vel=0 tgt=0 | MECH RUN lift=0 rot=0 rpdo3=46740 fail=0 | op_lost=0",
+      "motor": "[15:46:40] [motor] L st=2 sw=5637 md=3 on=1 vf=0 f=0 pos=0 fb=1 vel=0 R st=2 sw=5637 md=3 on=1 vf=0 f=0 pos=0 fb=1 vel=0 | NOCMD run=0 od=0 th=0 cmd=0,0",
+      "wall_time": 1792396000.5231931
+    },
+    {
+      "positions": [
+        21,
+        -2850318
+      ],
+      "velocity": 0,
+      "target": 0,
+      "amr": "[15:46:40] [amr] rx=2395 dmaerr=0 tx=11741 | wd_bad=0 | logs=2256/9944 | di=00 act=00 mv=1 bms=1 hold=0 | can=73561/97789/0 bo=0 hb=0 | heap=10968/10288 | safety=124/256 canopen=180/512 motion=360/512 mechanism=250/512 supervisor=478/512 device=379/768 dmx=98/256 di",
+      "mechanism": "[15:46:40] [mech] LIFT st=2 sw=5637 md=3 on=1 vf=0 f=0 pos=21 fb=1 vel=0 tgt=0 ROT st=2 sw=5637 md=3 on=1 vf=0 f=0 pos=-2850318 fb=1 vel=0 tgt=0 | MECH RUN lift=0 rot=0 rpdo3=46740 fail=0 | op_lost=0",
+      "motor": "[15:46:40] [motor] L st=2 sw=5637 md=3 on=1 vf=0 f=0 pos=0 fb=1 vel=0 R st=2 sw=5637 md=3 on=1 vf=0 f=0 pos=0 fb=1 vel=0 | NOCMD run=0 od=0 th=0 cmd=0,0",
+      "wall_time": 1792396000.6400433
+    },
+    {
+      "positions": [
+        21,
+        -2850318
+      ],
+      "velocity": 0,
+      "target": 0,
+      "amr": "[15:46:40] [amr] rx=2395 dmaerr=0 tx=11741 | wd_bad=0 | logs=2256/9944 | di=00 act=00 mv=1 bms=1 hold=0 | can=73561/97789/0 bo=0 hb=0 | heap=10968/10288 | safety=124/256 canopen=180/512 motion=360/512 mechanism=250/512 supervisor=478/512 device=379/768 dmx=98/256 di",
+      "mechanism": "[15:46:40] [mech] LIFT st=2 sw=5637 md=3 on=1 vf=0 f=0 pos=21 fb=1 vel=0 tgt=0 ROT st=2 sw=5637 md=3 on=1 vf=0 f=0 pos=-2850318 fb=1 vel=0 tgt=0 | MECH RUN lift=0 rot=0 rpdo3=46740 fail=0 | op_lost=0",
+      "motor": "[15:46:40] [motor] L st=2 sw=5637 md=3 on=1 vf=0 f=0 pos=0 fb=1 vel=0 R st=2 sw=5637 md=3 on=1 vf=0 f=0 pos=0 fb=1 vel=0 | NOCMD run=0 od=0 th=0 cmd=0,0",
+      "wall_time": 1792396000.740618
+    },
+    {
+      "positions": [
+        21,
+        -2850318
+      ],
+      "velocity": 0,
+      "target": 0,
+      "amr": "[15:46:40] [amr] rx=2395 dmaerr=0 tx=11741 | wd_bad=0 | logs=2256/9944 | di=00 act=00 mv=1 bms=1 hold=0 | can=73561/97789/0 bo=0 hb=0 | heap=10968/10288 | safety=124/256 canopen=180/512 motion=360/512 mechanism=250/512 supervisor=478/512 device=379/768 dmx=98/256 di",
+      "mechanism": "[15:46:40] [mech] LIFT st=2 sw=5637 md=3 on=1 vf=0 f=0 pos=21 fb=1 vel=0 tgt=0 ROT st=2 sw=5637 md=3 on=1 vf=0 f=0 pos=-2850318 fb=1 vel=0 tgt=0 | MECH RUN lift=0 rot=0 rpdo3=46740 fail=0 | op_lost=0",
+      "motor": "[15:46:40] [motor] L st=2 sw=5637 md=3 on=1 vf=0 f=0 pos=0 fb=1 vel=0 R st=2 sw=5637 md=3 on=1 vf=0 f=0 pos=0 fb=1 vel=0 | NOCMD run=0 od=0 th=0 cmd=0,0",
+      "wall_time": 1792396000.8412771
+    },
+    {
+      "positions": [
+        21,
+        -2850318
+      ],
+      "velocity": 0,
+      "target": 0,
+      "amr": "[15:46:40] [amr] rx=2395 dmaerr=0 tx=11741 | wd_bad=0 | logs=2256/9944 | di=00 act=00 mv=1 bms=1 hold=0 | can=73561/97789/0 bo=0 hb=0 | heap=10968/10288 | safety=124/256 canopen=180/512 motion=360/512 mechanism=250/512 supervisor=478/512 device=379/768 dmx=98/256 di",
+      "mechanism": "[15:46:40] [mech] LIFT st=2 sw=5637 md=3 on=1 vf=0 f=0 pos=21 fb=1 vel=0 tgt=0 ROT st=2 sw=5637 md=3 on=1 vf=0 f=0 pos=-2850318 fb=1 vel=0 tgt=0 | MECH RUN lift=0 rot=0 rpdo3=46740 fail=0 | op_lost=0",
+      "motor": "[15:46:40] [motor] L st=2 sw=5637 md=3 on=1 vf=0 f=0 pos=0 fb=1 vel=0 R st=2 sw=5637 md=3 on=1 vf=0 f=0 pos=0 fb=1 vel=0 | NOCMD run=0 od=0 th=0 cmd=0,0",
+      "wall_time": 1792396000.9419665
+    },
+    {
+      "positions": [
+        21,
+        -2850318
+      ],
+      "velocity": 0,
+      "target": 0,
+      "amr": "[15:46:40] [amr] rx=2395 dmaerr=0 tx=11741 | wd_bad=0 | logs=2256/9944 | di=00 act=00 mv=1 bms=1 hold=0 | can=73561/97789/0 bo=0 hb=0 | heap=10968/10288 | safety=124/256 canopen=180/512 motion=360/512 mechanism=250/512 supervisor=478/512 device=379/768 dmx=98/256 di",
+      "mechanism": "[15:46:40] [mech] LIFT st=2 sw=5637 md=3 on=1 vf=0 f=0 pos=21 fb=1 vel=0 tgt=0 ROT st=2 sw=5637 md=3 on=1 vf=0 f=0 pos=-2850318 fb=1 vel=0 tgt=0 | MECH RUN lift=0 rot=0 rpdo3=46740 fail=0 | op_lost=0",
+      "motor": "[15:46:40] [motor] L st=2 sw=5637 md=3 on=1 vf=0 f=0 pos=0 fb=1 vel=0 R st=2 sw=5637 md=3 on=1 vf=0 f=0 pos=0 fb=1 vel=0 | NOCMD run=0 od=0 th=0 cmd=0,0",
+      "wall_time": 1792396001.0427606
+    },
+    {
+      "positions": [
+        21,
+        -2850318
+      ],
+      "velocity": 0,
+      "target": 0,
+      "amr": "[15:46:40] [amr] rx=2395 dmaerr=0 tx=11741 | wd_bad=0 | logs=2256/9944 | di=00 act=00 mv=1 bms=1 hold=0 | can=73561/97789/0 bo=0 hb=0 | heap=10968/10288 | safety=124/256 canopen=180/512 motion=360/512 mechanism=250/512 supervisor=478/512 device=379/768 dmx=98/256 di",
+      "mechanism": "[15:46:40] [mech] LIFT st=2 sw=5637 md=3 on=1 vf=0 f=0 pos=21 fb=1 vel=0 tgt=0 ROT st=2 sw=5637 md=3 on=1 vf=0 f=0 pos=-2850318 fb=1 vel=0 tgt=0 | MECH RUN lift=0 rot=0 rpdo3=46740 fail=0 | op_lost=0",
+      "motor": "[15:46:40] [motor] L st=2 sw=5637 md=3 on=1 vf=0 f=0 pos=0 fb=1 vel=0 R st=2 sw=5637 md=3 on=1 vf=0 f=0 pos=0 fb=1 vel=0 | NOCMD run=0 od=0 th=0 cmd=0,0",
+      "wall_time": 1792396001.143299
+    },
+    {
+      "positions": [
+        21,
+        -2850318
+      ],
+      "velocity": 0,
+      "target": 0,
+      "amr": "[15:46:40] [amr] rx=2395 dmaerr=0 tx=11741 | wd_bad=0 | logs=2256/9944 | di=00 act=00 mv=1 bms=1 hold=0 | can=73561/97789/0 bo=0 hb=0 | heap=10968/10288 | safety=124/256 canopen=180/512 motion=360/512 mechanism=250/512 supervisor=478/512 device=379/768 dmx=98/256 di",
+      "mechanism": "[15:46:40] [mech] LIFT st=2 sw=5637 md=3 on=1 vf=0 f=0 pos=21 fb=1 vel=0 tgt=0 ROT st=2 sw=5637 md=3 on=1 vf=0 f=0 pos=-2850318 fb=1 vel=0 tgt=0 | MECH RUN lift=0 rot=0 rpdo3=46740 fail=0 | op_lost=0",
+      "motor": "[15:46:40] [motor] L st=2 sw=5637 md=3 on=1 vf=0 f=0 pos=0 fb=1 vel=0 R st=2 sw=5637 md=3 on=1 vf=0 f=0 pos=0 fb=1 vel=0 | NOCMD run=0 od=0 th=0 cmd=0,0",
+      "wall_time": 1792396001.24435
+    },
+    {
+      "positions": [
+        21,
+        -2850318
+      ],
+      "velocity": 0,
+      "target": 0,
+      "amr": "[15:46:40] [amr] rx=2395 dmaerr=0 tx=11741 | wd_bad=0 | logs=2256/9944 | di=00 act=00 mv=1 bms=1 hold=0 | can=73561/97789/0 bo=0 hb=0 | heap=10968/10288 | safety=124/256 canopen=180/512 motion=360/512 mechanism=250/512 supervisor=478/512 device=379/768 dmx=98/256 di",
+      "mechanism": "[15:46:40] [mech] LIFT st=2 sw=5637 md=3 on=1 vf=0 f=0 pos=21 fb=1 vel=0 tgt=0 ROT st=2 sw=5637 md=3 on=1 vf=0 f=0 pos=-2850318 fb=1 vel=0 tgt=0 | MECH RUN lift=0 rot=0 rpdo3=46740 fail=0 | op_lost=0",
+      "motor": "[15:46:40] [motor] L st=2 sw=5637 md=3 on=1 vf=0 f=0 pos=0 fb=1 vel=0 R st=2 sw=5637 md=3 on=1 vf=0 f=0 pos=0 fb=1 vel=0 | NOCMD run=0 od=0 th=0 cmd=0,0",
+      "wall_time": 1792396001.3449047
+    },
+    {
+      "positions": [
+        21,
+        -2850318
+      ],
+      "velocity": 0,
+      "target": 0,
+      "amr": "[15:46:40] [amr] rx=2395 dmaerr=0 tx=11741 | wd_bad=0 | logs=2256/9944 | di=00 act=00 mv=1 bms=1 hold=0 | can=73561/97789/0 bo=0 hb=0 | heap=10968/10288 | safety=124/256 canopen=180/512 motion=360/512 mechanism=250/512 supervisor=478/512 device=379/768 dmx=98/256 di",
+      "mechanism": "[15:46:40] [mech] LIFT st=2 sw=5637 md=3 on=1 vf=0 f=0 pos=21 fb=1 vel=0 tgt=0 ROT st=2 sw=5637 md=3 on=1 vf=0 f=0 pos=-2850318 fb=1 vel=0 tgt=0 | MECH RUN lift=0 rot=0 rpdo3=46740 fail=0 | op_lost=0",
+      "motor": "[15:46:40] [motor] L st=2 sw=5637 md=3 on=1 vf=0 f=0 pos=0 fb=1 vel=0 R st=2 sw=5637 md=3 on=1 vf=0 f=0 pos=0 fb=1 vel=0 | NOCMD run=0 od=0 th=0 cmd=0,0",
+      "wall_time": 1792396001.44551
+    },
+    {
+      "positions": [
+        21,
+        -2850318
+      ],
+      "velocity": 0,
+      "target": 0,
+      "amr": "[15:46:41] [amr] rx=2399 dmaerr=0 tx=11763 | wd_bad=0 | logs=2266/9991 | di=00 act=00 mv=1 bms=1 hold=0 | can=73889/98227/0 bo=0 hb=0 | heap=10968/10288 | safety=124/256 canopen=180/512 motion=360/512 mechanism=250/512 supervisor=478/512 device=379/768 dmx=98/256 di",
+      "mechanism": "[15:46:41] [mech] LIFT st=2 sw=5637 md=3 on=1 vf=0 f=0 pos=21 fb=1 vel=0 tgt=0 ROT st=2 sw=5637 md=3 on=1 vf=0 f=0 pos=-2850318 fb=1 vel=0 tgt=0 | MECH RUN lift=0 rot=0 rpdo3=46950 fail=0 | op_lost=0",
+      "motor": "[15:46:41] [motor] L st=2 sw=5637 md=3 on=1 vf=0 f=0 pos=0 fb=1 vel=0 R st=2 sw=5637 md=3 on=1 vf=0 f=0 pos=0 fb=1 vel=0 | NOCMD run=0 od=0 th=0 cmd=0,0",
+      "wall_time": 1792396001.557973
+    },
+    {
+      "positions": [
+        21,
+        -2850318
+      ],
+      "velocity": 0,
+      "target": 0,
+      "amr": "[15:46:41] [amr] rx=2399 dmaerr=0 tx=11763 | wd_bad=0 | logs=2266/9991 | di=00 act=00 mv=1 bms=1 hold=0 | can=73889/98227/0 bo=0 hb=0 | heap=10968/10288 | safety=124/256 canopen=180/512 motion=360/512 mechanism=250/512 supervisor=478/512 device=379/768 dmx=98/256 di",
+      "mechanism": "[15:46:41] [mech] LIFT st=2 sw=5637 md=3 on=1 vf=0 f=0 pos=21 fb=1 vel=0 tgt=0 ROT st=2 sw=5637 md=3 on=1 vf=0 f=0 pos=-2850318 fb=1 vel=0 tgt=0 | MECH RUN lift=0 rot=0 rpdo3=46950 fail=0 | op_lost=0",
+      "motor": "[15:46:41] [motor] L st=2 sw=5637 md=3 on=1 vf=0 f=0 pos=0 fb=1 vel=0 R st=2 sw=5637 md=3 on=1 vf=0 f=0 pos=0 fb=1 vel=0 | NOCMD run=0 od=0 th=0 cmd=0,0",
+      "wall_time": 1792396001.6794891
+    }
+  ],
+  "events": [
+    {
+      "event": "client_ready_waiting_local_click",
+      "wall_time": 1792395976.066116
+    },
+    {
+      "event": "handoff_verified",
+      "wall_time": 1792395994.6549308,
+      "travel_mdeg": 37815
+    },
+    {
+      "event": "agent_killed",
+      "wall_time": 1792395995.0382895
+    },
+    {
+      "event": "independent_udp_zero",
+      "wall_time": 1792395996.6018536,
+      "since_accept_seconds": 3.6931440830230713
+    }
+  ]
+}

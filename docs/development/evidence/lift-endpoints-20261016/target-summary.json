@@ -1,0 +1,221 @@
+{
+  "passed": true,
+  "rows": [
+    {
+      "id": 1101,
+      "operation": 0,
+      "target_mm": 0,
+      "final_um": 0,
+      "seconds": 13.702
+    },
+    {
+      "id": 1102,
+      "operation": 1,
+      "target_mm": 72,
+      "final_um": 72000,
+      "seconds": 16.659
+    },
+    {
+      "id": 1103,
+      "operation": 1,
+      "target_mm": 0,
+      "final_um": 0,
+      "seconds": 14.263
+    },
+    {
+      "id": 1104,
+      "operation": 1,
+      "target_mm": 72,
+      "final_um": 72000,
+      "seconds": 16.092
+    },
+    {
+      "id": 1105,
+      "operation": 1,
+      "target_mm": 0,
+      "final_um": 0,
+      "seconds": 14.271
+    },
+    {
+      "id": 1106,
+      "operation": 1,
+      "target_mm": 72,
+      "final_um": 72000,
+      "seconds": 16.391
+    },
+    {
+      "id": 1107,
+      "operation": 1,
+      "target_mm": 0,
+      "final_um": 0,
+      "seconds": 14.261
+    }
+  ],
+  "samples": 1931,
+  "feedback_samples": 1056,
+  "final": {
+    "safety": {
+      "uptime_ms": 446296,
+      "data_valid": true,
+      "di_bits": 6,
+      "do_bits": 1,
+      "safety_latches": 0,
+      "blocked_directions": 32
+    },
+    "drive": {
+      "uptime_ms": 446256,
+      "fsm": 0,
+      "fsm_valid": false,
+      "agent_online": true,
+      "accepted_commands": 0,
+      "rejected_commands": 0,
+      "health_valid": true,
+      "watchdog_unhealthy_count": 0,
+      "free_heap_bytes": 11744,
+      "min_free_heap_bytes": 11744,
+      "reset_cause_bits": 2,
+      "left_mm_s": 0,
+      "right_mm_s": 0,
+      "feedback_linear_mm_s": 0,
+      "feedback_angular_mrad_s": 0,
+      "velocity_valid": true,
+      "velocity_age_ms": 26,
+      "odom_valid": true,
+      "odom_age_ms": 31,
+      "odom_updates": 8811,
+      "odom_fault": 0,
+      "odom_time_synced": true,
+      "odom_publishing": true,
+      "last_rx_seq": 0,
+      "last_exec_seq": 0,
+      "command_tracking_valid": true,
+      "light_state_valid": true,
+      "light_state_age_ms": 14,
+      "light_last_send_ok": true,
+      "light_tx_frames": 22313,
+      "light_tx_errors": 0,
+      "light_target_rgb": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "light_mode": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "light_freq_hz": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "mechanism": {
+      "uptime_ms": 446256,
+      "lift_valid": true,
+      "lift_position_mm": 0,
+      "rotate_valid": false,
+      "rotate_position_mrad": 0,
+      "lift_state": 1,
+      "rotate_state": 1,
+      "lift_homed": true,
+      "rotate_homed": false,
+      "limit_bits": 2,
+      "lift_fault_code": 0,
+      "rotate_fault_code": 0,
+      "lift_status_valid": true,
+      "rotate_status_valid": true,
+      "limit_valid_bits": 3
+    },
+    "system": {
+      "uptime_ms": 446256,
+      "fsm": 0,
+      "fsm_valid": false,
+      "agent_online": true,
+      "accepted_commands": 0,
+      "rejected_commands": 0,
+      "health_valid": true,
+      "watchdog_unhealthy_count": 0,
+      "free_heap_bytes": 11744,
+      "min_free_heap_bytes": 11744,
+      "reset_cause_bits": 2,
+      "left_mm_s": 0,
+      "right_mm_s": 0,
+      "feedback_linear_mm_s": 0,
+      "feedback_angular_mrad_s": 0,
+      "velocity_valid": true,
+      "velocity_age_ms": 26,
+      "odom_valid": true,
+      "odom_age_ms": 31,
+      "odom_updates": 8811,
+      "odom_fault": 0,
+      "odom_time_synced": true,
+      "odom_publishing": true,
+      "last_rx_seq": 0,
+      "last_exec_seq": 0,
+      "command_tracking_valid": true,
+      "light_state_valid": true,
+      "light_state_age_ms": 14,
+      "light_last_send_ok": true,
+      "light_tx_frames": 22313,
+      "light_tx_errors": 0,
+      "light_target_rgb": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "light_mode": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "light_freq_hz": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "battery": {
+      "uptime_ms": 446156,
+      "data_valid": true,
+      "bms_online": true,
+      "sample_age_ms": 456,
+      "temperature_age_ms": 2456,
+      "temperature_valid": true,
+      "pack_mv": 50090,
+      "pack_ma": 500,
+      "soc_permille": 585,
+      "temperature_mdegc": 28000,
+      "charging": false
+    }
+  },
+  "physical_confirmation": "用户确认三次升降现场正确，并完成急停按下后完全释放",
+  "closeout": {
+    "samples": 15,
+    "di": 6,
+    "latches": 1,
+    "agent_stopped": true
+  }
+}

@@ -1,0 +1,135 @@
+[0/2] Re-checking globbed directories...
+[1/2] Re-running CMake...
+-- AMR 工具链根目录 : F:/Program Files/13.2 Rel1
+-- AMR 编译器       : arm-none-eabi-gcc.exe (Arm GNU Toolchain 13.2.rel1 (Build arm-13.7)) 13.2.1 20231009
+-- Configuring done (0.4s)
+-- Generating done (0.1s)
+-- Build files have been written to: E:/200 project/45 AMR/firmware/build/target_velocity_topics_20261021
+[0/4] Re-checking globbed directories...
+[1/124] Building ASM object CMakeFiles/amr_firmware.dir/vendor/CMSIS/Device/ST/STM32F4xx/Source/Templates/gcc/startup_stm32f407xx.s.obj
+[2/124] Building C object CMakeFiles/amr_core.dir/services/safety/bms_motion_guard.c.obj
+[3/124] Building C object CMakeFiles/amr_core.dir/services/host_link/host_link.c.obj
+[4/124] Building C object CMakeFiles/amr_core.dir/services/snapshot/cmd_snapshot.c.obj
+[5/124] Building C object CMakeFiles/amr_core.dir/control/chassis/chassis_control.c.obj
+[6/124] Building C object CMakeFiles/amr_core.dir/control/mechanism/mechanism_control.c.obj
+[7/124] Building C object CMakeFiles/amr_core.dir/services/host_link/rotate_action_link.c.obj
+[8/124] Building C object CMakeFiles/amr_core.dir/control/motion/motion_control.c.obj
+[9/124] Building C object CMakeFiles/amr_core.dir/control/chassis/planar_odometry.c.obj
+[10/124] Building C object CMakeFiles/amr_core.dir/control/mechanism/rotate_runtime.c.obj
+[11/124] Building C object CMakeFiles/amr_core.dir/services/snapshot/drive_status.c.obj
+[12/124] Building C object CMakeFiles/amr_core.dir/control/mechanism/lift_endpoint_reference.c.obj
+[13/124] Building C object CMakeFiles/amr_core.dir/services/snapshot/wheel_odom_message.c.obj
+[14/124] Building C object CMakeFiles/amr_core.dir/control/mechanism/rotate_action.c.obj
+[15/124] Building C object CMakeFiles/amr_core.dir/services/host_link/lift_action_link.c.obj
+[16/124] Building C object CMakeFiles/amr_core.dir/services/startup/startup_supervisor.c.obj
+[17/124] Building C object CMakeFiles/amr_core.dir/services/host_link/velocity_topics.c.obj
+[18/124] Building C object CMakeFiles/amr_core.dir/control/mechanism/lift_runtime.c.obj
+[19/124] Building C object CMakeFiles/amr_core.dir/services/snapshot/drive_odometry.c.obj
+[20/124] Building C object CMakeFiles/amr_core.dir/control/mechanism/mechanism_action.c.obj
+[21/124] Building C object CMakeFiles/amr_firmware.dir/vendor/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_flash_ramfunc.c.obj
+[22/124] Building C object CMakeFiles/amr_firmware.dir/vendor/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_pwr.c.obj
+[23/124] Building C object CMakeFiles/amr_firmware.dir/vendor/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c.obj
+[24/124] Building C object CMakeFiles/amr_firmware.dir/vendor/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_cortex.c.obj
+[25/124] Building C object CMakeFiles/amr_firmware.dir/vendor/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_pwr_ex.c.obj
+[26/124] Building C object CMakeFiles/amr_firmware.dir/vendor/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal.c.obj
+[27/124] Building C object CMakeFiles/amr_firmware.dir/vendor/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_gpio.c.obj
+[28/124] Building C object CMakeFiles/amr_firmware.dir/vendor/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma.c.obj
+[29/124] Building C object CMakeFiles/amr_firmware.dir/vendor/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_exti.c.obj
+[30/124] Building C object CMakeFiles/amr_firmware.dir/vendor/CMSIS/Device/ST/STM32F4xx/Source/Templates/system_stm32f4xx.c.obj
+[31/124] Building C object CMakeFiles/amr_firmware.dir/vendor/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc.c.obj
+[32/124] Building C object CMakeFiles/amr_firmware.dir/vendor/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c.obj
+[33/124] Building C object CMakeFiles/amr_firmware.dir/vendor/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_eth.c.obj
+[34/124] Building C object CMakeFiles/amr_firmware.dir/vendor/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_flash_ex.c.obj
+[35/124] Building C object CMakeFiles/amr_firmware.dir/vendor/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_can.c.obj
+[36/124] Building C object CMakeFiles/amr_firmware.dir/vendor/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_flash.c.obj
+[37/124] Building C object CMakeFiles/amr_firmware.dir/vendor/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_tim_ex.c.obj
+[38/124] Building C object CMakeFiles/amr_firmware.dir/vendor/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c.obj
+[39/124] Building C object CMakeFiles/amr_firmware.dir/vendor/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_uart.c.obj
+[40/124] Linking C static library libamr_core.a
+[41/124] Building C object CMakeFiles/amr_firmware.dir/vendor/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_tim.c.obj
+[42/124] Building C object CMakeFiles/amr_firmware.dir/vendor/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_i2c.c.obj
+[43/124] Building C object CMakeFiles/amr_firmware.dir/vendor/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_iwdg.c.obj
+[44/124] Building C object CMakeFiles/amr_firmware.dir/vendor/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_crc.c.obj
+[45/124] Building C object CMakeFiles/amr_firmware.dir/Middlewares/Third_Party/LwIP/src/core/ipv4/dhcp.c.obj
+[46/124] Building C object CMakeFiles/amr_firmware.dir/Middlewares/Third_Party/LwIP/src/core/ipv4/autoip.c.obj
+[47/124] Building C object CMakeFiles/amr_firmware.dir/Middlewares/Third_Party/LwIP/src/core/raw.c.obj
+[48/124] Building C object CMakeFiles/amr_firmware.dir/Middlewares/Third_Party/LwIP/src/core/altcp_alloc.c.obj
+[49/124] Building C object CMakeFiles/amr_firmware.dir/Middlewares/Third_Party/LwIP/src/core/altcp_tcp.c.obj
+[50/124] Building C object CMakeFiles/amr_firmware.dir/Middlewares/Third_Party/LwIP/src/core/altcp.c.obj
+[51/124] Building C object CMakeFiles/amr_firmware.dir/Middlewares/Third_Party/LwIP/src/core/dns.c.obj
+[52/124] Building C object CMakeFiles/amr_firmware.dir/Middlewares/Third_Party/LwIP/src/core/def.c.obj
+[53/124] Building C object CMakeFiles/amr_firmware.dir/Middlewares/Third_Party/LwIP/src/core/stats.c.obj
+[54/124] Building C object CMakeFiles/amr_firmware.dir/Middlewares/Third_Party/LwIP/src/core/inet_chksum.c.obj
+[55/124] Building C object CMakeFiles/amr_firmware.dir/Middlewares/Third_Party/LwIP/src/core/ip.c.obj
+[56/124] Building C object CMakeFiles/amr_firmware.dir/Middlewares/Third_Party/LwIP/src/core/tcp_out.c.obj
+[57/124] Building C object CMakeFiles/amr_firmware.dir/Middlewares/Third_Party/LwIP/src/core/udp.c.obj
+[58/124] Building C object CMakeFiles/amr_firmware.dir/Middlewares/Third_Party/LwIP/src/core/tcp.c.obj
+[59/124] Building C object CMakeFiles/amr_firmware.dir/Middlewares/Third_Party/LwIP/src/core/mem.c.obj
+[60/124] Building C object CMakeFiles/amr_firmware.dir/Middlewares/Third_Party/LwIP/src/core/ipv4/igmp.c.obj
+[61/124] Building C object CMakeFiles/amr_firmware.dir/Middlewares/Third_Party/LwIP/src/core/tcp_in.c.obj
+[62/124] Building C object CMakeFiles/amr_firmware.dir/Middlewares/Third_Party/LwIP/src/core/sys.c.obj
+[63/124] Building C object CMakeFiles/amr_firmware.dir/Middlewares/Third_Party/LwIP/src/core/netif.c.obj
+[64/124] Building C object CMakeFiles/amr_firmware.dir/Middlewares/Third_Party/LwIP/src/core/ipv4/icmp.c.obj
+[65/124] Building C object CMakeFiles/amr_firmware.dir/Middlewares/Third_Party/LwIP/src/core/pbuf.c.obj
+[66/124] Building C object CMakeFiles/amr_firmware.dir/Middlewares/Third_Party/LwIP/src/core/timeouts.c.obj
+[67/124] Building C object CMakeFiles/amr_firmware.dir/Middlewares/Third_Party/LwIP/src/core/init.c.obj
+[68/124] Building C object CMakeFiles/amr_firmware.dir/Middlewares/Third_Party/LwIP/src/core/ipv4/etharp.c.obj
+[69/124] Building C object CMakeFiles/amr_firmware.dir/Middlewares/Third_Party/LwIP/src/core/ipv4/ip4_addr.c.obj
+[70/124] Building C object CMakeFiles/amr_firmware.dir/Middlewares/Third_Party/LwIP/src/core/memp.c.obj
+[71/124] Building C object CMakeFiles/amr_firmware.dir/Middlewares/Third_Party/LwIP/src/api/netifapi.c.obj
+[72/124] Building C object CMakeFiles/amr_firmware.dir/Middlewares/Third_Party/LwIP/src/core/ipv4/ip4.c.obj
+[73/124] Building C object CMakeFiles/amr_firmware.dir/Middlewares/Third_Party/LwIP/src/core/ipv4/ip4_frag.c.obj
+[74/124] Building C object CMakeFiles/amr_firmware.dir/Middlewares/Third_Party/LwIP/src/api/tcpip.c.obj
+[75/124] Building C object CMakeFiles/amr_firmware.dir/Middlewares/Third_Party/LwIP/src/netif/ethernet.c.obj
+[76/124] Building C object CMakeFiles/amr_firmware.dir/Middlewares/Third_Party/LwIP/src/api/api_lib.c.obj
+[77/124] Building C object CMakeFiles/amr_firmware.dir/comm/lwip_port/sys_arch.c.obj
+[78/124] Building C object CMakeFiles/amr_firmware.dir/Middlewares/Third_Party/LwIP/src/api/err.c.obj
+[79/124] Building C object CMakeFiles/amr_firmware.dir/Middlewares/Third_Party/FreeRTOS-Kernel/queue.c.obj
+[80/124] Building C object CMakeFiles/amr_firmware.dir/Middlewares/Third_Party/FreeRTOS-Kernel/list.c.obj
+[81/124] Building C object CMakeFiles/amr_firmware.dir/Middlewares/Third_Party/FreeRTOS-Kernel/event_groups.c.obj
+[82/124] Building C object CMakeFiles/amr_firmware.dir/Middlewares/Third_Party/LwIP/src/api/netbuf.c.obj
+[83/124] Building C object CMakeFiles/amr_firmware.dir/Middlewares/Third_Party/LwIP/src/api/netdb.c.obj
+[84/124] Building C object CMakeFiles/amr_firmware.dir/Middlewares/Third_Party/FreeRTOS-Kernel/stream_buffer.c.obj
+[85/124] Building C object CMakeFiles/amr_firmware.dir/Middlewares/Third_Party/FreeRTOS-Kernel/portable/GCC/ARM_CM4F/port.c.obj
+[86/124] Building C object CMakeFiles/amr_firmware.dir/Middlewares/Third_Party/LwIP/src/api/if_api.c.obj
+[87/124] Building C object CMakeFiles/amr_firmware.dir/Middlewares/Third_Party/FreeRTOS-Kernel/portable/MemMang/heap_4.c.obj
+[88/124] Building C object CMakeFiles/amr_firmware.dir/Middlewares/Third_Party/LwIP/src/api/api_msg.c.obj
+[89/124] Building C object CMakeFiles/amr_firmware.dir/platform/stm32f4xx_it.c.obj
+[90/124] Building C object CMakeFiles/amr_firmware.dir/platform/stm32f4xx_hal_msp.c.obj
+[91/124] Building C object CMakeFiles/amr_firmware.dir/platform/hal_timebase.c.obj
+[92/124] Building C object CMakeFiles/amr_firmware.dir/platform/freertos_hooks.c.obj
+[93/124] Building C object CMakeFiles/amr_firmware.dir/platform/freertos_stats.c.obj
+[94/124] Building C object CMakeFiles/amr_firmware.dir/platform/syscalls.c.obj
+[95/124] Building C object CMakeFiles/amr_firmware.dir/platform/watchdog.c.obj
+[96/124] Building C object CMakeFiles/amr_firmware.dir/platform/critical_freertos.c.obj
+[97/124] Building C object CMakeFiles/amr_firmware.dir/Middlewares/Third_Party/LwIP/src/api/sockets.c.obj
+[98/124] Building C object CMakeFiles/amr_firmware.dir/platform/rtos_heap_ccm.c.obj
+[99/124] Building C object CMakeFiles/amr_firmware.dir/comm/microros/allocator.c.obj
+[100/124] Building C object CMakeFiles/amr_firmware.dir/comm/microros/time.c.obj
+[101/124] Building C object CMakeFiles/amr_firmware.dir/comm/microros/udp_transport.c.obj
+[102/124] Building C object CMakeFiles/amr_firmware.dir/Middlewares/Third_Party/FreeRTOS-Kernel/tasks.c.obj
+[103/124] Building C object CMakeFiles/amr_firmware.dir/comm/bms/tcp_link.c.obj
+[104/124] Building C object CMakeFiles/amr_firmware.dir/drivers/can_bus/can_bus.c.obj
+[105/124] Building C object CMakeFiles/amr_firmware.dir/drivers/safety_io/safety_io.c.obj
+[106/124] Building C object CMakeFiles/amr_firmware.dir/drivers/status_led/status_led.c.obj
+[107/124] Building C object CMakeFiles/amr_firmware.dir/platform/ethernetif.c.obj
+[108/124] Building C object CMakeFiles/amr_firmware.dir/app/shutdown.c.obj
+[109/124] Building C object CMakeFiles/amr_firmware.dir/app/bms_hold.c.obj
+[110/124] Building C object CMakeFiles/amr_firmware.dir/drivers/dmx/dmx_link.c.obj
+[111/124] Building C object CMakeFiles/amr_firmware.dir/app/net.c.obj
+[112/124] Building C object CMakeFiles/amr_firmware.dir/app/supervisor.c.obj
+[113/124] Building C object CMakeFiles/amr_firmware.dir/app/bms_task.c.obj
+[114/124] Building C object CMakeFiles/amr_firmware.dir/app/startup_board.c.obj
+[115/124] Building C object CMakeFiles/amr_firmware.dir/app/main.c.obj
+[116/124] Building C object CMakeFiles/amr_firmware.dir/app/mechanism_topics.c.obj
+[117/124] Building C object CMakeFiles/amr_firmware.dir/app/rotate_board.c.obj
+[118/124] Building C object CMakeFiles/amr_firmware.dir/app/tasks.c.obj
+[119/124] Building C object CMakeFiles/amr_firmware.dir/app/velocity_state.c.obj
+[120/124] Building C object CMakeFiles/amr_firmware.dir/app/microros_task.c.obj
+[121/124] Linking C executable amr_firmware.elf; 生成 hex / bin 并报告容量
+Memory region         Used Size  Region Size  %age Used
+           FLASH:      302296 B       512 KB     57.66%
+             RAM:      100584 B       128 KB     76.74%
+             CCM:       47520 B        64 KB     72.51%
+   text	   data	    bss	    dec	    hex	filename
+ 293632	   8656	 139432	 441720	  6bd78	E:/200 project/45 AMR/firmware/build/target_velocity_topics_20261021/amr_firmware.elf

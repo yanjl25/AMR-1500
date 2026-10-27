@@ -1,0 +1,75 @@
+{
+  "telemetry_passed": true,
+  "physical_confirmation": {
+    "user_reply": "现场正确，急停已按下并释放",
+    "qualitative_observation_passed": true,
+    "independent_mechanical_measurement": false
+  },
+  "release_passed": true,
+  "firmware_sha256": "3d977a64f9806a709287d4d7e2b87d4eaa6dadd9e3a28fd016a5cd38f1eda274",
+  "speed_limit_deg_s": 100,
+  "ordinary_successes": 4,
+  "canceled_goals": 0,
+  "no_retry": true,
+  "final_hold_seconds": 5,
+  "rows": [
+    {
+      "action_id": 2501,
+      "target_deg": 180.0,
+      "final_deg": 180.278,
+      "error_deg": 0.278,
+      "speed": {
+        "peak_deg_s": 101.28282828282828,
+        "fastest_continuous_seconds": 1.099,
+        "sample_count": 40,
+        "threshold_deg_s": 90,
+        "measurement": "encoder positions / producer uptime"
+      }
+    },
+    {
+      "action_id": 2502,
+      "target_deg": 0.0,
+      "final_deg": 0.249,
+      "error_deg": 0.249,
+      "speed": {
+        "peak_deg_s": 108.421568627451,
+        "fastest_continuous_seconds": 0.9989999999999999,
+        "sample_count": 44,
+        "threshold_deg_s": 90,
+        "measurement": "encoder positions / producer uptime"
+      }
+    },
+    {
+      "action_id": 2503,
+      "target_deg": -180.0,
+      "final_deg": 179.702,
+      "error_deg": -0.298,
+      "speed": {
+        "peak_deg_s": 101.28282828282828,
+        "fastest_continuous_seconds": 1.101,
+        "sample_count": 38,
+        "threshold_deg_s": 90,
+        "measurement": "encoder positions / producer uptime"
+      }
+    },
+    {
+      "action_id": 2504,
+      "target_deg": 0.0,
+      "final_deg": 359.781,
+      "error_deg": -0.219,
+      "speed": {
+        "peak_deg_s": 101.28282828282828,
+        "fastest_continuous_seconds": 0.9999999999999999,
+        "sample_count": 38,
+        "threshold_deg_s": 90,
+        "measurement": "encoder positions / producer uptime"
+      }
+    }
+  ],
+  "max_encoder_error_deg": 0.298,
+  "agent_left_online_for_closeout": false,
+  "scope_limit": "Empty-load four representative positions only; speed from sampled encoder deltas, no external mechanical angle/speed calibration or loaded claim",
+  "passed": true,
+  "agent_stopped": true,
+  "safety_latch_retained": true
+}

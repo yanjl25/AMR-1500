@@ -1,0 +1,15 @@
+Pure Python control RPC passed
+{"test": "unknown_result_and_cancel"}
+{"test": "uncommissioned_goal_rejected", "accepted": false}
+{"test": "future_and_old_session_rejected"}
+{"test": "home_feedback_busy_and_result", "feedback": 5, "status": 4}
+{"test": "cached_result_and_duplicate_conflict"}
+{"test": "standard_cancel_waits_for_stop_and_hold", "status": 5}
+{"test": "terminal_cancel_rejected_and_result_retained"}
+{"test": "position_units_and_succeeded", "angle_mdeg": 90000}
+Traceback (most recent call last):
+  File "/project/tests/ros/test_rotate_action_client.py", line 128, in <module>
+    if __name__=='__main__':main()
+  File "/project/tests/ros/test_rotate_action_client.py", line 110, in main
+    assert all(f.feedback.action_id==3 and f.feedback.homed and f.feedback.position_valid
+AssertionError: New goal received previous action/uninitialized feedback

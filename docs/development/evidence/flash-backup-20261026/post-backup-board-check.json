@@ -1,0 +1,30 @@
+{
+  "current_internal_first512KiB_sha256": "5f8ba792d43073520772f0e3b9d08d8e547a7074a6d489231e73353014b415c3",
+  "matches_before": true,
+  "core_running": true,
+  "SPI1_clock_enabled": false,
+  "DMA2_clock_enabled": false,
+  "backup_SRAM_clock_enabled": false,
+  "gpio_matches": [
+    {
+      "port": "A",
+      "pin": 5,
+      "matches": true
+    },
+    {
+      "port": "B",
+      "pin": 4,
+      "matches": true
+    },
+    {
+      "port": "B",
+      "pin": 5,
+      "matches": true
+    },
+    {
+      "port": "D",
+      "pin": 3,
+      "matches": true
+    }
+  ]
+}

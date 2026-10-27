@@ -1,0 +1,57 @@
+{
+  "status": "silence_stop_measurements_completed_parent_acceptance_separate",
+  "steps": [
+    {
+      "target_m_s": 0.02,
+      "last_receive_us": 697682000,
+      "lease_ms": 300.0,
+      "target_clear_observation_bound_ms": [
+        277.0,
+        325.0
+      ],
+      "motion_path_first_observed_zero_submission_ms": [
+        403.0,
+        303.0
+      ],
+      "motion_path_side_gap_ms": 100.0,
+      "all_path_HAL_nonzero_to_zero_ms": [
+        304.0,
+        303.0
+      ],
+      "wheel_feedback_near_zero": {
+        "first_near_zero_observation_ms": 753.0,
+        "confirmed_ms": 1255.0
+      },
+      "timing_status": "all_path_HAL_submission_within_300ms_plus_5ms; mechanical_stop_separate",
+      "clear_time_limitation": "RAM polling only brackets clear time; HAL submission after timeout is a separate exact firmware timestamp",
+      "normal_observation_no_command_or_rescue": true
+    },
+    {
+      "target_m_s": -0.02,
+      "last_receive_us": 705910000,
+      "lease_ms": 300.0,
+      "target_clear_observation_bound_ms": [
+        264.0,
+        311.0
+      ],
+      "motion_path_first_observed_zero_submission_ms": [
+        400.0,
+        300.0
+      ],
+      "motion_path_side_gap_ms": 100.0,
+      "all_path_HAL_nonzero_to_zero_ms": [
+        301.0,
+        300.0
+      ],
+      "wheel_feedback_near_zero": {
+        "first_near_zero_observation_ms": 560.0,
+        "confirmed_ms": 1066.0
+      },
+      "timing_status": "all_path_HAL_submission_within_300ms_plus_5ms; mechanical_stop_separate",
+      "clear_time_limitation": "RAM polling only brackets clear time; HAL submission after timeout is a separate exact firmware timestamp",
+      "normal_observation_no_command_or_rescue": true
+    }
+  ],
+  "scope": "wheels raised; CAN submission is not bus ACK; no claim of complete TC-VT-10 acceptance",
+  "max_sample_start_gap_ms": 31.78620000835508
+}

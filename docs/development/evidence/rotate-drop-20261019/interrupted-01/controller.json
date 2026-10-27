@@ -1,0 +1,20 @@
+{
+  "passed": false,
+  "error": "AssertionError: No independent live rotation at loss trigger",
+  "handoff": false,
+  "events": [
+    {
+      "event": "client_ready_waiting_local_click",
+      "wall_time": 1792394647.9906728
+    },
+    {
+      "event": "aborted_no_retry",
+      "wall_time": 1792394667.4381726,
+      "error": "AssertionError: No independent live rotation at loss trigger"
+    },
+    {
+      "event": "agent_stopped_after_abort",
+      "wall_time": 1792394670.725007
+    }
+  ]
+}

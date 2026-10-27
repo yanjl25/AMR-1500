@@ -1,0 +1,50 @@
+{
+  "date": "2026-10-19",
+  "telemetry_passed": true,
+  "physical_confirmation": {
+    "user_reply": "现场正确，急停已释放",
+    "observation": "Combined HOME and 30deg/s group correct; no abnormality reported",
+    "angle_measurement": "Qualitative observation only, no external angle gauge",
+    "estop_released": true
+  },
+  "image_sha256": "7d76a434c876c68a7059162fa4c6443aba20104e1f48d0edb2c6779e3a1f99f4",
+  "auto_home": true,
+  "speed_limit_deg_s": 5,
+  "hold_seconds": 5,
+  "center": {
+    "entry_udeg": -3418428,
+    "exit_udeg": 2998889,
+    "center_udeg": -209770,
+    "window_width_deg": 6.417317,
+    "final_error_deg": 0.194982
+  },
+  "diagnostics": {
+    "missing": [],
+    "received": [
+      "battery",
+      "drive",
+      "mechanism",
+      "safety",
+      "system"
+    ],
+    "counts": {
+      "battery": 56,
+      "drive": 113,
+      "mechanism": 113,
+      "safety": 226,
+      "system": 113
+    },
+    "ages_seconds": {
+      "safety": 0.030868,
+      "drive": 0.030484,
+      "mechanism": 0.030786,
+      "system": 0.030699,
+      "battery": 0.161892
+    },
+    "stale": []
+  },
+  "agent_left_online_for_authorized_angle_group": true,
+  "scope_limit": "Encoder center and stationary hold; no external mechanical angle measurement",
+  "passed": true,
+  "final_agent_stopped": true
+}

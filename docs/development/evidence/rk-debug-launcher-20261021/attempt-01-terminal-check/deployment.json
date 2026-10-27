@@ -1,0 +1,20 @@
+{
+  "status": "failed",
+  "remote_script": "/home/neardi/amr-debug/0.4.0-20261021-918f99a3-ff2ee69d/rk3576/debug/amr-debug.sh",
+  "real_monitor_started": false,
+  "firmware_flashed": false,
+  "RK_business_modified": false,
+  "before": {
+    "compose": "9421bd8f0b10000e8de55cd364f50c1b6f934c5c13131f09f2e6da77a1e8a644  /home/neardi/docker-compose.yml\n",
+    "containers": "30183b5654aaeff2318951708cffcf9f85d8b230494bd759785997df6ed9baae true 2026-10-20T09:45:17.229234224Z 0\n38e22114db36a4a3a2b040e698994e042b9199730bbd15a8404c405d1f6d18e2 true 2026-10-20T09:45:17.225989568Z 0\n",
+    "agent": "2516                micro_ros_agent\n"
+  },
+  "shortcut": "/home/neardi/amr-debug.sh",
+  "stop_start_verified": true,
+  "error": "Interactive shell/SDK check failed: \u001b[?2004hbash-5.1$ python3 -c 'from amr_msgs.msg import MechanismCommand; print(\"AMR_\"+\"SHELL_OK\")'\n\u001b[?2004lAMR_SHELL_OK\n\u001b[?2004hbash-5.1$ exit\n\u001b[?2004lexit\n",
+  "after_failure": {
+    "compose": "9421bd8f0b10000e8de55cd364f50c1b6f934c5c13131f09f2e6da77a1e8a644  /home/neardi/docker-compose.yml\n",
+    "containers": "30183b5654aaeff2318951708cffcf9f85d8b230494bd759785997df6ed9baae true 2026-10-20T09:45:17.229234224Z 0\n38e22114db36a4a3a2b040e698994e042b9199730bbd15a8404c405d1f6d18e2 true 2026-10-20T09:45:17.225989568Z 0\n",
+    "agent": "2516                micro_ros_agent\n"
+  }
+}

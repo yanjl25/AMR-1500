@@ -1,0 +1,10 @@
+[?2004hamr_debug@RK3576:/opt/amr_debug$ whoami
+[?2004lamr_debug
+[?2004hamr_debug@RK3576:/opt/amr_debug$ id -gn
+[?2004lamr_debug
+[?2004hamr_debug@RK3576:/opt/amr_debug$ command -v ros2
+[?2004l/opt/ros/humble/bin/ros2
+[?2004hamr_debug@RK3576:/opt/amr_debug$ python3 -c 'from amr_msgs.msg import MechanismCommand; print("DIRECT_"+"SHELL_OK")'
+[?2004lDIRECT_SHELL_OK
+[?2004hamr_debug@RK3576:/opt/amr_debug$ exit
+[?2004lexit

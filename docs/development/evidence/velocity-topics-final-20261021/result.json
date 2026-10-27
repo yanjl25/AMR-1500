@@ -1,0 +1,48 @@
+{
+  "date": "2026-10-21",
+  "status": "offline_verified_target_not_run",
+  "build_id": "0x918f99a3",
+  "source_config_identity": "918f99a3c08415d8d74f54596b9e1967584686e761d46ecccbf6bfad234be481",
+  "scope": "user authorized step 1 only",
+  "host": {
+    "status": "passed",
+    "tests": 55,
+    "failures": 0,
+    "skipped": 0,
+    "junit": "host-ctest.xml"
+  },
+  "isolated_ros": {
+    "status": "passed",
+    "result": "ros-result.json",
+    "network": "none",
+    "domain": 97,
+    "SDK": "fresh x86_64 Humble"
+  },
+  "target_cross_build": {
+    "status": "passed",
+    "flash_bytes": 302696,
+    "ram_bytes": 100592,
+    "ccm_bytes": 47520
+  },
+  "library": {
+    "status": "verified_unchanged_since_correct_clean_build",
+    "sha256": "c831fa5f1abafac46e4039bf35d9e516cc3f9db0f079ce7bb59341f09e0a9173",
+    "verified_elf_objects": 1368,
+    "messages": 7
+  },
+  "blocked_by_approval_service": false,
+  "previous_approval_block_resolved": true,
+  "rk_business_modified": false,
+  "rk_image_redeployed": false,
+  "firmware_flashed": false,
+  "hardware_tests": "not_run",
+  "native_host_limitations": [
+    "no real IRQ preemption or motor inertia",
+    "registered suites passed, not exhaustive product-case coverage"
+  ],
+  "remaining": [
+    "latest RK debug image update",
+    "60s real-target readonly coexistence",
+    "local HOME and low-speed/timeout/fault recovery acceptance"
+  ]
+}

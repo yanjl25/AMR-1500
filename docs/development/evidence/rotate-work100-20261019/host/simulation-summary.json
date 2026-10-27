@@ -1,0 +1,43 @@
+[
+  {
+    "scenario": "normal",
+    "passed": true,
+    "goals": [
+      2501,
+      2502,
+      2503,
+      2504
+    ],
+    "cancels": [],
+    "client_error": null
+  },
+  {
+    "scenario": "reject",
+    "passed": true,
+    "goals": [
+      2501
+    ],
+    "cancels": [],
+    "client_error": "AssertionError: Goal rejected; no retry"
+  },
+  {
+    "scenario": "no_feedback",
+    "passed": true,
+    "goals": [
+      2501
+    ],
+    "cancels": [
+      2501
+    ],
+    "client_error": "AssertionError: Active goal feedback stale/missing"
+  },
+  {
+    "scenario": "underspeed",
+    "passed": true,
+    "goals": [
+      2501
+    ],
+    "cancels": [],
+    "client_error": "AssertionError: No sustained >=90deg/s segment for 0.15s"
+  }
+]

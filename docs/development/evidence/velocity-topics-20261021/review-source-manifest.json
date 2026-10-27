@@ -1,0 +1,1976 @@
+{
+  "date": "2026-10-21",
+  "scope": "selected review source/config/docs; not a final build identity or clean Git checkout",
+  "files": [
+    {
+      "path": "CMakeLists.txt",
+      "bytes": 33882,
+      "sha256": "ca27d69298d36df1fc3aac8e16f9eca4d451c5c6213f1bc6ac9338ca4c275ff7",
+      "baseline_comparison": "modified"
+    },
+    {
+      "path": "app/bms_hold.c",
+      "bytes": 2225,
+      "sha256": "f4796133af0e88cb514e207840f0c0825ea72241e9bef89c0719c17a3741e360",
+      "baseline_comparison": "unchanged"
+    },
+    {
+      "path": "app/bms_hold.h",
+      "bytes": 4532,
+      "sha256": "ec8abd6f5de54a70c52d76243760d45e1ec7f8d230b3ab1e2649b3e997bf0886",
+      "baseline_comparison": "unchanged"
+    },
+    {
+      "path": "app/bms_task.c",
+      "bytes": 2884,
+      "sha256": "d480b3235dee605f0ff01e2b0ac9fc372dde6c7db54ac399cf3bcca12a5df863",
+      "baseline_comparison": "unchanged"
+    },
+    {
+      "path": "app/bms_task.h",
+      "bytes": 197,
+      "sha256": "b8f0660be667424eec102ed1f7486214449c09e706c95ced6db0bb8d089c7d4c",
+      "baseline_comparison": "unchanged"
+    },
+    {
+      "path": "app/lift_autohome.c",
+      "bytes": 3900,
+      "sha256": "ff5f2ad30bc92eb00f5f801794eb95d1621db30769ed78d3c4d532e0c462e44c",
+      "baseline_comparison": "unchanged"
+    },
+    {
+      "path": "app/lift_jog_board.c",
+      "bytes": 9021,
+      "sha256": "27446d5a88400821797ff8c8336e311cee94877e50764d3cede2c436ee45a329",
+      "baseline_comparison": "unchanged"
+    },
+    {
+      "path": "app/lift_jog_board.h",
+      "bytes": 414,
+      "sha256": "aecc5c58568a654b78a492a0cc7a9c256c14a88cf70588191080629b6f0cf04e",
+      "baseline_comparison": "unchanged"
+    },
+    {
+      "path": "app/lift_ros_action.c",
+      "bytes": 15346,
+      "sha256": "2c89f7e2b6e28544428a2cea83623f7bf2cb236eae5968e45a279e8de581cca5",
+      "baseline_comparison": "unchanged"
+    },
+    {
+      "path": "app/lift_ros_action.h",
+      "bytes": 593,
+      "sha256": "4c94c321aaf43998912c62fc156daeac34af47d5952e9624e9c9ad57d8245319",
+      "baseline_comparison": "unchanged"
+    },
+    {
+      "path": "app/main.c",
+      "bytes": 20540,
+      "sha256": "83f4095ed2771b9281f6208b79144d2b42266dc74fe3a10089219c5a8148aea3",
+      "baseline_comparison": "unchanged"
+    },
+    {
+      "path": "app/mechanism_topics.c",
+      "bytes": 3534,
+      "sha256": "2dbfc526e778e11ff060320feb7398b76ea87a82b6cdcfd1486708ec1104f417",
+      "baseline_comparison": "not_in_pre_execution_selection"
+    },
+    {
+      "path": "app/mechanism_topics.h",
+      "bytes": 250,
+      "sha256": "3c6c982aa6ffee87c7a76e7d7e0946b52223b12ff7dde2dc1bc5549cf8ad9d0e",
+      "baseline_comparison": "not_in_pre_execution_selection"
+    },
+    {
+      "path": "app/microros_task.c",
+      "bytes": 31853,
+      "sha256": "f6d0ae6f19e38642f6bfabe40de341d5e338d96390f8d2531dc6f842d86783b0",
+      "baseline_comparison": "modified"
+    },
+    {
+      "path": "app/microros_task.h",
+      "bytes": 239,
+      "sha256": "a4e18f184912f953b8aebc150ebae3ab9518cfc973b78b8d10a6b6ab5cc2e4e1",
+      "baseline_comparison": "unchanged"
+    },
+    {
+      "path": "app/net.c",
+      "bytes": 12771,
+      "sha256": "e11546a2a4972d15625637d9d7d080a96b2f52c5c72d547ec425005e631e5bb2",
+      "baseline_comparison": "modified"
+    },
+    {
+      "path": "app/net.h",
+      "bytes": 2696,
+      "sha256": "0b98cae27ad9c55a920192c0d084e084a6f41821a20dac18e2b5ccb9f93adbc9",
+      "baseline_comparison": "unchanged"
+    },
+    {
+      "path": "app/odom_gap_bench.c",
+      "bytes": 2183,
+      "sha256": "b7cdae212f460b77a27a7d51a77b33a9af114cd70583abd35f5c949300b2f440",
+      "baseline_comparison": "unchanged"
+    },
+    {
+      "path": "app/odom_gap_bench.h",
+      "bytes": 960,
+      "sha256": "ba07a928907967038585c61c90ac66cd0309f3611538ec2848f80b4cec0b5f8b",
+      "baseline_comparison": "unchanged"
+    },
+    {
+      "path": "app/rotate_board.c",
+      "bytes": 1728,
+      "sha256": "8c7773e0ffcb80fad43d986edaee9da364aca71f5d7d2ca77e5b26401ef8ab05",
+      "baseline_comparison": "modified"
+    },
+    {
+      "path": "app/rotate_board.h",
+      "bytes": 131,
+      "sha256": "3cf123e3c56769b4453162e505100ae5c588b221083fd68e80d9c35c03498212",
+      "baseline_comparison": "unchanged"
+    },
+    {
+      "path": "app/rotate_ros_action.c",
+      "bytes": 16040,
+      "sha256": "26fe133562c5eb63fe87be7b02855d2a3aeb5a0e94b5fb093929a307201952d8",
+      "baseline_comparison": "unchanged"
+    },
+    {
+      "path": "app/rotate_ros_action.h",
+      "bytes": 607,
+      "sha256": "d832169cb4818f1c001802b4b5b48ec7b47800e60df0ab37fe2e29bb223dafb9",
+      "baseline_comparison": "unchanged"
+    },
+    {
+      "path": "app/shutdown.c",
+      "bytes": 3471,
+      "sha256": "137d10f3286840b71b2054d78582d3848a2ca4c8782fc3ede1e6c0f38d7782a3",
+      "baseline_comparison": "unchanged"
+    },
+    {
+      "path": "app/shutdown.h",
+      "bytes": 3036,
+      "sha256": "c90b9e1f4b3e072c327b4cd67904f41548caaac71bd65bc746e0f63b2aa62bfa",
+      "baseline_comparison": "unchanged"
+    },
+    {
+      "path": "app/startup_board.c",
+      "bytes": 5434,
+      "sha256": "bc73ef4abd6d650af247fbbcf6663755fe65f3e9a0e5a701a058bbd4fa5a1fdb",
+      "baseline_comparison": "modified"
+    },
+    {
+      "path": "app/startup_board.h",
+      "bytes": 155,
+      "sha256": "adad90ffc325488697c70f15782c48407d6d6a96b9ac4c0581e6dbceeaf8c7ae",
+      "baseline_comparison": "unchanged"
+    },
+    {
+      "path": "app/stop_timing.c",
+      "bytes": 6179,
+      "sha256": "fc1e12255ee003e8de712038d2a819718fe6b806627283535a8ad82f8c46fc9e",
+      "baseline_comparison": "unchanged"
+    },
+    {
+      "path": "app/stop_timing.h",
+      "bytes": 1314,
+      "sha256": "c0be37fa1718fe92e55f2ff3eb77c4f7dd3045668ad207eea9e87571e46bfaf6",
+      "baseline_comparison": "unchanged"
+    },
+    {
+      "path": "app/supervisor.c",
+      "bytes": 4992,
+      "sha256": "5adcf3f14535379b85dc679c160521b14520420cec9f9451a8fcab1072734534",
+      "baseline_comparison": "unchanged"
+    },
+    {
+      "path": "app/supervisor.h",
+      "bytes": 533,
+      "sha256": "1c43594245fe671393743b9d04adf566984121cecbfffda2583812fd98d129a9",
+      "baseline_comparison": "unchanged"
+    },
+    {
+      "path": "app/tasks.c",
+      "bytes": 248189,
+      "sha256": "7b019efbe4c135f6586e83c980cf24a50dba964ee4dcc3311017e9e4e1753fd6",
+      "baseline_comparison": "modified"
+    },
+    {
+      "path": "app/tasks.h",
+      "bytes": 1198,
+      "sha256": "5bcedbcc5ea1fb9942958baae278fc7c2ff2fc0d2a01493ca290d9267abfcaf8",
+      "baseline_comparison": "modified"
+    },
+    {
+      "path": "app/velocity_state.c",
+      "bytes": 7275,
+      "sha256": "1771e7cf771a44b64d358672bff70b318c500037fcf0002df5d629c858962358",
+      "baseline_comparison": "not_in_pre_execution_selection"
+    },
+    {
+      "path": "app/velocity_state.h",
+      "bytes": 473,
+      "sha256": "f405c2d3e40f702041b797a80e91cd08f15156eb2e11c1bb9896b5e60ac7593e",
+      "baseline_comparison": "not_in_pre_execution_selection"
+    },
+    {
+      "path": "app/wheel_trace.c",
+      "bytes": 5204,
+      "sha256": "23bacfcd82fbfc70d46298fe8047e0d11e399452d3ad6cc1a596da651375d502",
+      "baseline_comparison": "unchanged"
+    },
+    {
+      "path": "app/wheel_trace.h",
+      "bytes": 399,
+      "sha256": "f5bc3f1ee1ba06186d0de459d06a79041ffbe4eeade95b04a222991528034be2",
+      "baseline_comparison": "unchanged"
+    },
+    {
+      "path": "cmake/rk-integration.cmake",
+      "bytes": 1339,
+      "sha256": "491939c192d65612ebb9b092969a36b31ceb8ae097b3d1c29351693818710312",
+      "baseline_comparison": "unchanged"
+    },
+    {
+      "path": "cmake/rk-velocity-topics.cmake",
+      "bytes": 468,
+      "sha256": "9dbdeb630dce993ece095a98530e2aa663032ab0f66a49f79dd2fe599f109e90",
+      "baseline_comparison": "not_in_pre_execution_selection"
+    },
+    {
+      "path": "cmake/sources.cmake",
+      "bytes": 10676,
+      "sha256": "b6db2e768fe02a4a9f814a907592480a81d687e55e25bd68a4b2a87e8ea8b3cb",
+      "baseline_comparison": "unchanged"
+    },
+    {
+      "path": "comm/bms/tcp_link.c",
+      "bytes": 3646,
+      "sha256": "03e9d043d38eae833584a37e7c17827f2be086112fe7ff03243039ccc2a3caa5",
+      "baseline_comparison": "unchanged"
+    },
+    {
+      "path": "comm/lwip_port/arch/cc.h",
+      "bytes": 6401,
+      "sha256": "f8130b153460eb159a1d3ac5ac9e53aad9f3d67a5b29f42cc071fbcaef34db67",
+      "baseline_comparison": "unchanged"
+    },
+    {
+      "path": "comm/lwip_port/arch/sys_arch.h",
+      "bytes": 2523,
+      "sha256": "3894b049c754d015eac2d0822dd2d67620014065c67a257312fdb79fbe0687aa",
+      "baseline_comparison": "unchanged"
+    },
+    {
+      "path": "comm/lwip_port/sys_arch.c",
+      "bytes": 19798,
+      "sha256": "e1f23ca912c263bdd3158081425287dd4440009686f9c83793fc101bc753c066",
+      "baseline_comparison": "unchanged"
+    },
+    {
+      "path": "comm/microros/allocator.c",
+      "bytes": 2064,
+      "sha256": "d44d8111cfdcd4ecc1b8500771d847350e0734c4ba05c01d1bdbbd48343ea9fa",
+      "baseline_comparison": "unchanged"
+    },
+    {
+      "path": "comm/microros/allocator.h",
+      "bytes": 218,
+      "sha256": "b513b3b074ae1641b6ae8916530c771fb95593bf6af4d441b6bb611df324d876",
+      "baseline_comparison": "unchanged"
+    },
+    {
+      "path": "comm/microros/time.c",
+      "bytes": 1125,
+      "sha256": "00d20858c693ad8c1cbd739cdd9a43fe83caf917c841f9b623f9edb5f6aefb2e",
+      "baseline_comparison": "unchanged"
+    },
+    {
+      "path": "comm/microros/udp_transport.c",
+      "bytes": 3083,
+      "sha256": "240d01805656de0eb0ed729956d38619fe62034e8433a1315163de6f5697b2c1",
+      "baseline_comparison": "unchanged"
+    },
+    {
+      "path": "comm/microros/udp_transport.h",
+      "bytes": 546,
+      "sha256": "2da3a6edbf785962d90ebf32b5f3bad59d9535a8cf3ff9c5bf5969ac9eb07baf",
+      "baseline_comparison": "unchanged"
+    },
+    {
+      "path": "config/FreeRTOSConfig.h",
+      "bytes": 12700,
+      "sha256": "475bf8daf1da299ccf71675cb79bd4a7931032dda1dddb86d431bde6b7384b37",
+      "baseline_comparison": "unchanged"
+    },
+    {
+      "path": "config/function_demo_config.h",
+      "bytes": 485,
+      "sha256": "50b26f99dbb3babda3e7f372522932bd62b2ecec986ee7b132e2338d112b5251",
+      "baseline_comparison": "unchanged"
+    },
+    {
+      "path": "config/host_command_gate.h",
+      "bytes": 800,
+      "sha256": "5e338ad1880c22a2db3563a5cb16b565f462d7f3c1469490b2717608767e040e",
+      "baseline_comparison": "unchanged"
+    },
+    {
+      "path": "config/lift_commission_config.h",
+      "bytes": 1690,
+      "sha256": "a2651dec9a1f39ba0d0bee7835e8b28d0b5788d308cfb3a2b3dc18005d6a5e68",
+      "baseline_comparison": "unchanged"
+    },
+    {
+      "path": "config/lift_config.h",
+      "bytes": 1751,
+      "sha256": "bc8f73a791adb3343b463876f7507aa7b1c4ca5d8281ff8df99d5187c65e474f",
+      "baseline_comparison": "unchanged"
+    },
+    {
+      "path": "config/lift_extended_commission_config.h",
+      "bytes": 1638,
+      "sha256": "ed2b2d462038b150b8ec2798e4d30b5c292d887436b76d71981fdbbe2c16ba30",
+      "baseline_comparison": "unchanged"
+    },
+    {
+      "path": "config/lift_height_commission_config.h",
+      "bytes": 3765,
+      "sha256": "bd6e9a6a11b05db4d5ad49c933484af9170169b6cf72dcf591c91552cd525a3d",
+      "baseline_comparison": "unchanged"
+    },
+    {
+      "path": "config/lift_vehicle_config.h",
+      "bytes": 2136,
+      "sha256": "0c36727ec698097868547d653d96767a5ff2379a8e6e60f2bdaf7583e16d34da",
+      "baseline_comparison": "modified"
+    },
+    {
+      "path": "config/lwipopts.h",
+      "bytes": 11139,
+      "sha256": "74489ee48119ae5ca1b3d189e1ac9a2a6bd99f83d17b89a86824d5915e034a08",
+      "baseline_comparison": "unchanged"
+    },
+    {
+      "path": "config/rotate_config.h",
+      "bytes": 1732,
+      "sha256": "32815630cc2b096a1cc20d75f3913b27b51528813580a234a762158a583f177c",
+      "baseline_comparison": "modified"
+    },
+    {
+      "path": "config/stm32f4xx_hal_conf.h",
+      "bytes": 20637,
+      "sha256": "0e8b184e49ac64bfb313f4865654f01337dbb16daa412c5f22fc32f963689560",
+      "baseline_comparison": "unchanged"
+    },
+    {
+      "path": "config/velocity_topic_config.h",
+      "bytes": 337,
+      "sha256": "4c61cbf483d71a8785fffee26c8c48a88958e81389472c638c091691e3bdb064",
+      "baseline_comparison": "not_in_pre_execution_selection"
+    },
+    {
+      "path": "config/wheel_odom_config.h",
+      "bytes": 663,
+      "sha256": "7972772ecc4d6a1e90984a3afbc63b3153052e8e9dfb4856b9045c49994672e3",
+      "baseline_comparison": "unchanged"
+    },
+    {
+      "path": "control/arbiter/cmd_arbiter.c",
+      "bytes": 3874,
+      "sha256": "cae838a64409a9269b8f010e0b2eecda5bda56d508d695dc63df53b8bc2ccf74",
+      "baseline_comparison": "unchanged"
+    },
+    {
+      "path": "control/arbiter/zero_retry.c",
+      "bytes": 541,
+      "sha256": "e4870b1126c6b772de3a7cd011b95052cd1d383244877f63b3939286a0b2395f",
+      "baseline_comparison": "unchanged"
+    },
+    {
+      "path": "control/bms/bms_status.c",
+      "bytes": 2487,
+      "sha256": "252b85b45f2431e08199705ccbb9653970969c1113f11fe4267018bb4bc35b0c",
+      "baseline_comparison": "unchanged"
+    },
+    {
+      "path": "control/chassis/chassis_control.c",
+      "bytes": 14847,
+      "sha256": "23226bae4d8896790e8ab5c2930a246b59e4d14b43273f115056c40cd7523919",
+      "baseline_comparison": "unchanged"
+    },
+    {
+      "path": "control/chassis/planar_odometry.c",
+      "bytes": 5936,
+      "sha256": "1f849e5a140b72ceab3764ce8542d0f9ffbe3de9e2c305160842bef28dedd1d0",
+      "baseline_comparison": "unchanged"
+    },
+    {
+      "path": "control/mechanism/lift_endpoint_reference.c",
+      "bytes": 6387,
+      "sha256": "f564bd4396c7fd8a4764d51f36644edda2e624d85f3b7355ebffadd86bf4b133",
+      "baseline_comparison": "modified"
+    },
+    {
+      "path": "control/mechanism/lift_height_map.c",
+      "bytes": 3432,
+      "sha256": "90c82636a188cc3268877daa8507d5a50ebc225f38e9535435fee64635c4ffd9",
+      "baseline_comparison": "unchanged"
+    },
+    {
+      "path": "control/mechanism/lift_jog_bench.c",
+      "bytes": 6050,
+      "sha256": "cec12c55e863b9edfa67c191285d470675c69fb61a0d058ecfe590340798cc9f",
+      "baseline_comparison": "unchanged"
+    },
+    {
+      "path": "control/mechanism/lift_lower_home_bench.c",
+      "bytes": 10040,
+      "sha256": "21b190143884a0d4808f66a990400fadf53ccc69cf2cbcf53d8371b255452250",
+      "baseline_comparison": "unchanged"
+    },
+    {
+      "path": "control/mechanism/lift_powered_hold.c",
+      "bytes": 3922,
+      "sha256": "b9c858df2dbda038e61f86868ad05401219490e4bc881ca08d0f4d48091ba9d1",
+      "baseline_comparison": "unchanged"
+    },
+    {
+      "path": "control/mechanism/lift_runtime.c",
+      "bytes": 14233,
+      "sha256": "4d1f11254fa7f24f7081895b428123f3a0491008495c0f9e62a89f9db7fca547",
+      "baseline_comparison": "modified"
+    },
+    {
+      "path": "control/mechanism/mechanism_action.c",
+      "bytes": 30818,
+      "sha256": "a88af43d432f5099690e2f50d3d4a71a491a4497354e26252e09d8e96ad466a0",
+      "baseline_comparison": "modified"
+    },
+    {
+      "path": "control/mechanism/mechanism_boot.c",
+      "bytes": 2622,
+      "sha256": "aa9554f8d7482dfe706668a64add7a005deb1d8e80ab369c494878ea12f9af3d",
+      "baseline_comparison": "not_in_pre_execution_selection"
+    },
+    {
+      "path": "control/mechanism/mechanism_control.c",
+      "bytes": 10617,
+      "sha256": "2787f341af107d747315487a96f1537ada3ff57cd6e3d16dd01b89be2f4c75a5",
+      "baseline_comparison": "unchanged"
+    },
+    {
+      "path": "control/mechanism/rotate_action.c",
+      "bytes": 17058,
+      "sha256": "a98645d74df5277427c7cb6a850d04ef026bac227fd3102a142c33c85de47107",
+      "baseline_comparison": "modified"
+    },
+    {
+      "path": "control/mechanism/rotate_runtime.c",
+      "bytes": 12487,
+      "sha256": "2d8b1ff385baf265fe4584a46fb09dfb0efd272c98f328af58fee4d576c6eb61",
+      "baseline_comparison": "modified"
+    },
+    {
+      "path": "control/motion/motion_control.c",
+      "bytes": 12845,
+      "sha256": "1b4048c380550f37c93f6cd06d6a10e13714c618ad931b6735ff7c97659fb093",
+      "baseline_comparison": "unchanged"
+    },
+    {
+      "path": "docs/development/00-开发规划总览.md",
+      "bytes": 5429,
+      "sha256": "89d3d99628dc9fbcae64019e983bd4f81ce6ecc31846f0a2b60de0fa799a0bd5",
+      "baseline_comparison": "not_in_pre_execution_selection"
+    },
+    {
+      "path": "docs/development/01-项目现状与差距分析.md",
+      "bytes": 11886,
+      "sha256": "b1b73a13c65bb6668826c7c5b256fbc078d6d1e600bcd38a73f39f0e4039ef3e",
+      "baseline_comparison": "not_in_pre_execution_selection"
+    },
+    {
+      "path": "docs/development/02-软件需求规格说明.md",
+      "bytes": 30670,
+      "sha256": "3bba4ef42344cd93ad48a218f5aa150a70aea0fb8d17ea9da52a7c0cbaaf8bb2",
+      "baseline_comparison": "not_in_pre_execution_selection"
+    },
+    {
+      "path": "docs/development/03-软件架构与上电复位设计.md",
+      "bytes": 32427,
+      "sha256": "16101acdb344c255619a73bdcb9e04663f390b18157b90ba1431c86712ba4d97",
+      "baseline_comparison": "not_in_pre_execution_selection"
+    },
+    {
+      "path": "docs/development/04-接口契约设计.md",
+      "bytes": 55852,
+      "sha256": "371028ffba6ef7de1d3ede3ae98f7fcdeaba0682642cfd260f44ed1f6406cf7f",
+      "baseline_comparison": "not_in_pre_execution_selection"
+    },
+    {
+      "path": "docs/development/05-模块与源码文件设计.md",
+      "bytes": 127265,
+      "sha256": "2cff5e59e51b98779a8e2d1de4634040737dd6fd1effc3f51b6f9170aeb9f8fb",
+      "baseline_comparison": "not_in_pre_execution_selection"
+    },
+    {
+      "path": "docs/development/08-验证方案与需求追溯.md",
+      "bytes": 40737,
+      "sha256": "f7094ca70120a32df5618a47e2f184ec036c5b4b946587543b2bcc482a3965b6",
+      "baseline_comparison": "not_in_pre_execution_selection"
+    },
+    {
+      "path": "docs/development/09-设计决策与待确认问题及风险.md",
+      "bytes": 16845,
+      "sha256": "f29d6fff0a4a2c10e2981c5c26955661977df702e3c8844f45592bac78dbdd45",
+      "baseline_comparison": "not_in_pre_execution_selection"
+    },
+    {
+      "path": "docs/development/10-开发工作包与进度计划.md",
+      "bytes": 67437,
+      "sha256": "972b629adaed310fa6e106caa6a221aabdc02ff49647276f4a31578a78939abb",
+      "baseline_comparison": "not_in_pre_execution_selection"
+    },
+    {
+      "path": "docs/development/11-开发交付与验证记录.md",
+      "bytes": 19974,
+      "sha256": "733a9f50c203dbcb440e11ea4ab04a8d44e102c7d2894212c2b7ea3fcb085f37",
+      "baseline_comparison": "not_in_pre_execution_selection"
+    },
+    {
+      "path": "docs/development/开发追溯基线.json",
+      "bytes": 386811,
+      "sha256": "ec61c3fd062ff8aa353cb9459017c88ca9b3944f21357de6f8813687d4dfb9a4",
+      "baseline_comparison": "not_in_pre_execution_selection"
+    },
+    {
+      "path": "drivers/bms/bms_client.c",
+      "bytes": 7519,
+      "sha256": "208120b85d4719fe557441c0193e26c849e750c6d60d006133a1886fe8ae91d6",
+      "baseline_comparison": "unchanged"
+    },
+    {
+      "path": "drivers/bms/bms_device.c",
+      "bytes": 8898,
+      "sha256": "2cc2b791ff34198b669beb371bc01aad9464532b6964562017617e42941ea58a",
+      "baseline_comparison": "unchanged"
+    },
+    {
+      "path": "drivers/can_bus/can_bus.c",
+      "bytes": 16499,
+      "sha256": "3996e925b121d47bf75fbf1f9a456ab651b77c8c05247ea07fe6f2f245ec718b",
+      "baseline_comparison": "unchanged"
+    },
+    {
+      "path": "drivers/can_bus/can_tx_gate.c",
+      "bytes": 2849,
+      "sha256": "386885cce6df9070073cd285982a2c45674c913cc7e0ba325997d5f78a5a0f07",
+      "baseline_comparison": "unchanged"
+    },
+    {
+      "path": "drivers/can_bus/target_submit_trace.h",
+      "bytes": 777,
+      "sha256": "426c450d89f1936e997719016419c6560645f161245c66dbf068d1860d63679e",
+      "baseline_comparison": "unchanged"
+    },
+    {
+      "path": "drivers/canopen/canopen.c",
+      "bytes": 18661,
+      "sha256": "8685faf11c0ddf57722956d3b8d1ebb1bba5339d24ff91ba11754695dcd90de6",
+      "baseline_comparison": "unchanged"
+    },
+    {
+      "path": "drivers/dmx/dmx_device.c",
+      "bytes": 17829,
+      "sha256": "74af714792fd6a4cf8d31d1d3bb113b956819c1d237c7be464f3a2b3216d07fb",
+      "baseline_comparison": "unchanged"
+    },
+    {
+      "path": "drivers/dmx/dmx_link.c",
+      "bytes": 8999,
+      "sha256": "8b57f72d4b7059e12139662f69f93913944976648b84d18be082c8375870a93c",
+      "baseline_comparison": "unchanged"
+    },
+    {
+      "path": "drivers/motor/motor_device.c",
+      "bytes": 57105,
+      "sha256": "6204eb5f1d55f84906be7f4262f52a3c9d5b7880dfe8da8be637b3fbdd399eb2",
+      "baseline_comparison": "unchanged"
+    },
+    {
+      "path": "drivers/safety_io/safety_io.c",
+      "bytes": 5613,
+      "sha256": "130416466f3e58a134a6f08d191b8b59b0279666e74bb766df3d0e59dc5d23ea",
+      "baseline_comparison": "unchanged"
+    },
+    {
+      "path": "drivers/status_led/status_led.c",
+      "bytes": 3312,
+      "sha256": "49d17c18ed52ae1a89d4a8555fba012a3af18ad9bc86d7b837fcbfdb7ab98bfe",
+      "baseline_comparison": "unchanged"
+    },
+    {
+      "path": "interfaces/amr_types.h",
+      "bytes": 4667,
+      "sha256": "cffc2d27f90d0bb13745b0a5771d373cadd552cd88da20cda95a44ad4e065101",
+      "baseline_comparison": "modified"
+    },
+    {
+      "path": "interfaces/bms_client.h",
+      "bytes": 1934,
+      "sha256": "8fe19c0cc12f42943079adf031daa2f12ca8a4e3bbdaf7a64cc1b253c75ab741",
+      "baseline_comparison": "unchanged"
+    },
+    {
+      "path": "interfaces/bms_device.h",
+      "bytes": 6937,
+      "sha256": "4182e11d2bbe4dd02d3d0941cf885f9f1d176d2eb908b4100594ef97aab80162",
+      "baseline_comparison": "unchanged"
+    },
+    {
+      "path": "interfaces/bms_link.h",
+      "bytes": 576,
+      "sha256": "013971bd4f52915529cc0afd164126b4571988ad2e4c145c403a72a593d5dcc7",
+      "baseline_comparison": "unchanged"
+    },
+    {
+      "path": "interfaces/bms_motion_guard.h",
+      "bytes": 876,
+      "sha256": "d9bfdf584d356572d99f4129e957938aea0aacc52e763ee6cd21cbf7ad56df43",
+      "baseline_comparison": "unchanged"
+    },
+    {
+      "path": "interfaces/bms_status.h",
+      "bytes": 786,
+      "sha256": "b2ae84e9c55e3e6d3f21b81123b48bb4ed16b8e27a1a712c58cebef14a4d2fb4",
+      "baseline_comparison": "unchanged"
+    },
+    {
+      "path": "interfaces/bms_tcp.h",
+      "bytes": 412,
+      "sha256": "9b97f03c3681a016f3154bcc5d087b986d06d4f379bec41625247d68a8396ddf",
+      "baseline_comparison": "unchanged"
+    },
+    {
+      "path": "interfaces/can_bus.h",
+      "bytes": 8671,
+      "sha256": "533cf61b01aaecb11b9cc3c552fe7cbdc6be2061c071f7f04d53814dd1861de7",
+      "baseline_comparison": "unchanged"
+    },
+    {
+      "path": "interfaces/can_tx_gate.h",
+      "bytes": 637,
+      "sha256": "722ea048737eef2ab9322f9473613a14f0c6c364869937ac1095007e3c706280",
+      "baseline_comparison": "unchanged"
+    },
+    {
+      "path": "interfaces/canopen.h",
+      "bytes": 14834,
+      "sha256": "469c7b77f23c64a787f5002ef4bca6907750cde3cb7f7b2f4b454588df945786",
+      "baseline_comparison": "unchanged"
+    },
+    {
+      "path": "interfaces/chassis_control.h",
+      "bytes": 12443,
+      "sha256": "e0fb78982a65b92152a7bbca2ba7ec951f724f5d82d06c944aae46111bf7776f",
+      "baseline_comparison": "unchanged"
+    },
+    {
+      "path": "interfaces/cmd_arbiter.h",
+      "bytes": 4446,
+      "sha256": "524142875e643d584748e61dae3bfd3b62a89c478214e85a71264e56cb85572a",
+      "baseline_comparison": "unchanged"
+    },
+    {
+      "path": "interfaces/cmd_snapshot.h",
+      "bytes": 5379,
+      "sha256": "eef71101391a5dea5a5e31c0360c65b6f4113d3763116b5c153bf41891345552",
+      "baseline_comparison": "modified"
+    },
+    {
+      "path": "interfaces/critical.h",
+      "bytes": 1220,
+      "sha256": "0ac664d602d0010ae3e13930fddda5df520000d7fd78d422c7f36c3805d5f22d",
+      "baseline_comparison": "unchanged"
+    },
+    {
+      "path": "interfaces/device_if.h",
+      "bytes": 5136,
+      "sha256": "9f30013db27daa63b360badfb10e79a7298458c5ab50cf2181c6efa6988986b2",
+      "baseline_comparison": "unchanged"
+    },
+    {
+      "path": "interfaces/di_filter.h",
+      "bytes": 5462,
+      "sha256": "27d1342083e7c880cf2bf36a3811d7e01fc1b81e7bace05e902caea2954a377c",
+      "baseline_comparison": "unchanged"
+    },
+    {
+      "path": "interfaces/dmx_device.h",
+      "bytes": 15724,
+      "sha256": "fc76025066d95173d25891dbc8519be98ef972b8b0f513013fa63121d6cfdf76",
+      "baseline_comparison": "unchanged"
+    },
+    {
+      "path": "interfaces/dmx_link.h",
+      "bytes": 2830,
+      "sha256": "e1240df16ce8cdb22fabf8ca952500851e4fb151e02660ec0e7c90e46187838e",
+      "baseline_comparison": "unchanged"
+    },
+    {
+      "path": "interfaces/drive_odometry.h",
+      "bytes": 592,
+      "sha256": "308b9216898a53516f58cbc3ad209a42a34ba04437793c7c09e57afeba3e4b2d",
+      "baseline_comparison": "unchanged"
+    },
+    {
+      "path": "interfaces/drive_status.h",
+      "bytes": 496,
+      "sha256": "fd86769e7e85af0517dbfbfb0741562cb30e775195d15d9581f9e21a9b56ba77",
+      "baseline_comparison": "unchanged"
+    },
+    {
+      "path": "interfaces/firmware_diagnostics.h",
+      "bytes": 716,
+      "sha256": "e881f3550e21d6739223b4a627387116a4bdd5c2e0c63a0cdee970d81d146535",
+      "baseline_comparison": "not_in_pre_execution_selection"
+    },
+    {
+      "path": "interfaces/host_link.h",
+      "bytes": 2562,
+      "sha256": "1df5adfc80619a88aab9f434461a09289664f936be93ac0f905f4fec0c6c09d8",
+      "baseline_comparison": "unchanged"
+    },
+    {
+      "path": "interfaces/lift_action_link.h",
+      "bytes": 2822,
+      "sha256": "2f184ea0b38c97fc6fe2987c50792c601c07b15c3c29aed6c439eed258d3d7fe",
+      "baseline_comparison": "unchanged"
+    },
+    {
+      "path": "interfaces/lift_autohome.h",
+      "bytes": 6586,
+      "sha256": "981a87294b2cb3117ec3d646e84d70173277de328cfd69e2eb60410625e9f954",
+      "baseline_comparison": "unchanged"
+    },
+    {
+      "path": "interfaces/lift_endpoint_reference.h",
+      "bytes": 1546,
+      "sha256": "ca67f5ccdffb9c0a7e0a709a2e1fe42d97074d8ec3c036939f5367eca6902efb",
+      "baseline_comparison": "modified"
+    },
+    {
+      "path": "interfaces/lift_height_map.h",
+      "bytes": 1402,
+      "sha256": "ce22baafefa210fcd5b95fe5ac14a950f2458924df4641f36876523e64d326c3",
+      "baseline_comparison": "unchanged"
+    },
+    {
+      "path": "interfaces/lift_jog_bench.h",
+      "bytes": 2088,
+      "sha256": "af6f2e6b723a48499b79d2951013df51bedf955397815c6a75c53c1c97c8cd36",
+      "baseline_comparison": "unchanged"
+    },
+    {
+      "path": "interfaces/lift_lower_home_bench.h",
+      "bytes": 1224,
+      "sha256": "9027e47266b651c8990b1618f4d5bcdea11e98d841c33ea02d50feeedcc100a6",
+      "baseline_comparison": "unchanged"
+    },
+    {
+      "path": "interfaces/lift_powered_hold.h",
+      "bytes": 1264,
+      "sha256": "5e08beb2b8451dbd721a604d607983024fb3b2c2c2cadd2c06cfb06b7d247fcc",
+      "baseline_comparison": "unchanged"
+    },
+    {
+      "path": "interfaces/lift_runtime.h",
+      "bytes": 3338,
+      "sha256": "7b9005287d233930bfe60c30f7543adfddd10831499b7d64d719a92c00322b9b",
+      "baseline_comparison": "modified"
+    },
+    {
+      "path": "interfaces/light_command.h",
+      "bytes": 822,
+      "sha256": "af27556081d51626b9a5340087f0f6d3b1a698c8d6cf1cd29224b6e4c1c90f56",
+      "baseline_comparison": "unchanged"
+    },
+    {
+      "path": "interfaces/log_service.h",
+      "bytes": 6957,
+      "sha256": "44ca6e11e25582e1e9330716e4ec64d00e3062a455dab80cb0302f7ea4da7888",
+      "baseline_comparison": "unchanged"
+    },
+    {
+      "path": "interfaces/mechanism_action.h",
+      "bytes": 6274,
+      "sha256": "8400d79006705ce4c7d81f419cf88af5495d67108497bb3979df4ecd10efd12e",
+      "baseline_comparison": "modified"
+    },
+    {
+      "path": "interfaces/mechanism_boot.h",
+      "bytes": 1177,
+      "sha256": "45912c738b3bd671a02bf108ad0154c580ca4f45beae002b5bbf1ab8dca1a0a9",
+      "baseline_comparison": "not_in_pre_execution_selection"
+    },
+    {
+      "path": "interfaces/mechanism_control.h",
+      "bytes": 8353,
+      "sha256": "08f4ba93a927e107181787a64ac1f59c416a212febdac5183ddb9da15ee6489b",
+      "baseline_comparison": "unchanged"
+    },
+    {
+      "path": "interfaces/mechanism_status.h",
+      "bytes": 640,
+      "sha256": "6179cdf544d3451aa8888e788c3517fab09c3ac6129805c57553ff9bba226805",
+      "baseline_comparison": "unchanged"
+    },
+    {
+      "path": "interfaces/motion_control.h",
+      "bytes": 5530,
+      "sha256": "365d20688e7fe3e5dc4269c34425cb02dc6150119db06225da63691fb8d61139",
+      "baseline_comparison": "unchanged"
+    },
+    {
+      "path": "interfaces/motor_device.h",
+      "bytes": 15629,
+      "sha256": "80faaafc2dfeff9e374cec58197c3d89a3a84d628e49343bd95726420044e4d6",
+      "baseline_comparison": "unchanged"
+    },
+    {
+      "path": "interfaces/planar_odometry.h",
+      "bytes": 896,
+      "sha256": "29a6f4b329bf8500fcfaa229aea2a832bafe271e993f0de0efd8465e120f4859",
+      "baseline_comparison": "unchanged"
+    },
+    {
+      "path": "interfaces/rotate_action.h",
+      "bytes": 2199,
+      "sha256": "11920186b04dbd53bfdc5a860ee3ae75be8ea94508aa1718925d3f0a5a896d35",
+      "baseline_comparison": "modified"
+    },
+    {
+      "path": "interfaces/rotate_action_link.h",
+      "bytes": 2926,
+      "sha256": "f89e69837c72e7b552be1189dca6b6f1e2533dab6815d4d8f15f589a59fd89ca",
+      "baseline_comparison": "unchanged"
+    },
+    {
+      "path": "interfaces/rotate_runtime.h",
+      "bytes": 1797,
+      "sha256": "d88b3be79969df3ad9d603b034f7150ad4d8b76edc3bc7a67e5bb6f6fe746931",
+      "baseline_comparison": "modified"
+    },
+    {
+      "path": "interfaces/safety_channel.h",
+      "bytes": 5753,
+      "sha256": "783fdeca3959897183e6603d4fff42cea7febe6b2b31234b23a725cd9dcffe48",
+      "baseline_comparison": "unchanged"
+    },
+    {
+      "path": "interfaces/safety_io.h",
+      "bytes": 4720,
+      "sha256": "a6569f1db8f0114ec64fbf36465e7c5bb2e356a005bc9828d825c2e40c272a56",
+      "baseline_comparison": "unchanged"
+    },
+    {
+      "path": "interfaces/safety_status.h",
+      "bytes": 509,
+      "sha256": "53e0d11d66d8e73ae5c96b2ff1be99b2d0edf32e24218111bb4f9ee880ae2cf2",
+      "baseline_comparison": "unchanged"
+    },
+    {
+      "path": "interfaces/safety_supervisor.h",
+      "bytes": 8065,
+      "sha256": "ae6e94f967179c4088f88d553250ba211a48ffcbd6b9df77c4ac5a6bd0e811fa",
+      "baseline_comparison": "unchanged"
+    },
+    {
+      "path": "interfaces/startup_supervisor.h",
+      "bytes": 1659,
+      "sha256": "f78fb64b6bc4ea674503d715676747fd5e6ba0e8300c4579e7442edaea247fe2",
+      "baseline_comparison": "unchanged"
+    },
+    {
+      "path": "interfaces/startup_supervisor_core.h",
+      "bytes": 3436,
+      "sha256": "49980926a1487c467f26854b7e4887806c0a75bb769abc8ab18d47f7f860b7fc",
+      "baseline_comparison": "modified"
+    },
+    {
+      "path": "interfaces/state_snapshot.h",
+      "bytes": 9349,
+      "sha256": "d62327e275b3f76abc0b600b67dac5cf602c4368bf3f53f73a6bb46c555c0402",
+      "baseline_comparison": "unchanged"
+    },
+    {
+      "path": "interfaces/status_led.h",
+      "bytes": 2583,
+      "sha256": "4128357d951cbb75b086f2feecde5f52b0f590a850e4de99a9f65e0be0a72f28",
+      "baseline_comparison": "unchanged"
+    },
+    {
+      "path": "interfaces/task_table.h",
+      "bytes": 5829,
+      "sha256": "b69da9b78475e86808f0d9efd92ffb4fb88e5b084cd126f269c95ef1528dd956",
+      "baseline_comparison": "unchanged"
+    },
+    {
+      "path": "interfaces/velocity_topics.h",
+      "bytes": 1810,
+      "sha256": "6d739bd0350bad7a9ed5f79ca901ef9ee658cb9d7ba4d48cbeedb89e909d2f84",
+      "baseline_comparison": "not_in_pre_execution_selection"
+    },
+    {
+      "path": "interfaces/watchdog_if.h",
+      "bytes": 3394,
+      "sha256": "83771d5c892639dcf676ab74360458aef3032910314f8b3ecf85bdebbc96c8c3",
+      "baseline_comparison": "unchanged"
+    },
+    {
+      "path": "interfaces/watchdog_service.h",
+      "bytes": 3400,
+      "sha256": "835b08977edd5da25f5e0cd7ab4e8e0d2a340a301bf59048489b677ca8c7a909",
+      "baseline_comparison": "unchanged"
+    },
+    {
+      "path": "interfaces/wheel_odom_message.h",
+      "bytes": 877,
+      "sha256": "3e97f26ad90d9aa053534a4821fee3c69f97724c0d3da0d8e3b833ed4292ffa4",
+      "baseline_comparison": "unchanged"
+    },
+    {
+      "path": "interfaces/zero_retry.h",
+      "bytes": 351,
+      "sha256": "1cfec77728006172cca5b3446cdcf3883a904d288ae39c48027b2044482e01c4",
+      "baseline_comparison": "unchanged"
+    },
+    {
+      "path": "microros/README.md",
+      "bytes": 2767,
+      "sha256": "31295bc8c858ec5712db1c3868fdf31a4ab2141ccbe257df0434988f94f176fe",
+      "baseline_comparison": "not_in_pre_execution_selection"
+    },
+    {
+      "path": "microros/colcon-velocity-topics.meta",
+      "bytes": 2085,
+      "sha256": "df05e7c75d8d342c512e7893fbcf5eef712d6273dd1014846407da77bb607ad4",
+      "baseline_comparison": "not_in_pre_execution_selection"
+    },
+    {
+      "path": "platform/critical_freertos.c",
+      "bytes": 3385,
+      "sha256": "005f0318a07bc732cd064a06dbbc82ee87f51618cde976ff4be70e11a8324cd2",
+      "baseline_comparison": "unchanged"
+    },
+    {
+      "path": "platform/ethernetif.c",
+      "bytes": 24605,
+      "sha256": "d3f7c5835079f4d04de710b5e5e15c0b5b51466c9c6ebc2c97439ccb7bede6f7",
+      "baseline_comparison": "unchanged"
+    },
+    {
+      "path": "platform/ethernetif.h",
+      "bytes": 2936,
+      "sha256": "a5037fb3b7ab474ef9af3c8f0ceb72f8e1545a87c9d098d67d53e0a3ba3704d1",
+      "baseline_comparison": "unchanged"
+    },
+    {
+      "path": "platform/freertos_hooks.c",
+      "bytes": 9837,
+      "sha256": "97bf5ab8bdd66ef3dea8db2d9136faf886f1f8ad9563a0d01415bca763d8ab00",
+      "baseline_comparison": "unchanged"
+    },
+    {
+      "path": "platform/freertos_stats.c",
+      "bytes": 1323,
+      "sha256": "fe1dcebba3ca2f194b9a7c80a48ed9407d99f5ba3c51d432b1756a039184b1a3",
+      "baseline_comparison": "unchanged"
+    },
+    {
+      "path": "platform/hal_timebase.c",
+      "bytes": 6311,
+      "sha256": "e2c1c4310dee0b42b7ef00e505da8f1253f86284295f8c85bafe7637194d5de9",
+      "baseline_comparison": "unchanged"
+    },
+    {
+      "path": "platform/hal_timebase.h",
+      "bytes": 989,
+      "sha256": "f8cef3ad2f5437d8e9ca1cc25d437702d068230e47a22eb4cc64944f01a18380",
+      "baseline_comparison": "unchanged"
+    },
+    {
+      "path": "platform/rtos_heap_ccm.c",
+      "bytes": 266,
+      "sha256": "b74b3936fdc43f47edc5a05e908ab22865c1655bb314161edd45f16ccf7cdc76",
+      "baseline_comparison": "unchanged"
+    },
+    {
+      "path": "platform/stm32f4xx_hal_msp.c",
+      "bytes": 8207,
+      "sha256": "93d19cbf1ab2cad40fb7daa1fcc45e5bcf69d8d564b36845f645c5434cc10ac3",
+      "baseline_comparison": "unchanged"
+    },
+    {
+      "path": "platform/stm32f4xx_it.c",
+      "bytes": 4222,
+      "sha256": "79772ba7bbeaf41579a689f2188d92495ef1c7cd68ff25ce6cd352b523ec82c3",
+      "baseline_comparison": "unchanged"
+    },
+    {
+      "path": "platform/syscalls.c",
+      "bytes": 2414,
+      "sha256": "b64e3d4f59a5b4f0162f4ea1f7cba7f76018c19c5ee50116303ab090235eb625",
+      "baseline_comparison": "unchanged"
+    },
+    {
+      "path": "platform/watchdog.c",
+      "bytes": 5357,
+      "sha256": "214f11d0298f82a86dfa5c44bd8eb10d39083c557ab49112c5e92b830f274a5a",
+      "baseline_comparison": "unchanged"
+    },
+    {
+      "path": "platform/watchdog.h",
+      "bytes": 1477,
+      "sha256": "7fb8298f9a174959292ed9d4c502262f29848a00cc31be271f8ef66761b1358a",
+      "baseline_comparison": "unchanged"
+    },
+    {
+      "path": "rk3576/README.md",
+      "bytes": 13707,
+      "sha256": "1211de37ee479fcba4126cc9453e010a900436c6225d45db23d7473aa07ab1b4",
+      "baseline_comparison": "modified"
+    },
+    {
+      "path": "rk3576/build_interfaces.sh",
+      "bytes": 825,
+      "sha256": "4797bedbc550118bcecc58057b6bf30952f66cc1e217752792f1852d6205de6c",
+      "baseline_comparison": "modified"
+    },
+    {
+      "path": "rk3576/debug/Dockerfile",
+      "bytes": 1360,
+      "sha256": "d4727d3ffee5e655aeed6331150a7c9dc4211a83f8103449ca685f8bf3907898",
+      "baseline_comparison": "not_in_pre_execution_selection"
+    },
+    {
+      "path": "rk3576/debug/compose.debug.yaml",
+      "bytes": 812,
+      "sha256": "73d9b6917c799b1111f4727ea73121abdd29e9325154ef020be5e52031d2d620",
+      "baseline_comparison": "not_in_pre_execution_selection"
+    },
+    {
+      "path": "rk3576/debug/entrypoint.sh",
+      "bytes": 302,
+      "sha256": "b4e40f69956b08610ad2b6bec989f300f6039fd1dc3afea1cd9032790200e3a1",
+      "baseline_comparison": "not_in_pre_execution_selection"
+    },
+    {
+      "path": "rk3576/env.sh",
+      "bytes": 852,
+      "sha256": "6b967a652b50494ed20f34aa4f66ad4b7af4184aa3b91dd36c8986dedcef29ce",
+      "baseline_comparison": "modified"
+    },
+    {
+      "path": "rk3576/smoke_check.py",
+      "bytes": 449,
+      "sha256": "af1aaedf66c1c6f39ab3a04f0d243ee3ff402783814e4e0d5e97715830fe3f2f",
+      "baseline_comparison": "not_in_pre_execution_selection"
+    },
+    {
+      "path": "ros_msgs/amr_msgs/BatteryState.md",
+      "bytes": 2605,
+      "sha256": "69df5199c9ff0eaecbde735bc7068a6b65d77098f60d8b5fe6566db807d15503",
+      "baseline_comparison": "not_in_pre_execution_selection"
+    },
+    {
+      "path": "ros_msgs/amr_msgs/CMakeLists.txt",
+      "bytes": 701,
+      "sha256": "347906fff2a3b44e978fed22bce90671b9ca7d064a2404e4fcf714fd616b341c",
+      "baseline_comparison": "modified"
+    },
+    {
+      "path": "ros_msgs/amr_msgs/Lift.md",
+      "bytes": 7331,
+      "sha256": "30aedddc023af699496159032a2c230159d8262cafa292c175e0c6e5963fedc3",
+      "baseline_comparison": "not_in_pre_execution_selection"
+    },
+    {
+      "path": "ros_msgs/amr_msgs/LightCommand.md",
+      "bytes": 7109,
+      "sha256": "da748f0e1b1764bd299f66eeee0746772e434501317da56fa9487baa3576c42a",
+      "baseline_comparison": "not_in_pre_execution_selection"
+    },
+    {
+      "path": "ros_msgs/amr_msgs/MechanismState.md",
+      "bytes": 2372,
+      "sha256": "2ddc0d724b1683a2c6128e6a47b4ce00317bf17677adc9cb6966f00e80bdc34f",
+      "baseline_comparison": "not_in_pre_execution_selection"
+    },
+    {
+      "path": "ros_msgs/amr_msgs/MotionCommand.md",
+      "bytes": 2563,
+      "sha256": "3b5a97faa1ecbfd5cc00a399d88c090878cbceadef49a538fd991f2e32a82e92",
+      "baseline_comparison": "not_in_pre_execution_selection"
+    },
+    {
+      "path": "ros_msgs/amr_msgs/Rotate.md",
+      "bytes": 4288,
+      "sha256": "aa2f09905262735cab3d8f5be00db7f301019b89b9ac3572e1063f8e63853cd9",
+      "baseline_comparison": "not_in_pre_execution_selection"
+    },
+    {
+      "path": "ros_msgs/amr_msgs/SafetyState.md",
+      "bytes": 3695,
+      "sha256": "91504a014f9c31ba0c99d3a080fba444309a5c8850f8fab305f773418140eaed",
+      "baseline_comparison": "not_in_pre_execution_selection"
+    },
+    {
+      "path": "ros_msgs/amr_msgs/SystemStatus.md",
+      "bytes": 2197,
+      "sha256": "3f3dabec60ca4d0b2650973498a3758887b5edf2bea7defe75253952d85a8f2a",
+      "baseline_comparison": "not_in_pre_execution_selection"
+    },
+    {
+      "path": "ros_msgs/amr_msgs/WheelOdometry.md",
+      "bytes": 3708,
+      "sha256": "3a524e9cc1753ee3fbe0eb733f8a89c19aa8f5271f6519ea6aa5b914b9862a6f",
+      "baseline_comparison": "not_in_pre_execution_selection"
+    },
+    {
+      "path": "ros_msgs/amr_msgs/action/Lift.action",
+      "bytes": 613,
+      "sha256": "031753cb74afbf39aa5e453bfc7fa24de387bc86f6cca9d6e134fc65e8fbd270",
+      "baseline_comparison": "unchanged"
+    },
+    {
+      "path": "ros_msgs/amr_msgs/action/Rotate.action",
+      "bytes": 720,
+      "sha256": "b09b63650214e3fc4596c6f8b8fb60221e4fb046e66f6d9c09b889b556a95d32",
+      "baseline_comparison": "unchanged"
+    },
+    {
+      "path": "ros_msgs/amr_msgs/msg/BatteryState.msg",
+      "bytes": 498,
+      "sha256": "bd5755b605f234ffe8331397afc2cdd81132f1b8aa2d9720f71189279c759dcd",
+      "baseline_comparison": "unchanged"
+    },
+    {
+      "path": "ros_msgs/amr_msgs/msg/FirmwareDiagnostics.msg",
+      "bytes": 1053,
+      "sha256": "1c8fff0cadeaa45892c64959776a48541eed5a53fd6f1f6597e53384e1361b06",
+      "baseline_comparison": "not_in_pre_execution_selection"
+    },
+    {
+      "path": "ros_msgs/amr_msgs/msg/LightCommand.msg",
+      "bytes": 1038,
+      "sha256": "aece204f325d3c84322d5c4bd0b0e04cb4abb8ae17688df1117090889398544e",
+      "baseline_comparison": "unchanged"
+    },
+    {
+      "path": "ros_msgs/amr_msgs/msg/MechanismCommand.msg",
+      "bytes": 185,
+      "sha256": "e5cf62451d95af4d38ccd0507e8f999a42eeae83b3470d86f6962361e89fb68d",
+      "baseline_comparison": "not_in_pre_execution_selection"
+    },
+    {
+      "path": "ros_msgs/amr_msgs/msg/MechanismState.msg",
+      "bytes": 757,
+      "sha256": "4bb473dcfee1b8e7eb03443558a89aaedf2486ec12e36538c54469e565d0f528",
+      "baseline_comparison": "modified"
+    },
+    {
+      "path": "ros_msgs/amr_msgs/msg/MotionCommand.msg",
+      "bytes": 1060,
+      "sha256": "c27364399ae8e01ad92454f18370347fd628adda8b4982c4d37aa5d35ad01233",
+      "baseline_comparison": "unchanged"
+    },
+    {
+      "path": "ros_msgs/amr_msgs/msg/SafetyState.msg",
+      "bytes": 434,
+      "sha256": "f2bb54e58863d4c1090cd27e7210029847a9e2eb9bf8258121ceda3a1244d6de",
+      "baseline_comparison": "unchanged"
+    },
+    {
+      "path": "ros_msgs/amr_msgs/msg/SystemStatus.msg",
+      "bytes": 257,
+      "sha256": "1d0136a5d85bed26703933ee9268968a1c502ade08f2a51fbfe417b00a489359",
+      "baseline_comparison": "modified"
+    },
+    {
+      "path": "ros_msgs/amr_msgs/package.xml",
+      "bytes": 614,
+      "sha256": "ca3863690362a5c1f1ac6e997f28f6472c153a2d1fb8fb341a807fa9d6c2b9e6",
+      "baseline_comparison": "modified"
+    },
+    {
+      "path": "ros_msgs/amr_msgs/接口规划.md",
+      "bytes": 11049,
+      "sha256": "278bb80806e71309ab4a712d1a3551d24257f53d6546d99679cfd4efdb8748f1",
+      "baseline_comparison": "not_in_pre_execution_selection"
+    },
+    {
+      "path": "ros_msgs/amr_msgs/顶升Action接口草案.md",
+      "bytes": 2184,
+      "sha256": "41f8f668d1c6c2b80c3f7bf399aa4b485fab0d224344490eec3fb3fa90d59b6d",
+      "baseline_comparison": "not_in_pre_execution_selection"
+    },
+    {
+      "path": "services/diagnostics/firmware_diagnostics.c",
+      "bytes": 1112,
+      "sha256": "959e3f57a5e6ce4dc7aba3d17e1736c8b805820d0e300e8e1b9cbe7500da44a9",
+      "baseline_comparison": "not_in_pre_execution_selection"
+    },
+    {
+      "path": "services/host_link/host_link.c",
+      "bytes": 4096,
+      "sha256": "9c3a5a89d56d8c386d50bbb5b2051bcd37533e3813367a49208edec3b6599e9a",
+      "baseline_comparison": "unchanged"
+    },
+    {
+      "path": "services/host_link/lift_action_link.c",
+      "bytes": 9682,
+      "sha256": "a223c7553e79c0f5492ef77086a0492a321e8b81765a0167b31f0df62f8f0b6a",
+      "baseline_comparison": "unchanged"
+    },
+    {
+      "path": "services/host_link/light_command.c",
+      "bytes": 2026,
+      "sha256": "e0da633d945a7d64651ef0e6fa577984cc1223f71498614b279a4f4e2b338720",
+      "baseline_comparison": "unchanged"
+    },
+    {
+      "path": "services/host_link/rotate_action_link.c",
+      "bytes": 9779,
+      "sha256": "2b75e0c3e25fcbe899ab641ebf856400e920a4ef7a60e190546e53b97b3b7847",
+      "baseline_comparison": "unchanged"
+    },
+    {
+      "path": "services/host_link/velocity_topics.c",
+      "bytes": 7106,
+      "sha256": "65597c359dc5d4ef78943a82cbd0dbe92199d7d033422ebda10a19440f44087e",
+      "baseline_comparison": "not_in_pre_execution_selection"
+    },
+    {
+      "path": "services/log/log_service.c",
+      "bytes": 4628,
+      "sha256": "9b1847bf89f751f209502100dd2dece7b8438d93d1c48d179c48fde853216f32",
+      "baseline_comparison": "unchanged"
+    },
+    {
+      "path": "services/safety/bms_motion_guard.c",
+      "bytes": 1384,
+      "sha256": "34ea356ad04449707e1a2867a510385c1327ab333fa9f703e08b2c1a0d7a3671",
+      "baseline_comparison": "unchanged"
+    },
+    {
+      "path": "services/safety/di_filter.c",
+      "bytes": 3495,
+      "sha256": "826a88b06ffa86ace19550aabbc54e10be28e4fe564c4208e7307b34653abb1f",
+      "baseline_comparison": "unchanged"
+    },
+    {
+      "path": "services/safety/safety_channel.c",
+      "bytes": 9223,
+      "sha256": "6b945f01d1cf391663ce07e9cb47434f3f46510b0a35b2185bfd5bf63b14774f",
+      "baseline_comparison": "unchanged"
+    },
+    {
+      "path": "services/safety/safety_status.c",
+      "bytes": 1238,
+      "sha256": "1e61fd581943067a55415d0a39e35d232e0864b2ce3be90ae8cbb399a15ffba1",
+      "baseline_comparison": "unchanged"
+    },
+    {
+      "path": "services/safety/safety_supervisor.c",
+      "bytes": 11232,
+      "sha256": "cacce1ec01c5b2b199003199cb9b1305c67f73a208155075dfd8a74c60e9e657",
+      "baseline_comparison": "unchanged"
+    },
+    {
+      "path": "services/snapshot/cmd_snapshot.c",
+      "bytes": 6589,
+      "sha256": "9e3cd00e187d46319486b4967846222fad096dfe3e3cf3e8d27de4896b764c49",
+      "baseline_comparison": "modified"
+    },
+    {
+      "path": "services/snapshot/drive_odometry.c",
+      "bytes": 3555,
+      "sha256": "8fd8998eadcb636fa16a3f6dd706d081618d76119e16d110a863204a958e57fa",
+      "baseline_comparison": "unchanged"
+    },
+    {
+      "path": "services/snapshot/drive_status.c",
+      "bytes": 3321,
+      "sha256": "2a665c603698974453249266769190253e6ec2b8a24815733210e3111d921ea4",
+      "baseline_comparison": "unchanged"
+    },
+    {
+      "path": "services/snapshot/mechanism_status.c",
+      "bytes": 2535,
+      "sha256": "00bbab9387c8de09c6cfb7c248764cfd7e20589f5df37720b1d93ce0d1d8e8b6",
+      "baseline_comparison": "unchanged"
+    },
+    {
+      "path": "services/snapshot/state_snapshot.c",
+      "bytes": 4167,
+      "sha256": "ca7ea7325d4d6b0788af32af14fa031320db27a638dcaeec3af28f04bfc6b5a6",
+      "baseline_comparison": "unchanged"
+    },
+    {
+      "path": "services/snapshot/wheel_odom_message.c",
+      "bytes": 1842,
+      "sha256": "1e2a34aa4cbc98db5a3d46e88314a1a9acb570eb490fab1ba404516ba7256853",
+      "baseline_comparison": "unchanged"
+    },
+    {
+      "path": "services/startup/startup_gate.c",
+      "bytes": 2037,
+      "sha256": "d6b7cec126f4ac7378facfb4cf8045ffc02f381175f1d007e33eaac1ba8b4446",
+      "baseline_comparison": "unchanged"
+    },
+    {
+      "path": "services/startup/startup_gate_private.h",
+      "bytes": 373,
+      "sha256": "8503b8a0e66470cd333b8d1b5c5240809024bc90bb2f8249579c4227953a7614",
+      "baseline_comparison": "unchanged"
+    },
+    {
+      "path": "services/startup/startup_supervisor.c",
+      "bytes": 5616,
+      "sha256": "2e474e8510bd2b9d7f2320ced54adcc54c0d6afb777fe7c78dd5d9e4eabd979a",
+      "baseline_comparison": "unchanged"
+    },
+    {
+      "path": "services/startup/startup_supervisor_core.c",
+      "bytes": 7951,
+      "sha256": "91f756bf16f47cf933f4df05167590298d8a588d646e3f4e40942fa69b93535d",
+      "baseline_comparison": "modified"
+    },
+    {
+      "path": "services/task_table/task_table.c",
+      "bytes": 5561,
+      "sha256": "405de21df782808062aa0bf732e3b25bceae2b08af51c48d5da4dc995d71eb85",
+      "baseline_comparison": "unchanged"
+    },
+    {
+      "path": "services/watchdog/watchdog_service.c",
+      "bytes": 6431,
+      "sha256": "1495f6be63d06ddd4f12cefff527e75df767cfecafc3d877e6697f4d8ce4c601",
+      "baseline_comparison": "unchanged"
+    },
+    {
+      "path": "tests/CMakeLists.txt",
+      "bytes": 22002,
+      "sha256": "4793967251bb1cfd79746a1d7d58623cad0854eabb6c0683c8f31517330a71cb",
+      "baseline_comparison": "not_in_pre_execution_selection"
+    },
+    {
+      "path": "tests/amr_test.h",
+      "bytes": 1086,
+      "sha256": "b1b80dab9d24969502e4bcc1ec278410b24859829f1512f2a0ca93cc74955ee2",
+      "baseline_comparison": "unchanged"
+    },
+    {
+      "path": "tests/fixtures/bms_capture.h",
+      "bytes": 1855,
+      "sha256": "a2acf55a4dc6166f9361e1805fcb604b6aea2455f18a2ef780a1e278682dcd90",
+      "baseline_comparison": "unchanged"
+    },
+    {
+      "path": "tests/host/critical_host.c",
+      "bytes": 575,
+      "sha256": "b3c8ae7fe4b9f1f0df9bc45afdcce0605129d5fc8911e61f3d64d28786004f56",
+      "baseline_comparison": "unchanged"
+    },
+    {
+      "path": "tests/platform/hal_stub/stm32f4xx_hal.h",
+      "bytes": 656,
+      "sha256": "edcb6710070862246633857ac518f9745cffedcb8fa0e07c3d044f284544e356",
+      "baseline_comparison": "unchanged"
+    },
+    {
+      "path": "tests/platform/test_hal_timebase.c",
+      "bytes": 1929,
+      "sha256": "bd652cb9c6908ceaf4a77e13b7a8687fc0d7b5f33e16144e5a9d553e8af9b76d",
+      "baseline_comparison": "unchanged"
+    },
+    {
+      "path": "tests/ros/lift_contract_harness.c",
+      "bytes": 3833,
+      "sha256": "c9cf54bab967197f5665d050dd488f3bb6ac820f55d58b11ac6ca1f60fd55d2f",
+      "baseline_comparison": "unchanged"
+    },
+    {
+      "path": "tests/ros/lift_contract_provider.py",
+      "bytes": 1261,
+      "sha256": "4600311df1b9e674b8d58021cdc9bcfe0f0717d6786b3056c0b53a8dfff9f34a",
+      "baseline_comparison": "unchanged"
+    },
+    {
+      "path": "tests/ros/rotate_contract_harness.c",
+      "bytes": 3951,
+      "sha256": "83e0268fe80d096b309522f7cd133e2f6f5e3f5b28a6c825febbbb6fadd0b75b",
+      "baseline_comparison": "unchanged"
+    },
+    {
+      "path": "tests/ros/rotate_contract_provider.py",
+      "bytes": 1305,
+      "sha256": "8d64c0e848b3df297601a22fae8fda4fae770aba42d83a1dd2e86bef244fbba1",
+      "baseline_comparison": "unchanged"
+    },
+    {
+      "path": "tests/ros/test_lift_action_client.py",
+      "bytes": 7119,
+      "sha256": "d5e8974b9be6801c54d1065cd0986674e52d28fc679c60a0f726bcd981aba2b5",
+      "baseline_comparison": "unchanged"
+    },
+    {
+      "path": "tests/ros/test_rotate_action_client.py",
+      "bytes": 7674,
+      "sha256": "0f8e5f297f488a8fc9631255b20046e47c1dd4fd6163602c79312fcc8bc3cce6",
+      "baseline_comparison": "unchanged"
+    },
+    {
+      "path": "tests/ros/test_velocity_topics_isolated.py",
+      "bytes": 8143,
+      "sha256": "2a596defc4bd66525819797340c20db028d861f6619e9d0bb2e8d524e96a3468",
+      "baseline_comparison": "not_in_pre_execution_selection"
+    },
+    {
+      "path": "tests/run_tests.c",
+      "bytes": 3793,
+      "sha256": "422162072547f231316b00cede431e11ea0a4fe58817ff585888fe53e54a73fd",
+      "baseline_comparison": "unchanged"
+    },
+    {
+      "path": "tests/test_amr_debug_monitor.py",
+      "bytes": 1622,
+      "sha256": "3b452b4bb2c92f9aba8b4d6d9591cf868d4d3c5feb317d41c414f3fa2050929c",
+      "baseline_comparison": "not_in_pre_execution_selection"
+    },
+    {
+      "path": "tests/test_lift_action_guard.py",
+      "bytes": 1529,
+      "sha256": "4b58290aec6f428f6cdb8eb567786532893dcf6bf0f407864ae3ff985b6e4273",
+      "baseline_comparison": "unchanged"
+    },
+    {
+      "path": "tests/test_lift_drive_audit_read.py",
+      "bytes": 1994,
+      "sha256": "0d0ccffcdfdd73c6b3e6653852a188cbf3f93e531fccf32758f4a90b2f4e8de4",
+      "baseline_comparison": "unchanged"
+    },
+    {
+      "path": "tests/test_lift_jog_controller.py",
+      "bytes": 4857,
+      "sha256": "4d3bf37d1d668f02058fbbccfe45562c750cd44392804a80e2982213c75bc662",
+      "baseline_comparison": "unchanged"
+    },
+    {
+      "path": "tests/test_rotate_drive_audit_read.py",
+      "bytes": 2710,
+      "sha256": "d2f987f49ba116456ca52aa08d798b896e9b8b3d845c25bb5f51df43c6e289ee",
+      "baseline_comparison": "unchanged"
+    },
+    {
+      "path": "tests/test_rotate_startup_guard.py",
+      "bytes": 8367,
+      "sha256": "df24e9a7cf11a193ae9cf1c9bc576684aeb5e1b65b033261c1af2aeaa265a50c",
+      "baseline_comparison": "unchanged"
+    },
+    {
+      "path": "tests/unit/rk_lift_reference.c",
+      "bytes": 389,
+      "sha256": "6071075bbae4051546356110a84c092af3aff49e078001fd4b600e1427cf952a",
+      "baseline_comparison": "unchanged"
+    },
+    {
+      "path": "tests/unit/test_bms_client.c",
+      "bytes": 7895,
+      "sha256": "1ec7996f32771833de94bb8cd80b0f322c0258bb82dd56b6fc5b381f66bb23e9",
+      "baseline_comparison": "unchanged"
+    },
+    {
+      "path": "tests/unit/test_bms_device.c",
+      "bytes": 5812,
+      "sha256": "fd39a8db994e0733dd8408e2fc5907201bf29421237eb5cd7c61818761e8f0d0",
+      "baseline_comparison": "unchanged"
+    },
+    {
+      "path": "tests/unit/test_bms_motion_guard.c",
+      "bytes": 5240,
+      "sha256": "b4af8d61976dd8a0a6043aeaa01ff68230bf8e9780052f9d5bd846e3f09885a8",
+      "baseline_comparison": "unchanged"
+    },
+    {
+      "path": "tests/unit/test_bms_protocol.c",
+      "bytes": 10574,
+      "sha256": "193db8414d166221c1f98300b22c005850d59abb3606533aa7b11bb7927c5880",
+      "baseline_comparison": "unchanged"
+    },
+    {
+      "path": "tests/unit/test_bms_status.c",
+      "bytes": 4623,
+      "sha256": "0b9cf2360ada70eedc35d90e2ca444e921a8d8c66cb5ea43d188e06510a167d1",
+      "baseline_comparison": "unchanged"
+    },
+    {
+      "path": "tests/unit/test_can_tx_gate.c",
+      "bytes": 8565,
+      "sha256": "55536d5279e07c478cd17190a6393ac4e37bc39883663c5f287c3dca03546f94",
+      "baseline_comparison": "unchanged"
+    },
+    {
+      "path": "tests/unit/test_canopen.c",
+      "bytes": 18882,
+      "sha256": "1445cb8447737632966732fafce30ef2085edb8e18b322720d41d454dd317546",
+      "baseline_comparison": "unchanged"
+    },
+    {
+      "path": "tests/unit/test_chassis_control.c",
+      "bytes": 18066,
+      "sha256": "10100b64f57c240cdfa2818ba2d6de8c38ac029dee39144182415703fc4dee7e",
+      "baseline_comparison": "unchanged"
+    },
+    {
+      "path": "tests/unit/test_cmd_arbiter.c",
+      "bytes": 6340,
+      "sha256": "92722dacf393c8eed07e1e6f8bf397b4676767045dc6b88872eb4c9beb2bc80f",
+      "baseline_comparison": "unchanged"
+    },
+    {
+      "path": "tests/unit/test_cmd_snapshot.c",
+      "bytes": 3856,
+      "sha256": "672061b843c7d5a9f5854510dfb85b491cc7eb9718f8e7ad5d0fd8d70b37ae3e",
+      "baseline_comparison": "unchanged"
+    },
+    {
+      "path": "tests/unit/test_command_tracking.c",
+      "bytes": 6954,
+      "sha256": "927d1b5d006286063d51359637e21a25a6516427b571adfdea9bdeaf8aa42494",
+      "baseline_comparison": "unchanged"
+    },
+    {
+      "path": "tests/unit/test_di_filter.c",
+      "bytes": 5346,
+      "sha256": "fdc766fcf84d6b6ddacdceb7e9889ae113427b78225d6ec844a2a3545b305dae",
+      "baseline_comparison": "unchanged"
+    },
+    {
+      "path": "tests/unit/test_dmx_device.c",
+      "bytes": 17042,
+      "sha256": "24b4ea71b14a294b26ae704a9afecd932696ebb84bf862c6617d6d3ede997893",
+      "baseline_comparison": "unchanged"
+    },
+    {
+      "path": "tests/unit/test_drive_status.c",
+      "bytes": 5953,
+      "sha256": "7e415295f926dc0883ad4bb1501470dda222ea0ebdee9a2defc3066dbf1fa9a0",
+      "baseline_comparison": "unchanged"
+    },
+    {
+      "path": "tests/unit/test_firmware_diagnostics.c",
+      "bytes": 1485,
+      "sha256": "de1d2b13b2c770c28f6b4c3db97b1315767317a4eda8870f9d0355b9163ad1e2",
+      "baseline_comparison": "not_in_pre_execution_selection"
+    },
+    {
+      "path": "tests/unit/test_function_demo_config.c",
+      "bytes": 1041,
+      "sha256": "ada96873f497929ff6c327e09a36b1ec82129f5711a3bb1faea7d0a204716cdc",
+      "baseline_comparison": "unchanged"
+    },
+    {
+      "path": "tests/unit/test_host_command_gate.c",
+      "bytes": 217,
+      "sha256": "d05f2b7892f8574faec56c0b742b764dd1315c9d3ed651bd8db3b12230042bff",
+      "baseline_comparison": "unchanged"
+    },
+    {
+      "path": "tests/unit/test_host_link.c",
+      "bytes": 5228,
+      "sha256": "3f0dbca4441808b8577d82792d64da17d98e357c78e707c0f2c860bdd47e3f26",
+      "baseline_comparison": "unchanged"
+    },
+    {
+      "path": "tests/unit/test_lift_action_link.c",
+      "bytes": 8398,
+      "sha256": "d33e26810eb4822bcb549d31563a90ae003acb1dd5b166124da701e34e600763",
+      "baseline_comparison": "unchanged"
+    },
+    {
+      "path": "tests/unit/test_lift_autohome.c",
+      "bytes": 5799,
+      "sha256": "0313e754e8e74ed40691bccb657fb06c203d4a5ce06d2253707c48a0b5a5dbec",
+      "baseline_comparison": "unchanged"
+    },
+    {
+      "path": "tests/unit/test_lift_commission.c",
+      "bytes": 3198,
+      "sha256": "7946281aeb4bfb03712ddcae722cdd9afb4b6502b98c7c1bdca8b9be33c20c10",
+      "baseline_comparison": "unchanged"
+    },
+    {
+      "path": "tests/unit/test_lift_endpoints.c",
+      "bytes": 15794,
+      "sha256": "9436574d69452635a2df4d7368fc5be24fd6d444115a51f10d3ab4e6c103d13a",
+      "baseline_comparison": "unchanged"
+    },
+    {
+      "path": "tests/unit/test_lift_extended_commission.c",
+      "bytes": 3549,
+      "sha256": "12a75b68e440947bd6494ef20457ff357915188ed2509b5b2f0f5c3f8b646e8b",
+      "baseline_comparison": "unchanged"
+    },
+    {
+      "path": "tests/unit/test_lift_height_map.c",
+      "bytes": 7496,
+      "sha256": "168b247a0e5913bb4c04bdb1b1a52c557d911cc4676b2f026d74d699a1d0acde",
+      "baseline_comparison": "unchanged"
+    },
+    {
+      "path": "tests/unit/test_lift_jog_bench.c",
+      "bytes": 6429,
+      "sha256": "310fd633e92a0541c4aacc3378e0341de9984612bebb4e90f382a490b0629598",
+      "baseline_comparison": "unchanged"
+    },
+    {
+      "path": "tests/unit/test_lift_lower_home_bench.c",
+      "bytes": 9044,
+      "sha256": "db8f4574a6b01d85887e29a21afb99f19298b96eb0ef604abab262bca650b74e",
+      "baseline_comparison": "unchanged"
+    },
+    {
+      "path": "tests/unit/test_lift_powered_hold.c",
+      "bytes": 3181,
+      "sha256": "60c5a42b21c5534952ca1748b20ef97d703d7f21caf2a2b9390b67be8c225293",
+      "baseline_comparison": "unchanged"
+    },
+    {
+      "path": "tests/unit/test_lift_runtime.c",
+      "bytes": 12473,
+      "sha256": "b9c1ca6a956e1f9c2865304b7925602bd181ae89117c47061483d08cfaa4a7df",
+      "baseline_comparison": "unchanged"
+    },
+    {
+      "path": "tests/unit/test_light_command.c",
+      "bytes": 5842,
+      "sha256": "ce4ef0231ab89d9df5ebcdc546ef04c18fdfaa7ec0b8a6406c476d0c0ab993f2",
+      "baseline_comparison": "unchanged"
+    },
+    {
+      "path": "tests/unit/test_light_status.c",
+      "bytes": 1782,
+      "sha256": "c9ceb92245ad51fdfe5ff180b604a6c51f8a8127cb4e6e43ff2b293c62386478",
+      "baseline_comparison": "unchanged"
+    },
+    {
+      "path": "tests/unit/test_log_service.c",
+      "bytes": 4838,
+      "sha256": "b6423dafc911dd22149682348307a003767d202b3a9a5bd5374d474a6a9d44ad",
+      "baseline_comparison": "unchanged"
+    },
+    {
+      "path": "tests/unit/test_mechanism_action.c",
+      "bytes": 15156,
+      "sha256": "a40a688e2d3992eee096315f77674b2d8691c6127dc92a586c69de7c301c7631",
+      "baseline_comparison": "unchanged"
+    },
+    {
+      "path": "tests/unit/test_mechanism_boot.c",
+      "bytes": 2572,
+      "sha256": "bb7f98484dd6b2cc4d0e8f578bfdb30f08d4e9e12a1e99ba604a8830abd3fa22",
+      "baseline_comparison": "not_in_pre_execution_selection"
+    },
+    {
+      "path": "tests/unit/test_mechanism_control.c",
+      "bytes": 9313,
+      "sha256": "945b94c594746311fd8da85e97ad0d7e1c8503655c04d67d73c34cba2db4a1fd",
+      "baseline_comparison": "unchanged"
+    },
+    {
+      "path": "tests/unit/test_mechanism_status.c",
+      "bytes": 5877,
+      "sha256": "16eceb8d6d5e5a0633e7ca8c99a27b8d5b106e402a01eb92bb31fb2ae7eb0744",
+      "baseline_comparison": "unchanged"
+    },
+    {
+      "path": "tests/unit/test_mechanism_velocity.c",
+      "bytes": 8507,
+      "sha256": "bf5b1a20511e0caf910e899a9615824bc92c60892487b8a4d0573b09843295c0",
+      "baseline_comparison": "not_in_pre_execution_selection"
+    },
+    {
+      "path": "tests/unit/test_motion_control.c",
+      "bytes": 27886,
+      "sha256": "8c7c780c4c8337e1a9d6e31a8ab7ae594b127f2891fc6c7a54acf23a0bf70493",
+      "baseline_comparison": "unchanged"
+    },
+    {
+      "path": "tests/unit/test_motor_device.c",
+      "bytes": 22865,
+      "sha256": "2b6ced11c5ca5703caf781f0b94e8457dfcaa7efbe28fc7aa59f39a2d0900463",
+      "baseline_comparison": "unchanged"
+    },
+    {
+      "path": "tests/unit/test_motor_velocity_poll.c",
+      "bytes": 21898,
+      "sha256": "784ce8684fbacf11598b3b0fc936ba8e281be89751294659cddcabbc6adb2dc8",
+      "baseline_comparison": "unchanged"
+    },
+    {
+      "path": "tests/unit/test_odom_gap_bench.c",
+      "bytes": 2822,
+      "sha256": "a8a01e89576c9c0aed236051c1789e261826c5ab7ad71a4dc69ef761b501e563",
+      "baseline_comparison": "unchanged"
+    },
+    {
+      "path": "tests/unit/test_planar_odometry.c",
+      "bytes": 7578,
+      "sha256": "8a85e488b39fa4ab27250b9c317ea6d831ccc9cb1c9e551620ec12de67ff2c78",
+      "baseline_comparison": "unchanged"
+    },
+    {
+      "path": "tests/unit/test_rk_integration_config.c",
+      "bytes": 1758,
+      "sha256": "03a22620ce8663081a4b72da8bc76e79cec37436695f8274929b8129598255de",
+      "baseline_comparison": "unchanged"
+    },
+    {
+      "path": "tests/unit/test_rotate_action.c",
+      "bytes": 7762,
+      "sha256": "6138e4b98a378461abfc90abde89f3aeb9f12cb81b8d07b6e6b482b74fbba276",
+      "baseline_comparison": "unchanged"
+    },
+    {
+      "path": "tests/unit/test_rotate_action_link.c",
+      "bytes": 8918,
+      "sha256": "8a461f53567e1a027d49ed42a3942b338cfc301d7ef912e21d4d5645602b559f",
+      "baseline_comparison": "unchanged"
+    },
+    {
+      "path": "tests/unit/test_rotate_runtime.c",
+      "bytes": 6350,
+      "sha256": "6462c369d2a86bdca6a5bb73915479f4d1c0101df2371e956f101e672c5c4e63",
+      "baseline_comparison": "modified"
+    },
+    {
+      "path": "tests/unit/test_safety_channel.c",
+      "bytes": 10420,
+      "sha256": "6bddb817ab6f2e17f6a53449a3b348ffa4be0d1e33c18f0b2ab6a0a5c2e9fcb9",
+      "baseline_comparison": "unchanged"
+    },
+    {
+      "path": "tests/unit/test_safety_status.c",
+      "bytes": 3449,
+      "sha256": "0d1ac82213055b76d1eb2408af4aa9ecd70f6fbfe956a482ee65cabbf535538c",
+      "baseline_comparison": "unchanged"
+    },
+    {
+      "path": "tests/unit/test_safety_supervisor.c",
+      "bytes": 6994,
+      "sha256": "fa43875b7c6155dd3266ece93b8e18d2f3d36b4c6c3a03caeba2c516cd2d9ff8",
+      "baseline_comparison": "unchanged"
+    },
+    {
+      "path": "tests/unit/test_startup_supervisor.c",
+      "bytes": 13179,
+      "sha256": "b3645a3fd62207cc8153a36233fcfad61ef18c4853eaf7a6bdaa67597c19912f",
+      "baseline_comparison": "modified"
+    },
+    {
+      "path": "tests/unit/test_state_snapshot.c",
+      "bytes": 4453,
+      "sha256": "e4ffa3eb2241375157ae4e6b587215b1a4e522fa7e206d2daae4c6a3781e9efb",
+      "baseline_comparison": "unchanged"
+    },
+    {
+      "path": "tests/unit/test_stop_timing.c",
+      "bytes": 4963,
+      "sha256": "d7f09434501f01f7244203b2fb8b2c39f5065d38659b098ce2718c8ed1bd922e",
+      "baseline_comparison": "unchanged"
+    },
+    {
+      "path": "tests/unit/test_task_table.c",
+      "bytes": 6132,
+      "sha256": "f010efc5238dc2099a4eae24295f41b0c3596354cd93f5d250d346bf31d3264e",
+      "baseline_comparison": "unchanged"
+    },
+    {
+      "path": "tests/unit/test_validity.c",
+      "bytes": 2129,
+      "sha256": "d1dc36d45c46a4fca2d7611130918d567b3921b9033a8d423eec53ae1af0985f",
+      "baseline_comparison": "unchanged"
+    },
+    {
+      "path": "tests/unit/test_velocity_runtime_chain.c",
+      "bytes": 8360,
+      "sha256": "44022e29252a218879afaeeae3b53011a6caa8de357fb58d64da4335bfe859bb",
+      "baseline_comparison": "not_in_pre_execution_selection"
+    },
+    {
+      "path": "tests/unit/test_velocity_topics.c",
+      "bytes": 5031,
+      "sha256": "750c65e17695c53c040550f1224e06a055e766f7e2bc59a797e73d02a5354dd6",
+      "baseline_comparison": "not_in_pre_execution_selection"
+    },
+    {
+      "path": "tests/unit/test_watchdog.c",
+      "bytes": 7526,
+      "sha256": "0ef0d8ed7cd5de5ae3a6602759c8d77bfb680e529ae01a04e90a9d7e0b652907",
+      "baseline_comparison": "unchanged"
+    },
+    {
+      "path": "tests/unit/test_wheel_odom_message.c",
+      "bytes": 3093,
+      "sha256": "8567dda526a9d1d98bcedbc6405ebe60b90de08373eb0d4e057360d470e35a7a",
+      "baseline_comparison": "unchanged"
+    },
+    {
+      "path": "tests/unit/test_wheel_trace_standalone.c",
+      "bytes": 2235,
+      "sha256": "b1cc5e5c41b46a4cdba4f814c5708d08bc5533269606dc005b2d23d0e3e7f3fd",
+      "baseline_comparison": "unchanged"
+    },
+    {
+      "path": "tools/amr_debug_monitor.py",
+      "bytes": 5544,
+      "sha256": "adcfda6718f448a95dc1ab12faba049e8bef4d7d5b2a99ffb2e3615eec7b16a4",
+      "baseline_comparison": "not_in_pre_execution_selection"
+    },
+    {
+      "path": "tools/amr_function_demo.py",
+      "bytes": 19481,
+      "sha256": "3127543e7380d95387e86ba90dd380c4e9e50379c20c9d71a3077c7ca8efdb37",
+      "baseline_comparison": "modified"
+    },
+    {
+      "path": "tools/build_microros.sh",
+      "bytes": 3409,
+      "sha256": "5cbc3034439deabccdefd103c4613f7b8640b3e672908a50bbba3b1ecfe1f2c7",
+      "baseline_comparison": "modified"
+    },
+    {
+      "path": "tools/build_rk_handoff.py",
+      "bytes": 6718,
+      "sha256": "7938423797cee46ec6ee86c947d45033dcfa0d008f7dacf0980b42793da1004d",
+      "baseline_comparison": "not_in_pre_execution_selection"
+    },
+    {
+      "path": "tools/fastdds_udp_only.xml",
+      "bytes": 1083,
+      "sha256": "e2e06a6e4127cee298e2c402d73226e82136d12cc5976b8fe976b2523befee2e",
+      "baseline_comparison": "unchanged"
+    },
+    {
+      "path": "tools/lift_action_commission.py",
+      "bytes": 11351,
+      "sha256": "0ee7e5fb2c16baccc68379f54a2a9380b8af96981303bc06586171bbc28d17fe",
+      "baseline_comparison": "modified"
+    },
+    {
+      "path": "tools/lift_action_guard.py",
+      "bytes": 638,
+      "sha256": "191bbff5f7963470946ad236c6bbfde3b26c49276546f7a87aff577578939aa6",
+      "baseline_comparison": "unchanged"
+    },
+    {
+      "path": "tools/lift_action_probe.py",
+      "bytes": 4731,
+      "sha256": "8d581d988288581e1d836d6b7fa27b2e6f58a0c203cc0bfcd022bad4a72c458b",
+      "baseline_comparison": "unchanged"
+    },
+    {
+      "path": "tools/lift_drive_audit_read.py",
+      "bytes": 8079,
+      "sha256": "e62344fe468728eda7fb7d38e4e260462e25d3b3540910a66da6325f6a4af792",
+      "baseline_comparison": "unchanged"
+    },
+    {
+      "path": "tools/lift_jog_controller.py",
+      "bytes": 15519,
+      "sha256": "4b61d055b4e0982b1d4e908febaa4d9d02fc9ca06356b6d13a009301639fca7f",
+      "baseline_comparison": "unchanged"
+    },
+    {
+      "path": "tools/lift_jog_state_observer.py",
+      "bytes": 1962,
+      "sha256": "b73106a53c439e8490a36989939ca4923f01b5dfe0f89c925a443951ca85b67b",
+      "baseline_comparison": "unchanged"
+    },
+    {
+      "path": "tools/lift_powered_hold_read.py",
+      "bytes": 8120,
+      "sha256": "9dcf33b21c13adde5b546041ba14cd6a1bd6e8bb8faed08104ce9f8ef8dd1c6f",
+      "baseline_comparison": "unchanged"
+    },
+    {
+      "path": "tools/microros_manifest.py",
+      "bytes": 3522,
+      "sha256": "7352eb5ab84b8015ed2c3cc31d90dd9d670e41f4290a67d79239c69a21da4768",
+      "baseline_comparison": "not_in_pre_execution_selection"
+    },
+    {
+      "path": "tools/rotate_action_probe.py",
+      "bytes": 5584,
+      "sha256": "db7fc357c794eeab060e0382d872ff8f5507e251ef5c8a305caa2d99a1bce19f",
+      "baseline_comparison": "not_in_pre_execution_selection"
+    },
+    {
+      "path": "tools/rotate_drive_audit_read.py",
+      "bytes": 5637,
+      "sha256": "582515abe63b8d55eb283ea00cb862d65ae36df99c5854db4b6b7954236c0001",
+      "baseline_comparison": "unchanged"
+    },
+    {
+      "path": "tools/rotate_runtime_read.py",
+      "bytes": 7639,
+      "sha256": "da6dbce9c4d0d3d875f0d1e86cbab9b48c4eb9b3cdf1f0c8b7a5bbefdc13ac73",
+      "baseline_comparison": "unchanged"
+    },
+    {
+      "path": "tools/rotate_startup_guard.py",
+      "bytes": 7065,
+      "sha256": "6a91dd16e312f7ad915b3d18c76499379c05547fea89469c6596ec831ede6bd5",
+      "baseline_comparison": "unchanged"
+    },
+    {
+      "path": "tools/rotate_startup_observer.py",
+      "bytes": 7054,
+      "sha256": "3712a075ace77cf5fb1507012ea6258f597689d435b510222a9ec51a2cdcaa13",
+      "baseline_comparison": "unchanged"
+    },
+    {
+      "path": "tools/运行六步演示.ps1",
+      "bytes": 2303,
+      "sha256": "fae2d17d98f347fd6622ac87457112f6c49889c99c31f2226095aa2c3dd771fb",
+      "baseline_comparison": "modified"
+    }
+  ],
+  "historical_artifacts_unchanged": [
+    {
+      "path": "build/rk_integration_20261020/amr_firmware.bin",
+      "unchanged": true
+    },
+    {
+      "path": "build/rk_integration_20261020/amr_firmware.elf",
+      "unchanged": true
+    },
+    {
+      "path": "build/rk_integration_20261020/amr_firmware.hex",
+      "unchanged": true
+    },
+    {
+      "path": "build/rk_integration_20261020/amr_firmware.map",
+      "unchanged": true
+    },
+    {
+      "path": "build/rk_integration_20261020/CMakeFiles/4.1.0/CMakeDetermineCompilerABI_C.bin",
+      "unchanged": true
+    }
+  ],
+  "archive_path": "build/velocity_topics_20261021/current-review-source.zip",
+  "archive_sha256": "9b88255a19cbaff88bf6c5dd75d29c8ff725943c62cf2c329b7255fb3ae71e86",
+  "firmware_flashed": false,
+  "source_full_regression": "pending"
+}

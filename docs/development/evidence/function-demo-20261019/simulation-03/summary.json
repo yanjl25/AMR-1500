@@ -1,0 +1,27 @@
+[
+  {
+    "scenario": "reject_upper",
+    "passed": true,
+    "goals": [
+      [
+        "lift",
+        72
+      ]
+    ]
+  },
+  {
+    "scenario": "missing_limit",
+    "passed": true,
+    "goals": [
+      [
+        "lift",
+        72
+      ]
+    ]
+  },
+  {
+    "scenario": "stale_odom",
+    "passed": true,
+    "goals": []
+  }
+]

@@ -1,0 +1,33 @@
+{
+  "passed": true,
+  "error": null,
+  "handoff": true,
+  "events": [
+    {
+      "event": "client_ready_waiting_local_click",
+      "wall_time": 1792398599.6412985
+    },
+    {
+      "event": "handoff_verified",
+      "wall_time": 1792398619.418509,
+      "travel_mdeg": 35695
+    },
+    {
+      "event": "agent_killed",
+      "wall_time": 1792398619.8512394
+    },
+    {
+      "event": "independent_udp_zero",
+      "wall_time": 1792398621.4212153,
+      "since_accept_seconds": 3.469625234603882
+    },
+    {
+      "event": "agent_restarted_readonly",
+      "wall_time": 1792398634.5792816
+    },
+    {
+      "event": "loss_safety_stop_and_reconnect_no_resume_passed",
+      "wall_time": 1792398659.0380337
+    }
+  ]
+}

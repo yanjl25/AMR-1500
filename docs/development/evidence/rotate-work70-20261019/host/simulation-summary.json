@@ -1,0 +1,53 @@
+[
+  {
+    "scenario": "normal",
+    "passed": true,
+    "goals": [
+      2201,
+      2202,
+      2203,
+      2204,
+      2205,
+      2206
+    ],
+    "cancels": [
+      2205
+    ],
+    "client_error": null
+  },
+  {
+    "scenario": "reject",
+    "passed": true,
+    "goals": [
+      2201
+    ],
+    "cancels": [],
+    "client_error": "AssertionError: Goal rejected; no retry"
+  },
+  {
+    "scenario": "no_feedback",
+    "passed": true,
+    "goals": [
+      2201
+    ],
+    "cancels": [
+      2201
+    ],
+    "client_error": "AssertionError: Active goal feedback stale/missing"
+  },
+  {
+    "scenario": "cancel_reject",
+    "passed": true,
+    "goals": [
+      2201,
+      2202,
+      2203,
+      2204,
+      2205
+    ],
+    "cancels": [
+      2205
+    ],
+    "client_error": "AssertionError: Planned Cancel rejected"
+  }
+]

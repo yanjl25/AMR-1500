@@ -1,0 +1,130 @@
+{
+  "date": "2026-10-19",
+  "hardware_tested": false,
+  "flashed": false,
+  "configs": {
+    "amr_lift_config": {
+      "action": {
+        "calibrated": 1,
+        "home_active_edge": 1,
+        "minimum": 0,
+        "maximum": 72000,
+        "zero_offset": 0,
+        "max_speed": 10000,
+        "acceleration": 2000,
+        "deceleration": 5000,
+        "home_fast_speed": 1000,
+        "home_fine_speed": 500,
+        "home_exit_speed": 500,
+        "home_max_travel": 82000,
+        "home_exit_max_travel": 3000,
+        "home_fine_max_travel": 3000,
+        "position_tolerance": 10000,
+        "position_stop_window": 200,
+        "home_tolerance": 500,
+        "standstill_speed": 10,
+        "feedback_ttl_us": 100000,
+        "home_stage_timeout_us": 110000000,
+        "stop_timeout_us": 3000000,
+        "home_exit_timeout_us": 15000000,
+        "home_fine_timeout_us": 15000000,
+        "debounce_us": 20000,
+        "settle_us": 200000,
+        "home_exit_clearance": 500,
+        "motion_guard_enabled": 1,
+        "motion_min_speed": 500,
+        "minimum_progress": 50,
+        "reverse_tolerance": 100,
+        "max_feedback_speed": 15000,
+        "startup_grace_us": 750000,
+        "progress_window_us": 1000000,
+        "height_map": 134514112,
+        "limit_reference_enabled": 1,
+        "overtravel_margin": 10000
+      },
+      "scale": {
+        "measured": 1,
+        "physical_units_per_rev": 5288,
+        "counts_per_rev": 65536,
+        "velocity_units_per_rpm": 17942,
+        "positive_drive_sign": -1
+      },
+      "holding_contract_validated": 1,
+      "required_holding_kind": 1,
+      "powered_hold": {
+        "feedback_ttl_us": 100000,
+        "status_ttl_us": 1500000,
+        "settle_us": 500000,
+        "max_position_span_counts": 1223
+      }
+    },
+    "amr_rotate_config": {
+      "action": {
+        "calibrated": 1,
+        "max_speed": 100000000,
+        "acceleration": 100000000,
+        "deceleration": 100000000,
+        "scan_speed": 5000000,
+        "exit_speed": 5000000,
+        "exit_clearance": 500000,
+        "window_min": 200000,
+        "window_max": 180000000,
+        "search_max": 450000000,
+        "exit_max": 180000000,
+        "position_tolerance": 3000000,
+        "stop_window": 300000,
+        "minimum_progress": 200000,
+        "reverse_tolerance": 2000000,
+        "max_feedback_speed": 120000000,
+        "feedback_ttl_us": 100000,
+        "settle_us": 300000,
+        "stop_timeout_us": 5000000,
+        "progress_window_us": 1000000,
+        "startup_grace_us": 750000
+      },
+      "motion_enabled": 1,
+      "auto_home": 1,
+      "counts_per_turn": 2312536,
+      "scale": {
+        "measured": 1,
+        "physical_units_per_rev": 10202,
+        "counts_per_rev": 65536,
+        "velocity_units_per_rpm": 17942,
+        "positive_drive_sign": -1
+      },
+      "powered_hold": {
+        "feedback_ttl_us": 100000,
+        "status_ttl_us": 1500000,
+        "settle_us": 500000,
+        "max_position_span_counts": 321
+      }
+    }
+  },
+  "sha256": {
+    "hex": "35c7d73d68c21c89b5b1d9502a18b0576928ce0cda15e85600c58b4254a17d00",
+    "elf": "09c0305a685d47e3d2b076461f7d27f2de68ebfd8a4bbd3d5cdecd404dd7b7b2",
+    "bin": "87ff133900556d599229be65d50fd2b61a09b5aa950a261ab2a9faab03b26857"
+  },
+  "library_sha256": "c6b9f1e87a2dd270f9b66241a3bc7374bf6ad43c25a1cc224a0cea8bb4879ebb",
+  "agent": "192.168.58.101:8888",
+  "flash_bytes": 327596,
+  "ram_bytes": 126272,
+  "ram_linker_remaining": 4800,
+  "ccm_bytes": 46096,
+  "script_source_sha256": {
+    "firmware\\tools\\amr_function_demo.py": "df5f74d83c8b99b85a5bb81cbbb095b61963419b7cd46479070c80f275268ef3",
+    "firmware\\tools\\amr_demo_plan.py": "96ea5983879bedf7dafdcef4c7205a862d24b32bac048e08cff2b7310774a161",
+    "firmware\\app\\microros_task.c": "71249b2bcc3f47af3134288406c84d66c871755008fe7bb6065a8e80495ffe70",
+    "firmware\\config\\function_demo_config.h": "50b26f99dbb3babda3e7f372522932bd62b2ecec986ee7b132e2338d112b5251",
+    "firmware\\cmake\\function-demo.cmake": "003229a80a25d50ee2e5770b3e42d653ccd2b94ce671412e693258e9542cad39"
+  },
+  "python_checks": 22,
+  "host_ctest_total": 43,
+  "isolated_scenarios": [
+    "normal",
+    "reject_upper",
+    "missing_limit",
+    "stale_odom"
+  ],
+  "target_demo_executed": false
+}

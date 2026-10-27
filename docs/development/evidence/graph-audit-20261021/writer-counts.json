@@ -1,0 +1,6 @@
+{
+  "rc": 0,
+  "stdout": "{\n  \"counts\": {\n    \"/wheel/odom None\": 240\n  },\n  \"last\": {\n    \"/wheel/odom None\": {\n      \"frame\": \"odom\",\n      \"child\": \"base_link\",\n      \"sec\": 1792571583,\n      \"ns\": 834783224\n    }\n  },\n  \"info\": {\n    \"/wheel/odom\": \"{'source_timestamp': 1792571583852838986, 'received_timestamp': 1792571583854191467}\"\n  }\n}\n",
+  "stderr": "",
+  "code": "import rclpy,json,time\nfrom rclpy.node import Node\nfrom nav_msgs.msg import Odometry\nfrom rclpy.qos import qos_profile_sensor_data\nrclpy.init();n=Node('odometry_writer_audit');counts={};info={};last={};errors=[]\ntopics=['/NED_odometry','/wheel/odom']\nsubs={t:n.create_subscription(Odometry,t,lambda m:None,qos_profile_sensor_data) for t in topics}\nend=time.monotonic()+12\nwhile time.monotonic()<end:\n for t,s in subs.items():\n  with s.handle:\n   data=s.handle.take_message(Odometry,False)\n  if data:\n   m,i=data\n   info[t]=repr(i)\n   gid=i.get('publisher_gid',None) if isinstance(i,dict) else None\n   k=t+' '+str(gid);counts[k]=counts.get(k,0)+1\n   last[k]=dict(frame=m.header.frame_id,child=m.child_frame_id,sec=m.header.stamp.sec,ns=m.header.stamp.nanosec)\n time.sleep(.005)\nprint(json.dumps(dict(counts=counts,last=last,info=info),indent=2));n.destroy_node();rclpy.shutdown()\n"
+}

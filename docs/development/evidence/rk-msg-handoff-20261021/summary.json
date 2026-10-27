@@ -1,0 +1,11 @@
+{
+  "status": "packaged_archive_hash_links_and_seven_message_identity_verified",
+  "archive": "E:\\200 project\\45 AMR\\deliverables\\RK消息接口交接包-0.4.0-20261021-918f99a3.zip",
+  "bytes": 38900,
+  "sha256": "9aa229df039af19f8c00b485032acd9774f08e666ced97b4ad0655815e61af9f",
+  "files": 28,
+  "new_colcon_build": "not_run; inputs match previous ARM64 build",
+  "SDK_check": "passed actual RK existing SDK",
+  "motion_test": "not_run",
+  "Agent_legacy_entities": "still_pending_cleanup"
+}

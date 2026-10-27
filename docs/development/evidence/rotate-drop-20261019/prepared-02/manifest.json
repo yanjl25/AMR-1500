@@ -1,0 +1,16 @@
+{
+  "prepared": true,
+  "motion_attempted": false,
+  "action_id": 2401,
+  "speed_deg_s": 30,
+  "target_deg": 270,
+  "execution_timeout_ms": 20000,
+  "drop_after_observed_motion_seconds": 1,
+  "home_trial": "home-09",
+  "image_sha256": "6e09b599877568e2c76fbd5df5ffede552051bca9b1f174ebf718a57889e53e8",
+  "no_reset": true,
+  "no_retry": true,
+  "reconnect_subscriptions_only": true,
+  "polarity_from_config": true,
+  "previous_trial": "drop-01 interrupted: incorrect raw sign guard"
+}

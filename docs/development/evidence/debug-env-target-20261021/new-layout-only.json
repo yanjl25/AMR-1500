@@ -1,0 +1,64 @@
+{
+  "hex_sha256": "6fb494dcc2a37beda6acfe2d2f6e0c37c78f61e0c390619783a1b137a7718702",
+  "reader_sha256": "05aed0ac8f8165e93dc8f89ee054349dc75acf8c33ccb5a4453f02d7f57e5925",
+  "layout": {
+    "rotate_config": {
+      "address": 134501584,
+      "size": 200
+    },
+    "lift_config": {
+      "address": 134501928,
+      "size": 288
+    },
+    "input": {
+      "address": 268482896,
+      "size": 80
+    },
+    "host_link": {
+      "address": 536962512,
+      "size": 64
+    },
+    "snapshot": {
+      "address": 536962668,
+      "size": 260
+    },
+    "safety_latches": {
+      "address": 536963100,
+      "size": 4
+    },
+    "fault_generation": {
+      "address": 536963116,
+      "size": 4
+    },
+    "core": {
+      "address": 536963124,
+      "size": 120
+    },
+    "config": {
+      "address": 536963244,
+      "size": 28
+    },
+    "supervisor": {
+      "address": 536963272,
+      "size": 76
+    },
+    "gate": {
+      "address": 536963364,
+      "size": 76
+    },
+    "lift": {
+      "address": 536965696,
+      "size": 200
+    },
+    "rotate": {
+      "address": 536966536,
+      "size": 184
+    },
+    "motion": {
+      "address": 536969484,
+      "size": 40
+    }
+  },
+  "samples": [],
+  "stack_report_available": false
+}

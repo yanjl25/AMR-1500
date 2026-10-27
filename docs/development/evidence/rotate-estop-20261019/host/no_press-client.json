@@ -1,0 +1,4307 @@
+{
+  "passed": false,
+  "error": "AssertionError: No physical ESTOP within 8 seconds",
+  "events": [
+    {
+      "event": "preflight_ready_no_goal",
+      "wall_time": 1792392142.88021
+    },
+    {
+      "event": "accepted",
+      "wall_time": 1792392143.1126328,
+      "uuid": [
+        127,
+        159,
+        156,
+        122,
+        101,
+        161,
+        75,
+        134,
+        154,
+        44,
+        32,
+        235,
+        146,
+        50,
+        55,
+        196
+      ]
+    },
+    {
+      "event": "motion_observed_cue",
+      "wall_time": 1792392143.298577,
+      "travel_mdeg": 6360
+    },
+    {
+      "event": "aborted_no_retry",
+      "wall_time": 1792392151.0836542,
+      "error": "AssertionError: No physical ESTOP within 8 seconds"
+    },
+    {
+      "event": "cleanup_cancel",
+      "wall_time": 1792392151.1489232,
+      "code": 0,
+      "count": 1
+    },
+    {
+      "event": "cleanup_terminal",
+      "wall_time": 1792392151.1496727,
+      "status": 5,
+      "result": {
+        "action_id": 2301,
+        "outcome": 3,
+        "reason": 0,
+        "homed": true,
+        "position_valid": true,
+        "final_angle_mdeg": 240481,
+        "stopped_confirmed": true,
+        "holding_verified": true
+      }
+    }
+  ],
+  "result": null,
+  "feedback": [
+    {
+      "at": 2611.391308845,
+      "data": {
+        "uptime_ms": 2611390,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 0,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2611.421802463,
+      "data": {
+        "uptime_ms": 2611421,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 912,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2611.45239053,
+      "data": {
+        "uptime_ms": 2611451,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 1821,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2611.482449209,
+      "data": {
+        "uptime_ms": 2611482,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 2731,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2611.512517339,
+      "data": {
+        "uptime_ms": 2611512,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 3639,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2611.543149226,
+      "data": {
+        "uptime_ms": 2611542,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 4546,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2611.573081641,
+      "data": {
+        "uptime_ms": 2611572,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 5456,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2611.603436023,
+      "data": {
+        "uptime_ms": 2611603,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 6362,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2611.641138151,
+      "data": {
+        "uptime_ms": 2611633,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 7271,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2611.664350091,
+      "data": {
+        "uptime_ms": 2611663,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 8188,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2611.698622422,
+      "data": {
+        "uptime_ms": 2611694,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 9097,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2611.724956775,
+      "data": {
+        "uptime_ms": 2611724,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 10004,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2611.765669232,
+      "data": {
+        "uptime_ms": 2611754,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 10914,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2611.785424631,
+      "data": {
+        "uptime_ms": 2611784,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 11820,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2611.815832759,
+      "data": {
+        "uptime_ms": 2611815,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 12733,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2611.846140218,
+      "data": {
+        "uptime_ms": 2611845,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 13641,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2611.878622184,
+      "data": {
+        "uptime_ms": 2611875,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 14550,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2611.906799726,
+      "data": {
+        "uptime_ms": 2611906,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 15458,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2611.937022486,
+      "data": {
+        "uptime_ms": 2611936,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 16369,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2611.967574001,
+      "data": {
+        "uptime_ms": 2611967,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 17284,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2611.997750083,
+      "data": {
+        "uptime_ms": 2611997,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 18193,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2612.028299936,
+      "data": {
+        "uptime_ms": 2612027,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 19104,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2612.058447728,
+      "data": {
+        "uptime_ms": 2612058,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 20014,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2612.088745735,
+      "data": {
+        "uptime_ms": 2612088,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 20923,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2612.125996078,
+      "data": {
+        "uptime_ms": 2612118,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 21830,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2612.149663413,
+      "data": {
+        "uptime_ms": 2612149,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 22747,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2612.180236569,
+      "data": {
+        "uptime_ms": 2612179,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 23664,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2612.210612213,
+      "data": {
+        "uptime_ms": 2612210,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 24576,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2612.240987371,
+      "data": {
+        "uptime_ms": 2612240,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 25490,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2612.271609769,
+      "data": {
+        "uptime_ms": 2612271,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 26401,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2612.301760057,
+      "data": {
+        "uptime_ms": 2612301,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 27315,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2612.332620234,
+      "data": {
+        "uptime_ms": 2612332,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 28233,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2612.369543082,
+      "data": {
+        "uptime_ms": 2612362,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 29143,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2612.392951123,
+      "data": {
+        "uptime_ms": 2612392,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 30051,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2612.429218873,
+      "data": {
+        "uptime_ms": 2612422,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 30958,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2612.453728101,
+      "data": {
+        "uptime_ms": 2612453,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 31874,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2612.495888993,
+      "data": {
+        "uptime_ms": 2612483,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 32784,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2612.514540474,
+      "data": {
+        "uptime_ms": 2612514,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 33698,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2612.545033133,
+      "data": {
+        "uptime_ms": 2612544,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 34609,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2612.575285261,
+      "data": {
+        "uptime_ms": 2612574,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 35520,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2612.605836663,
+      "data": {
+        "uptime_ms": 2612605,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 36431,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2612.636090486,
+      "data": {
+        "uptime_ms": 2612635,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 37344,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2612.666536743,
+      "data": {
+        "uptime_ms": 2612666,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 38254,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2612.696655041,
+      "data": {
+        "uptime_ms": 2612696,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 39162,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2612.72707964,
+      "data": {
+        "uptime_ms": 2612726,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 40072,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2612.75728284,
+      "data": {
+        "uptime_ms": 2612756,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 40979,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2612.787571116,
+      "data": {
+        "uptime_ms": 2612787,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 41889,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2612.817882078,
+      "data": {
+        "uptime_ms": 2612817,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 42798,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2612.848437231,
+      "data": {
+        "uptime_ms": 2612847,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 43706,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2612.879797016,
+      "data": {
+        "uptime_ms": 2612878,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 44616,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2612.909044082,
+      "data": {
+        "uptime_ms": 2612908,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 45531,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2612.939221758,
+      "data": {
+        "uptime_ms": 2612938,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 46438,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2612.969736788,
+      "data": {
+        "uptime_ms": 2612969,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 47348,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2613.000218456,
+      "data": {
+        "uptime_ms": 2612999,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 48265,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2613.030688683,
+      "data": {
+        "uptime_ms": 2613030,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 49176,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2613.061126928,
+      "data": {
+        "uptime_ms": 2613060,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 50088,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2613.091409004,
+      "data": {
+        "uptime_ms": 2613090,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 50999,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2613.121594335,
+      "data": {
+        "uptime_ms": 2613121,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 51911,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2613.153335228,
+      "data": {
+        "uptime_ms": 2613152,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 52841,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2613.185933164,
+      "data": {
+        "uptime_ms": 2613182,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 53755,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2613.213389905,
+      "data": {
+        "uptime_ms": 2613213,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 54665,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2613.249193547,
+      "data": {
+        "uptime_ms": 2613243,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 55572,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2613.274100705,
+      "data": {
+        "uptime_ms": 2613273,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 56484,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2613.309961793,
+      "data": {
+        "uptime_ms": 2613304,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 57393,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2613.334766685,
+      "data": {
+        "uptime_ms": 2613334,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 58305,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2613.370165481,
+      "data": {
+        "uptime_ms": 2613364,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 59215,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2613.395728056,
+      "data": {
+        "uptime_ms": 2613395,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 60132,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2613.427947743,
+      "data": {
+        "uptime_ms": 2613425,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 61039,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2613.45632469,
+      "data": {
+        "uptime_ms": 2613455,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 61949,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2613.489274278,
+      "data": {
+        "uptime_ms": 2613486,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 62859,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2613.516892802,
+      "data": {
+        "uptime_ms": 2613516,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 63769,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2613.547334989,
+      "data": {
+        "uptime_ms": 2613546,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 64675,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2613.577486805,
+      "data": {
+        "uptime_ms": 2613577,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 65585,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2613.609961155,
+      "data": {
+        "uptime_ms": 2613607,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 66496,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2613.638517634,
+      "data": {
+        "uptime_ms": 2613637,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 67409,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2613.669674824,
+      "data": {
+        "uptime_ms": 2613668,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 68322,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2613.699472411,
+      "data": {
+        "uptime_ms": 2613698,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 69239,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2613.731558747,
+      "data": {
+        "uptime_ms": 2613729,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 70147,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2613.76021364,
+      "data": {
+        "uptime_ms": 2613759,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 71062,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2613.791002339,
+      "data": {
+        "uptime_ms": 2613790,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 71973,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2613.820976163,
+      "data": {
+        "uptime_ms": 2613820,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 72884,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2613.851184259,
+      "data": {
+        "uptime_ms": 2613850,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 73794,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2613.881448871,
+      "data": {
+        "uptime_ms": 2613881,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 74705,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2613.913129192,
+      "data": {
+        "uptime_ms": 2613911,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 75627,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2613.942738007,
+      "data": {
+        "uptime_ms": 2613942,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 76540,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2613.972817962,
+      "data": {
+        "uptime_ms": 2613972,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 77448,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2614.003167192,
+      "data": {
+        "uptime_ms": 2614002,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 78354,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2614.033334589,
+      "data": {
+        "uptime_ms": 2614033,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 79262,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2614.063776095,
+      "data": {
+        "uptime_ms": 2614063,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 80169,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2614.094003758,
+      "data": {
+        "uptime_ms": 2614093,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 81083,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2614.124411726,
+      "data": {
+        "uptime_ms": 2614123,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 81990,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2614.163971213,
+      "data": {
+        "uptime_ms": 2614154,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 82899,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2614.184991621,
+      "data": {
+        "uptime_ms": 2614184,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 83809,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2614.215239977,
+      "data": {
+        "uptime_ms": 2614214,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 84718,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2614.245645599,
+      "data": {
+        "uptime_ms": 2614245,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 85627,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2614.275750553,
+      "data": {
+        "uptime_ms": 2614275,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 86536,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2614.30623249,
+      "data": {
+        "uptime_ms": 2614305,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 87443,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2614.336667713,
+      "data": {
+        "uptime_ms": 2614336,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 88352,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2614.367017567,
+      "data": {
+        "uptime_ms": 2614366,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 89265,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2614.397199567,
+      "data": {
+        "uptime_ms": 2614396,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 90178,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2614.427697819,
+      "data": {
+        "uptime_ms": 2614427,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 91086,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2614.45808084,
+      "data": {
+        "uptime_ms": 2614457,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 91998,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2614.488425535,
+      "data": {
+        "uptime_ms": 2614487,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 92908,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2614.518635656,
+      "data": {
+        "uptime_ms": 2614518,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 93819,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2614.548907836,
+      "data": {
+        "uptime_ms": 2614548,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 94727,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2614.579257182,
+      "data": {
+        "uptime_ms": 2614578,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 95637,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2614.609615126,
+      "data": {
+        "uptime_ms": 2614609,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 96544,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2614.639904013,
+      "data": {
+        "uptime_ms": 2614639,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 97455,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2614.670590694,
+      "data": {
+        "uptime_ms": 2614670,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 98375,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2614.701061979,
+      "data": {
+        "uptime_ms": 2614700,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 99289,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2614.731383839,
+      "data": {
+        "uptime_ms": 2614730,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 100198,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2614.761691195,
+      "data": {
+        "uptime_ms": 2614761,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 101111,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2614.792955255,
+      "data": {
+        "uptime_ms": 2614791,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 102030,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2614.822875874,
+      "data": {
+        "uptime_ms": 2614822,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 102943,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2614.853119417,
+      "data": {
+        "uptime_ms": 2614852,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 103855,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2614.883595505,
+      "data": {
+        "uptime_ms": 2614883,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 104768,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2614.913762253,
+      "data": {
+        "uptime_ms": 2614913,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 105676,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2614.944186378,
+      "data": {
+        "uptime_ms": 2614943,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 106585,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2614.974490025,
+      "data": {
+        "uptime_ms": 2614974,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 107495,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2615.004912112,
+      "data": {
+        "uptime_ms": 2615004,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 108405,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2615.035102689,
+      "data": {
+        "uptime_ms": 2615034,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 109315,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2615.06554127,
+      "data": {
+        "uptime_ms": 2615065,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 110224,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2615.095906121,
+      "data": {
+        "uptime_ms": 2615095,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 111134,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2615.126344702,
+      "data": {
+        "uptime_ms": 2615125,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 112049,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2615.156524462,
+      "data": {
+        "uptime_ms": 2615156,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 112957,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2615.186860209,
+      "data": {
+        "uptime_ms": 2615186,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 113863,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2615.222096219,
+      "data": {
+        "uptime_ms": 2615216,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 114774,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2615.247409999,
+      "data": {
+        "uptime_ms": 2615247,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 115683,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2615.290351137,
+      "data": {
+        "uptime_ms": 2615277,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 116590,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2615.308189511,
+      "data": {
+        "uptime_ms": 2615307,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 117501,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2615.338393168,
+      "data": {
+        "uptime_ms": 2615337,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 118411,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2615.368639261,
+      "data": {
+        "uptime_ms": 2615368,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 119318,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2615.398898806,
+      "data": {
+        "uptime_ms": 2615398,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 120226,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2615.429342594,
+      "data": {
+        "uptime_ms": 2615428,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 121137,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2615.459815595,
+      "data": {
+        "uptime_ms": 2615459,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 122052,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2615.490111273,
+      "data": {
+        "uptime_ms": 2615489,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 122962,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2615.520388083,
+      "data": {
+        "uptime_ms": 2615520,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 123874,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2615.550854179,
+      "data": {
+        "uptime_ms": 2615550,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 124784,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2615.581061751,
+      "data": {
+        "uptime_ms": 2615580,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 125692,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2615.611487262,
+      "data": {
+        "uptime_ms": 2615611,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 126603,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2615.641898763,
+      "data": {
+        "uptime_ms": 2615641,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 127515,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2615.672499084,
+      "data": {
+        "uptime_ms": 2615671,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 128426,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2615.702585537,
+      "data": {
+        "uptime_ms": 2615702,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 129334,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2615.735799184,
+      "data": {
+        "uptime_ms": 2615732,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 130246,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2615.763303814,
+      "data": {
+        "uptime_ms": 2615762,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 131157,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2615.802063047,
+      "data": {
+        "uptime_ms": 2615793,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 132066,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2615.823867482,
+      "data": {
+        "uptime_ms": 2615823,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 132974,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2615.868469447,
+      "data": {
+        "uptime_ms": 2615853,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 133884,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2615.884496323,
+      "data": {
+        "uptime_ms": 2615884,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 134795,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2615.914909489,
+      "data": {
+        "uptime_ms": 2615914,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 135707,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2615.945232609,
+      "data": {
+        "uptime_ms": 2615944,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 136617,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2615.975600801,
+      "data": {
+        "uptime_ms": 2615975,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 137530,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2616.006063226,
+      "data": {
+        "uptime_ms": 2616005,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 138438,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2616.036429878,
+      "data": {
+        "uptime_ms": 2616036,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 139353,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2616.066802963,
+      "data": {
+        "uptime_ms": 2616066,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 140262,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2616.097185344,
+      "data": {
+        "uptime_ms": 2616096,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 141176,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2616.129584031,
+      "data": {
+        "uptime_ms": 2616127,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 142084,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2616.157807599,
+      "data": {
+        "uptime_ms": 2616157,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 142994,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2616.188147118,
+      "data": {
+        "uptime_ms": 2616187,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 143902,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2616.218456488,
+      "data": {
+        "uptime_ms": 2616218,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 144813,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2616.268699657,
+      "data": {
+        "uptime_ms": 2616248,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 145720,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2616.278879783,
+      "data": {
+        "uptime_ms": 2616278,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 146628,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2616.309348142,
+      "data": {
+        "uptime_ms": 2616309,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 147541,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2616.339636053,
+      "data": {
+        "uptime_ms": 2616339,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 148449,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2616.370450972,
+      "data": {
+        "uptime_ms": 2616369,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 149362,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2616.400666525,
+      "data": {
+        "uptime_ms": 2616400,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 150278,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2616.431234325,
+      "data": {
+        "uptime_ms": 2616430,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 151193,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2616.4615567,
+      "data": {
+        "uptime_ms": 2616461,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 152106,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2616.492721244,
+      "data": {
+        "uptime_ms": 2616491,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 153029,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2616.522560999,
+      "data": {
+        "uptime_ms": 2616522,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 153936,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2616.553225231,
+      "data": {
+        "uptime_ms": 2616552,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 154844,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2616.584420191,
+      "data": {
+        "uptime_ms": 2616582,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 155752,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2616.613482581,
+      "data": {
+        "uptime_ms": 2616613,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 156665,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2616.655873807,
+      "data": {
+        "uptime_ms": 2616643,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 157573,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2616.674086944,
+      "data": {
+        "uptime_ms": 2616673,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 158485,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2616.704634077,
+      "data": {
+        "uptime_ms": 2616704,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 159396,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2616.73485338,
+      "data": {
+        "uptime_ms": 2616734,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 160307,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2616.765219005,
+      "data": {
+        "uptime_ms": 2616764,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 161216,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2616.795556811,
+      "data": {
+        "uptime_ms": 2616795,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 162129,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2616.825983611,
+      "data": {
+        "uptime_ms": 2616825,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 163039,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2616.862622321,
+      "data": {
+        "uptime_ms": 2616855,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 163948,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2616.886659735,
+      "data": {
+        "uptime_ms": 2616886,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 164860,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2616.918152444,
+      "data": {
+        "uptime_ms": 2616916,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 165769,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2616.947367719,
+      "data": {
+        "uptime_ms": 2616947,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 166681,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2616.978652332,
+      "data": {
+        "uptime_ms": 2616977,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 167588,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2617.007983617,
+      "data": {
+        "uptime_ms": 2617007,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 168499,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2617.048444007,
+      "data": {
+        "uptime_ms": 2617037,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 169410,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2617.06870502,
+      "data": {
+        "uptime_ms": 2617068,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 170318,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2617.098926369,
+      "data": {
+        "uptime_ms": 2617098,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 171230,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2617.129366688,
+      "data": {
+        "uptime_ms": 2617128,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 172139,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2617.159901898,
+      "data": {
+        "uptime_ms": 2617159,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 173051,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2617.190220985,
+      "data": {
+        "uptime_ms": 2617189,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 173962,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2617.220609287,
+      "data": {
+        "uptime_ms": 2617220,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 174876,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2617.251029874,
+      "data": {
+        "uptime_ms": 2617250,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 175786,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2617.281290805,
+      "data": {
+        "uptime_ms": 2617280,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 176700,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2617.311730693,
+      "data": {
+        "uptime_ms": 2617311,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 177614,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2617.342178283,
+      "data": {
+        "uptime_ms": 2617341,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 178523,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2617.372475534,
+      "data": {
+        "uptime_ms": 2617372,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 179431,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2617.402725501,
+      "data": {
+        "uptime_ms": 2617402,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 180339,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2617.441413126,
+      "data": {
+        "uptime_ms": 2617432,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 181248,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2617.463344968,
+      "data": {
+        "uptime_ms": 2617462,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 182158,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2617.4983058,
+      "data": {
+        "uptime_ms": 2617493,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 183068,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2617.524087041,
+      "data": {
+        "uptime_ms": 2617523,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 183979,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2617.559335258,
+      "data": {
+        "uptime_ms": 2617553,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 184888,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2617.584774122,
+      "data": {
+        "uptime_ms": 2617584,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 185799,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2617.618016965,
+      "data": {
+        "uptime_ms": 2617614,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 186709,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2617.645410388,
+      "data": {
+        "uptime_ms": 2617644,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 187620,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2617.687772879,
+      "data": {
+        "uptime_ms": 2617675,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 188530,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2617.706061406,
+      "data": {
+        "uptime_ms": 2617705,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 189439,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2617.736353331,
+      "data": {
+        "uptime_ms": 2617735,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 190350,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2617.771050411,
+      "data": {
+        "uptime_ms": 2617766,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 191259,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2617.797072074,
+      "data": {
+        "uptime_ms": 2617796,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 192172,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2617.83428374,
+      "data": {
+        "uptime_ms": 2617827,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 193081,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2617.85774823,
+      "data": {
+        "uptime_ms": 2617857,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 193993,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2617.888076254,
+      "data": {
+        "uptime_ms": 2617887,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 194901,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2617.918385976,
+      "data": {
+        "uptime_ms": 2617918,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 195812,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2617.948897938,
+      "data": {
+        "uptime_ms": 2617948,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 196721,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2617.979089394,
+      "data": {
+        "uptime_ms": 2617978,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 197635,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2618.009596989,
+      "data": {
+        "uptime_ms": 2618009,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 198547,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2618.03995996,
+      "data": {
+        "uptime_ms": 2618039,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 199457,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2618.070629878,
+      "data": {
+        "uptime_ms": 2618070,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 200373,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2618.100779032,
+      "data": {
+        "uptime_ms": 2618100,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 201283,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2618.131249953,
+      "data": {
+        "uptime_ms": 2618130,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 202196,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2618.161840507,
+      "data": {
+        "uptime_ms": 2618161,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 203108,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2618.192580565,
+      "data": {
+        "uptime_ms": 2618192,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 204033,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2618.223060457,
+      "data": {
+        "uptime_ms": 2618222,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 204947,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2618.253375809,
+      "data": {
+        "uptime_ms": 2618253,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 205863,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2618.283786174,
+      "data": {
+        "uptime_ms": 2618283,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 206772,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2618.31413815,
+      "data": {
+        "uptime_ms": 2618313,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 207684,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2618.344555627,
+      "data": {
+        "uptime_ms": 2618344,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 208597,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2618.37510051,
+      "data": {
+        "uptime_ms": 2618374,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 209513,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2618.405390465,
+      "data": {
+        "uptime_ms": 2618405,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 210422,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2618.435718493,
+      "data": {
+        "uptime_ms": 2618435,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 211333,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2618.466059004,
+      "data": {
+        "uptime_ms": 2618465,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 212242,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2618.496348121,
+      "data": {
+        "uptime_ms": 2618495,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 213150,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2618.526768024,
+      "data": {
+        "uptime_ms": 2618526,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 214061,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2618.557039148,
+      "data": {
+        "uptime_ms": 2618556,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 214972,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2618.587361733,
+      "data": {
+        "uptime_ms": 2618586,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 215879,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2618.617713524,
+      "data": {
+        "uptime_ms": 2618617,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 216789,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2618.647893612,
+      "data": {
+        "uptime_ms": 2618647,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 217697,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2618.678281236,
+      "data": {
+        "uptime_ms": 2618677,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 218610,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2618.708608818,
+      "data": {
+        "uptime_ms": 2618708,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 219518,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2618.738920507,
+      "data": {
+        "uptime_ms": 2618738,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 220430,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2618.769242349,
+      "data": {
+        "uptime_ms": 2618768,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 221339,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2618.799460358,
+      "data": {
+        "uptime_ms": 2618799,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 222246,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2618.829870489,
+      "data": {
+        "uptime_ms": 2618829,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 223155,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2618.860266948,
+      "data": {
+        "uptime_ms": 2618859,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 224065,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2618.896381333,
+      "data": {
+        "uptime_ms": 2618890,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 224975,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2618.921570379,
+      "data": {
+        "uptime_ms": 2618920,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 225899,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2618.96509351,
+      "data": {
+        "uptime_ms": 2618951,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 226826,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2618.982511019,
+      "data": {
+        "uptime_ms": 2618982,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 227736,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2619.012804853,
+      "data": {
+        "uptime_ms": 2619012,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 228647,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2619.04319706,
+      "data": {
+        "uptime_ms": 2619042,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 229555,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2619.073718281,
+      "data": {
+        "uptime_ms": 2619073,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 230467,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2619.104311828,
+      "data": {
+        "uptime_ms": 2619103,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 231377,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2619.134336922,
+      "data": {
+        "uptime_ms": 2619133,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 232289,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2619.169397232,
+      "data": {
+        "uptime_ms": 2619164,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 233198,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2619.194887836,
+      "data": {
+        "uptime_ms": 2619194,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 234109,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2619.231065156,
+      "data": {
+        "uptime_ms": 2619224,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 235017,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2619.255503385,
+      "data": {
+        "uptime_ms": 2619255,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 235925,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2619.290591556,
+      "data": {
+        "uptime_ms": 2619285,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 236834,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2619.31638167,
+      "data": {
+        "uptime_ms": 2619316,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 237751,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2619.350026033,
+      "data": {
+        "uptime_ms": 2619346,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 238662,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2619.377070452,
+      "data": {
+        "uptime_ms": 2619376,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 239573,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    },
+    {
+      "at": 2619.420568177,
+      "data": {
+        "uptime_ms": 2619407,
+        "action_id": 2301,
+        "phase": 6,
+        "homed": true,
+        "position_valid": true,
+        "angle_mdeg": 240481,
+        "target_angle_mdeg": 270000,
+        "error_mdeg": 0,
+        "faults": 0,
+        "stopped_confirmed": false,
+        "holding_verified": false
+      }
+    }
+  ],
+  "samples": []
+}

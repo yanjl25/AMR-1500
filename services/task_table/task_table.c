@@ -29,12 +29,12 @@ static const amr_task_desc_t s_tasks[] = {
     { AMR_WD_MOTION,     "motion",       5u,     25000u,   AMR_PRIO_MOTION,     512u  },  /*  2 KB */
     { AMR_WD_MECHANISM,  "mechanism",   10u,     50000u,   AMR_PRIO_MECHANISM,  512u  },  /*  2 KB */
     { AMR_WD_SUPERVISOR, "supervisor",  10u,     50000u,   AMR_PRIO_SUPERVISOR, 512u  },  /*  2 KB */
-    { AMR_WD_DEVICE,     "device",     100u,    500000u,   AMR_PRIO_DEVICE,     512u  },  /*  2 KB */
+    { AMR_WD_DEVICE,     "device",     100u,    500000u,   AMR_PRIO_DEVICE,     768u  },  /* 3 KB：BMS解析+LwIP实测余量 */
     { AMR_WD_DMX,        "dmx",         20u,    100000u,   AMR_PRIO_DMX,        256u  },  /*  1 KB */
-    { AMR_WD_DIAG,       "diag",       100u,    500000u,   AMR_PRIO_DIAG,       512u  },  /*  2 KB */
+    { AMR_WD_DIAG,       "diag",       100u,    500000u,   AMR_PRIO_DIAG,       640u  },  /* 2.5 KB: demo minimum was only 208 B. */
 
     /* ---- 事件驱动：period 与 deadline 均为 0 ---- */
-    { AMR_WD_MICROROS,   "microros",     0u,         0u,   AMR_PRIO_MICROROS,  2560u  },  /* 10 KB */
+    { AMR_WD_MICROROS,   "microros",     0u,         0u,   AMR_PRIO_MICROROS,  3072u  },  /* 12 KB */
     { AMR_WD_STORAGE,    "storage",      0u,         0u,   AMR_PRIO_STORAGE,    512u  },  /*  2 KB */
 };
 

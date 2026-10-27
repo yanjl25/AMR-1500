@@ -1,0 +1,18 @@
+{
+  "status": "RK_debug_image_deployed_ARM64_isolated_verified_target_observation_pending",
+  "firmware_build_id": "0x918f99a3",
+  "image_tag": "amr-debug:0.4.0-918f99a3-ff2ee69d",
+  "image_id": "sha256:46c7665747215991b909b9142d86432b704f7dc033d07a0e2bcef0423044c0f0",
+  "existing_compose_containers_agent_unchanged": true,
+  "runtime_UID_GID": "1000:1000",
+  "runtime_overlay_delta": "pin image and set recording-directory owner UID/GID; frozen SDK/monitor/Dockerfile/entrypoint/XML unchanged",
+  "tests": "SDK/hash/CDR and complete frozen isolated ROS contract test passed on real RK ARM64",
+  "test_network": "none",
+  "test_ROS_domain": 97,
+  "real_domain_monitor_started": false,
+  "firmware_flashed": false,
+  "RK_business_modified": false,
+  "target_hardware_tests": "not_run",
+  "frozen_checksum_portability": "first offline package SHA256SUMS is CRLF; Linux: sed s/\\r$// SHA256SUMS | sha256sum -c -; do not mutate frozen package",
+  "new_payload_checksum_LF_verified_on_RK": true
+}

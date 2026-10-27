@@ -1,0 +1,31 @@
+1. 前进0.1米
+2. 后退0.1米
+3. 底盘原地逆时针一圈
+4. 托盘顶升至上限位（72mm端点）
+5. 托盘逆时针一圈（三段120°）
+6. 托盘下降至下限位（0mm端点）
+仅限空载，车轮落地、路径及机构全周无遮挡、充电器断开，人员可随时急停。
+现有其他控制客户端须停止；本程序不清锁存、不自动复位。
+准备就绪后输入 START（其他输入退出）：{"event": "step_started", "at": 22345.631045479, "name": "1 前进", "target": 0.1}
+{"event": "step_completed", "at": 22347.341421542, "name": "1 前进", "measured": 0.09523419552987616}
+{"event": "step_started", "at": 22347.358471452, "name": "2 后退", "target": 0.1}
+{"event": "step_completed", "at": 22349.081027684, "name": "2 后退", "measured": 0.09520681650191183}
+{"event": "step_started", "at": 22349.09510881, "name": "3 底盘原地逆时针一圈", "target": 6.283185307179586}
+{"event": "step_completed", "at": 22381.601780453, "name": "3 底盘原地逆时针一圈", "measured": 6.273374895755801}
+{"event": "step_started", "at": 22381.629551295, "name": "4 顶升上限位"}
+{"event": "goal_accepted", "at": 22381.669354256, "axis": "lift", "goal": {"operation": 1, "action_id": 10001, "stamp": {"sec": 1792411913, "nanosec": 320580232}, "valid_for_ms": 1000, "target_height_mm": 72, "max_speed_um_s": 10000, "execution_timeout_ms": 120000}}
+{"event": "goal_completed", "at": 22381.93062031, "axis": "lift", "result": {"action_id": 10001, "outcome": 2, "reason": 0, "homed": true, "position_valid": true, "final_height_um": 72000, "stopped_confirmed": true, "holding_verified": true}}
+{"event": "step_completed", "at": 22382.510618327, "name": "4 顶升上限位"}
+{"event": "step_started", "at": 22382.530009924, "name": "5 托盘逆时针一圈"}
+{"event": "goal_accepted", "at": 22382.567985586, "axis": "rotate", "goal": {"operation": 1, "action_id": 10002, "stamp": {"sec": 1792411914, "nanosec": 219650260}, "valid_for_ms": 1000, "target_angle_mdeg": 120000, "max_speed_mdeg_s": 30000, "execution_timeout_ms": 120000}}
+{"event": "goal_completed", "at": 22382.810955248, "axis": "rotate", "result": {"action_id": 10002, "outcome": 2, "reason": 0, "homed": true, "position_valid": true, "final_angle_mdeg": 120000, "stopped_confirmed": true, "holding_verified": true}}
+{"event": "goal_accepted", "at": 22383.402676702, "axis": "rotate", "goal": {"operation": 1, "action_id": 10003, "stamp": {"sec": 1792411915, "nanosec": 55679434}, "valid_for_ms": 1000, "target_angle_mdeg": 240000, "max_speed_mdeg_s": 30000, "execution_timeout_ms": 120000}}
+{"event": "goal_completed", "at": 22383.661132916, "axis": "rotate", "result": {"action_id": 10003, "outcome": 2, "reason": 0, "homed": true, "position_valid": true, "final_angle_mdeg": 240000, "stopped_confirmed": true, "holding_verified": true}}
+{"event": "goal_accepted", "at": 22384.262431006, "axis": "rotate", "goal": {"operation": 1, "action_id": 10004, "stamp": {"sec": 1792411915, "nanosec": 915497382}, "valid_for_ms": 1000, "target_angle_mdeg": 0, "max_speed_mdeg_s": 30000, "execution_timeout_ms": 120000}}
+{"event": "goal_completed", "at": 22384.521817254, "axis": "rotate", "result": {"action_id": 10004, "outcome": 2, "reason": 0, "homed": true, "position_valid": true, "final_angle_mdeg": 0, "stopped_confirmed": true, "holding_verified": true}}
+{"event": "step_completed", "at": 22385.10190849, "name": "5 托盘逆时针一圈"}
+{"event": "step_started", "at": 22385.125897664, "name": "6 下降下限位"}
+{"event": "goal_accepted", "at": 22385.180795115, "axis": "lift", "goal": {"operation": 1, "action_id": 10005, "stamp": {"sec": 1792411916, "nanosec": 826401352}, "valid_for_ms": 1000, "target_height_mm": 0, "max_speed_um_s": 10000, "execution_timeout_ms": 120000}}
+{"event": "goal_completed", "at": 22385.431534404, "axis": "lift", "result": {"action_id": 10005, "outcome": 2, "reason": 0, "homed": true, "position_valid": true, "final_height_um": 0, "stopped_confirmed": true, "holding_verified": true}}
+{"event": "step_completed", "at": 22386.010847989, "name": "6 下降下限位"}
+{"event": "demo_completed", "at": 22386.032174276}

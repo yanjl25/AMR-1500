@@ -9,14 +9,15 @@
  * 它在安全脊柱里的位置（指南 5.1 要点 3）
  * ===========================================================================
  *
- *   急停 / 防撞条 / 限位 ──硬接点──► SafetyTask(1ms,最高优先级)
- *                                       ├─► 直接置安全 DO（不经应用层）
- *                                       ├─► 撤销运动使能（不经命令快照）
- *                                       └─► 故障锁存（掉电保持，不依赖任何上层）
+ *   急停 / 防撞条 / 限位 ──DI──► SafetyTask(1ms,最高优先级)
+ *                                  ├─► 软件运动/方向门控
+ *                                  ├─► 状态与本地灯光
+ *                                  └─► RAM故障锁存（不承诺掉电保持）
  *
  * 本模块就是那个"表决"：把 8 路 DI 的**逻辑语义**汇成两个输出 ——
  * 「还允不允许动」和「哪些方向不允许」。它不读任何快照、不调用任何上层，
- * 因此 L1~L6 全部卡死时它仍然独立成立。
+ * 它仍依赖MCU、RTOS和通讯停车。不能声称在软件卡死时独立成立；
+ * STO/接触器及原车急停实际断能路径需硬件验证，见DEC-01 Q-01。
  *
  * 输入是**逻辑信号**（急停、前防撞、举升上限位…），不是 DI 通道号。
  * 通道号到逻辑信号的映射属于驱动层（drivers/safety_io），放在那里才能
@@ -101,6 +102,19 @@ typedef enum {
  */
 void amr_safety_init(void);
 
+/** REQ-12: boot-time configuration, called after init and before tasks start.
+ * required selects communication telemetry only; BMS never gates motion. */
+void amr_safety_require_bms(bool required);
+/** SafetyTask-only update, task context; online must include sample freshness.
+ * Reconnection automatically restores reporting. No communication latch. */
+void amr_safety_update_bms_online(bool online);
+/** New fault-event generation, incremented even if a latched source retrips. */
+uint32_t amr_safety_fault_generation(void);
+/** Thread-safe query of the BMS gate only, independent of DI limits/ESTOP. */
+bool amr_safety_bms_motion_allowed(void);
+/** Current communication telemetry; not a motion permission or fault latch. */
+bool amr_safety_bms_online(void);
+
 /**
  * @brief 提交一次表决输入并更新状态。SafetyTask 每 1ms 调用一次。
  *
@@ -116,7 +130,8 @@ bool amr_safety_motion_enabled(void);
 /** @brief 指定方向当前是否允许。 */
 bool amr_safety_dir_allowed(amr_move_dir_t dir);
 
-/** @brief 本模块名下的故障位域（FAULT_BIT_ESTOP / BUMPER_* / LIMIT_*）。 */
+/** Local latches: ESTOP and BUMPER_*. BMS communication is telemetry only.
+ * Limits are directional interlocks and are not fault bits. */
 fault_bitmap_t amr_safety_faults(void);
 
 /**
@@ -125,7 +140,7 @@ fault_bitmap_t amr_safety_faults(void);
  * @param mask 要清除的故障位；只有本模块名下的位会被处理，其余忽略。
  * @return AMR_OK           已清除（或该位本就没置位）
  *         AMR_ERR_PARAM    mask == 0
- *         AMR_ERR_STATE    对应输入**当前仍然有效**，拒绝清除
+ *         AMR_ERR_STATE    对应急停/防撞输入仍有效，拒绝整组清除。
  */
 amr_rc_t amr_safety_clear(fault_bitmap_t mask);
 

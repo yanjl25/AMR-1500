@@ -1,0 +1,15 @@
+{
+  "passed": true,
+  "center": {
+    "entry_udeg": 272909688,
+    "exit_udeg": 279320313,
+    "center_udeg": 276115000,
+    "window_width_deg": 6.410625,
+    "final_error_deg": 0.194436
+  },
+  "physical_confirmation": {
+    "user_reply": "现场正常，急停已释放"
+  },
+  "release_check_source": "drop-03/release-summary.json",
+  "image_sha256": "3d977a64f9806a709287d4d7e2b87d4eaa6dadd9e3a28fd016a5cd38f1eda274"
+}

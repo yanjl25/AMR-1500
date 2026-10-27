@@ -12,6 +12,16 @@
 
 /* 唯一实例。禁止外部直接访问，只能经本文件的接口读写。 */
 static cmd_snapshot_t s_cmd;
+static cmd_tracking_t s_tracking;
+
+static void new_session(void)
+{
+    if (++s_cmd.session == 0u) { s_cmd.session = 1u; }
+    s_cmd.rx_seq = 0u;
+    s_tracking.last_rx_seq = 0u;
+    s_tracking.last_exec_seq = 0u;
+    s_tracking.valid = true;
+}
 
 void cmd_snapshot_init(void)
 {
@@ -19,7 +29,10 @@ void cmd_snapshot_init(void)
     amr_critical_enter();
 
     s_cmd.validity.seq         = 0u;   /* 0 = 从未写入 */
+    new_session();
     s_cmd.validity.stamp       = 0u;
+    s_cmd.ttl_us               = 0u;
+    s_cmd.discard_on_expiry    = false;
     s_cmd.validity.valid_until = 0u;
     s_cmd.chassis.linear       = 0;
     s_cmd.chassis.angular      = 0;
@@ -27,6 +40,30 @@ void cmd_snapshot_init(void)
     s_cmd.chassis.enable       = false;
     s_cmd.rx_seq               = 0u;
 
+    amr_critical_exit();
+}
+
+void cmd_snapshot_invalidate(void)
+{
+    amr_critical_enter();
+    new_session();
+    s_cmd.validity.seq = 0u;
+    s_cmd.validity.valid_until = 0u;
+    s_cmd.ttl_us=0u;s_cmd.discard_on_expiry=false;
+    s_cmd.chassis.linear = 0;
+    s_cmd.chassis.angular = 0;
+    s_cmd.chassis.enable = false;
+    if (s_cmd.chassis.mode != CMD_MODE_ESTOP) {
+        s_cmd.chassis.mode = CMD_MODE_STOP;
+    }
+    amr_critical_exit();
+}
+
+void cmd_snapshot_confirm_local_reset(void)
+{
+    amr_critical_enter();
+    s_cmd.chassis.mode = CMD_MODE_STOP;
+    cmd_snapshot_invalidate();
     amr_critical_exit();
 }
 
@@ -55,8 +92,15 @@ amr_rc_t cmd_snapshot_write_chassis(const cmd_chassis_t *c, uint32_t seq,
 
     s_cmd.chassis = *c;
     s_cmd.rx_seq  = seq;
+    s_tracking.last_rx_seq = seq;
     s_cmd.validity.stamp       = now;
+    s_cmd.ttl_us               = ttl;
+    s_cmd.discard_on_expiry    = false;
     s_cmd.validity.valid_until = (ttl == 0u) ? 0u : (amr_time_us_t)(now + ttl);
+    if ((ttl != 0u) && (s_cmd.validity.valid_until == 0u)) {
+        /* Zero means no expiry. Skip that sentinel when the timer wraps. */
+        s_cmd.validity.valid_until = 1u;
+    }
 
     /* seq 从 1 开始递增，回绕时跳过 0，保证「0 = 从未写入」永远成立。 */
     if (s_cmd.validity.seq >= UINT32_MAX) {
@@ -67,6 +111,15 @@ amr_rc_t cmd_snapshot_write_chassis(const cmd_chassis_t *c, uint32_t seq,
 
     amr_critical_exit();
     return AMR_OK;
+}
+amr_rc_t cmd_snapshot_write_received_chassis(const cmd_chassis_t *c,uint32_t seq,
+    amr_time_us_t now,amr_time_us_t ttl)
+{
+    if(ttl==0){return AMR_ERR_PARAM;}
+    amr_critical_enter();
+    const amr_rc_t rc=cmd_snapshot_write_chassis(c,seq,now,ttl);
+    if(rc==AMR_OK){s_cmd.discard_on_expiry=true;}
+    amr_critical_exit();return rc;
 }
 
 void cmd_snapshot_force_estop(void)
@@ -118,7 +171,14 @@ bool cmd_snapshot_read_valid(cmd_snapshot_t *out, amr_time_us_t now)
         return false;
     }
 
-    if (!amr_validity_ok(&tmp.validity, now)) {
+    if (!amr_validity_ok(&tmp.validity, now) ||
+        (tmp.ttl_us != 0u && amr_time_diff(now,tmp.validity.stamp) >= tmp.ttl_us)) {
+        if(tmp.discard_on_expiry){
+            amr_critical_enter();
+            if(s_cmd.session==tmp.session && s_cmd.validity.seq==tmp.validity.seq &&
+               s_cmd.chassis.mode!=CMD_MODE_ESTOP){cmd_snapshot_invalidate();}
+            amr_critical_exit();
+        }
         return false;
     }
 
@@ -135,4 +195,27 @@ uint32_t cmd_snapshot_last_rx_seq(void)
     amr_critical_exit();
 
     return seq;
+}
+
+void cmd_snapshot_mark_executed(const cmd_snapshot_t *cmd, amr_time_us_t now)
+{
+    if (cmd == NULL) { return; }
+    amr_critical_enter();
+    if ((cmd->session == s_cmd.session) &&
+        (cmd->validity.seq == s_cmd.validity.seq) &&
+        (cmd->rx_seq == s_cmd.rx_seq) && (cmd->rx_seq != 0u) &&
+        (s_cmd.chassis.mode != CMD_MODE_ESTOP) &&
+        amr_validity_ok(&s_cmd.validity, now) &&
+        (s_cmd.ttl_us == 0u || amr_time_diff(now,s_cmd.validity.stamp) < s_cmd.ttl_us)) {
+        s_tracking.last_exec_seq = cmd->rx_seq;
+    }
+    amr_critical_exit();
+}
+
+void cmd_snapshot_read_tracking(cmd_tracking_t *out)
+{
+    if (out == NULL) { return; }
+    amr_critical_enter();
+    *out = s_tracking;
+    amr_critical_exit();
 }

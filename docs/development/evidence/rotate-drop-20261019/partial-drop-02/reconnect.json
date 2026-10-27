@@ -1,0 +1,5 @@
+{
+  "passed": false,
+  "error": "AssertionError: Missing state topics: battery, drive, mechanism, safety, system",
+  "samples": []
+}

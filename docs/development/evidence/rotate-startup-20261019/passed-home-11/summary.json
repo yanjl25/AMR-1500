@@ -1,0 +1,16 @@
+{
+  "passed": true,
+  "center": {
+    "entry_udeg": 278469091,
+    "exit_udeg": 284885943,
+    "center_udeg": 281677517,
+    "window_width_deg": 6.416852,
+    "final_error_deg": 0.145243
+  },
+  "physical_confirmation": {
+    "user_reply": "现场正确，急停已按下并释放",
+    "qualitative_observation_passed": true,
+    "independent_mechanical_measurement": false
+  },
+  "image_sha256": "3d977a64f9806a709287d4d7e2b87d4eaa6dadd9e3a28fd016a5cd38f1eda274"
+}

@@ -1,0 +1,35 @@
+[
+  {
+    "test": "unknown_result_and_cancel"
+  },
+  {
+    "test": "uncommissioned_goal_rejected",
+    "accepted": false
+  },
+  {
+    "test": "future_and_old_session_rejected"
+  },
+  {
+    "test": "home_feedback_busy_and_result",
+    "feedback": 4,
+    "status": 4
+  },
+  {
+    "test": "cached_result_and_duplicate_conflict"
+  },
+  {
+    "test": "standard_cancel_waits_for_stop_and_hold",
+    "status": 5
+  },
+  {
+    "test": "terminal_cancel_rejected_and_result_retained"
+  },
+  {
+    "test": "position_units_and_succeeded",
+    "angle_mdeg": 90000
+  },
+  {
+    "test": "negative_target_wrapped_result",
+    "angle_mdeg": 270000
+  }
+]

@@ -1,0 +1,31 @@
+{
+  "status": "superseded_by_source_do_not_use_as_final",
+  "build_id": "fb40b06b",
+  "flash_bytes": 302296,
+  "ram_bytes": 100584,
+  "ccm_bytes": 47520,
+  "artifacts": {
+    "amr_firmware.bin": {
+      "sha256": "6f5f6021ad981a49e4088b27fccdd23f6436b3aa83a8a8a25ecfd6fc12cb90e9",
+      "bytes": 302296
+    },
+    "amr_firmware.elf": {
+      "sha256": "8ab4f00ba1027c3e9f1b7072c23e7bf883b0a5549764778caceba7e2fe50d715",
+      "bytes": 1292240
+    },
+    "amr_firmware.hex": {
+      "sha256": "445a486282e824adbd200ffadb0d54ee524e6bb6e6091c7e129e087950a70e39",
+      "bytes": 850343
+    },
+    "amr_firmware.map": {
+      "sha256": "0f263af68bf02d4d8868e7457009f3d48eff0cb6b832c20520648c85ba916083",
+      "bytes": 2518606
+    }
+  },
+  "firmware_flashed": false,
+  "later_changes_require_rebuild": [
+    "continuous rotary angle and overflow handling",
+    "readiness rejection reasons",
+    "rotary fault STOPPING terminal handling"
+  ]
+}

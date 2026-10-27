@@ -1,0 +1,11 @@
+{
+  "firmware_matches": true,
+  "estop_held": true,
+  "build_id": "0x918f99a3",
+  "startup_permits": 0,
+  "HOME_requests": 0,
+  "motor_feedback_valid": [
+    true,
+    true
+  ]
+}

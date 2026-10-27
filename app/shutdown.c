@@ -1,6 +1,6 @@
 /**
  * @file    shutdown.c
- * @brief   长按关机检测与整车下电的实现（**只在目标端编译**）。
+ * @brief   长按关机检测与BMS断开保持请求（只在目标端编译）。
  *
  * 背景、三个边界见 app/shutdown.h。
  */
@@ -28,7 +28,7 @@ static uint32_t s_held_ms;         /**< 本按已持续多久     */
 /* ------------------------------------------------------------------ */
 
 /**
- * @brief 真正的下电动作。**调用之后 MCU 会在几十毫秒内掉电。**
+ * @brief 请求下电：开启OUT00使常闭触点断开，实际掉电时序由BMS决定。
  *
  * 这里就是收尾点：能做的都在这儿做完，再断回路。
  * 将来若接入 storage_service（落盘日志 / 参数），也应加在这一段之前。
@@ -37,7 +37,7 @@ static void shutdown_execute(uint32_t held_ms)
 {
     /* 先打日志再断回路 —— 顺序不能反：断完就没机会了。
        这条走 UDP，电脑那头能看到"关机"事件，是掉电现场的唯一痕迹。 */
-    (void)printf("[shutdown] 开关机按钮长按 %lums => 断开 BMS 保持回路，整车下电\n",
+    (void)printf("[shutdown] 开关机按钮长按 %lums => 开启OUT00，断开BMS常闭保持触点\n",
                  (unsigned long)held_ms);
 
     /* 事件日志留在 RAM（掉电即失），但接口先接上 —— 将来 storage_service

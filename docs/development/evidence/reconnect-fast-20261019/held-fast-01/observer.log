@@ -1,0 +1,2 @@
+{"state": "waiting", "wall_time": 1792397070.8756666, "elapsed": 0.43096010300087073, "received": [], "publishers": {"system_status": 0, "safety_state": 0, "mechanism_state": 0, "battery_state": 0}}
+PASS: held reconnect observed 15 seconds, unhomed, never started HOME, zero motion

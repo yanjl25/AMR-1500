@@ -1,0 +1,19 @@
+{
+  "scope": "Only reusable handoff files and plan/shell syntax check; no ROS/Agent/service/motion action",
+  "files": {
+    "manifest.json": "ceb447d5424b2ba98eb4a81c33e51d626dcfe34f07d7c025f838c5789b5c9fef",
+    "使用说明.md": "5056db46dbe1a1a4189b7d5a8d2cdfe40bf7fffdf09ca4cf83404ba991bfc4b7",
+    "tools/amr_velocity_test.py": "b9d4480d3e52d1d538b70dc95608e5c3cbb83e335e43aa528add43b44b40db7d",
+    "tools/run_velocity_test.sh": "fccdc3d059aa096d0ddb7fbadada4588471968ddfd5fa125f2470e6c85dd64e5",
+    "tools/amr_debug_monitor.py": "adcfda6718f448a95dc1ab12faba049e8bef4d7d5b2a99ffb2e3615eec7b16a4",
+    "tools/analyze_velocity_test.py": "4fac823f04dd973a3a8ca511a5296b700c92080dfe88aa4cfd08159366ee9bcb",
+    "checks/summary.json": "8c1d7405f36040fa3ec37578ca4e69d836baf3d3b63eae9425562920e59de11b",
+    "checks/analysis.json": "4edfc11e2e28b01aae7312705b0569325538d8c59cf01b5e89afc07d5862d7a2",
+    "checks/host-tests.log": "660943d5eafde6e3c5417a57bdb38a67affc60c9698ec3334b68c786b5d5cef0",
+    "checks/isolated-final.json": "936f0ac1ffd0761023afd4ba23bc6f38f8ab6d32460ef40dc33dac7d25342ff7",
+    "checks/flash-verified.json": "2eb5587d0107eb4d78a1feea631874ba6e2ad4d3f5ba6ca2531541cd95af0f37"
+  },
+  "status": "passed",
+  "plan_stdout": "{\n  \"mode\": \"plan_only_no_ROS\",\n  \"steps\": [\n    {\n      \"speed_m_s\": 0.02,\n      \"ramp_s\": 0.03333333333333333,\n      \"hold_s\": 2\n    },\n    {\n      \"speed_m_s\": -0.02,\n      \"ramp_s\": 0.03333333333333333,\n      \"hold_s\": 2\n    },\n    {\n      \"speed_m_s\": 0.5,\n      \"ramp_s\": 0.8333333333333334,\n      \"hold_s\": 2\n    },\n    {\n      \"speed_m_s\": -0.5,\n      \"ramp_s\": 0.8333333333333334,\n      \"hold_s\": 2\n    },\n    {\n      \"speed_m_s\": 1.0,\n      \"ramp_s\": 1.6666666666666667,\n      \"hold_s\": 2\n    },\n    {\n      \"speed_m_s\": -1.0,\n      \"ramp_s\": 1.6666666666666667,\n      \"hold_s\": 2\n    }\n  ],\n  \"ramp_m_s2\": 0.6\n}\n",
+  "stderr": ""
+}

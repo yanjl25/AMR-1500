@@ -1,0 +1,33 @@
+{
+  "status": "upgrade_flash_and_readonly_capture_executed_pending_assessment",
+  "remote_directory": "/home/neardi/amr-debug/0.4.0-20261021-918f99a3-env-d569ad22",
+  "image_tag": "amr-debug:0.4.0-918f99a3-env-d569ad22",
+  "firmware_build_id": "0x918f99a3",
+  "real_commands_published": false,
+  "before": {
+    "compose": "9421bd8f0b10000e8de55cd364f50c1b6f934c5c13131f09f2e6da77a1e8a644  /home/neardi/docker-compose.yml\n",
+    "business": "30183b5654aaeff2318951708cffcf9f85d8b230494bd759785997df6ed9baae 2026-10-21T07:28:28.72062436Z 0\n38e22114db36a4a3a2b040e698994e042b9199730bbd15a8404c405d1f6d18e2 2026-10-20T09:45:17.225989568Z 0\n",
+    "agent": " 180098  180071 /amr_ws/chassis_ws/install/micro_ros_agent/lib/micro_ros_agent/micro_ros_agent udp4 --port 8888 -v --ros-args -r __node:=micro_ros_agent\n",
+    "agent_container": "180098              micro_ros_agent\n",
+    "UDP_8888": "UNCONN 0      0      0.0.0.0:8888 0.0.0.0:*\n"
+  },
+  "image": "sha256:41e353cace7b0a33f4bb85645d957c4548f20ca23565ced8c85983c04e808a98 arm64",
+  "direct_docker_exec_shell": "passed_ROS_SDK_user_group",
+  "debug_processes": "PID                 COMMAND             COMMAND\n194943              docker-init         /sbin/docker-init -- /bin/bash --noprofile --norc -c source /opt/amr_debug/ros-env.sh && exec sleep infinity\n194954              sleep               sleep infinity\n",
+  "after_upgrade": {
+    "compose": "9421bd8f0b10000e8de55cd364f50c1b6f934c5c13131f09f2e6da77a1e8a644  /home/neardi/docker-compose.yml\n",
+    "business": "30183b5654aaeff2318951708cffcf9f85d8b230494bd759785997df6ed9baae 2026-10-21T07:28:28.72062436Z 0\n38e22114db36a4a3a2b040e698994e042b9199730bbd15a8404c405d1f6d18e2 2026-10-20T09:45:17.225989568Z 0\n",
+    "agent": " 180098  180071 /amr_ws/chassis_ws/install/micro_ros_agent/lib/micro_ros_agent/micro_ros_agent udp4 --port 8888 -v --ros-args -r __node:=micro_ros_agent\n",
+    "agent_container": "180098              micro_ros_agent\n",
+    "UDP_8888": "UNCONN 0      0      0.0.0.0:8888 0.0.0.0:*\n"
+  },
+  "monitor_exit_code": 0,
+  "readonly_remote_record": "/home/neardi/amr-debug/0.4.0-20261021-918f99a3-env-d569ad22/records/readonly-20261021-080035-444826055-197347.jsonl",
+  "after_readonly": {
+    "compose": "9421bd8f0b10000e8de55cd364f50c1b6f934c5c13131f09f2e6da77a1e8a644  /home/neardi/docker-compose.yml\n",
+    "business": "30183b5654aaeff2318951708cffcf9f85d8b230494bd759785997df6ed9baae 2026-10-21T07:28:28.72062436Z 0\n38e22114db36a4a3a2b040e698994e042b9199730bbd15a8404c405d1f6d18e2 2026-10-20T09:45:17.225989568Z 0\n",
+    "agent": " 180098  180071 /amr_ws/chassis_ws/install/micro_ros_agent/lib/micro_ros_agent/micro_ros_agent udp4 --port 8888 -v --ros-args -r __node:=micro_ros_agent\n",
+    "agent_container": "180098              micro_ros_agent\n",
+    "UDP_8888": "UNCONN 0      0      0.0.0.0:8888 0.0.0.0:*\n"
+  }
+}

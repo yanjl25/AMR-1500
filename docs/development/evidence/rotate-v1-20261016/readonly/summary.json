@@ -1,0 +1,52 @@
+{
+  "passed": true,
+  "scope": "held-ESTOP readonly only; no homing or rotary motion tested",
+  "firmware": "build/rotate_readonly_pc_20261016/amr_firmware.hex",
+  "rotate_rejected": 4,
+  "lift_rejected": 2,
+  "accepted_actions": 0,
+  "coexist_seconds": 60,
+  "coexist_samples": 60,
+  "action_observation_seconds": 60.08977264500572,
+  "action_observation_samples": 59,
+  "release_samples": 15,
+  "min_free_heap_bytes": 10280,
+  "stack_free_bytes": {
+    "safety": 520,
+    "canopen": 728,
+    "motion": 1448,
+    "mechanism": 992,
+    "supervisor": 1912,
+    "device": 1380,
+    "dmx": 400,
+    "diag": 272,
+    "microros": 9500,
+    "storage": 1928
+  },
+  "final_di": 4,
+  "final_latches": 1,
+  "final_blocked": 255,
+  "pe2_high": false,
+  "final_bms": {
+    "uptime_ms": 306136,
+    "data_valid": true,
+    "bms_online": true,
+    "sample_age_ms": 1436,
+    "temperature_age_ms": 436,
+    "temperature_valid": true,
+    "pack_mv": 49870,
+    "pack_ma": 600,
+    "soc_permille": 976,
+    "temperature_mdegc": 29000,
+    "charging": false
+  },
+  "agent_stopped": true,
+  "user_confirmed_stationary_red_flash_released": true,
+  "startup_target_fail_counter": 5,
+  "target_fail_counter_after_coexist": 5,
+  "notes": [
+    "CAN target submission failure count was already 5 after startup and did not increase during the observed window; cause not established",
+    "100 deg/s is a configured ceiling, not hardware qualification",
+    "readonly image disables Lift/Rotate motion and startup HOME"
+  ]
+}

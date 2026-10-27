@@ -28,7 +28,7 @@ LAYERS = {
 
 # 不参与检查的目录：厂商库与测试自身
 SKIP_DIRS = {
-    "vendor", "Middlewares", "project", "tests", "cmake", "ld", "startup",
+    "vendor", "Middlewares", "project", "tests", "cmake", "ld",
     "vendor_src", "vendor_inc", "config",
 }
 

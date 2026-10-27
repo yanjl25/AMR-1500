@@ -1,0 +1,11 @@
+{
+  "ESTOP_held": true,
+  "old_firmware_matches": true,
+  "old_drive_feedback_valid": [
+    true,
+    true
+  ],
+  "unavailable_feedback_not_claimed_as_zero": true,
+  "backup_sha256": "9188a1aa2722cb29011177110beb27dbf1402b3e8fbcaa45cc788f06b076b308",
+  "new_hex_sha256": "4e13f44b71be5f105a0cbef5498864ebda8305a14ff81d71e38b0c5f2636b123"
+}

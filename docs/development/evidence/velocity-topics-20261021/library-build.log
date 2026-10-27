@@ -1,0 +1,367 @@
+RET_CFLAGS=-mcpu=cortex-m4 -mthumb -mfpu=fpv4-sp-d16 -mfloat-abi=hard -Os -ffunction-sections -fdata-sections --specs=nano.specs -DENOTSUP=1 -DECANCELED=1 -DEOWNERDEAD=1 -DENOTRECOVERABLE=1 -DSTM32F407xx -DUSE_HAL_DRIVER -I/project/config -I/project/interfaces -I/project/vendor/CMSIS/Include -I/project/vendor/CMSIS/Device/ST/STM32F4xx/Include
+Crosscompiled environment: cleaning path
+Building firmware for generate_lib platform generic
+Using provided meta: /project/build/microros_velocity_topics_20261021/upstream/microros_static_library_ide/library_generation/colcon.meta
+Starting >>> rcutils
+Starting >>> rosidl_cli
+Starting >>> rosidl_typesupport_interface
+Starting >>> microcdr
+Starting >>> test_interface_files
+Starting >>> rmw_implementation_cmake
+Starting >>> tracetools
+Starting >>> tracetools_trace
+Starting >>> tracetools_read
+Starting >>> libyaml_vendor
+Finished <<< rosidl_typesupport_interface [0.61s]
+Finished <<< test_interface_files [0.62s]
+Finished <<< rmw_implementation_cmake [0.63s]
+Finished <<< tracetools_read [0.99s]
+Finished <<< tracetools_trace [1.01s]
+Starting >>> tracetools_launch
+Starting >>> ros2trace
+Finished <<< rosidl_cli [1.06s]
+Starting >>> rosidl_adapter
+Finished <<< tracetools [1.42s]
+Finished <<< microcdr [1.88s]
+Starting >>> microxrcedds_client
+Finished <<< ros2trace [0.89s]
+Finished <<< tracetools_launch [0.91s]
+Starting >>> tracetools_test
+Finished <<< rosidl_adapter [1.16s]
+Starting >>> rosidl_parser
+--- stderr: rcutils
+In file included from /uros_ws/firmware/mcu_ws/uros/rcutils/src/error_handling.c:35:
+/uros_ws/firmware/mcu_ws/uros/rcutils/src/./error_handling_helpers.h: In function '__rcutils_convert_uint64_t_into_c_str':
+/uros_ws/firmware/mcu_ws/uros/rcutils/src/./error_handling_helpers.h:109:48: warning: unused parameter 'number' [-Wunused-parameter]
+  109 | __rcutils_convert_uint64_t_into_c_str(uint64_t number, char * buffer, size_t buffer_size)
+      |                                       ~~~~~~~~~^~~~~~
+/uros_ws/firmware/mcu_ws/uros/rcutils/src/./error_handling_helpers.h:109:63: warning: unused parameter 'buffer' [-Wunused-parameter]
+  109 | __rcutils_convert_uint64_t_into_c_str(uint64_t number, char * buffer, size_t buffer_size)
+      |                                                        ~~~~~~~^~~~~~
+/uros_ws/firmware/mcu_ws/uros/rcutils/src/./error_handling_helpers.h:109:78: warning: unused parameter 'buffer_size' [-Wunused-parameter]
+  109 | __rcutils_convert_uint64_t_into_c_str(uint64_t number, char * buffer, size_t buffer_size)
+      |                                                                       ~~~~~~~^~~~~~~~~~~
+/uros_ws/firmware/mcu_ws/uros/rcutils/src/./error_handling_helpers.h: In function '__rcutils_format_error_string':
+/uros_ws/firmware/mcu_ws/uros/rcutils/src/./error_handling_helpers.h:142:28: warning: unused parameter 'error_string' [-Wunused-parameter]
+  142 |   rcutils_error_string_t * error_string,
+      |   ~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~
+/uros_ws/firmware/mcu_ws/uros/rcutils/src/./error_handling_helpers.h:143:33: warning: unused parameter 'error_state' [-Wunused-parameter]
+  143 |   const rcutils_error_state_t * error_state)
+      |   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~
+/uros_ws/firmware/mcu_ws/uros/rcutils/src/error_handling.c: In function 'rcutils_get_error_string':
+/uros_ws/firmware/mcu_ws/uros/rcutils/src/error_handling.c:240:38: warning: initializer-string for array of 'char' is too long
+  240 |     return (rcutils_error_string_t) {"error not set"};  // NOLINT(readability/braces)
+      |                                      ^~~~~~~~~~~~~~~
+/uros_ws/firmware/mcu_ws/uros/rcutils/src/error_handling.c:240:38: note: (near initialization for '(anonymous).str')
+In file included from /uros_ws/firmware/mcu_ws/uros/rcutils/src/error_handling.c:35:
+At top level:
+/uros_ws/firmware/mcu_ws/uros/rcutils/src/./error_handling_helpers.h:109:1: warning: '__rcutils_convert_uint64_t_into_c_str' defined but not used [-Wunused-function]
+  109 | __rcutils_convert_uint64_t_into_c_str(uint64_t number, char * buffer, size_t buffer_size)
+      | ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/uros_ws/firmware/mcu_ws/uros/rcutils/src/./error_handling_helpers.h:91:1: warning: '__rcutils_reverse_str' defined but not used [-Wunused-function]
+   91 | __rcutils_reverse_str(char * string_in, size_t string_len)
+      | ^~~~~~~~~~~~~~~~~~~~~
+/uros_ws/firmware/mcu_ws/uros/rcutils/src/atomic_64bits.c:53:10: warning: conflicting types for built-in function '__atomic_load_8'; expected 'long long unsigned int(const volatile void *, int)' [-Wbuiltin-declaration-mismatch]
+   53 | uint64_t __atomic_load_8(uint64_t *mem, int model) {
+      |          ^~~~~~~~~~~~~~~
+/uros_ws/firmware/mcu_ws/uros/rcutils/src/atomic_64bits.c:62:6: warning: conflicting types for built-in function '__atomic_store_8'; expected 'void(volatile void *, long long unsigned int,  int)' [-Wbuiltin-declaration-mismatch]
+   62 | void __atomic_store_8(uint64_t *mem, uint64_t val, int model) {
+      |      ^~~~~~~~~~~~~~~~
+/uros_ws/firmware/mcu_ws/uros/rcutils/src/atomic_64bits.c:70:10: warning: conflicting types for built-in function '__atomic_exchange_8'; expected 'long long unsigned int(volatile void *, long long unsigned int,  int)' [-Wbuiltin-declaration-mismatch]
+   70 | uint64_t __atomic_exchange_8(uint64_t *mem, uint64_t val, int model) {
+      |          ^~~~~~~~~~~~~~~~~~~
+/uros_ws/firmware/mcu_ws/uros/rcutils/src/atomic_64bits.c:80:10: warning: conflicting types for built-in function '__atomic_fetch_add_8'; expected 'long long unsigned int(volatile void *, long long unsigned int,  int)' [-Wbuiltin-declaration-mismatch]
+   80 | uint64_t __atomic_fetch_add_8(uint64_t *mem, uint64_t val, int model) {
+      |          ^~~~~~~~~~~~~~~~~~~~
+/uros_ws/firmware/mcu_ws/uros/rcutils/src/logging.c: In function 'rcutils_get_env_var_zero_or_one':
+/uros_ws/firmware/mcu_ws/uros/rcutils/src/logging.c:130:35: warning: unused parameter 'zero_semantic' [-Wunused-parameter]
+  130 |   const char * name, const char * zero_semantic,
+      |                      ~~~~~~~~~~~~~^~~~~~~~~~~~~
+/uros_ws/firmware/mcu_ws/uros/rcutils/src/logging.c:131:16: warning: unused parameter 'one_semantic' [-Wunused-parameter]
+  131 |   const char * one_semantic)
+      |   ~~~~~~~~~~~~~^~~~~~~~~~~~
+/uros_ws/firmware/mcu_ws/uros/rcutils/src/time_unix.c:54:4: warning: #warning is a GCC extension
+   54 | #  warning no monotonic clock function available
+      |    ^~~~~~~
+/uros_ws/firmware/mcu_ws/uros/rcutils/src/time_unix.c:54:4: warning: #warning no monotonic clock function available [-Wcpp]
+/uros_ws/firmware/mcu_ws/uros/rcutils/src/time_unix.c: In function 'rcutils_system_time_now':
+/uros_ws/firmware/mcu_ws/uros/rcutils/src/time_unix.c:76:3: warning: implicit declaration of function 'clock_gettime' [-Wimplicit-function-declaration]
+   76 |   clock_gettime(CLOCK_REALTIME, &timespec_now);
+      |   ^~~~~~~~~~~~~
+---
+Finished <<< rcutils [2.30s]
+Starting >>> rosidl_runtime_c
+Starting >>> rcl_logging_interface
+Finished <<< tracetools_test [0.66s]
+Finished <<< rosidl_parser [0.77s]
+Starting >>> rosidl_cmake
+Finished <<< microxrcedds_client [1.42s]
+--- stderr: microxrcedds_client
+/uros_ws/firmware/mcu_ws/eProsima/Micro-XRCE-DDS-Client/src/c/util/time.c: In function 'uxr_nanos':
+/uros_ws/firmware/mcu_ws/eProsima/Micro-XRCE-DDS-Client/src/c/util/time.c:71:5: warning: implicit declaration of function 'clock_gettime' [-Wimplicit-function-declaration]
+   71 |     clock_gettime(CLOCK_REALTIME, &ts);
+      |     ^~~~~~~~~~~~~
+---
+Finished <<< rosidl_runtime_c [1.19s]
+Starting >>> rmw
+Finished <<< rosidl_cmake [0.65s]
+Starting >>> rosidl_typesupport_introspection_c
+Starting >>> rosidl_generator_c
+Starting >>> rosidl_generator_dds_idl
+Finished <<< rcl_logging_interface [1.40s]
+Starting >>> rcl_logging_noop
+Finished <<< rosidl_generator_dds_idl [0.67s]
+Finished <<< rosidl_generator_c [0.97s]
+Finished <<< rosidl_typesupport_introspection_c [1.01s]
+Starting >>> micro_ros_utilities
+Starting >>> rosidl_typesupport_introspection_tests
+Finished <<< rcl_logging_noop [1.19s]
+--- stderr: rmw
+In file included from /uros_ws/firmware/mcu_ws/ros2/rmw/rmw/src/validate_full_topic_name.c:17:
+/uros_ws/firmware/mcu_ws/ros2/rmw/rmw/src/validate_full_topic_name.c: In function 'rmw_validate_full_topic_name_with_size':
+/uros_ws/firmware/mcu_ws/ros2/rmw/rmw/src/validate_full_topic_name.c:106:29: warning: array subscript has type 'char' [-Wchar-subscripts]
+  106 |       if (isdigit(topic_name[i + 1]) != 0) {
+      |                   ~~~~~~~~~~^~~~~~~
+In file included from /uros_ws/firmware/mcu_ws/ros2/rmw/rmw/src/validate_node_name.c:17:
+/uros_ws/firmware/mcu_ws/ros2/rmw/rmw/src/validate_node_name.c: In function 'rmw_validate_node_name_with_size':
+/uros_ws/firmware/mcu_ws/ros2/rmw/rmw/src/validate_node_name.c:72:24: warning: array subscript has type 'char' [-Wchar-subscripts]
+   72 |   if (isdigit(node_name[0]) != 0) {
+      |               ~~~~~~~~~^~~
+---
+Finished <<< rmw [1.56s]
+Starting >>> rosidl_typesupport_microxrcedds_c
+Finished <<< rosidl_typesupport_introspection_tests [0.83s]
+Finished <<< rosidl_typesupport_microxrcedds_c [0.87s]
+Starting >>> rosidl_typesupport_c
+Finished <<< micro_ros_utilities [1.54s]
+--- stderr: micro_ros_utilities
+/uros_ws/firmware/mcu_ws/uros/micro_ros_utilities/src/type_utilities.c: In function 'print_type_info':
+/uros_ws/firmware/mcu_ws/uros/micro_ros_utilities/src/type_utilities.c:96:61: warning: format '%u' expects argument of type 'unsigned int', but argument 7 has type 'uint32_t' {aka 'const long unsigned int'} [-Wformat=]
+   96 |       buffer, sizeof(buffer), "%sIntrospection for %s/%s - %u members, %zu B\n",
+      |                                                            ~^
+      |                                                             |
+      |                                                             unsigned int
+      |                                                            %lu
+......
+  100 |       members->member_count_,
+      |       ~~~~~~~~~~~~~~~~~~~~~~                                 
+      |              |
+      |              uint32_t {aka const long unsigned int}
+---
+Finished <<< rosidl_typesupport_c [1.26s]
+Starting >>> rosidl_default_generators
+Starting >>> rosidl_default_runtime
+Finished <<< rosidl_default_generators [0.44s]
+Finished <<< rosidl_default_runtime [0.47s]
+Starting >>> builtin_interfaces
+Starting >>> micro_ros_msgs
+Starting >>> unique_identifier_msgs
+Starting >>> lifecycle_msgs
+Starting >>> std_srvs
+--- stderr: libyaml_vendor
+Cloning into 'libyaml-0.2.5'...
+HEAD is now at 2c891fc Changes for v0.2.5 release
+CMake Warning (dev) at CMakeLists.txt:56 (add_library):
+  ADD_LIBRARY called with SHARED option but the target platform does not
+  support dynamic linking.  Building a STATIC library instead.  This may lead
+  to problems.
+This warning is for project developers.  Use -Wno-dev to suppress it.
+
+/uros_ws/firmware/mcu_ws/build/libyaml_vendor/libyaml-0.2.5-prefix/src/libyaml-0.2.5/src/api.c: In function 'yaml_strdup':
+/uros_ws/firmware/mcu_ws/build/libyaml_vendor/libyaml-0.2.5-prefix/src/libyaml-0.2.5/src/api.c:66:27: warning: implicit declaration of function 'strdup'; did you mean 'strcmp'? [-Wimplicit-function-declaration]
+   66 |     return (yaml_char_t *)strdup((char *)str);
+      |                           ^~~~~~
+      |                           strcmp
+---
+Finished <<< libyaml_vendor [8.57s]
+Finished <<< unique_identifier_msgs [2.73s]
+Finished <<< builtin_interfaces [2.84s]
+Starting >>> std_msgs
+Starting >>> action_msgs
+Starting >>> rcl_interfaces
+Starting >>> amr_msgs
+Starting >>> statistics_msgs
+Finished <<< micro_ros_msgs [2.98s]
+Starting >>> rmw_microxrcedds
+Finished <<< std_srvs [3.27s]
+Finished <<< lifecycle_msgs [4.77s]
+Finished <<< statistics_msgs [4.69s]
+Finished <<< action_msgs [4.77s]
+Starting >>> test_msgs
+Starting >>> example_interfaces
+Finished <<< amr_msgs [5.14s]
+Finished <<< rmw_microxrcedds [5.12s]
+Starting >>> rmw_implementation
+Starting >>> rosidl_typesupport_microxrcedds_test_msg
+Finished <<< rmw_implementation [1.44s]
+Finished <<< rosidl_typesupport_microxrcedds_test_msg [1.46s]
+Starting >>> rosidl_typesupport_microxrcedds_c_tests
+Finished <<< rosidl_typesupport_microxrcedds_c_tests [1.26s]
+Finished <<< rcl_interfaces [8.17s]
+Starting >>> composition_interfaces
+Starting >>> rosgraph_msgs
+Finished <<< std_msgs [9.07s]
+Starting >>> geometry_msgs
+Starting >>> actionlib_msgs
+Starting >>> test_tracetools
+Finished <<< test_tracetools [1.49s]
+Starting >>> test_tracetools_launch
+Finished <<< test_tracetools_launch [1.35s]
+Finished <<< composition_interfaces [4.59s]
+Finished <<< actionlib_msgs [4.73s]
+Finished <<< rosgraph_msgs [5.90s]
+Finished <<< example_interfaces [10.7s]
+Finished <<< test_msgs [11.8s]
+Starting >>> rcl
+Starting >>> test_rmw_implementation
+Finished <<< test_rmw_implementation [1.20s]
+Finished <<< geometry_msgs [9.69s]
+Starting >>> sensor_msgs
+Starting >>> diagnostic_msgs
+Starting >>> trajectory_msgs
+Starting >>> nav_msgs
+Starting >>> shape_msgs
+Starting >>> tf2_msgs
+--- stderr: rcl
+/uros_ws/firmware/mcu_ws/uros/rcl/rcl/src/rcl/init_options.c: In function 'rcl_init_options_copy':
+/uros_ws/firmware/mcu_ws/uros/rcl/rcl/src/rcl/init_options.c:108:24: warning: unused variable 'error_string' [-Wunused-variable]
+  108 |     rmw_error_string_t error_string = rmw_get_error_string();
+      |                        ^~~~~~~~~~~~
+/uros_ws/firmware/mcu_ws/uros/rcl/rcl/src/rcl/node_resolve_name.c: In function 'rcl_resolve_name':
+/uros_ws/firmware/mcu_ws/uros/rcl/rcl/src/rcl/node_resolve_name.c:49:28: warning: unused variable 'error' [-Wunused-variable]
+   49 |     rcutils_error_string_t error = rcutils_get_error_string();
+      |                            ^~~~~
+/uros_ws/firmware/mcu_ws/uros/rcl/rcl/src/rcl/node_resolve_name.c:97:28: warning: unused variable 'error' [-Wunused-variable]
+   97 |     rcutils_error_string_t error = rmw_get_error_string();
+      |                            ^~~~~
+/uros_ws/firmware/mcu_ws/uros/rcl/rcl/src/rcl/node_resolve_name.c:114:28: warning: unused variable 'error' [-Wunused-variable]
+  114 |     rcutils_error_string_t error = rcutils_get_error_string();
+      |                            ^~~~~
+/uros_ws/firmware/mcu_ws/uros/rcl/rcl/src/rcl/node_resolve_name.c:33:27: warning: unused parameter 'local_args' [-Wunused-parameter]
+   33 |   const rcl_arguments_t * local_args,
+      |   ~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~
+/uros_ws/firmware/mcu_ws/uros/rcl/rcl/src/rcl/node_resolve_name.c:34:27: warning: unused parameter 'global_args' [-Wunused-parameter]
+   34 |   const rcl_arguments_t * global_args,
+      |   ~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~
+/uros_ws/firmware/mcu_ws/uros/rcl/rcl/src/rcl/node_resolve_name.c:40:8: warning: unused parameter 'only_expand' [-Wunused-parameter]
+   40 |   bool only_expand,
+      |        ^
+/uros_ws/firmware/mcu_ws/uros/rcl/rcl/src/rcl/network_flow_endpoints.c: In function '__validate_network_flow_endpoint_array':
+/uros_ws/firmware/mcu_ws/uros/rcl/rcl/src/rcl/network_flow_endpoints.c:43:22: warning: variable 'error_string' set but not used [-Wunused-but-set-variable]
+   43 |   rmw_error_string_t error_string;
+      |                      ^~~~~~~~~~~~
+/uros_ws/firmware/mcu_ws/uros/rcl/rcl/src/rcl/network_flow_endpoints.c: In function 'rcl_publisher_get_network_flow_endpoints':
+/uros_ws/firmware/mcu_ws/uros/rcl/rcl/src/rcl/network_flow_endpoints.c:75:22: warning: variable 'error_string' set but not used [-Wunused-but-set-variable]
+   75 |   rmw_error_string_t error_string;
+      |                      ^~~~~~~~~~~~
+/uros_ws/firmware/mcu_ws/uros/rcl/rcl/src/rcl/network_flow_endpoints.c: In function 'rcl_subscription_get_network_flow_endpoints':
+/uros_ws/firmware/mcu_ws/uros/rcl/rcl/src/rcl/network_flow_endpoints.c:106:22: warning: variable 'error_string' set but not used [-Wunused-but-set-variable]
+  106 |   rmw_error_string_t error_string;
+      |                      ^~~~~~~~~~~~
+/uros_ws/firmware/mcu_ws/uros/rcl/rcl/src/rcl/rmw_implementation_identifier_check.c: In function 'rcl_rmw_implementation_identifier_check':
+/uros_ws/firmware/mcu_ws/uros/rcl/rcl/src/rcl/rmw_implementation_identifier_check.c:136:34: warning: unused variable 'rmw_error_msg' [-Wunused-variable]
+  136 |     const rcutils_error_string_t rmw_error_msg = rcl_get_error_string();
+      |                                  ^~~~~~~~~~~~~
+At top level:
+/uros_ws/firmware/mcu_ws/uros/rcl/rcl/src/rcl/rmw_implementation_identifier_check.c:168:13: warning: 'initialize' defined but not used [-Wunused-function]
+  168 | INITIALIZER(initialize) {
+      |             ^~~~~~~~~~
+/uros_ws/firmware/mcu_ws/uros/rcl/rcl/src/rcl/rmw_implementation_identifier_check.c:54:15: note: in definition of macro 'INITIALIZER'
+   54 |   static void f(void)
+      |               ^
+/uros_ws/firmware/mcu_ws/uros/rcl/rcl/src/rcl/graph.c: In function '__validate_node_name_and_namespace':
+/uros_ws/firmware/mcu_ws/uros/rcl/rcl/src/rcl/graph.c:56:18: warning: unused variable 'msg' [-Wunused-variable]
+   56 |     const char * msg = rmw_namespace_validation_result_string(validation_result);
+      |                  ^~~
+/uros_ws/firmware/mcu_ws/uros/rcl/rcl/src/rcl/graph.c:68:18: warning: unused variable 'msg' [-Wunused-variable]
+   68 |     const char * msg = rmw_node_name_validation_result_string(validation_result);
+      |                  ^~~
+/uros_ws/firmware/mcu_ws/uros/rcl/rcl/src/rcl/graph.c: In function '_rcl_wait_for_entities':
+/uros_ws/firmware/mcu_ws/uros/rcl/rcl/src/rcl/graph.c:524:28: warning: unused variable 'error' [-Wunused-variable]
+  524 |     rcutils_error_string_t error = rcutils_get_error_string();
+      |                            ^~~~~
+/uros_ws/firmware/mcu_ws/uros/rcl/rcl/src/rcl/graph.c:558:32: warning: unused variable 'error' [-Wunused-variable]
+  558 |         rcutils_error_string_t error = rcutils_get_error_string();
+      |                                ^~~~~
+/uros_ws/firmware/mcu_ws/uros/rcl/rcl/src/rcl/graph.c: In function '__rcl_get_info_by_topic':
+/uros_ws/firmware/mcu_ws/uros/rcl/rcl/src/rcl/graph.c:657:22: warning: variable 'error_string' set but not used [-Wunused-but-set-variable]
+  657 |   rmw_error_string_t error_string;
+      |                      ^~~~~~~~~~~~
+/uros_ws/firmware/mcu_ws/uros/rcl/rcl/src/rcl/node.c: In function 'rcl_node_init':
+/uros_ws/firmware/mcu_ws/uros/rcl/rcl/src/rcl/node.c:166:18: warning: unused variable 'msg' [-Wunused-variable]
+  166 |     const char * msg = rmw_node_name_validation_result_string(validation_result);
+      |                  ^~~
+/uros_ws/firmware/mcu_ws/uros/rcl/rcl/src/rcl/node.c:198:18: warning: unused variable 'msg' [-Wunused-variable]
+  198 |     const char * msg = rmw_namespace_validation_result_string(validation_result);
+      |                  ^~~
+In file included from /uros_ws/firmware/mcu_ws/uros/rcl/rcl/src/rcl/validate_topic_name.c:22:
+/uros_ws/firmware/mcu_ws/uros/rcl/rcl/src/rcl/validate_topic_name.c: In function 'rcl_validate_topic_name_with_size':
+/uros_ws/firmware/mcu_ws/uros/rcl/rcl/src/rcl/validate_topic_name.c:58:25: warning: array subscript has type 'char' [-Wchar-subscripts]
+   58 |   if (isdigit(topic_name[0]) != 0) {
+      |               ~~~~~~~~~~^~~
+/uros_ws/firmware/mcu_ws/uros/rcl/rcl/src/rcl/validate_topic_name.c:84:27: warning: array subscript has type 'char' [-Wchar-subscripts]
+   84 |         isdigit(topic_name[i]) != 0 &&
+      |                 ~~~~~~~~~~^~~
+/uros_ws/firmware/mcu_ws/uros/rcl/rcl/src/rcl/validate_topic_name.c:179:29: warning: array subscript has type 'char' [-Wchar-subscripts]
+  179 |       if (isdigit(topic_name[i + 1]) != 0) {
+      |                   ~~~~~~~~~~^~~~~~~
+---
+Finished <<< rcl [3.07s]
+Starting >>> rcl_action
+Starting >>> rcl_lifecycle
+--- stderr: rcl_lifecycle
+/uros_ws/firmware/mcu_ws/uros/rcl/rcl_lifecycle/src/rcl_lifecycle.c: In function 'rcl_lifecycle_state_machine_fini':
+/uros_ws/firmware/mcu_ws/uros/rcl/rcl_lifecycle/src/rcl_lifecycle.c:265:24: warning: unused variable 'error_string' [-Wunused-variable]
+  265 |     rcl_error_string_t error_string = rcl_get_error_string();
+      |                        ^~~~~~~~~~~~
+/uros_ws/firmware/mcu_ws/uros/rcl/rcl_lifecycle/src/rcl_lifecycle.c:275:24: warning: unused variable 'error_string' [-Wunused-variable]
+  275 |     rcl_error_string_t error_string = rcl_get_error_string();
+      |                        ^~~~~~~~~~~~
+/uros_ws/firmware/mcu_ws/uros/rcl/rcl_lifecycle/src/rcl_lifecycle.c: In function '_trigger_transition':
+/uros_ws/firmware/mcu_ws/uros/rcl/rcl_lifecycle/src/rcl_lifecycle.c:366:26: warning: unused variable 'error_string' [-Wunused-variable]
+  366 |       rcl_error_string_t error_string = rcl_get_error_string();
+      |                          ^~~~~~~~~~~~
+---
+Finished <<< rcl_lifecycle [2.95s]
+Finished <<< rcl_action [3.27s]
+Starting >>> rclc
+Finished <<< shape_msgs [4.35s]
+Finished <<< trajectory_msgs [4.44s]
+Finished <<< diagnostic_msgs [4.53s]
+--- stderr: tf2_msgs
+cc1: warning: command-line option '-Wnon-virtual-dtor' is valid for C++/ObjC++ but not for C
+cc1: warning: command-line option '-Woverloaded-virtual' is valid for C++/ObjC++ but not for C
+cc1: warning: command-line option '-Wnon-virtual-dtor' is valid for C++/ObjC++ but not for C
+cc1: warning: command-line option '-Woverloaded-virtual' is valid for C++/ObjC++ but not for C
+cc1: warning: command-line option '-Wnon-virtual-dtor' is valid for C++/ObjC++ but not for C
+cc1: warning: command-line option '-Woverloaded-virtual' is valid for C++/ObjC++ but not for C
+cc1: warning: command-line option '-Wnon-virtual-dtor' is valid for C++/ObjC++ but not for C
+cc1: warning: command-line option '-Woverloaded-virtual' is valid for C++/ObjC++ but not for C
+---
+Finished <<< tf2_msgs [5.36s]
+Finished <<< nav_msgs [5.91s]
+--- stderr: rclc
+/uros_ws/firmware/mcu_ws/uros/rclc/rclc/src/rclc/executor_handle.c: In function 'rclc_executor_handle_print':
+/uros_ws/firmware/mcu_ws/uros/rclc/rclc/src/rclc/executor_handle.c:84:10: warning: variable 'typeName' set but not used [-Wunused-but-set-variable]
+   84 |   char * typeName;
+      |          ^~~~~~~~
+---Finished <<< rclc [3.03s]
+
+Starting >>> rclc_lifecycle
+Starting >>> rclc_parameter
+Finished <<< rclc_lifecycle [2.33s]
+Finished <<< rclc_parameter [2.71s]
+Finished <<< sensor_msgs [11.0s]
+Starting >>> stereo_msgs
+Starting >>> visualization_msgs
+Starting >>> control_msgs
+Starting >>> sensor_msgs_py
+Finished <<< sensor_msgs_py [0.69s]
+Finished <<< stereo_msgs [2.70s]
+Finished <<< visualization_msgs [5.74s]
+Starting >>> common_interfaces
+Finished <<< common_interfaces [0.49s]
+Finished <<< control_msgs [15.3s]
+
+Summary: 70 packages finished [55.9s]
+  9 packages had stderr output: libyaml_vendor micro_ros_utilities microxrcedds_client rcl rcl_lifecycle rclc rcutils rmw tf2_msgs

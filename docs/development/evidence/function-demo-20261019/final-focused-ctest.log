@@ -1,0 +1,46 @@
+Start testing: Oct 19 20:13 �й���׼ʱ��
+----------------------------------------------------------
+32/43 Testing: function_demo_config
+32/43 Test: function_demo_config
+Command: "E:/200 project/45 AMR/firmware/build/host_function_demo_20261019/tests/amr_function_demo_config_tests.exe"
+Directory: E:/200 project/45 AMR/firmware/build/host_function_demo_20261019/tests
+"function_demo_config" start time: Oct 19 20:13 �й���׼ʱ��
+Output:
+----------------------------------------------------------
+demo envelope and BOTH calibrated action configurations passed; not a hardware test
+<end of output>
+Test time =   0.07 sec
+----------------------------------------------------------
+Test Passed.
+"function_demo_config" end time: Oct 19 20:13 �й���׼ʱ��
+"function_demo_config" time elapsed: 00:00:00
+----------------------------------------------------------
+
+33/43 Testing: function_demo_plan
+33/43 Test: function_demo_plan
+Command: "D:/python/python.exe" "E:/200 project/45 AMR/firmware/tests/test_amr_function_demo.py"
+Directory: E:/200 project/45 AMR/firmware/build/host_function_demo_20261019/tests
+"function_demo_plan" start time: Oct 19 20:13 �й���׼ʱ��
+Output:
+----------------------------------------------------------
+..................无法确认停车，请立即使用物理急停。
+....
+----------------------------------------------------------------------
+Ran 22 tests in 0.112s
+
+OK
+仅限空载，车轮落地、路径及机构全周无遮挡、充电器断开，人员可随时急停。
+现有其他控制客户端须停止；本程序不清锁存、不自动复位。
+仅限空载，车轮落地、路径及机构全周无遮挡、充电器断开，人员可随时急停。
+现有其他控制客户端须停止；本程序不清锁存、不自动复位。
+仅限空载，车轮落地、路径及机构全周无遮挡、充电器断开，人员可随时急停。
+现有其他控制客户端须停止；本程序不清锁存、不自动复位。
+<end of output>
+Test time =   0.31 sec
+----------------------------------------------------------
+Test Passed.
+"function_demo_plan" end time: Oct 19 20:13 �й���׼ʱ��
+"function_demo_plan" time elapsed: 00:00:00
+----------------------------------------------------------
+
+End testing: Oct 19 20:13 �й���׼ʱ��

@@ -1,0 +1,8 @@
+{
+  "status": "passed",
+  "original_offline_bundle_files_unchanged": true,
+  "new_deployment_handoff_files_matched": true,
+  "new_checksum_LF_only": true,
+  "MCU_source_config_interface_changes_since_918f99a3": [],
+  "missing_main_document_paths": []
+}

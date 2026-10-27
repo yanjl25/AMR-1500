@@ -1,0 +1,66 @@
+$ sha256sum /home/neardi/docker-compose.yml
+9421bd8f0b10000e8de55cd364f50c1b6f934c5c13131f09f2e6da77a1e8a644  /home/neardi/docker-compose.yml
+$ docker inspect ros2_humble_arm64 amr-lidar --format '{{.Id}} {{.State.Running}} {{.State.StartedAt}} {{.RestartCount}}'
+30183b5654aaeff2318951708cffcf9f85d8b230494bd759785997df6ed9baae true 2026-10-20T09:45:17.229234224Z 0
+38e22114db36a4a3a2b040e698994e042b9199730bbd15a8404c405d1f6d18e2 true 2026-10-20T09:45:17.225989568Z 0
+$ docker top ros2_humble_arm64 -eo pid,comm | awk '$2 ~ /micro_ros_agent/ {print}'
+2516                micro_ros_agent
+$ docker ps --filter label=com.docker.compose.project=amr-debug --filter label=com.docker.compose.service=amr-debug --format '{{json .}}'
+$ sha256sum /home/neardi/amr-debug/0.4.0-20261021-918f99a3-ff2ee69d/rk3576/debug/amr-debug.sh
+618d86f7c29281d3917e522cb160cc992de6c449f3d8df6657685fb92a9d52e3  /home/neardi/amr-debug/0.4.0-20261021-918f99a3-ff2ee69d/rk3576/debug/amr-debug.sh
+$ sha256sum /home/neardi/amr-debug/0.4.0-20261021-918f99a3-ff2ee69d/rk3576/debug/compose.console.yaml
+25035b3f70731759dc558e4aeca08bb27b923364558218255cdf7c4cc72add2c  /home/neardi/amr-debug/0.4.0-20261021-918f99a3-ff2ee69d/rk3576/debug/compose.console.yaml
+$ bash -n /home/neardi/amr-debug/0.4.0-20261021-918f99a3-ff2ee69d/rk3576/debug/amr-debug.sh
+$ bash /home/neardi/amr-debug.sh --help
+用法：bash amr-debug.sh [start|shell|check|monitor [秒数]|status|stop]
+  start     启动一个常驻空闲调试容器（默认）；不运行监视器
+  shell     自动启动并进入终端，已加载ROS/SDK与UDP-only环境
+  check     自动启动并检查容器用户、ROS环境和消息SDK；不创建ROS节点
+  monitor   显式运行只读监视器，默认60秒，记录到宿主records目录
+  status    查看独立调试服务状态
+  stop      仅停止独立调试服务，保留记录
+$ bash /home/neardi/amr-debug.sh monitor 0
+监视时长必须为1～86400的整数秒
+$ bash /home/neardi/amr-debug.sh monitor 86401
+监视时长必须为1～86400的整数秒
+$ bash /home/neardi/amr-debug.sh start
+ Container amr-debug-amr-debug-1 Creating 
+ Container amr-debug-amr-debug-1 Created 
+ Container amr-debug-amr-debug-1 Starting 
+调试容器已启动。进入：bash /home/neardi/amr-debug/0.4.0-20261021-918f99a3-ff2ee69d/rk3576/debug/amr-debug.sh shell
+ Container amr-debug-amr-debug-1 Started 
+$ bash /home/neardi/amr-debug.sh check
+SDK导入通过；UID:GID=1000:1000，ROS_DOMAIN_ID=0
+{'lift_velocity': 'double', 'rotate_velocity': 'double'}
+$ docker ps --filter label=com.docker.compose.project=amr-debug --filter label=com.docker.compose.service=amr-debug --filter label=amr.debug.role=console --format '{{.ID}}'
+bd358f1d310d
+$ bash /home/neardi/amr-debug.sh start
+ Container amr-debug-amr-debug-1 Running 
+调试容器已启动。进入：bash /home/neardi/amr-debug/0.4.0-20261021-918f99a3-ff2ee69d/rk3576/debug/amr-debug.sh shell
+$ docker ps --filter label=com.docker.compose.project=amr-debug --filter label=com.docker.compose.service=amr-debug --filter label=amr.debug.role=console --format '{{.ID}}'
+bd358f1d310d
+$ bash /home/neardi/amr-debug.sh stop
+ Container amr-debug-amr-debug-1 Stopping 
+ Container amr-debug-amr-debug-1 Stopped 
+$ docker ps --filter label=com.docker.compose.project=amr-debug --filter label=com.docker.compose.service=amr-debug --filter label=amr.debug.role=console --format '{{.ID}}'
+$ bash /home/neardi/amr-debug.sh start
+ Container amr-debug-amr-debug-1 Starting 
+调试容器已启动。进入：bash /home/neardi/amr-debug/0.4.0-20261021-918f99a3-ff2ee69d/rk3576/debug/amr-debug.sh shell
+ Container amr-debug-amr-debug-1 Started 
+$ bash /home/neardi/amr-debug.sh check
+SDK导入通过；UID:GID=1000:1000，ROS_DOMAIN_ID=0
+{'lift_velocity': 'double', 'rotate_velocity': 'double'}
+$ bash /home/neardi/amr-debug.sh status
+NAME                    IMAGE                               COMMAND                  SERVICE     CREATED          STATUS         PORTS
+amr-debug-amr-debug-1   amr-debug:0.4.0-918f99a3-ff2ee69d   "/bin/bash --noprofi…"   amr-debug   12 seconds ago   Up 3 seconds   
+[?2004hbash-5.1$ python3 -c 'from amr_msgs.msg import MechanismCommand; print("AMR_"+"SHELL_OK")'
+[?2004lAMR_SHELL_OK
+[?2004hbash-5.1$ exit
+[?2004lexit
+$ sha256sum /home/neardi/docker-compose.yml
+9421bd8f0b10000e8de55cd364f50c1b6f934c5c13131f09f2e6da77a1e8a644  /home/neardi/docker-compose.yml
+$ docker inspect ros2_humble_arm64 amr-lidar --format '{{.Id}} {{.State.Running}} {{.State.StartedAt}} {{.RestartCount}}'
+30183b5654aaeff2318951708cffcf9f85d8b230494bd759785997df6ed9baae true 2026-10-20T09:45:17.229234224Z 0
+38e22114db36a4a3a2b040e698994e042b9199730bbd15a8404c405d1f6d18e2 true 2026-10-20T09:45:17.225989568Z 0
+$ docker top ros2_humble_arm64 -eo pid,comm | awk '$2 ~ /micro_ros_agent/ {print}'
+2516                micro_ros_agent

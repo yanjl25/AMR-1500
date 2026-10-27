@@ -1,0 +1,84 @@
+$ sha256sum /home/neardi/docker-compose.yml
+9421bd8f0b10000e8de55cd364f50c1b6f934c5c13131f09f2e6da77a1e8a644  /home/neardi/docker-compose.yml
+$ docker inspect ros2_humble_arm64 amr-lidar --format '{{.Id}} {{.State.Running}} {{.State.StartedAt}} {{.RestartCount}}'
+30183b5654aaeff2318951708cffcf9f85d8b230494bd759785997df6ed9baae true 2026-10-20T09:45:17.229234224Z 0
+38e22114db36a4a3a2b040e698994e042b9199730bbd15a8404c405d1f6d18e2 true 2026-10-20T09:45:17.225989568Z 0
+$ docker top ros2_humble_arm64 -eo pid,comm | awk '$2 ~ /micro_ros_agent/ {print}'
+2516                micro_ros_agent
+$ df -Pk /home/neardi
+Filesystem     1024-blocks     Used Available Capacity Mounted on
+/dev/root         59492672 26181412  30826524      46% /
+$ awk '/MemAvailable/ {print $2}' /proc/meminfo
+7200692
+$ uname -m
+aarch64
+$ docker image inspect amr-debug:0.4.0 --format '{{.Id}}'
+sha256:bd7fea021d6457e926e279c08ecd077d5c43af4f3390f1b8f8f99147bd55237b
+$ docker tag sha256:bd7fea021d6457e926e279c08ecd077d5c43af4f3390f1b8f8f99147bd55237b amr-debug:before-918f99a3-b6fbe711
+$ mkdir -p /home/neardi/amr-debug/0.4.0-20261021-918f99a3-b6fbe711
+$ sha256sum /home/neardi/amr-debug/0.4.0-20261021-918f99a3-b6fbe711/payload.tar.gz
+d820fbcdd2447231975e7916d3062fb6a5289964cbed8c9611b4ec9cfe67a40e  /home/neardi/amr-debug/0.4.0-20261021-918f99a3-b6fbe711/payload.tar.gz
+$ tar -xzf /home/neardi/amr-debug/0.4.0-20261021-918f99a3-b6fbe711/payload.tar.gz -C /home/neardi/amr-debug/0.4.0-20261021-918f99a3-b6fbe711
+$ cd /home/neardi/amr-debug/0.4.0-20261021-918f99a3-b6fbe711 && sha256sum -c PAYLOAD_SHA256SUMS
+arm64_check.py: FAILED open or read
+manifest.json: FAILED open or read
+rk3576/debug/Dockerfile: FAILED open or read
+rk3576/debug/compose.debug.yaml: FAILED open or read
+rk3576/debug/compose.deployed.yaml: FAILED open or read
+rk3576/debug/entrypoint.sh: FAILED open or read
+ros_msgs/amr_msgs/BatteryState.md: FAILED open or read
+ros_msgs/amr_msgs/CMakeLists.txt: FAILED open or read
+ros_msgs/amr_msgs/LightCommand.md: FAILED open or read
+ros_msgs/amr_msgs/MechanismState.md: FAILED open or read
+ros_msgs/amr_msgs/SafetyState.md: FAILED open or read
+ros_msgs/amr_msgs/SystemStatus.md: FAILED open or read
+ros_msgs/amr_msgs/WheelOdometry.md: FAILED open or read
+ros_msgs/amr_msgs/msg/BatteryState.msg: FAILED open or read
+ros_msgs/amr_msgs/msg/FirmwareDiagnostics.msg: FAILED open or read
+ros_msgs/amr_msgs/msg/LightCommand.msg: FAILED open or read
+ros_msgs/amr_msgs/msg/MechanismCommand.msg: FAILED open or read
+ros_msgs/amr_msgs/msg/MechanismState.msg: FAILED open or read
+ros_msgs/amr_msgs/msg/SafetyState.msg: FAILED open or read
+ros_msgs/amr_msgs/msg/SystemStatus.msg: FAILED open or read
+ros_msgs/amr_msgs/package.xml: FAILED open or read
+ros_msgs/amr_msgs/接口规划.md: FAILED open or read
+tests/ros/test_velocity_topics_isolated.py: FAILED open or read
+tools/amr_debug_monitor.py: FAILED open or read
+tools/amr_demo_plan.py: FAILED open or read
+tools/amr_function_demo.py: FAILED open or read
+tools/fastdds_udp_only.xml: FAILED open or read
+sha256sum: 'arm64_check.py'$'\r': No such file or directory
+sha256sum: 'manifest.json'$'\r': No such file or directory
+sha256sum: 'rk3576/debug/Dockerfile'$'\r': No such file or directory
+sha256sum: 'rk3576/debug/compose.debug.yaml'$'\r': No such file or directory
+sha256sum: 'rk3576/debug/compose.deployed.yaml'$'\r': No such file or directory
+sha256sum: 'rk3576/debug/entrypoint.sh'$'\r': No such file or directory
+sha256sum: 'ros_msgs/amr_msgs/BatteryState.md'$'\r': No such file or directory
+sha256sum: 'ros_msgs/amr_msgs/CMakeLists.txt'$'\r': No such file or directory
+sha256sum: 'ros_msgs/amr_msgs/LightCommand.md'$'\r': No such file or directory
+sha256sum: 'ros_msgs/amr_msgs/MechanismState.md'$'\r': No such file or directory
+sha256sum: 'ros_msgs/amr_msgs/SafetyState.md'$'\r': No such file or directory
+sha256sum: 'ros_msgs/amr_msgs/SystemStatus.md'$'\r': No such file or directory
+sha256sum: 'ros_msgs/amr_msgs/WheelOdometry.md'$'\r': No such file or directory
+sha256sum: 'ros_msgs/amr_msgs/msg/BatteryState.msg'$'\r': No such file or directory
+sha256sum: 'ros_msgs/amr_msgs/msg/FirmwareDiagnostics.msg'$'\r': No such file or directory
+sha256sum: 'ros_msgs/amr_msgs/msg/LightCommand.msg'$'\r': No such file or directory
+sha256sum: 'ros_msgs/amr_msgs/msg/MechanismCommand.msg'$'\r': No such file or directory
+sha256sum: 'ros_msgs/amr_msgs/msg/MechanismState.msg'$'\r': No such file or directory
+sha256sum: 'ros_msgs/amr_msgs/msg/SafetyState.msg'$'\r': No such file or directory
+sha256sum: 'ros_msgs/amr_msgs/msg/SystemStatus.msg'$'\r': No such file or directory
+sha256sum: 'ros_msgs/amr_msgs/package.xml'$'\r': No such file or directory
+sha256sum: 'ros_msgs/amr_msgs/接口规划.md'$'\r': No such file or directory
+sha256sum: 'tests/ros/test_velocity_topics_isolated.py'$'\r': No such file or directory
+sha256sum: 'tools/amr_debug_monitor.py'$'\r': No such file or directory
+sha256sum: 'tools/amr_demo_plan.py'$'\r': No such file or directory
+sha256sum: 'tools/amr_function_demo.py'$'\r': No such file or directory
+sha256sum: 'tools/fastdds_udp_only.xml'$'\r': No such file or directory
+sha256sum: WARNING: 27 listed files could not be read
+$ sha256sum /home/neardi/docker-compose.yml
+9421bd8f0b10000e8de55cd364f50c1b6f934c5c13131f09f2e6da77a1e8a644  /home/neardi/docker-compose.yml
+$ docker inspect ros2_humble_arm64 amr-lidar --format '{{.Id}} {{.State.Running}} {{.State.StartedAt}} {{.RestartCount}}'
+30183b5654aaeff2318951708cffcf9f85d8b230494bd759785997df6ed9baae true 2026-10-20T09:45:17.229234224Z 0
+38e22114db36a4a3a2b040e698994e042b9199730bbd15a8404c405d1f6d18e2 true 2026-10-20T09:45:17.225989568Z 0
+$ docker top ros2_humble_arm64 -eo pid,comm | awk '$2 ~ /micro_ros_agent/ {print}'
+2516                micro_ros_agent

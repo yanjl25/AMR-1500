@@ -1,0 +1,492 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="(empty)"
+	tests="55"
+	failures="0"
+	disabled="0"
+	skipped="0"
+	hostname=""
+	time="18"
+	timestamp="2026-10-21T14:37:17"
+	>
+	<testcase name="amr_unit" classname="amr_unit" time="0.817808" status="run">
+		<properties/>
+		<system-out>=== AMR firmware host unit tests ===
+
+[CASE] amr_validity_ok : seq=0 表示从未写入，恒无效
+[CASE] amr_validity_ok : valid_until=0 表示永不过期
+[CASE] amr_validity_ok : 正常有效期
+[CASE] amr_validity_ok : 跨计数器回绕
+[CASE] amr_time_reached
+[CASE] amr_time_diff
+[CASE] amr_clamp_i32
+[CASE] init 后无有效命令
+[CASE] 入参校验
+[CASE] 正常写入并可读回
+[CASE] seq 单调递增，回绕不落到 0
+[CASE] 命令到期（now=1000, ttl=100000 -&gt; valid_until=101000）
+[CASE] ttl=0 表示永不过期
+[CASE] ESTOP 锁存后应用层无法写回
+[CASE] 重新 init 可清除锁存（走显式复位流程）
+[CASE] ROS command boundary: offline and replay are rejected
+[CASE] ROS command boundary: invalid TTL and ESTOP request are rejected
+[CASE] ROS command boundary: queued command keeps only remaining TTL
+[CASE] ROS command boundary: disconnect invalidates immediately
+[CASE] ROS command boundary: new Agent session and ESTOP latch
+[CASE] ROS command boundary: timer wrap cannot make T...
+[This part of the test output was removed since it exceeds the threshold of 1024 bytes.]
+</system-out>
+	</testcase>
+	<testcase name="startup_supervisor" classname="startup_supervisor" time="0.874597" status="run">
+		<properties/>
+		<system-out>PASS: startup integration, 4506229 assertions
+</system-out>
+	</testcase>
+	<testcase name="startup_supervisor_core" classname="startup_supervisor_core" time="0.260256" status="run">
+		<properties/>
+		<system-out>PASS: 12 scenario groups, 18446 assertions
+</system-out>
+	</testcase>
+	<testcase name="bms_motion_guard" classname="bms_motion_guard" time="0.21623" status="run">
+		<properties/>
+		<system-out>=== AMR firmware host unit tests ===
+
+[CASE] BMS startup without samples inhibits all motion, without loss latch
+[CASE] Fresh monitor permits motion; missing temperature does not mean offline
+[CASE] Producer frozen: TTL boundary is checked locally, loss invalidates command
+[CASE] Reconnect and Agent toggles cannot clear BMS latch or accept commands
+[CASE] Explicit transport loss is immediate, repeated ticks do not roll sessions
+[CASE] Local reset and new loss between ticks cannot retain a pending command
+[CASE] Monitor ages across clock wrap cannot silently restore a loss latch
+[CASE] BMS-free configuration preserves existing DI-only behavior
+
+=== 41 checks, 0 failures ===
+RESULT: PASS
+</system-out>
+	</testcase>
+	<testcase name="bms_protocol" classname="bms_protocol" time="0.233614" status="run">
+		<properties/>
+		<system-out>=== AMR firmware host unit tests ===
+
+[CASE] 组帧：0x11 请求 = SOI/ADD/VER/LEN/FUN/CKS，与手册逐字节一致
+[CASE] 组帧：不支持的功能码 / 缓冲不足 一律返回 0，不写坏缓冲
+[CASE] 校验：合法帧通过，CKS/长度/头 任一错误都拒
+[CASE] 解析：单位换算与符号逐字段核对
+[CASE] 解析：放电帧——电流为负值，反号后 pack_ma 为正（放电）
+[CASE] 解析：CKS 错 → AMR_ERR_CRC
+[CASE] 解析：错误应答（FUN=0x00）→ AMR_ERR_FAULT
+[CASE] 解析：合法高温必须传给上层保护判断
+[CASE] 解析：合法过压必须传给上层保护判断
+[CASE] 解析：FUN 不是 0x11 → AMR_ERR_PARAM
+[CASE] BMS实车监控2：电流反号、51.4Ah、整数SOC与故障位
+[CASE] BMS实车监控3：15芯、2路电芯温度、1路MOS温度独立保留
+[CASE] BMS独立查询：实车状态、电流、电芯、温度、容量
+[CASE] 只读组帧白名单：校验、缓冲与写命令拒绝
+[CASE] 错误响应是6字节；帧长不允许uint8...
+[This part of the test output was removed since it exceeds the threshold of 1024 bytes.]
+</system-out>
+	</testcase>
+	<testcase name="light_status" classname="light_status" time="0.209982" status="run">
+		<properties/>
+		<system-out>=== AMR firmware host unit tests ===
+
+[CASE] 灯带初始化不能当作已发送或灯带在线
+[CASE] 发送失败仍可提供新鲜有效的诊断，源时间独立
+[CASE] 零时间戳与微秒回绕合法；复位清除旧灯效
+[CASE] 灯光SET有效期边界，重复与乱序不续期
+[CASE] 清充电层回退普通层，主控永远不能写/清SAFETY
+[CASE] 非法末灯位整条拒绝，SET必须有有限TTL，闪烁频率1～10Hz
+[CASE] 会话重建允许seq从1开始，序号和微秒回绕正常，低层超时不复活
+[CASE] 高层覆盖时低层也会过期，刷新新序号延长租期
+[CASE] 渲染tick早于并发新命令时间戳时，不错误判定过期
+[CASE] 默认配置：上板实测映射（**下标=物理位置**，值=通道号）+ W 分离法
+[CASE] 便捷接口：scene_clear / set_lamp / set_all
+[CASE] 组帧：Start Code=0x00、帧长按需+余量、帧内未用通道为 0
+[CASE] 通道映射：灯1 落在 5~8、灯2 落 9~12、灯3 落 13~16
+[CASE] RGB→RGBW 分离法：纯白...
+[This part of the test output was removed since it exceeds the threshold of 1024 bytes.]
+</system-out>
+	</testcase>
+	<testcase name="task_table" classname="task_table" time="0.205178" status="run">
+		<properties/>
+		<system-out>=== AMR firmware host unit tests ===
+
+[CASE] 表项数量与看门狗枚举一致
+[CASE] 每个看门狗标识恰好出现一次（无重复、无遗漏）
+[CASE] 每个任务都有非空名字
+[CASE] 栈池容量 == 各任务栈之和
+[CASE] 栈预算总量为 29.5 KB，诊断栈补足演示中仅208B的余量
+[CASE] 核心不变量：周期与时限同为 0 或同为正
+[CASE] 受监督任务：时限 &gt;= 周期，且不超过周期的 10 倍
+[CASE] 优先级落在合法范围且不超过预留上限
+[CASE] 速率单调：周期越短优先级越高（允许同级并列）
+[CASE] 事件驱动任务的优先级不高于任何周期任务
+[CASE] 访问器取回的时限/名字与表一致
+[CASE] 按标识查找与顺序遍历结果一致
+[CASE] MicroRosTask 与 StorageTask 不参与一级看门狗
+
+=== 174 checks, 0 failures ===
+RESULT: PASS
+</system-out>
+	</testcase>
+	<testcase name="safety_status" classname="safety_status" time="0.195992" status="run">
+		<properties/>
+		<system-out>=== AMR firmware host unit tests ===
+
+[CASE] 未采样、首次时间零、TTL边界、IO失败与时间回绕
+[CASE] IN13当前DI与急停事件锁存独立，解除输入不解除锁存
+[CASE] 防撞锁存映射与限位方向禁止不会混入急停锁存
+[CASE] 快照复位与独立源时间，写入不会改变源戳
+
+=== 51 checks, 0 failures ===
+RESULT: PASS
+</system-out>
+	</testcase>
+	<testcase name="mechanism_status" classname="mechanism_status" time="0.216061" status="run">
+		<properties/>
+		<system-out>=== AMR firmware host unit tests ===
+
+[CASE] 未初始化、位置零点与回零不可伪造
+[CASE] 实际速度判定运动，轴独立、命令不影响反馈
+[CASE] 故障分类与历史错误码隔离
+[CASE] DI新鲜限位独立于电机；原点和IN03不冒充旋转方向限位
+[CASE] 时间回绕、未来时间戳与快照复位
+[CASE] 状态字独立过期，持续TPDO不延长故障状态字寿命
+
+=== 47 checks, 0 failures ===
+RESULT: PASS
+</system-out>
+	</testcase>
+	<testcase name="drive_status" classname="drive_status" time="0.201099" status="run">
+		<properties/>
+		<system-out>=== AMR firmware host unit tests ===
+
+[CASE] 初始化、时间零与真实零反馈
+[CASE] 当前标定60rpm、前进符号与逆时针符号
+[CASE] 实际反馈不使用目标值或控制限速
+[CASE] 离线、未收到反馈、独立100ms反馈过期与未来时间
+[CASE] 参数未标定、缺轮距、分母零与极端溢出
+[CASE] 回绕、时间倒退、源时间戳保留与快照复位
+[CASE] TPDO/SDO择新、SDO速度不要求TPDO位置、迟到结果不续期
+
+=== 54 checks, 0 failures ===
+RESULT: PASS
+</system-out>
+	</testcase>
+	<testcase name="motor_velocity" classname="motor_velocity" time="0.475087" status="run">
+		<properties/>
+		<system-out>=== AMR firmware host unit tests ===
+
+[CASE] 默认关闭，不干扰原有初始化和健康读取
+[CASE] 单一SDO消费、只读补采、发送参数只读核对
+[CASE] 新鲜TPDO存在时暂停补采，TPDO停发后恢复补采
+[CASE] 远端中止与错误长度，不污染状态字或TPDO缓存
+[CASE] 超时按原SDO退避，源失效，恢复后重新有效
+[CASE] BUSY尝试限频、可关闭、不会追加配置写入
+[CASE] 发送门禁延后可在下一tick重试，不在50ms的同一相位永久饥饿
+[CASE] 6063静止位置独立补采，与606C共享SDO但不污染TPDO
+[CASE] 6063中止、长度、超时、门控延后均保持原缓存边界
+[CASE] 顶升60FF独立补采只读、原始请求时间、畸形回读不续期
+[CASE] 顶升参数核查默认关闭，单一SDO消费者及有限只读扫描
+[CASE] 远端中止和短回读不污染状态字或停留在失败项
+[CASE] 无响应、发送门控饥饿均有界且扫描继续，跨时钟回绕可工作
+[CASE] 旋转node4扫描默认禁用、...
+[This part of the test output was removed since it exceeds the threshold of 1024 bytes.]
+</system-out>
+	</testcase>
+	<testcase name="command_tracking" classname="command_tracking" time="0.216232" status="run">
+		<properties/>
+		<system-out>=== AMR firmware host unit tests ===
+
+[CASE] init 后无有效命令
+[CASE] 入参校验
+[CASE] 正常写入并可读回
+[CASE] seq 单调递增，回绕不落到 0
+[CASE] 命令到期（now=1000, ttl=100000 -&gt; valid_until=101000）
+[CASE] ttl=0 表示永不过期
+[CASE] ESTOP 锁存后应用层无法写回
+[CASE] 重新 init 可清除锁存（走显式复位流程）
+[CASE] ROS command boundary: offline and replay are rejected
+[CASE] ROS command boundary: invalid TTL and ESTOP request are rejected
+[CASE] ROS command boundary: queued command keeps only remaining TTL
+[CASE] ROS command boundary: disconnect invalidates immediately
+[CASE] ROS command boundary: new Agent session and ESTOP latch
+[CASE] ROS command boundary: timer wrap cannot make TTL infinite
+[CASE] ROS command contract: STOP, disable, and enabled standstill
+[CASE] ROS command contract: sequence rollover skips reserved zero
+[CASE] ROS rejection diagnostic resets and handles NULL without dereference
+[CASE] Reception alone and safety rejection do no...
+[This part of the test output was removed since it exceeds the threshold of 1024 bytes.]
+</system-out>
+	</testcase>
+	<testcase name="wheel_trace" classname="wheel_trace" time="0.204843" status="run">
+		<properties/>
+		<system-out>PASS: idle exclusion, ring wrap, trigger row retention, freeze, post-stop timer wrap
+</system-out>
+	</testcase>
+	<testcase name="stop_timing" classname="stop_timing" time="0.193433" status="run">
+		<properties/>
+		<system-out>PASS: STOP/TTL, wrap, zero transitions, source ambiguity, freshness, stable stop, freeze and abort
+</system-out>
+	</testcase>
+	<testcase name="planar_odometry" classname="planar_odometry" time="0.414082" status="run">
+		<properties/>
+		<system-out>PASS: analytic straight/reverse/spin/arcs/full turn, sub-mm accumulation, counter/time wrap, gaps, jumps, producer freshness
+trajectory 200/200 n=1000: actual 844678.000/0.000 expected 844678.165/0.000 yaw=0
+trajectory -200/-200 n=1000: actual -844678.000/0.000 expected -844678.165/0.000 yaw=0
+trajectory -200/200 n=1000: actual 0.000/0.000 expected 0.000/0.000 yaw=2152045
+trajectory 200/-200 n=1000: actual 0.000/0.000 expected 0.000/-0.000 yaw=-2152045
+trajectory 200/400 n=1000: actual 1036289.000/618384.000 expected 1036289.997/618385.260 yaw=1076022
+trajectory 400/200 n=1000: actual 1036289.000/-618384.000 expected 1036289.997/-618385.260 yaw=-1076022
+trajectory 200/201 n=1000: actual 846784.000/2277.000 expected 846785.775/2277.908 yaw=5379
+trajectory -200/-201 n=1000: actual -846784.000/2277.000 expected -846785.775/2277.908 yaw=-5379
+trajectory 201/200 n=1000: actual 846784.000/-2277.000 expected 846785.775/-2277.908 yaw=-5379
+trajectory -201/-200 n=1000: actual -846784.000/-2277.000 expected -846785.775...
+[This part of the test output was removed since it exceeds the threshold of 1024 bytes.]
+</system-out>
+	</testcase>
+	<testcase name="odom_gap_bench" classname="odom_gap_bench" time="0.275003" status="run">
+		<properties/>
+		<system-out>PASS: bounded consumer-copy gap, expiry, sticky invalidity, reset recovery, safety abort
+</system-out>
+	</testcase>
+	<testcase name="mechanism_action" classname="mechanism_action" time="0.233198" status="run">
+		<properties/>
+		<system-out>PASS: simulated lift HOME/POSITION/CANCEL/STOP, bounds, freshness, identity and wrap; no hardware acceptance
+</system-out>
+	</testcase>
+	<testcase name="lift_runtime" classname="lift_runtime" time="0.618255" status="run">
+		<properties/>
+		<system-out>lift_runtime: 9 safety and handoff scenarios passed
+</system-out>
+	</testcase>
+	<testcase name="lift_powered_hold" classname="lift_powered_hold" time="0.46181" status="run">
+		<properties/>
+		<system-out>lift_powered_hold: freshness, drift, exact zero, causal order, gap and wrap passed
+</system-out>
+	</testcase>
+	<testcase name="lift_commission" classname="lift_commission" time="0.360454" status="run">
+		<properties/>
+		<system-out>lift_commission: raw encoder/hysteresis HOME, bounded POSITION and verified CANCEL passed
+</system-out>
+	</testcase>
+	<testcase name="lift_extended_commission" classname="lift_extended_commission" time="0.565274" status="run">
+		<properties/>
+		<system-out>extended lift: HOME, 65mm bidirectional travel, 2/5/10mm_s, bounds and cancel passed (ideal plant)
+</system-out>
+	</testcase>
+	<testcase name="lift_height_map" classname="lift_height_map" time="0.532185" status="run">
+		<properties/>
+		<system-out>height map: bounds, interpolation, speed, HOME/35/65/return, re-HOME, cancel, safety, session and out-of-map stop passed (ideal plant)
+</system-out>
+	</testcase>
+	<testcase name="lift_height_speed10" classname="lift_height_speed10" time="0.532635" status="run">
+		<properties/>
+		<system-out>height map: bounds, interpolation, speed, HOME/35/65/return, re-HOME, cancel, safety, session and out-of-map stop passed (ideal plant)
+</system-out>
+	</testcase>
+	<testcase name="lift_endpoints" classname="lift_endpoints" time="0.594774" status="run">
+		<properties/>
+		<system-out>lift endpoints: nonlinear references, 0/72 limits, repeated trips, 10mm guards, raw encoder stall, cancel, hold, safety and stale inputs passed (simulated plant)
+</system-out>
+	</testcase>
+	<testcase name="wheel_odom_message" classname="wheel_odom_message" time="0.218548" status="run">
+		<properties/>
+		<system-out>wheel odometry: SI, quaternion, sample epoch, duplicate/invalid suppression, deadlines, clock reversal and wrap passed
+</system-out>
+	</testcase>
+	<testcase name="lift_jog_bench" classname="lift_jog_bench" time="0.242985" status="run">
+		<properties/>
+		<system-out>lift_jog_bench: down/upper-return, duration/TTL, single-shot, safety, feedback, stop/hold, bounds and wrap passed
+</system-out>
+	</testcase>
+	<testcase name="lift_lower_home_bench" classname="lift_lower_home_bench" time="0.461815" status="run">
+		<properties/>
+		<system-out>lower home bench: seek/backoff/fine, zero barrier, live TTL, bounds, sensors, hold and wrap passed
+</system-out>
+	</testcase>
+	<testcase name="lift_action_link" classname="lift_action_link" time="0.206137" status="run">
+		<properties/>
+		<system-out>lift_action_link: 6 admission/clock/cache/cancel/result/session groups passed
+</system-out>
+	</testcase>
+	<testcase name="rotate_action" classname="rotate_action" time="0.30285" status="run">
+		<properties/>
+		<system-out>rotate_action: 148 checks passed
+</system-out>
+	</testcase>
+	<testcase name="rotate_runtime" classname="rotate_runtime" time="0.635081" status="run">
+		<properties/>
+		<system-out>rotate_runtime: readonly/charging/startup/session/cancel/output/wrap/gap passed
+</system-out>
+	</testcase>
+	<testcase name="rotate_action_link" classname="rotate_action_link" time="0.239519" status="run">
+		<properties/>
+		<system-out>rotate_action_link: 6 admission/clock/cache/cancel/result/session groups passed
+</system-out>
+	</testcase>
+	<testcase name="lift_autohome" classname="lift_autohome" time="0.185403" status="run">
+		<properties/>
+		<system-out>lift_autohome: gate/one-shot/observe/rearm/null passed
+</system-out>
+	</testcase>
+	<testcase name="hal_timebase" classname="hal_timebase" time="0.450518" status="run">
+		<properties/>
+		<system-out>PASS HAL timebase: DWT wrap, fractions, IRQ restore, reinit, ms wrap, clock transition
+</system-out>
+	</testcase>
+	<testcase name="velocity_topics" classname="velocity_topics" time="0.212342" status="run">
+		<properties/>
+		<system-out>velocity_topics: independent leases, SI validation, gates and wrap PASS
+</system-out>
+	</testcase>
+	<testcase name="velocity_runtime_chain" classname="velocity_runtime_chain" time="0.740404" status="run">
+		<properties/>
+		<system-out>velocity_runtime_chain: actual runtimes + coordinator + startup + independent receive timeouts + IN03 recovery PASS
+</system-out>
+	</testcase>
+	<testcase name="mechanism_boot" classname="mechanism_boot" time="0.174691" status="run">
+		<properties/>
+		<system-out>mechanism_boot: order, stop/hold, once-only, manual recovery and wrap PASS
+</system-out>
+	</testcase>
+	<testcase name="mechanism_velocity" classname="mechanism_velocity" time="0.659113" status="run">
+		<properties/>
+		<system-out>mechanism_velocity: physical HOME, full stroke, 10mm/s, limits, stop, stall, multi-turn PASS
+</system-out>
+	</testcase>
+	<testcase name="firmware_diagnostics" classname="firmware_diagnostics" time="0.204918" status="run">
+		<properties/>
+		<system-out>firmware_diagnostics: zero-time observations, freshness, true readback and wrap PASS
+</system-out>
+	</testcase>
+	<testcase name="function_demo_config" classname="function_demo_config" time="0.229924" status="run">
+		<properties/>
+		<system-out>demo envelope and BOTH calibrated action configurations passed; not a hardware test
+</system-out>
+	</testcase>
+	<testcase name="rk_integration_config" classname="rk_integration_config" time="0.232932" status="run">
+		<properties/>
+		<system-out>RK profile: unchanged validated lift parameters; explicit rotation HOME; bounded combined chassis commands
+</system-out>
+	</testcase>
+	<testcase name="host_gate_legacy" classname="host_gate_legacy" time="0.188646" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="host_gate_demo" classname="host_gate_demo" time="0.178095" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="host_gate_rk" classname="host_gate_rk" time="0.193093" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="debug_monitor_guard" classname="debug_monitor_guard" time="0.137278" status="run">
+		<properties/>
+		<system-out>...
+----------------------------------------------------------------------
+Ran 3 tests in 0.003s
+
+OK
+</system-out>
+	</testcase>
+	<testcase name="function_demo_plan" classname="function_demo_plan" time="0.336362" status="run">
+		<properties/>
+		<system-out>.........................无法确认停车，请立即使用物理急停。
+.....
+----------------------------------------------------------------------
+Ran 30 tests in 0.117s
+
+OK
+仅限空载，车轮落地、路径及机构全周无遮挡、充电器断开，人员可随时急停。
+现有其他控制客户端须停止；本程序不清锁存、不自动复位。
+仅限空载，车轮落地、路径及机构全周无遮挡、充电器断开，人员可随时急停。
+现有其他控制客户端须停止；本程序不清锁存、不自动复位。
+仅限空载，车轮落地、路径及机构全周无遮挡、充电器断开，人员可随时急停。
+现有其他控制客户端须停止；本程序不清锁存、不自动复位。
+仅限空载，车轮落地、路径及机构全周无遮挡、充电器断开，人员可随时急停。
+现有其他控制客户端须停止；本程序不清锁存、不自动复位。
+</system-out>
+	</testcase>
+	<testcase name="lift_action_guard" classname="lift_action_guard" time="0.108224" status="run">
+		<properties/>
+		<system-out>....
+----------------------------------------------------------------------
+Ran 4 tests in 0.000s
+
+OK
+</system-out>
+	</testcase>
+	<testcase name="traceability" classname="traceability" time="0.118343" status="run">
+		<properties/>
+		<system-out>traceability: PASS; 33 requirements, 267 source files
+</system-out>
+	</testcase>
+	<testcase name="traceability_negative" classname="traceability_negative" time="0.14591" status="run">
+		<properties/>
+		<system-out>.............
+----------------------------------------------------------------------
+Ran 13 tests in 0.022s
+
+OK
+</system-out>
+	</testcase>
+	<testcase name="raised_stop_settle" classname="raised_stop_settle" time="0.12119" status="run">
+		<properties/>
+		<system-out>.........
+----------------------------------------------------------------------
+Ran 9 tests in 0.000s
+
+OK
+</system-out>
+	</testcase>
+	<testcase name="wheel_trace_decode" classname="wheel_trace_decode" time="0.082103" status="run">
+		<properties/>
+		<system-out>PASS: ring ordering, signed velocity, unfrozen/bad-index/bad-size/truncated rejection
+PASS: version 2 encoder/target decode and version 1 compatibility
+PASS: encoder timer dedup, signed position wrap and physical left/right directions
+</system-out>
+	</testcase>
+	<testcase name="lift_audit_decode" classname="lift_audit_decode" time="0.124515" status="run">
+		<properties/>
+		<system-out>.
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+OK
+</system-out>
+	</testcase>
+	<testcase name="rotate_audit_decode" classname="rotate_audit_decode" time="0.127877" status="run">
+		<properties/>
+		<system-out>...
+----------------------------------------------------------------------
+Ran 3 tests in 0.001s
+
+OK
+</system-out>
+	</testcase>
+	<testcase name="rotate_startup_guard" classname="rotate_startup_guard" time="0.113619" status="run">
+		<properties/>
+		<system-out>..............
+----------------------------------------------------------------------
+Ran 14 tests in 0.001s
+
+OK
+</system-out>
+	</testcase>
+	<testcase name="lift_jog_controller" classname="lift_jog_controller" time="0.330321" status="run">
+		<properties/>
+		<system-out>.......
+----------------------------------------------------------------------
+Ran 7 tests in 0.127s
+
+OK
+</system-out>
+	</testcase>
+	<testcase name="layering" classname="layering" time="1.17199" status="run">
+		<properties/>
+		<system-out>layering check: 166 files scanned
+RESULT: PASS  (no upward dependency)
+</system-out>
+	</testcase>
+</testsuite>

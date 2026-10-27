@@ -1,0 +1,17 @@
+{
+  "prepared": true,
+  "hardware_test_run": false,
+  "guard_test_count": 22,
+  "raw_sign_regression": true,
+  "sha256": {
+    "client.py": "e8657ae5d195835dc1ac1cd8414a5e6b3dd83d728e344931f4b231353cf3d1f6",
+    "controller.py": "6d4dbf9b6d546990bd2112fdd38b5bc5ea43c4d5b19a04cad633b5124abfd7df",
+    "manifest.json": "aaa833f43b2abba6baef2f0e903b2d20d466ce03ece29bac3475f9a73773e169",
+    "reconnect.py": "be4ca297ef2a31ebc1699432ad12a7a2bc30bcae4ecaddddb66481a949f38612",
+    "rotate_drop_guard.py": "e795820a6dead0f7c1aa2e0055384e15d758f1e02abe4ae0dc1c6006d46adfac",
+    "test_rotate_drop_guard.py": "c4b3103c5589589f372fb93fbb77cef621405f0eed7b6a041547f7b9a79fbcdf",
+    "test_rotate_drop_guard.py.log": "712d9323cfcaf36a238fc155aafa042f2c9d73847dc609ebb0c64676ab50446d",
+    "test_rotate_startup_guard.py.log": "6fb81a3bbae4c7a713cb7b362bed81ae3ab414e3bbd27075ec8d60c27fd6c00b"
+  },
+  "isolated_client_scenarios": "Unchanged client logic: four prior loopback scenarios passed; no simulator claim for killing real Agent"
+}

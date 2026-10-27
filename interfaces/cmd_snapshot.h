@@ -51,6 +51,9 @@ typedef struct {
     amr_validity_t validity;
     cmd_chassis_t  chassis;
     uint32_t       rx_seq;   /**< 本条命令的接收序号，回填给上行状态 */
+    uint32_t       session;  /**< 内部连接代次 */
+    uint32_t       ttl_us;   /**< 内部接收寿命，0沿用无限；避免回绕到0哨兵延长寿命 */
+    bool           discard_on_expiry; /**< 本地接收租期：控制读首次发现过期即清缓存 */
 } cmd_snapshot_t;
 
 /* ------------------------------------------------------------------ */
@@ -59,6 +62,12 @@ typedef struct {
 
 /** @brief 清空快照（上电调用），seq 归零表示「无有效命令」。 */
 void cmd_snapshot_init(void);
+
+/** Invalidate the last command on host disconnect; preserve an ESTOP latch. */
+void cmd_snapshot_invalidate(void);
+/** Local startup-supervisor recovery transaction only, after fresh stop/hold
+ * and source-owner authorization. Clears a command ESTOP, never replays a goal. */
+void cmd_snapshot_confirm_local_reset(void);
 
 /**
  * @brief 发布一条底盘命令（唯一写入者：L6）。
@@ -71,6 +80,11 @@ void cmd_snapshot_init(void);
  */
 amr_rc_t cmd_snapshot_write_chassis(const cmd_chassis_t *c, uint32_t seq,
                                     amr_time_us_t now, amr_time_us_t ttl);
+/** Native Topic receive path: local seq/TTL, and atomically discard an expired
+ * snapshot on the first control read. Does not clear a concurrently newer
+ * snapshot or an ESTOP latch. Legacy source-clock tracking keeps its old API. */
+amr_rc_t cmd_snapshot_write_received_chassis(const cmd_chassis_t *c,uint32_t local_seq,
+    amr_time_us_t now,amr_time_us_t ttl);
 
 /** @brief 由 L3 调用，安全层强制置停机（不改变 seq）。 */
 void cmd_snapshot_force_estop(void);
@@ -96,5 +110,16 @@ bool cmd_snapshot_read_valid(cmd_snapshot_t *out, amr_time_us_t now);
  * @brief 取最后接收序号（用于上行回填「最后接收序号」）。
  */
 uint32_t cmd_snapshot_last_rx_seq(void);
+
+typedef struct {
+    uint32_t last_rx_seq;
+    uint32_t last_exec_seq;
+    bool valid;
+} cmd_tracking_t;
+
+/** 两侧目标提交成功后调用；不表示驱动器确认或动作完成。 */
+void cmd_snapshot_mark_executed(const cmd_snapshot_t *cmd, amr_time_us_t now);
+/** 原子读取当前连接会话的接收和执行序号。 */
+void cmd_snapshot_read_tracking(cmd_tracking_t *out);
 
 #endif /* AMR_CMD_SNAPSHOT_H */

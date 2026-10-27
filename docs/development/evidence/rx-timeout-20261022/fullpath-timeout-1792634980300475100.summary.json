@@ -1,0 +1,12 @@
+{
+  "remote": "/home/neardi/amr-rx-timeout-test/0d92089c/records/timeout-20261022-020804-43510.jsonl",
+  "local": "E:\\200 project\\45 AMR\\firmware\\build\\rx_timeout_20261022\\fullpath-timeout-1792634980300475100.jsonl",
+  "steps": [],
+  "abort": [
+    {
+      "reason": "机构未完成本地顺序回零或运动未放行"
+    }
+  ],
+  "rescue": [],
+  "result": []
+}

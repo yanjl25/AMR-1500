@@ -1,0 +1,13 @@
+{
+  "layout": {
+    "s_config": {
+      "address": 536984504,
+      "size": 280
+    },
+    "s_status": {
+      "address": 536984888,
+      "size": 192
+    }
+  },
+  "samples": []
+}

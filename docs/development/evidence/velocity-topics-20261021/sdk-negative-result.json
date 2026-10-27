@@ -1,0 +1,25 @@
+{
+  "status": "passed",
+  "cases": [
+    {
+      "case": "wrong_version",
+      "result": "rejected_as_expected",
+      "exit_code": 1
+    },
+    {
+      "case": "wrong_library",
+      "result": "rejected_as_expected",
+      "exit_code": 1
+    },
+    {
+      "case": "wrong_meta",
+      "result": "rejected_as_expected",
+      "exit_code": 1
+    },
+    {
+      "case": "wrong_message",
+      "result": "rejected_as_expected",
+      "exit_code": 1
+    }
+  ]
+}

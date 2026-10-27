@@ -1,0 +1,41 @@
+{
+  "passed": true,
+  "reports": [
+    {
+      "passed": true,
+      "scope": "held ESTOP subscriptions only; no HOME acceptance",
+      "all_streams_seconds": 1.1465805000043474,
+      "counts": {
+        "battery": 26,
+        "drive": 52,
+        "mechanism": 52,
+        "safety": 104,
+        "system": 52
+      },
+      "rtps_packets": 1168,
+      "rtps_ip_fragments": 0,
+      "max_rtps_ip_length": 1104,
+      "transport_limit_bytes": 1200,
+      "agent_stopped": true
+    },
+    {
+      "passed": true,
+      "scope": "held ESTOP subscriptions only; no HOME acceptance",
+      "all_streams_seconds": 6.453756599978078,
+      "counts": {
+        "battery": 26,
+        "drive": 51,
+        "mechanism": 51,
+        "safety": 103,
+        "system": 51
+      },
+      "rtps_packets": 1178,
+      "rtps_ip_fragments": 0,
+      "max_rtps_ip_length": 1104,
+      "transport_limit_bytes": 1200,
+      "agent_stopped": true
+    }
+  ],
+  "scope": "Two held-only checks, not a HOME retest",
+  "limitation": "Old failures had no packet capture; MTU mitigation does not prove the sole cause of every historical timeout"
+}

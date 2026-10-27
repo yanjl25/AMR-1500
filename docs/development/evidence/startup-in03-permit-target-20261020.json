@@ -1,0 +1,37 @@
+{
+  "date": "2026-10-20",
+  "status": "passed",
+  "scope": "IN03本地确认、自检放行、未回零定位限制、Agent离线阻塞及许可撤回；无运动请求",
+  "hex_sha256": "2090b5f36768e6738a56eeb366f8de36da9d29bcb70bbf084ea6f173d80555e4",
+  "results": {
+    "local_reset_accepted": 1,
+    "local_reset_rejected": 0,
+    "offline_permits": 0,
+    "ready_permits": 11,
+    "position_permits": false,
+    "ros_seconds": 60,
+    "ros_samples": 232,
+    "agent_stopped_permits": 0,
+    "final_estop_latched": true,
+    "final_estop_input_released": true,
+    "all_axes_feedback_zero": true,
+    "holding_verified": true,
+    "auto_home_configured": false,
+    "motion_requests_sent": 0
+  },
+  "limitations": [
+    "触点长按稳定性未确认，用户接受以松开边沿为准",
+    "无活动旧Goal时未自发运动；不等于活动旧Goal恢复板测",
+    "本轮无HOME或运动执行，未验证负载保持",
+    "SOC单级策略板上故障注入尚未进行",
+    "跨复位故障持久化及完整复位原因分类未实现"
+  ],
+  "capture_sha256": {
+    "docs/startup-captures/20261020/in03-permit-01/held-baseline.json": "6667aef604ecc9a96936819937b9944340bd8ebb56844aafef5fc1c3616e91eb",
+    "docs/startup-captures/20261020/in03-permit-01/local-ack-offline.json": "3c1ed4d71de019399b112f714f3657c4986c9eac0d9880346177e0b780cc3b35",
+    "docs/startup-captures/20261020/in03-permit-01/agent-ready-permits.json": "5349bfb5c514795fefcaa663bb4b9784a1287a9c0803ac8e00ba87fdeb034da0",
+    "docs/startup-captures/20261020/in03-permit-01/ros-ready.json": "f19a7614c06d0771e6db96b51750a7f11f2d516b2e91b383eb9bb084997966ae",
+    "docs/startup-captures/20261020/in03-permit-01/agent-stopped-permits-revoked.json": "4354d4819ce714b665ad70d07ea02e6f2d334ca450806c9f38704c0a27716b6c",
+    "docs/startup-captures/20261020/in03-permit-01/final-estop-latched.json": "afea0315548c4388c3957312fdbf6b6a046520b821bc9b9d9ddaec21d9370833"
+  }
+}

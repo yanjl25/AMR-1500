@@ -1,0 +1,20 @@
+{
+  "passed": false,
+  "tool_aborted": true,
+  "planned_loss_test_not_completed": true,
+  "cause": "Raw CCW positive was incorrectly checked as >0, but configured positive_drive_sign=-1",
+  "client_handoff_travel_mdeg": 37815,
+  "agent_stopped": true,
+  "safety_shutdown_only": true,
+  "no_reconnect": true,
+  "no_retry": true,
+  "physical_confirmation": "现场无异常，急停按下",
+  "rotation_raw_position": -1095793,
+  "stopped_holding": true,
+  "firmware_sha256": "6e09b599877568e2c76fbd5df5ffede552051bca9b1f174ebf718a57889e53e8",
+  "corrective_change": "Read configured polarity for independent UDP motion; SWD uses internal Goal id 1, not business id 2401",
+  "hardware_estop_held": true,
+  "software_latch_retained": true,
+  "final_di_bits": 128,
+  "interrupted_trial_closed": true
+}

@@ -1,0 +1,61 @@
+{
+  "operation": "read_only_board_and_register_inventory",
+  "SPI_operated": false,
+  "core_running": true,
+  "device_idcode": "0x101f6413",
+  "internal_flash_kib": 1024,
+  "rcc": {
+    "AHB1ENR": "0xe1000ff",
+    "APB2ENR": "0x4000"
+  },
+  "gpio": {
+    "A": {
+      "MODER": "0xa8008069",
+      "OTYPER": "0x0",
+      "OSPEEDR": "0xc00c03c",
+      "PUPDR": "0x64000000",
+      "IDR": "0xc74e",
+      "ODR": "0x8",
+      "AFRL": "0xb0000bb0",
+      "AFRH": "0x0"
+    },
+    "B": {
+      "MODER": "0x1a0290",
+      "OTYPER": "0x0",
+      "OSPEEDR": "0x3f00e0",
+      "PUPDR": "0x100",
+      "IDR": "0x17dc",
+      "ODR": "0x404",
+      "AFRL": "0x0",
+      "AFRH": "0x799"
+    },
+    "D": {
+      "MODER": "0x0",
+      "OTYPER": "0x0",
+      "OSPEEDR": "0x0",
+      "PUPDR": "0x0",
+      "IDR": "0xf3fa",
+      "ODR": "0x0",
+      "AFRL": "0x0",
+      "AFRH": "0x0"
+    },
+    "G": {
+      "MODER": "0x28800000",
+      "OTYPER": "0x0",
+      "OSPEEDR": "0x3cc00000",
+      "PUPDR": "0x5555",
+      "IDR": "0x953d",
+      "ODR": "0x0",
+      "AFRL": "0x0",
+      "AFRH": "0xbb0b000"
+    }
+  },
+  "spi1": {
+    "CR1": "0x0",
+    "CR2": "0x0",
+    "SR": "0x0"
+  },
+  "internal_flash_sha256": "5f8ba792d43073520772f0e3b9d08d8e547a7074a6d489231e73353014b415c3",
+  "matched_images": [],
+  "core_still_running": true
+}
