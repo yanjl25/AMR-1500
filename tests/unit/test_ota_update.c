@@ -280,9 +280,31 @@ static int check_package(const char *path)
     free(bytes); fclose(file); return ok ? 0 : 5;
 }
 
+static int check_seed(const char *path,const char *image_path)
+{
+    FILE *file=fopen(path,"rb");uint8_t bytes[8192];
+    if(!file)return 2;
+    bool ok=fread(bytes,1,sizeof bytes,file)==sizeof bytes && fgetc(file)==EOF;
+    fclose(file);if(!ok)return 3;
+    amr_ota_metadata_t a,b;
+    if(amr_ota_metadata_decode(bytes,&a)!=AMR_OTA_OK ||
+       amr_ota_metadata_decode(bytes+4096,&b)!=AMR_OTA_OK || a.generation!=0 || b.generation!=1 ||
+       a.state!=AMR_OTA_CONFIRMED || b.state!=AMR_OTA_CONFIRMED ||
+       a.active.size!=b.active.size || a.active.crc32!=b.active.crc32 ||
+       a.active.version!=b.active.version || a.candidate.size || b.candidate.size ||
+       a.rollback.size || b.rollback.size)return 4;
+    for(unsigned i=0;i<4096;++i)if(i>=128 && (bytes[i]!=0xFF || bytes[4096+i]!=0xFF))return 5;
+    file=fopen(image_path,"rb");if(!file)return 6;
+    uint8_t *image=malloc(a.active.size);if(!image){fclose(file);return 7;}
+    ok=fread(image,1,a.active.size,file)==a.active.size && fgetc(file)==EOF &&
+       amr_ota_image_check(&a.active,image,a.active.size);
+    free(image);fclose(file);return ok?0:8;
+}
+
 int main(int argc, char **argv)
 {
     if (argc == 3 && strcmp(argv[1], "--check-package") == 0) return check_package(argv[2]);
+    if (argc == 4 && strcmp(argv[1], "--check-seed") == 0) return check_seed(argv[2],argv[3]);
     test_images(); test_journal(); test_states();
     printf("OTA offline core: %u checks PASS (4225 erase/program cut points)\n", checks);
     return 0;

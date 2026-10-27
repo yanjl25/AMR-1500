@@ -7,6 +7,8 @@ static amr_ota_trial_t s_trial;
 static bool s_clock_started;
 static uint32_t s_first_kernel_ms,s_first_hal_elapsed;
 volatile amr_ota_trial_phase_t amr_ota_app_phase;
+/* Retained by the OTA link target for independent ELF verification. */
+const uint32_t amr_ota_migration_readonly_marker = AMR_OTA_MIGRATION_READONLY ? UINT32_C(0x4D494752) : 0u;
 
 void amr_ota_app_early_init(void)
 {
@@ -23,7 +25,7 @@ void amr_ota_app_early_init(void)
     amr_ota_trial_begin(&s_trial,valid?&h:NULL,started);
     s_clock_started=false;amr_ota_app_phase=s_trial.phase;
 }
-bool amr_ota_app_readonly(void){return amr_ota_trial_readonly(&s_trial);}
+bool amr_ota_app_readonly(void){return AMR_OTA_MIGRATION_READONLY!=0 || amr_ota_trial_readonly(&s_trial);}
 bool amr_ota_app_manual_required(void){return s_trial.manual_required || amr_ota_app_readonly();}
 void amr_ota_app_observe(uint32_t kernel_ms,const amr_ota_trial_health_t *health)
 {

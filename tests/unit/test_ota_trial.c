@@ -100,8 +100,9 @@ static void board_init(amr_ota_handoff_kind_t kind)
 }
 static void adapter(void)
 {
-    board_init(AMR_OTA_HANDOFF_CONFIRMED);CHECK(!amr_ota_app_readonly()&&!amr_ota_app_manual_required());
-    board_init(AMR_OTA_HANDOFF_JUST_CONFIRMED);CHECK(!amr_ota_app_readonly()&&amr_ota_app_manual_required());
+    bool migration=AMR_OTA_MIGRATION_READONLY!=0;
+    board_init(AMR_OTA_HANDOFF_CONFIRMED);CHECK(amr_ota_app_readonly()==migration&&amr_ota_app_manual_required()==migration);
+    board_init(AMR_OTA_HANDOFF_JUST_CONFIRMED);CHECK(amr_ota_app_readonly()==migration&&amr_ota_app_manual_required());
     amr_ota_app_early_init();CHECK(amr_ota_app_readonly()); /* No fresh Boot handoff. */
     board_init(AMR_OTA_HANDOFF_TRIAL);CHECK(amr_ota_app_readonly()&&amr_ota_app_manual_required());
     for(uint32_t now=0;now<=1000;now+=10){hal_ms=now;amr_ota_app_observe(now,&good);}
@@ -148,8 +149,10 @@ static void startup_chain(void)
     amr_mechanism_boot_step(&boot,&in,stamp);CHECK(boot.phase==MB_WAITING&&!boot.send_lift&&!boot.send_rotate);
     board_init(AMR_OTA_HANDOFF_JUST_CONFIRMED);gate_begin();CHECK(status.decision.permits==0);
     gate_key();CHECK(status.reset_accepted==1);
-    CHECK(amr_startup_permitted(SS_P_LIFT_HOME|SS_P_ROTATE_HOME,stamp));
-    in.permitted=true;amr_mechanism_boot_step(&boot,&in,stamp);CHECK(boot.phase==MB_HOME_LIFT&&boot.send_lift);
+    bool allowed=amr_startup_permitted(SS_P_LIFT_HOME|SS_P_ROTATE_HOME,stamp);
+    CHECK(allowed==(AMR_OTA_MIGRATION_READONLY==0));
+    in.permitted=allowed;amr_mechanism_boot_step(&boot,&in,stamp);
+    CHECK(boot.send_lift==(AMR_OTA_MIGRATION_READONLY==0));
 }
 int main(void)
-{codecs();policy();adapter();startup_chain();printf("OTA trial: %u checks; 60s/1s, stale/torn requests, actual adapter, readonly/HOME/IN03 chain PASS\n",checks);return 0;}
+{codecs();policy();adapter();startup_chain();printf("OTA trial: %u checks; migration_readonly=%d; adapter and HOME/IN03 chain PASS\n",checks,AMR_OTA_MIGRATION_READONLY);return 0;}

@@ -5792,7 +5792,8 @@
         "OTA-REQ02",
         "OTA-REQ03",
         "OTA-REQ04",
-        "OTA-REQ10"
+        "OTA-REQ10",
+        "OTA-REQ12"
       ],
       "interfaces": [],
       "dependencies": [
@@ -5931,7 +5932,8 @@
       "module": "OTA-MOD02",
       "requirements": [
         "OTA-REQ08",
-        "OTA-REQ10"
+        "OTA-REQ10",
+        "OTA-REQ12"
       ],
       "interfaces": [],
       "dependencies": [
@@ -6065,7 +6067,8 @@
       "module": "OTA-MOD03",
       "requirements": [
         "OTA-REQ09",
-        "OTA-REQ10"
+        "OTA-REQ10",
+        "OTA-REQ11"
       ],
       "interfaces": [],
       "dependencies": [
@@ -6080,7 +6083,8 @@
       "module": "OTA-MOD03",
       "requirements": [
         "OTA-REQ09",
-        "OTA-REQ10"
+        "OTA-REQ10",
+        "OTA-REQ11"
       ],
       "interfaces": [],
       "dependencies": [
@@ -6097,7 +6101,8 @@
       "module": "OTA-MOD03",
       "requirements": [
         "OTA-REQ09",
-        "OTA-REQ10"
+        "OTA-REQ10",
+        "OTA-REQ11"
       ],
       "interfaces": [],
       "dependencies": [
@@ -6613,7 +6618,8 @@
         "OTA-REQ03",
         "OTA-REQ04",
         "OTA-REQ05",
-        "OTA-REQ10"
+        "OTA-REQ10",
+        "OTA-REQ12"
       ],
       "files": [
         "interfaces/ota_update.h",
@@ -6635,7 +6641,8 @@
         "OTA-REQ06",
         "OTA-REQ07",
         "OTA-REQ08",
-        "OTA-REQ10"
+        "OTA-REQ10",
+        "OTA-REQ12"
       ],
       "files": [
         "interfaces/ota_boot.h",
@@ -6659,7 +6666,8 @@
       "name": "试运行健康确认、禁动门控与跨复位握手",
       "requirements": [
         "OTA-REQ09",
-        "OTA-REQ10"
+        "OTA-REQ10",
+        "OTA-REQ11"
       ],
       "files": [
         "interfaces/ota_trial.h",
@@ -6682,6 +6690,28 @@
         "tests/unit/test_ota_boot.c",
         "tests/test_ota_package.py",
         "docs/ota/05-应用试运行确认与迁移准备.md"
+      ]
+    },
+    {
+      "id": "OTA-MOD04",
+      "name": "只读迁移与离线封存工具",
+      "requirements": [
+        "OTA-REQ11",
+        "OTA-REQ12"
+      ],
+      "files": [
+        "docs/ota/06-只读迁移基线与救援工具.md",
+        "cmake/ota-migration-baseline.cmake",
+        "app/ota_trial_board.c",
+        "app/ota_trial_board.h",
+        "bootloader/boot_main.c",
+        "bootloader/CMakeLists.txt",
+        "tools/check_ota_layout.py",
+        "tools/ota_migration.py",
+        "tools/build_ota_workspace.ps1",
+        "tests/test_ota_migration.py",
+        "tests/unit/test_ota_trial.c",
+        "tests/unit/test_ota_update.c"
       ]
     }
   ],
@@ -8879,6 +8909,47 @@
         "docs/ota/evidence/20261027-trial/summary.json"
       ],
       "execution_scope": "主机适配器/门控/故障注入及ARM编译；目标硬件未验证"
+    },
+    {
+      "id": "OTA-REQ11",
+      "name": "迁移基线永久禁动与真实ELF策略标识",
+      "priority": "P0",
+      "source": "迁移首轮不得自动运动、不得影响算法同事的已授权目标",
+      "modules": [
+        "OTA-MOD04",
+        "OTA-MOD03"
+      ],
+      "tests": [
+        "OTA-TC11"
+      ],
+      "packages": [
+        "OTA-WP05"
+      ],
+      "files": [
+        "docs/ota/06-只读迁移基线与救援工具.md"
+      ],
+      "status": "verification_pending"
+    },
+    {
+      "id": "OTA-REQ12",
+      "name": "离线迁移组包和救援独立双读校验",
+      "priority": "P0",
+      "source": "迁移首轮不得自动运动、不得影响算法同事的已授权目标",
+      "modules": [
+        "OTA-MOD04",
+        "OTA-MOD01",
+        "OTA-MOD02"
+      ],
+      "tests": [
+        "OTA-TC12"
+      ],
+      "packages": [
+        "OTA-WP05"
+      ],
+      "files": [
+        "docs/ota/06-只读迁移基线与救援工具.md"
+      ],
+      "status": "verification_pending"
     }
   ],
   "interfaces": [
@@ -12114,6 +12185,36 @@
         "interfaces/ota_trial.h"
       ],
       "status": "development_contract"
+    },
+    {
+      "id": "OTA-IF10",
+      "name": "迁移基线永久禁动与真实ELF策略标识",
+      "requirements": [
+        "OTA-REQ11"
+      ],
+      "modules": [
+        "OTA-MOD04"
+      ],
+      "files": [
+        "docs/ota/06-只读迁移基线与救援工具.md",
+        "tools/ota_migration.py"
+      ],
+      "status": "development_contract"
+    },
+    {
+      "id": "OTA-IF11",
+      "name": "离线迁移组包和救援独立双读校验",
+      "requirements": [
+        "OTA-REQ12"
+      ],
+      "modules": [
+        "OTA-MOD04"
+      ],
+      "files": [
+        "docs/ota/06-只读迁移基线与救援工具.md",
+        "tools/ota_migration.py"
+      ],
+      "status": "development_contract"
     }
   ],
   "tests": [
@@ -14222,6 +14323,38 @@
         "docs/ota/evidence/20261027-trial/summary.json"
       ],
       "execution_scope": "主机适配器/门控/故障注入及ARM编译；目标硬件未验证"
+    },
+    {
+      "id": "OTA-TC11",
+      "name": "迁移基线永久禁动与真实ELF策略标识",
+      "requirements": [
+        "OTA-REQ11"
+      ],
+      "status": "not_run",
+      "environment": "主机真实适配器/合成文件模型及真实ARM产物离线组包；不连接设备",
+      "files": [
+        "docs/ota/06-只读迁移基线与救援工具.md",
+        "tests/test_ota_migration.py",
+        "tests/unit/test_ota_trial.c",
+        "tests/unit/test_ota_update.c"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "OTA-TC12",
+      "name": "离线迁移组包和救援独立双读校验",
+      "requirements": [
+        "OTA-REQ12"
+      ],
+      "status": "not_run",
+      "environment": "主机真实适配器/合成文件模型及真实ARM产物离线组包；不连接设备",
+      "files": [
+        "docs/ota/06-只读迁移基线与救援工具.md",
+        "tests/test_ota_migration.py",
+        "tests/unit/test_ota_trial.c",
+        "tests/unit/test_ota_update.c"
+      ],
+      "evidence": []
     }
   ],
   "packages": [
@@ -15280,6 +15413,26 @@
         "target_build": "4_variants_passed",
         "target_hardware": "not_run"
       }
+    },
+    {
+      "id": "OTA-WP05",
+      "name": "只读迁移基线与离线组包救援工具",
+      "requirements": [
+        "OTA-REQ11",
+        "OTA-REQ12"
+      ],
+      "tests": [
+        "OTA-TC11",
+        "OTA-TC12"
+      ],
+      "packages": [
+        "OTA-WP04"
+      ],
+      "files": [
+        "docs/ota/06-只读迁移基线与救援工具.md"
+      ],
+      "status": "verification_pending",
+      "completion_definition": "永久只读真实门控测试、五配置编译、C校验种子、真实组包/verify/损坏拒绝；不包含设备双读采集、烧录或救援实车验收"
     }
   ],
   "planned_files": [

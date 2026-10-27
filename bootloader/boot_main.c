@@ -9,6 +9,7 @@
 /* SWD-visible diagnostics, not a network/control endpoint. */
 volatile amr_ota_boot_result_t amr_boot_diagnostic;
 volatile uint32_t amr_boot_build_id, amr_boot_unsigned_lab;
+const uint32_t amr_boot_policy_marker = AMR_OTA_ALLOW_UNSIGNED_LAB ? UINT32_C(0x4C414232) : UINT32_C(0x44454E59);
 /* No CRT0/stdio. Keep newlib's constructor walker with an empty board hook. */
 void _init(void);
 void _init(void) {}

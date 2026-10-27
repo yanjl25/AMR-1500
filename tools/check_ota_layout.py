@@ -7,7 +7,7 @@ import subprocess
 from pathlib import Path
 
 
-def check(path, offset, objdump, boot=False):
+def check(path, offset, objdump, boot=False, migration=False):
     data = path.read_bytes()
     if data[:7] != b'\x7fELF\x01\x01\x01':
         raise ValueError('Expected ELF32 little-endian')
@@ -46,6 +46,23 @@ def check(path, offset, objdump, boot=False):
         raise ValueError('Vector symbol/Reset_Handler mismatch')
     if bool('__wrap_SystemInit' in symbols) != offset:
         raise ValueError('Unexpected SystemInit wrapping mode')
+    def symbol_word(name):
+        address = symbols[name]
+        for section in sections:
+            if section[1] == 1 and section[3] <= address <= section[3] + section[5] - 4:
+                return struct.unpack_from('<I', data, section[4] + address - section[3])[0]
+        raise ValueError('Policy marker has no initialized ELF storage')
+
+    if offset:
+        marker = symbol_word('amr_ota_migration_readonly_marker')
+        if marker != (0x4D494752 if migration else 0):
+            raise ValueError('Wrong motion policy: migration and normal application are not interchangeable')
+    unsigned_lab = None
+    if boot:
+        marker = symbol_word('amr_boot_policy_marker')
+        if marker not in (0x4C414232, 0x44454E59):
+            raise ValueError('Unknown Boot unsigned policy')
+        unsigned_lab = marker == 0x4C414232
     if offset or boot:
         if symbols.get('__amr_handoff_start__') != expected_stack or any(
                 symbols[name] > expected_stack for name in ('_edata','_ebss')):
@@ -100,20 +117,22 @@ def check(path, offset, objdump, boot=False):
             if program[0] == 1 and (program[6] & 3) == 3:
                 raise ValueError('Writable executable LOAD segment')
         ram_bytes = end - start
-    return dict(result='PASS', mode='bootloader' if boot else 'offset' if offset else 'normal',
+    return dict(result='PASS', mode='bootloader' if boot else 'migration' if migration else 'offset' if offset else 'normal',
                 vector_base=hex(base), initial_msp=hex(stack), reset_handler=hex(reset),
                 flash_load_bytes=flash_end - base, flash_capacity=limit - base,
-                system_init_wrapper=offset, ram_busy_bytes=ram_bytes, hardware_executed=False)
+                system_init_wrapper=offset, migration_readonly=migration, unsigned_lab=unsigned_lab,
+                ram_busy_bytes=ram_bytes, hardware_executed=False)
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('elf', type=Path)
-    parser.add_argument('--kind', choices=['normal', 'offset', 'bootloader'], required=True)
+    parser.add_argument('--kind', choices=['normal', 'offset', 'migration', 'bootloader'], required=True)
     parser.add_argument('--objdump', type=Path, required=True)
     args = parser.parse_args()
     try:
-        result = check(args.elf, args.kind == 'offset', args.objdump, args.kind == 'bootloader')
+        result = check(args.elf, args.kind in ('offset','migration'), args.objdump,
+                       args.kind == 'bootloader', args.kind == 'migration')
     except (OSError, ValueError, KeyError, IndexError, struct.error, subprocess.CalledProcessError) as error:
         parser.exit(1, f'ELF layout rejected: {error}\n')
     print(json.dumps(result, indent=2))

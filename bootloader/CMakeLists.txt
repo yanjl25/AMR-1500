@@ -22,6 +22,7 @@ target_compile_options(amr_bootloader PRIVATE -Os -g -Wall -Wextra -Werror -Wped
     "-ffile-prefix-map=${ROOT}=.")
 target_link_options(amr_bootloader PRIVATE "-L${ROOT}/ld"
     -nostartfiles
+    -Wl,--undefined=amr_boot_policy_marker
     "-T${CMAKE_CURRENT_SOURCE_DIR}/STM32F407_boot.ld"
     "-Wl,-Map=${CMAKE_BINARY_DIR}/amr_bootloader.map")
 set_property(TARGET amr_bootloader APPEND PROPERTY LINK_DEPENDS
