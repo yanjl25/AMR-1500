@@ -1,0 +1,17 @@
+
+E:\200 project\45 AMR\firmware-ota\build\ota-bootloader-lab\amr_bootloader.elf:     file format elf32-littlearm
+
+
+Disassembly of section .text:
+
+0800036a <branch>:
+ 800036a:	2200      	movs	r2, #0
+ 800036c:	f382 8814 	msr	CONTROL, r2
+ 8000370:	f382 8811 	msr	BASEPRI, r2
+ 8000374:	f382 8813 	msr	FAULTMASK, r2
+ 8000378:	f380 8808 	msr	MSP, r0
+ 800037c:	f3bf 8f6f 	isb	sy
+ 8000380:	b662      	cpsie	i
+ 8000382:	4708      	bx	r1
+
+Disassembly of section .ramfunc:

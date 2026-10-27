@@ -10,7 +10,8 @@
     "platform",
     "interfaces",
     "config",
-    "tests"
+    "tests",
+    "bootloader"
   ],
   "files": [
     {
@@ -5861,6 +5862,135 @@
       "test": "OTA-TC01～05，见OTA设计与验证记录",
       "action": "仅显式OTA配置使用偏移；默认行为保留",
       "kind": "模块实现/配置/离线验证"
+    },
+    {
+      "path": "interfaces/ota_boot.h",
+      "module": "OTA-MOD02",
+      "requirements": [
+        "OTA-REQ06"
+      ],
+      "interfaces": [],
+      "dependencies": [
+        "ota_update.h"
+      ],
+      "test": "OTA-TC06",
+      "action": "新增；仅OTA独立目标或主机模型",
+      "kind": "公共接口"
+    },
+    {
+      "path": "services/update/ota_boot.c",
+      "module": "OTA-MOD02",
+      "requirements": [
+        "OTA-REQ06"
+      ],
+      "interfaces": [],
+      "dependencies": [
+        "ota_boot.h"
+      ],
+      "test": "OTA-TC06",
+      "action": "新增；仅OTA独立目标或主机模型",
+      "kind": "实现或故障注入测试"
+    },
+    {
+      "path": "interfaces/ota_nor.h",
+      "module": "OTA-MOD02",
+      "requirements": [
+        "OTA-REQ07"
+      ],
+      "interfaces": [],
+      "dependencies": [
+        "ota_update.h"
+      ],
+      "test": "OTA-TC07",
+      "action": "新增；仅OTA独立目标或主机模型",
+      "kind": "公共接口"
+    },
+    {
+      "path": "drivers/storage/ota_nor.c",
+      "module": "OTA-MOD02",
+      "requirements": [
+        "OTA-REQ07"
+      ],
+      "interfaces": [],
+      "dependencies": [
+        "ota_nor.h"
+      ],
+      "test": "OTA-TC07",
+      "action": "新增；仅OTA独立目标或主机模型",
+      "kind": "实现或故障注入测试"
+    },
+    {
+      "path": "bootloader/boot_main.c",
+      "module": "OTA-MOD02",
+      "requirements": [
+        "OTA-REQ08"
+      ],
+      "interfaces": [],
+      "dependencies": [
+        "boot_port.h",
+        "stm32f4xx.h"
+      ],
+      "test": "OTA-TC08",
+      "action": "新增；仅OTA独立目标或主机模型",
+      "kind": "私有平台"
+    },
+    {
+      "path": "bootloader/boot_port.c",
+      "module": "OTA-MOD02",
+      "requirements": [
+        "OTA-REQ08"
+      ],
+      "interfaces": [],
+      "dependencies": [
+        "boot_port.h",
+        "stm32f4xx.h"
+      ],
+      "test": "OTA-TC08",
+      "action": "新增；仅OTA独立目标或主机模型",
+      "kind": "私有平台"
+    },
+    {
+      "path": "bootloader/boot_port.h",
+      "module": "OTA-MOD02",
+      "requirements": [
+        "OTA-REQ08"
+      ],
+      "interfaces": [],
+      "dependencies": [
+        "ota_boot.h",
+        "ota_nor.h"
+      ],
+      "test": "OTA-TC08",
+      "action": "新增；仅OTA独立目标或主机模型",
+      "kind": "私有平台"
+    },
+    {
+      "path": "tests/unit/test_ota_boot.c",
+      "module": "OTA-MOD02",
+      "requirements": [
+        "OTA-REQ06"
+      ],
+      "interfaces": [],
+      "dependencies": [
+        "ota_boot.h"
+      ],
+      "test": "OTA-TC06",
+      "action": "新增；仅OTA独立目标或主机模型",
+      "kind": "实现或故障注入测试"
+    },
+    {
+      "path": "tests/unit/test_ota_nor.c",
+      "module": "OTA-MOD02",
+      "requirements": [
+        "OTA-REQ07"
+      ],
+      "interfaces": [],
+      "dependencies": [
+        "ota_nor.h"
+      ],
+      "test": "OTA-TC07",
+      "action": "新增；仅OTA独立目标或主机模型",
+      "kind": "实现或故障注入测试"
     }
   ],
   "modules": [
@@ -6356,6 +6486,31 @@
         "ld/STM32F407ZETx.ld",
         "docs/ota/02-分区契约与离线核心设计.md",
         "tools/check_ota_layout.py"
+      ]
+    },
+    {
+      "id": "OTA-MOD02",
+      "name": "引导执行与受限存储驱动",
+      "requirements": [
+        "OTA-REQ06",
+        "OTA-REQ07",
+        "OTA-REQ08"
+      ],
+      "files": [
+        "interfaces/ota_boot.h",
+        "services/update/ota_boot.c",
+        "interfaces/ota_nor.h",
+        "drivers/storage/ota_nor.c",
+        "bootloader/boot_main.c",
+        "bootloader/boot_port.c",
+        "bootloader/boot_port.h",
+        "tests/unit/test_ota_boot.c",
+        "tests/unit/test_ota_nor.c",
+        "docs/ota/04-引导执行与Flash驱动设计.md",
+        "bootloader/CMakeLists.txt",
+        "bootloader/STM32F407_boot.ld",
+        "tools/check_ota_layout.py",
+        "tools/build_ota_workspace.ps1"
       ]
     }
   ],
@@ -8433,6 +8588,75 @@
       "evidence": [
         "docs/ota/evidence/20261027-core/summary.json"
       ]
+    },
+    {
+      "id": "OTA-REQ06",
+      "name": "可恢复的安装、试启动与回退执行",
+      "priority": "P0",
+      "source": "OTA设计与既有已确认分区",
+      "modules": [
+        "OTA-MOD02"
+      ],
+      "tests": [
+        "OTA-TC06"
+      ],
+      "packages": [
+        "OTA-WP03"
+      ],
+      "files": [
+        "docs/ota/04-引导执行与Flash驱动设计.md"
+      ],
+      "status": "offline_verified_target_pending",
+      "evidence": [
+        "docs/ota/evidence/20261027-boot/summary.json"
+      ],
+      "execution_scope": "主机模型/ARM编译/ELF静态验证；未执行实板"
+    },
+    {
+      "id": "OTA-REQ07",
+      "name": "NOR受限读写与有界超时",
+      "priority": "P0",
+      "source": "OTA设计与既有已确认分区",
+      "modules": [
+        "OTA-MOD02"
+      ],
+      "tests": [
+        "OTA-TC07"
+      ],
+      "packages": [
+        "OTA-WP03"
+      ],
+      "files": [
+        "docs/ota/04-引导执行与Flash驱动设计.md"
+      ],
+      "status": "offline_verified_target_pending",
+      "evidence": [
+        "docs/ota/evidence/20261027-boot/summary.json"
+      ],
+      "execution_scope": "主机模型/ARM编译/ELF静态验证；未执行实板"
+    },
+    {
+      "id": "OTA-REQ08",
+      "name": "64KiB引导与SRAM忙等待及跳转布局",
+      "priority": "P0",
+      "source": "OTA设计与既有已确认分区",
+      "modules": [
+        "OTA-MOD02"
+      ],
+      "tests": [
+        "OTA-TC08"
+      ],
+      "packages": [
+        "OTA-WP03"
+      ],
+      "files": [
+        "docs/ota/04-引导执行与Flash驱动设计.md"
+      ],
+      "status": "offline_verified_target_pending",
+      "evidence": [
+        "docs/ota/evidence/20261027-boot/summary.json"
+      ],
+      "execution_scope": "主机模型/ARM编译/ELF静态验证；未执行实板"
     }
   ],
   "interfaces": [
@@ -11596,6 +11820,48 @@
         "interfaces/ota_update.h"
       ],
       "status": "development_contract"
+    },
+    {
+      "id": "OTA-IF05",
+      "name": "可恢复的安装、试启动与回退执行",
+      "requirements": [
+        "OTA-REQ06"
+      ],
+      "modules": [
+        "OTA-MOD02"
+      ],
+      "files": [
+        "docs/ota/04-引导执行与Flash驱动设计.md"
+      ],
+      "status": "development_contract"
+    },
+    {
+      "id": "OTA-IF06",
+      "name": "NOR受限读写与有界超时",
+      "requirements": [
+        "OTA-REQ07"
+      ],
+      "modules": [
+        "OTA-MOD02"
+      ],
+      "files": [
+        "docs/ota/04-引导执行与Flash驱动设计.md"
+      ],
+      "status": "development_contract"
+    },
+    {
+      "id": "OTA-IF07",
+      "name": "64KiB引导与SRAM忙等待及跳转布局",
+      "requirements": [
+        "OTA-REQ08"
+      ],
+      "modules": [
+        "OTA-MOD02"
+      ],
+      "files": [
+        "docs/ota/04-引导执行与Flash驱动设计.md"
+      ],
+      "status": "development_contract"
     }
   ],
   "tests": [
@@ -13617,6 +13883,54 @@
         "docs/ota/evidence/20261027-core/summary.json"
       ],
       "execution_scope": "离线主机/编译及ELF检查；未执行目标硬件"
+    },
+    {
+      "id": "OTA-TC06",
+      "name": "可恢复的安装、试启动与回退执行",
+      "requirements": [
+        "OTA-REQ06"
+      ],
+      "status": "passed",
+      "environment": "Host NOR/内部Flash模型",
+      "files": [
+        "docs/ota/04-引导执行与Flash驱动设计.md"
+      ],
+      "evidence": [
+        "docs/ota/evidence/20261027-boot/summary.json"
+      ],
+      "execution_scope": "主机模型/ARM编译/ELF静态验证；未执行实板"
+    },
+    {
+      "id": "OTA-TC07",
+      "name": "NOR受限读写与有界超时",
+      "requirements": [
+        "OTA-REQ07"
+      ],
+      "status": "passed",
+      "environment": "Host NOR/内部Flash模型",
+      "files": [
+        "docs/ota/04-引导执行与Flash驱动设计.md"
+      ],
+      "evidence": [
+        "docs/ota/evidence/20261027-boot/summary.json"
+      ],
+      "execution_scope": "主机模型/ARM编译/ELF静态验证；未执行实板"
+    },
+    {
+      "id": "OTA-TC08",
+      "name": "64KiB引导与SRAM忙等待及跳转布局",
+      "requirements": [
+        "OTA-REQ08"
+      ],
+      "status": "passed",
+      "environment": "ARM交叉编译及ELF检查",
+      "files": [
+        "docs/ota/04-引导执行与Flash驱动设计.md"
+      ],
+      "evidence": [
+        "docs/ota/evidence/20261027-boot/summary.json"
+      ],
+      "execution_scope": "主机模型/ARM编译/ELF静态验证；未执行实板"
     }
   ],
   "packages": [
@@ -14608,6 +14922,40 @@
         "code": "implemented_for_defined_offline_scope",
         "host": "passed",
         "target_build": "passed",
+        "target_hardware": "not_run"
+      }
+    },
+    {
+      "id": "OTA-WP03",
+      "name": "引导执行器、NOR协议与独立Bootloader",
+      "requirements": [
+        "OTA-REQ06",
+        "OTA-REQ07",
+        "OTA-REQ08"
+      ],
+      "tests": [
+        "OTA-TC06",
+        "OTA-TC07",
+        "OTA-TC08"
+      ],
+      "packages": [
+        "OTA-WP01",
+        "OTA-WP02"
+      ],
+      "files": [
+        "docs/ota/04-引导执行与Flash驱动设计.md"
+      ],
+      "status": "offline_scope_complete",
+      "completion_definition": "主机存储/协议故障注入、独立引导及两种应用构建、RAM执行静态检查通过；不包含实板擦写、真实跳转或完整OTA交付",
+      "evidence": [
+        "docs/ota/evidence/20261027-boot/summary.json"
+      ],
+      "execution_scope": "主机模型/ARM编译/ELF静态验证；未执行实板",
+      "stage_status": {
+        "design": "complete",
+        "code": "implemented_for_defined_scope",
+        "host": "65_of_65_passed",
+        "target_build": "4_variants_passed",
         "target_hardware": "not_run"
       }
     }

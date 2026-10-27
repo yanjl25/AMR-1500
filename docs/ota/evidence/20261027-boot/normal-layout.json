@@ -1,0 +1,12 @@
+{
+  "result": "PASS",
+  "mode": "normal",
+  "vector_base": "0x8000000",
+  "initial_msp": "0x20020000",
+  "reset_handler": "0x8000ccd",
+  "flash_load_bytes": 307840,
+  "flash_capacity": 524288,
+  "system_init_wrapper": false,
+  "ram_busy_bytes": 0,
+  "hardware_executed": false
+}

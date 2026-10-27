@@ -1,12 +1,13 @@
 """Inspect built ARM ELF layout and early vector relocation; never flashes it."""
 import argparse
 import json
+import re
 import struct
 import subprocess
 from pathlib import Path
 
 
-def check(path, offset, objdump):
+def check(path, offset, objdump, boot=False):
     data = path.read_bytes()
     if data[:7] != b'\x7fELF\x01\x01\x01':
         raise ValueError('Expected ELF32 little-endian')
@@ -25,6 +26,7 @@ def check(path, offset, objdump):
     by_name = {text(names, section[0]): section for section in sections}
     vector = by_name['.isr_vector']
     base = 0x08010000 if offset else 0x08000000
+    limit = 0x08010000 if boot else 0x08080000
     if vector[3] != base or vector[5] < 0x188:
         raise ValueError('Incorrect vector address/size')
     stack, reset = struct.unpack_from('<II', data, vector[4])
@@ -48,7 +50,7 @@ def check(path, offset, objdump):
         program = struct.unpack_from('<8I', data, header[5] + index * header[9])
         kind, _, _, physical, file_size, *_ = program
         if kind == 1 and file_size:
-            if not base <= physical < physical + file_size <= 0x08080000:
+            if not base <= physical < physical + file_size <= limit:
                 raise ValueError('Loadable segment outside allowed application Flash')
             flash_end = max(flash_end, physical + file_size)
     disassembly = subprocess.check_output(
@@ -62,20 +64,45 @@ def check(path, offset, objdump):
             raise ValueError('VTOR relocation/barriers/vendor SystemInit missing')
     elif '<SystemInit>' not in disassembly:
         raise ValueError('Ordinary startup no longer calls vendor SystemInit')
-    return dict(result='PASS', mode='offset' if offset else 'normal',
+    ram_bytes = 0
+    if boot:
+        ram = by_name['.ramfunc']
+        start, end = symbols['__ramfunc_start__'], symbols['__ramfunc_end__']
+        if not (0x20000000 <= start < end <= 0x20020000 and ram[3] == start
+                and symbols['_sdata'] == start and symbols['_edata'] >= end
+                and base <= symbols['_sidata'] < limit
+                and start <= (symbols['flash_operation'] & ~1) < end):
+            raise ValueError('Flash busy path/startup-copy symbols are not confined to SRAM')
+        busy = subprocess.check_output([str(objdump), '-d', '--disassemble=flash_operation', str(path)], text=True)
+        if re.search(r'\sblx?(?:\.w)?\s', busy):
+            raise ValueError('RAM busy path must not call out to other functions')
+        for target in re.findall(r'\sb(?:\.[nw])?\s+([0-9a-f]+)\s+<', busy):
+            if not start <= int(target, 16) < end:
+                raise ValueError('RAM busy path branches outside copied SRAM code')
+        if not all(fragment in busy for fragment in ('40023c00', '40003000', '05fa0004')):
+            raise ValueError('Flash, watchdog, or in-RAM reset path absent')
+        branch = subprocess.check_output([str(objdump), '-d', '--disassemble=branch', str(path)], text=True)
+        if not all(fragment in branch for fragment in ('MSP', 'CONTROL', 'BASEPRI', 'cpsie', 'bx')):
+            raise ValueError('Stack/control/interrupt handoff is incomplete')
+        for index in range(header[10]):
+            program = struct.unpack_from('<8I', data, header[5] + index * header[9])
+            if program[0] == 1 and (program[6] & 3) == 3:
+                raise ValueError('Writable executable LOAD segment')
+        ram_bytes = end - start
+    return dict(result='PASS', mode='bootloader' if boot else 'offset' if offset else 'normal',
                 vector_base=hex(base), initial_msp=hex(stack), reset_handler=hex(reset),
-                flash_load_bytes=flash_end - base, flash_capacity=0x08080000 - base,
-                system_init_wrapper=offset, hardware_executed=False)
+                flash_load_bytes=flash_end - base, flash_capacity=limit - base,
+                system_init_wrapper=offset, ram_busy_bytes=ram_bytes, hardware_executed=False)
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('elf', type=Path)
-    parser.add_argument('--kind', choices=['normal', 'offset'], required=True)
+    parser.add_argument('--kind', choices=['normal', 'offset', 'bootloader'], required=True)
     parser.add_argument('--objdump', type=Path, required=True)
     args = parser.parse_args()
     try:
-        result = check(args.elf, args.kind == 'offset', args.objdump)
+        result = check(args.elf, args.kind == 'offset', args.objdump, args.kind == 'bootloader')
     except (OSError, ValueError, KeyError, IndexError, struct.error, subprocess.CalledProcessError) as error:
         parser.exit(1, f'ELF layout rejected: {error}\n')
     print(json.dumps(result, indent=2))

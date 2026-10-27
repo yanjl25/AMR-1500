@@ -1,0 +1,41 @@
+
+E:\200 project\45 AMR\firmware-ota\build\ota-bootloader\amr_bootloader.elf:     file format elf32-littlearm
+
+
+Disassembly of section .text:
+
+080015ec <Reset_Handler>:
+ 80015ec:	f8df d034 	ldr.w	sp, [pc, #52]	@ 8001624 <LoopFillZerobss+0x12>
+ 80015f0:	480d      	ldr	r0, [pc, #52]	@ (8001628 <LoopFillZerobss+0x16>)
+ 80015f2:	490e      	ldr	r1, [pc, #56]	@ (800162c <LoopFillZerobss+0x1a>)
+ 80015f4:	4a0e      	ldr	r2, [pc, #56]	@ (8001630 <LoopFillZerobss+0x1e>)
+ 80015f6:	2300      	movs	r3, #0
+ 80015f8:	e002      	b.n	8001600 <LoopCopyDataInit>
+
+080015fa <CopyDataInit>:
+ 80015fa:	58d4      	ldr	r4, [r2, r3]
+ 80015fc:	50c4      	str	r4, [r0, r3]
+ 80015fe:	3304      	adds	r3, #4
+
+08001600 <LoopCopyDataInit>:
+ 8001600:	18c4      	adds	r4, r0, r3
+ 8001602:	428c      	cmp	r4, r1
+ 8001604:	d3f9      	bcc.n	80015fa <CopyDataInit>
+ 8001606:	4a0b      	ldr	r2, [pc, #44]	@ (8001634 <LoopFillZerobss+0x22>)
+ 8001608:	4c0b      	ldr	r4, [pc, #44]	@ (8001638 <LoopFillZerobss+0x26>)
+ 800160a:	2300      	movs	r3, #0
+ 800160c:	e001      	b.n	8001612 <LoopFillZerobss>
+
+0800160e <FillZerobss>:
+ 800160e:	6013      	str	r3, [r2, #0]
+ 8001610:	3204      	adds	r2, #4
+
+08001612 <LoopFillZerobss>:
+ 8001612:	42a2      	cmp	r2, r4
+ 8001614:	d3fb      	bcc.n	800160e <FillZerobss>
+ 8001616:	f000 f813 	bl	8001640 <SystemInit>
+ 800161a:	f000 f833 	bl	8001684 <__libc_init_array>
+ 800161e:	f7fe fdb5 	bl	800018c <main>
+ 8001622:	4770      	bx	lr
+
+Disassembly of section .ramfunc:

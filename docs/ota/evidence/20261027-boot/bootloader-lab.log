@@ -1,0 +1,40 @@
+-- AMR 工具链根目录 : F:/Program Files/13.2 Rel1
+-- AMR 编译器       : arm-none-eabi-gcc.exe (Arm GNU Toolchain 13.2.rel1 (Build arm-13.7)) 13.2.1 20231009
+-- AMR 工具链根目录 : F:/Program Files/13.2 Rel1
+-- AMR 编译器       : arm-none-eabi-gcc.exe (Arm GNU Toolchain 13.2.rel1 (Build arm-13.7)) 13.2.1 20231009
+-- The C compiler identification is GNU 13.2.1
+-- The ASM compiler identification is GNU
+-- Found assembler: F:/Program Files/13.2 Rel1/bin/arm-none-eabi-gcc.exe
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: F:/Program Files/13.2 Rel1/bin/arm-none-eabi-gcc.exe - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Configuring done (1.4s)
+-- Generating done (0.1s)
+-- Build files have been written to: E:/200 project/45 AMR/firmware-ota/build/ota-bootloader-lab
+[1/8] Building C object CMakeFiles/amr_bootloader.dir/boot_main.c.obj
+[2/8] Building ASM object CMakeFiles/amr_bootloader.dir/E_/200_project/45_AMR/firmware-ota/vendor/CMSIS/Device/ST/STM32F4xx/Source/Templates/gcc/startup_stm32f407xx.s.obj
+[3/8] Building C object CMakeFiles/amr_bootloader.dir/E_/200_project/45_AMR/firmware-ota/drivers/storage/ota_nor.c.obj
+[4/8] Building C object CMakeFiles/amr_bootloader.dir/boot_port.c.obj
+[5/8] Building C object CMakeFiles/amr_bootloader.dir/E_/200_project/45_AMR/firmware-ota/services/update/ota_boot.c.obj
+[6/8] Building C object CMakeFiles/amr_bootloader.dir/E_/200_project/45_AMR/firmware-ota/vendor/CMSIS/Device/ST/STM32F4xx/Source/Templates/system_stm32f4xx.c.obj
+[7/8] Building C object CMakeFiles/amr_bootloader.dir/E_/200_project/45_AMR/firmware-ota/services/update/ota_update.c.obj
+[8/8] Linking C executable amr_bootloader.elf
+Memory region         Used Size  Region Size  %age Used
+           FLASH:        6136 B        64 KB      9.36%
+             RAM:        2304 B       128 KB      1.76%
+   text	   data	    bss	    dec	    hex	filename
+   6136	      0	   2076	   8212	   2014	E:/200 project/45 AMR/firmware-ota/build/ota-bootloader-lab/amr_bootloader.elf
+{
+  "result": "PASS",
+  "mode": "bootloader",
+  "vector_base": "0x8000000",
+  "initial_msp": "0x20020000",
+  "reset_handler": "0x80015ed",
+  "flash_load_bytes": 6136,
+  "flash_capacity": 65536,
+  "system_init_wrapper": false,
+  "ram_busy_bytes": 228,
+  "hardware_executed": false
+}

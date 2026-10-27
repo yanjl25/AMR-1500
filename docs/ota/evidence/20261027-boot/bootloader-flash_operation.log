@@ -1,0 +1,98 @@
+
+E:\200 project\45 AMR\firmware-ota\build\ota-bootloader\amr_bootloader.elf:     file format elf32-littlearm
+
+
+Disassembly of section .text:
+
+Disassembly of section .ramfunc:
+
+20000000 <flash_operation>:
+20000000:	e92d 41f0 	stmdb	sp!, {r4, r5, r6, r7, r8, lr}
+20000004:	4e30      	ldr	r6, [pc, #192]	@ (200000c8 <flash_operation+0xc8>)
+20000006:	4c31      	ldr	r4, [pc, #196]	@ (200000cc <flash_operation+0xcc>)
+20000008:	6877      	ldr	r7, [r6, #4]
+2000000a:	f8df c0d0 	ldr.w	ip, [pc, #208]	@ 200000dc <flash_operation+0xdc>
+2000000e:	f8df 80d0 	ldr.w	r8, [pc, #208]	@ 200000e0 <flash_operation+0xe0>
+20000012:	f64a 2eaa 	movw	lr, #43690	@ 0xaaaa
+20000016:	68e5      	ldr	r5, [r4, #12]
+20000018:	03ed      	lsls	r5, r5, #15
+2000001a:	d409      	bmi.n	20000030 <flash_operation+0x30>
+2000001c:	b9b8      	cbnz	r0, 2000004e <flash_operation+0x4e>
+2000001e:	f102 4577 	add.w	r5, r2, #4143972352	@ 0xf7000000
+20000022:	f505 057f 	add.w	r5, r5, #16711680	@ 0xff0000
+20000026:	f5b5 2fe0 	cmp.w	r5, #458752	@ 0x70000
+2000002a:	d313      	bcc.n	20000054 <flash_operation+0x54>
+2000002c:	2000      	movs	r0, #0
+2000002e:	e03f      	b.n	200000b0 <flash_operation+0xb0>
+20000030:	f8cc e000 	str.w	lr, [ip]
+20000034:	6875      	ldr	r5, [r6, #4]
+20000036:	1bed      	subs	r5, r5, r7
+20000038:	4545      	cmp	r5, r8
+2000003a:	d3ec      	bcc.n	20000016 <flash_operation+0x16>
+2000003c:	f3bf 8f4f 	dsb	sy
+20000040:	4b23      	ldr	r3, [pc, #140]	@ (200000d0 <flash_operation+0xd0>)
+20000042:	4a24      	ldr	r2, [pc, #144]	@ (200000d4 <flash_operation+0xd4>)
+20000044:	60da      	str	r2, [r3, #12]
+20000046:	f3bf 8f4f 	dsb	sy
+2000004a:	bf00      	nop
+2000004c:	e7fd      	b.n	2000004a <flash_operation+0x4a>
+2000004e:	1f0d      	subs	r5, r1, #4
+20000050:	2d03      	cmp	r5, #3
+20000052:	d8eb      	bhi.n	2000002c <flash_operation+0x2c>
+20000054:	6925      	ldr	r5, [r4, #16]
+20000056:	2d00      	cmp	r5, #0
+20000058:	bfbf      	itttt	lt
+2000005a:	4d1f      	ldrlt	r5, [pc, #124]	@ (200000d8 <flash_operation+0xd8>)
+2000005c:	6065      	strlt	r5, [r4, #4]
+2000005e:	f105 3588 	addlt.w	r5, r5, #2290649224	@ 0x88888888
+20000062:	6065      	strlt	r5, [r4, #4]
+20000064:	4c19      	ldr	r4, [pc, #100]	@ (200000cc <flash_operation+0xcc>)
+20000066:	6925      	ldr	r5, [r4, #16]
+20000068:	2d00      	cmp	r5, #0
+2000006a:	dbdf      	blt.n	2000002c <flash_operation+0x2c>
+2000006c:	25f3      	movs	r5, #243	@ 0xf3
+2000006e:	60e5      	str	r5, [r4, #12]
+20000070:	b300      	cbz	r0, 200000b4 <flash_operation+0xb4>
+20000072:	00c9      	lsls	r1, r1, #3
+20000074:	f041 0102 	orr.w	r1, r1, #2
+20000078:	6121      	str	r1, [r4, #16]
+2000007a:	4913      	ldr	r1, [pc, #76]	@ (200000c8 <flash_operation+0xc8>)
+2000007c:	6849      	ldr	r1, [r1, #4]
+2000007e:	b1d8      	cbz	r0, 200000b8 <flash_operation+0xb8>
+20000080:	6923      	ldr	r3, [r4, #16]
+20000082:	f443 3380 	orr.w	r3, r3, #65536	@ 0x10000
+20000086:	6123      	str	r3, [r4, #16]
+20000088:	f3bf 8f4f 	dsb	sy
+2000008c:	4b0f      	ldr	r3, [pc, #60]	@ (200000cc <flash_operation+0xcc>)
+2000008e:	4813      	ldr	r0, [pc, #76]	@ (200000dc <flash_operation+0xdc>)
+20000090:	4d0d      	ldr	r5, [pc, #52]	@ (200000c8 <flash_operation+0xc8>)
+20000092:	4e13      	ldr	r6, [pc, #76]	@ (200000e0 <flash_operation+0xe0>)
+20000094:	f64a 24aa 	movw	r4, #43690	@ 0xaaaa
+20000098:	68da      	ldr	r2, [r3, #12]
+2000009a:	03d2      	lsls	r2, r2, #15
+2000009c:	d40e      	bmi.n	200000bc <flash_operation+0xbc>
+2000009e:	68da      	ldr	r2, [r3, #12]
+200000a0:	f012 0ff2 	tst.w	r2, #242	@ 0xf2
+200000a4:	f04f 4200 	mov.w	r2, #2147483648	@ 0x80000000
+200000a8:	bf0c      	ite	eq
+200000aa:	2001      	moveq	r0, #1
+200000ac:	2000      	movne	r0, #0
+200000ae:	611a      	str	r2, [r3, #16]
+200000b0:	e8bd 81f0 	ldmia.w	sp!, {r4, r5, r6, r7, r8, pc}
+200000b4:	2101      	movs	r1, #1
+200000b6:	e7df      	b.n	20000078 <flash_operation+0x78>
+200000b8:	7013      	strb	r3, [r2, #0]
+200000ba:	e7e5      	b.n	20000088 <flash_operation+0x88>
+200000bc:	6004      	str	r4, [r0, #0]
+200000be:	686a      	ldr	r2, [r5, #4]
+200000c0:	1a52      	subs	r2, r2, r1
+200000c2:	42b2      	cmp	r2, r6
+200000c4:	d3e8      	bcc.n	20000098 <flash_operation+0x98>
+200000c6:	e7b9      	b.n	2000003c <flash_operation+0x3c>
+200000c8:	e0001000 	.word	0xe0001000
+200000cc:	40023c00 	.word	0x40023c00
+200000d0:	e000ed00 	.word	0xe000ed00
+200000d4:	05fa0004 	.word	0x05fa0004
+200000d8:	45670123 	.word	0x45670123
+200000dc:	40003000 	.word	0x40003000
+200000e0:	07a12000 	.word	0x07a12000

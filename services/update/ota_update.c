@@ -22,13 +22,17 @@ bool amr_ota_range_contains(uint32_t base, uint32_t capacity,
 
 uint32_t amr_ota_crc32(const uint8_t *data, size_t length)
 {
-    uint32_t crc = UINT32_MAX;
+    return amr_ota_crc32_update(UINT32_MAX, data, length) ^ UINT32_MAX;
+}
+
+uint32_t amr_ota_crc32_update(uint32_t crc, const uint8_t *data, size_t length)
+{
     for (size_t i = 0; i < length; ++i) {
         crc ^= data[i];
         for (unsigned j = 0; j < 8; ++j)
             crc = (crc >> 1) ^ ((crc & 1u) ? UINT32_C(0xEDB88320) : 0u);
     }
-    return crc ^ UINT32_MAX;
+    return crc;
 }
 
 bool amr_ota_image_valid(const amr_ota_image_t *image)
@@ -42,12 +46,17 @@ bool amr_ota_image_check(const amr_ota_image_t *image,
                           const uint8_t *bytes, size_t length)
 {
     if (!amr_ota_image_valid(image) || !bytes || length != image->size) return false;
+    return amr_ota_vectors_valid(image, bytes) && amr_ota_crc32(bytes, length) == image->crc32;
+}
+
+bool amr_ota_vectors_valid(const amr_ota_image_t *image, const uint8_t bytes[8])
+{
+    if (!amr_ota_image_valid(image) || !bytes) return false;
     uint32_t sp = get32(bytes), reset = get32(bytes + 4);
     bool stack_ok = (sp > UINT32_C(0x20000000) && sp <= UINT32_C(0x20020000)) ||
                     (sp > UINT32_C(0x10000000) && sp <= UINT32_C(0x10010000));
     return stack_ok && (sp & 7u) == 0 && (reset & 1u) != 0 &&
-           amr_ota_range_contains(AMR_OTA_APP_BASE, image->size, reset & ~1u, 2u) &&
-           amr_ota_crc32(bytes, length) == image->crc32;
+           amr_ota_range_contains(AMR_OTA_APP_BASE, image->size, reset & ~1u, 2u);
 }
 
 amr_ota_rc_t amr_ota_header_decode(const uint8_t p[AMR_OTA_HEADER_SIZE], bool lab, amr_ota_image_t *out)

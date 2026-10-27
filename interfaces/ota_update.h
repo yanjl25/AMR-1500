@@ -65,6 +65,9 @@ typedef enum {
 bool amr_ota_range_contains(uint32_t base, uint32_t capacity,
                             uint32_t address, uint32_t length);
 uint32_t amr_ota_crc32(const uint8_t *data, size_t length);
+/* Streaming CRC: start UINT32_MAX, update, then xor UINT32_MAX. */
+uint32_t amr_ota_crc32_update(uint32_t crc, const uint8_t *data, size_t length);
+bool amr_ota_vectors_valid(const amr_ota_image_t *image, const uint8_t vectors[8]);
 bool amr_ota_image_valid(const amr_ota_image_t *image);
 /* CRC and vectors, not authentication. length must exactly match image->size. */
 bool amr_ota_image_check(const amr_ota_image_t *image,

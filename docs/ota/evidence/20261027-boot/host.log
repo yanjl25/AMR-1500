@@ -1,0 +1,143 @@
+-- Configuring done (0.5s)
+-- Generating done (0.2s)
+-- Build files have been written to: E:/200 project/45 AMR/firmware-ota/build/ota-host
+[1/5] Building C object CMakeFiles/amr_ota_core.dir/drivers/storage/ota_nor.c.obj
+[2/5] Linking C static library libamr_ota_core.a
+[3/5] Linking C executable tests\amr_ota_update_tests.exe
+[4/5] Linking C executable tests\amr_ota_boot_tests.exe
+[5/5] Linking C executable tests\amr_ota_nor_tests.exe
+Test project E:/200 project/45 AMR/firmware-ota/build/ota-host
+      Start  1: amr_unit
+ 1/65 Test  #1: amr_unit .........................   Passed    0.04 sec
+      Start  2: bms_hold_nc
+ 2/65 Test  #2: bms_hold_nc ......................   Passed    0.04 sec
+      Start  3: startup_supervisor
+ 3/65 Test  #3: startup_supervisor ...............   Passed    0.16 sec
+      Start  4: startup_supervisor_core
+ 4/65 Test  #4: startup_supervisor_core ..........   Passed    0.03 sec
+      Start  5: bms_motion_guard
+ 5/65 Test  #5: bms_motion_guard .................   Passed    0.03 sec
+      Start  6: bms_protocol
+ 6/65 Test  #6: bms_protocol .....................   Passed    0.02 sec
+      Start  7: light_status
+ 7/65 Test  #7: light_status .....................   Passed    0.04 sec
+      Start  8: task_table
+ 8/65 Test  #8: task_table .......................   Passed    0.03 sec
+      Start  9: safety_status
+ 9/65 Test  #9: safety_status ....................   Passed    0.02 sec
+      Start 10: mechanism_status
+10/65 Test #10: mechanism_status .................   Passed    0.03 sec
+      Start 11: drive_status
+11/65 Test #11: drive_status .....................   Passed    0.02 sec
+      Start 12: motor_velocity
+12/65 Test #12: motor_velocity ...................   Passed    0.04 sec
+      Start 13: command_tracking
+13/65 Test #13: command_tracking .................   Passed    0.04 sec
+      Start 14: wheel_trace
+14/65 Test #14: wheel_trace ......................   Passed    0.04 sec
+      Start 15: stop_timing
+15/65 Test #15: stop_timing ......................   Passed    0.04 sec
+      Start 16: planar_odometry
+16/65 Test #16: planar_odometry ..................   Passed    0.04 sec
+      Start 17: odom_gap_bench
+17/65 Test #17: odom_gap_bench ...................   Passed    0.03 sec
+      Start 18: mechanism_action
+18/65 Test #18: mechanism_action .................   Passed    0.04 sec
+      Start 19: lift_runtime
+19/65 Test #19: lift_runtime .....................   Passed    0.20 sec
+      Start 20: lift_powered_hold
+20/65 Test #20: lift_powered_hold ................   Passed    0.06 sec
+      Start 21: lift_commission
+21/65 Test #21: lift_commission ..................   Passed    0.03 sec
+      Start 22: lift_extended_commission
+22/65 Test #22: lift_extended_commission .........   Passed    0.05 sec
+      Start 23: lift_height_map
+23/65 Test #23: lift_height_map ..................   Passed    0.04 sec
+      Start 24: lift_height_speed10
+24/65 Test #24: lift_height_speed10 ..............   Passed    0.03 sec
+      Start 25: lift_endpoints
+25/65 Test #25: lift_endpoints ...................   Passed    0.05 sec
+      Start 26: wheel_odom_message
+26/65 Test #26: wheel_odom_message ...............   Passed    0.04 sec
+      Start 27: lift_jog_bench
+27/65 Test #27: lift_jog_bench ...................   Passed    0.03 sec
+      Start 28: lift_lower_home_bench
+28/65 Test #28: lift_lower_home_bench ............   Passed    0.04 sec
+      Start 29: lift_action_link
+29/65 Test #29: lift_action_link .................   Passed    0.03 sec
+      Start 30: rotate_action
+30/65 Test #30: rotate_action ....................   Passed    0.02 sec
+      Start 31: rotate_runtime
+31/65 Test #31: rotate_runtime ...................   Passed    0.14 sec
+      Start 32: rotate_action_link
+32/65 Test #32: rotate_action_link ...............   Passed    0.04 sec
+      Start 33: lift_autohome
+33/65 Test #33: lift_autohome ....................   Passed    0.03 sec
+      Start 34: hal_timebase
+34/65 Test #34: hal_timebase .....................   Passed    0.03 sec
+      Start 35: velocity_topics
+35/65 Test #35: velocity_topics ..................   Passed    0.03 sec
+      Start 36: velocity_runtime_chain
+36/65 Test #36: velocity_runtime_chain ...........   Passed    0.04 sec
+      Start 37: mechanism_boot
+37/65 Test #37: mechanism_boot ...................   Passed    0.03 sec
+      Start 38: mechanism_velocity
+38/65 Test #38: mechanism_velocity ...............   Passed    0.18 sec
+      Start 39: firmware_diagnostics
+39/65 Test #39: firmware_diagnostics .............   Passed    0.07 sec
+      Start 40: ota_update_core
+40/65 Test #40: ota_update_core ..................   Passed    0.41 sec
+      Start 41: ota_boot
+41/65 Test #41: ota_boot .........................   Passed    0.55 sec
+      Start 42: ota_nor
+42/65 Test #42: ota_nor ..........................   Passed    0.17 sec
+      Start 43: ota_package
+43/65 Test #43: ota_package ......................   Passed    3.17 sec
+      Start 44: agent_link_monitor
+44/65 Test #44: agent_link_monitor ...............   Passed    0.03 sec
+      Start 45: startup_light
+45/65 Test #45: startup_light ....................   Passed    0.02 sec
+      Start 46: function_demo_config
+46/65 Test #46: function_demo_config .............   Passed    0.04 sec
+      Start 47: rk_integration_config
+47/65 Test #47: rk_integration_config ............   Passed    0.04 sec
+      Start 48: raised_speed_profile
+48/65 Test #48: raised_speed_profile .............   Passed    0.03 sec
+      Start 49: rk_speed_limits
+49/65 Test #49: rk_speed_limits ..................   Passed    0.03 sec
+      Start 50: host_gate_legacy
+50/65 Test #50: host_gate_legacy .................   Passed    0.03 sec
+      Start 51: host_gate_demo
+51/65 Test #51: host_gate_demo ...................   Passed    0.02 sec
+      Start 52: host_gate_rk
+52/65 Test #52: host_gate_rk .....................   Passed    0.02 sec
+      Start 53: velocity_test_guard
+53/65 Test #53: velocity_test_guard ..............   Passed    0.16 sec
+      Start 54: debug_monitor_guard
+54/65 Test #54: debug_monitor_guard ..............   Passed    0.15 sec
+      Start 55: function_demo_plan
+55/65 Test #55: function_demo_plan ...............   Passed    0.41 sec
+      Start 56: lift_action_guard
+56/65 Test #56: lift_action_guard ................   Passed    0.14 sec
+      Start 57: traceability
+57/65 Test #57: traceability .....................   Passed    0.13 sec
+      Start 58: traceability_negative
+58/65 Test #58: traceability_negative ............   Passed    0.18 sec
+      Start 59: raised_stop_settle
+59/65 Test #59: raised_stop_settle ...............   Passed    0.16 sec
+      Start 60: wheel_trace_decode
+60/65 Test #60: wheel_trace_decode ...............   Passed    0.09 sec
+      Start 61: lift_audit_decode
+61/65 Test #61: lift_audit_decode ................   Passed    0.16 sec
+      Start 62: rotate_audit_decode
+62/65 Test #62: rotate_audit_decode ..............   Passed    0.17 sec
+      Start 63: rotate_startup_guard
+63/65 Test #63: rotate_startup_guard .............   Passed    0.15 sec
+      Start 64: lift_jog_controller
+64/65 Test #64: lift_jog_controller ..............   Passed    0.50 sec
+      Start 65: layering
+65/65 Test #65: layering .........................   Passed    0.20 sec
+
+100% tests passed, 0 tests failed out of 65
+
+Total Test time (real) =   9.20 sec

@@ -1,0 +1,62 @@
+
+E:\200 project\45 AMR\firmware-ota\build\ota-bootloader\amr_bootloader.elf:     file format elf32-littlearm
+
+
+Disassembly of section .text:
+
+080005f4 <amr_boot_jump>:
+ 80005f4:	b508      	push	{r3, lr}
+ 80005f6:	b672      	cpsid	i
+ 80005f8:	f04f 22e0 	mov.w	r2, #3758153728	@ 0xe000e000
+ 80005fc:	2300      	movs	r3, #0
+ 80005fe:	f04f 6120 	mov.w	r1, #167772160	@ 0xa000000
+ 8000602:	6113      	str	r3, [r2, #16]
+ 8000604:	6153      	str	r3, [r2, #20]
+ 8000606:	6193      	str	r3, [r2, #24]
+ 8000608:	f8c2 1d04 	str.w	r1, [r2, #3332]	@ 0xd04
+ 800060c:	f04f 31ff 	mov.w	r1, #4294967295
+ 8000610:	009a      	lsls	r2, r3, #2
+ 8000612:	f102 4260 	add.w	r2, r2, #3758096384	@ 0xe0000000
+ 8000616:	f502 4261 	add.w	r2, r2, #57600	@ 0xe100
+ 800061a:	3301      	adds	r3, #1
+ 800061c:	2b08      	cmp	r3, #8
+ 800061e:	f8c2 1080 	str.w	r1, [r2, #128]	@ 0x80
+ 8000622:	f8c2 1180 	str.w	r1, [r2, #384]	@ 0x180
+ 8000626:	d1f3      	bne.n	8000610 <amr_boot_jump+0x1c>
+ 8000628:	4a13      	ldr	r2, [pc, #76]	@ (8000678 <amr_boot_jump+0x84>)
+ 800062a:	6193      	str	r3, [r2, #24]
+ 800062c:	4b13      	ldr	r3, [pc, #76]	@ (800067c <amr_boot_jump+0x88>)
+ 800062e:	2200      	movs	r2, #0
+ 8000630:	601a      	str	r2, [r3, #0]
+ 8000632:	f503 3384 	add.w	r3, r3, #67584	@ 0x10800
+ 8000636:	6a5a      	ldr	r2, [r3, #36]	@ 0x24
+ 8000638:	f442 5280 	orr.w	r2, r2, #4096	@ 0x1000
+ 800063c:	625a      	str	r2, [r3, #36]	@ 0x24
+ 800063e:	6a5a      	ldr	r2, [r3, #36]	@ 0x24
+ 8000640:	f422 5280 	bic.w	r2, r2, #4096	@ 0x1000
+ 8000644:	625a      	str	r2, [r3, #36]	@ 0x24
+ 8000646:	6c5a      	ldr	r2, [r3, #68]	@ 0x44
+ 8000648:	f422 5280 	bic.w	r2, r2, #4096	@ 0x1000
+ 800064c:	645a      	str	r2, [r3, #68]	@ 0x44
+ 800064e:	4a0c      	ldr	r2, [pc, #48]	@ (8000680 <amr_boot_jump+0x8c>)
+ 8000650:	6813      	ldr	r3, [r2, #0]
+ 8000652:	f023 0301 	bic.w	r3, r3, #1
+ 8000656:	6013      	str	r3, [r2, #0]
+ 8000658:	f502 425d 	add.w	r2, r2, #56576	@ 0xdd00
+ 800065c:	4b09      	ldr	r3, [pc, #36]	@ (8000684 <amr_boot_jump+0x90>)
+ 800065e:	6093      	str	r3, [r2, #8]
+ 8000660:	f3bf 8f4f 	dsb	sy
+ 8000664:	f3bf 8f6f 	isb	sy
+ 8000668:	4a07      	ldr	r2, [pc, #28]	@ (8000688 <amr_boot_jump+0x94>)
+ 800066a:	f64a 21aa 	movw	r1, #43690	@ 0xaaaa
+ 800066e:	6011      	str	r1, [r2, #0]
+ 8000670:	6818      	ldr	r0, [r3, #0]
+ 8000672:	6859      	ldr	r1, [r3, #4]
+ 8000674:	f7ff fe79 	bl	800036a <branch>
+ 8000678:	40020c00 	.word	0x40020c00
+ 800067c:	40013000 	.word	0x40013000
+ 8000680:	e0001000 	.word	0xe0001000
+ 8000684:	08010000 	.word	0x08010000
+ 8000688:	40003000 	.word	0x40003000
+
+Disassembly of section .ramfunc:

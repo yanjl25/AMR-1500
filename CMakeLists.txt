@@ -312,7 +312,7 @@ endif()
 # ===========================================================================
 # 按目标分派
 # ===========================================================================
-add_library(amr_ota_core STATIC services/update/ota_update.c)
+add_library(amr_ota_core STATIC services/update/ota_update.c services/update/ota_boot.c drivers/storage/ota_nor.c)
 target_include_directories(amr_ota_core PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/interfaces)
 if(NOT MSVC)
     target_compile_options(amr_ota_core PRIVATE -Wall -Wextra -Werror -Wpedantic)

@@ -1,0 +1,66 @@
+{
+  "date": "2026-10-27",
+  "host_tests_passed": 65,
+  "host_tests_failed": 0,
+  "install_io_fault_points": 126,
+  "restore_io_fault_points": 69,
+  "spi_program_byte_fault_points": 83,
+  "partial_write_model": "first half applied then IO failure; prior metadata test exhausts 4225 byte cut points",
+  "layouts": {
+    "bootloader": {
+      "result": "PASS",
+      "mode": "bootloader",
+      "vector_base": "0x8000000",
+      "initial_msp": "0x20020000",
+      "reset_handler": "0x80015ed",
+      "flash_load_bytes": 6136,
+      "flash_capacity": 65536,
+      "system_init_wrapper": false,
+      "ram_busy_bytes": 228,
+      "hardware_executed": false
+    },
+    "bootloader-lab": {
+      "result": "PASS",
+      "mode": "bootloader",
+      "vector_base": "0x8000000",
+      "initial_msp": "0x20020000",
+      "reset_handler": "0x80015ed",
+      "flash_load_bytes": 6136,
+      "flash_capacity": 65536,
+      "system_init_wrapper": false,
+      "ram_busy_bytes": 228,
+      "hardware_executed": false
+    },
+    "normal": {
+      "result": "PASS",
+      "mode": "normal",
+      "vector_base": "0x8000000",
+      "initial_msp": "0x20020000",
+      "reset_handler": "0x8000ccd",
+      "flash_load_bytes": 307840,
+      "flash_capacity": 524288,
+      "system_init_wrapper": false,
+      "ram_busy_bytes": 0,
+      "hardware_executed": false
+    },
+    "offset": {
+      "result": "PASS",
+      "mode": "offset",
+      "vector_base": "0x8010000",
+      "initial_msp": "0x20020000",
+      "reset_handler": "0x8010ccd",
+      "flash_load_bytes": 307880,
+      "flash_capacity": 458752,
+      "system_init_wrapper": true,
+      "ram_busy_bytes": 0,
+      "hardware_executed": false
+    }
+  },
+  "unsigned_default": "OFF; lab alternative explicit ON",
+  "bootloader_code": "implemented_and_cross_compiled_not_flashed",
+  "baseline_app_confirm_integration": "not_implemented",
+  "hardware_verified": false,
+  "pc_rk_agent_access": false,
+  "production_signature": "not_implemented",
+  "evidence_scope": "host models plus ELF static verification only"
+}

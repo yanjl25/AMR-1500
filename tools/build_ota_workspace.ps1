@@ -1,14 +1,24 @@
 param(
-    [ValidateSet('Host','Target','OffsetTarget')][string]$Mode = 'Host',
+    [ValidateSet('Host','Target','OffsetTarget','Bootloader')][string]$Mode = 'Host',
     [switch]$RunTests,
+    [switch]$UnsignedLab,
     [string]$HostCompiler = 'C:/Program Files/mingw64/bin/gcc.exe',
     [string]$ArmToolchain = 'F:/Program Files/13.2 Rel1'
 )
 $ErrorActionPreference = 'Stop'
+if ($RunTests -and $Mode -ne 'Host') { throw 'RunTests is host-only' }
+if ($UnsignedLab -and $Mode -ne 'Bootloader') { throw 'UnsignedLab is Bootloader-only' }
 $otaRoot = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..'))
 $otaBuild = Join-Path $otaRoot ('build/ota-' + $Mode.ToLowerInvariant())
+if ($UnsignedLab) { $otaBuild += '-lab' }
 if ($Mode -eq 'Host') {
     & cmake -S $otaRoot -B $otaBuild -G Ninja '-DAMR_TARGET=host' "-DCMAKE_C_COMPILER=$HostCompiler"
+} elseif ($Mode -eq 'Bootloader') {
+    $otaLab = 'OFF'
+    if ($UnsignedLab) { $otaLab = 'ON' }
+    & cmake -S (Join-Path $otaRoot 'bootloader') -B $otaBuild -G Ninja `
+        "-DCMAKE_TOOLCHAIN_FILE=$otaRoot/cmake/arm-none-eabi.cmake" `
+        "-DAMR_TOOLCHAIN_ROOT=$ArmToolchain" "-DAMR_OTA_ALLOW_UNSIGNED_LAB=$otaLab"
 } else {
     $otaProfile = 'cmake/rk-velocity-topics.cmake'
     if ($Mode -eq 'OffsetTarget') { $otaProfile = 'cmake/ota-application.cmake' }
@@ -25,9 +35,11 @@ if ($LASTEXITCODE -ne 0) { throw 'Configuration failed' }
 if ($LASTEXITCODE -ne 0) { throw 'Build failed' }
 if ($Mode -ne 'Host') {
     $otaKind = 'normal'
+    $otaElf = 'amr_firmware.elf'
     if ($Mode -eq 'OffsetTarget') { $otaKind = 'offset' }
+    if ($Mode -eq 'Bootloader') { $otaKind = 'bootloader'; $otaElf = 'amr_bootloader.elf' }
     & python (Join-Path $otaRoot 'tools/check_ota_layout.py') `
-        (Join-Path $otaBuild 'amr_firmware.elf') --kind $otaKind `
+        (Join-Path $otaBuild $otaElf) --kind $otaKind `
         --objdump (Join-Path $ArmToolchain 'bin/arm-none-eabi-objdump.exe')
     if ($LASTEXITCODE -ne 0) { throw 'ELF startup/layout check failed' }
 }

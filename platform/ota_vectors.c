@@ -1,5 +1,6 @@
-/* Linked only in the explicit offset-application profile. SystemInit executes
- * before data/bss initialization, so use no static state or HAL/RTOS services.
+/* Linked only in the explicit offset-application profile. The supplied startup
+ * calls SystemInit after data/bss initialization and before main/interrupt use.
+ * Keep relocation independent of mutable state and HAL/RTOS services.
  * GNU ld --wrap redirects the startup's SystemInit call here.
  */
 #include "stm32f4xx.h"
