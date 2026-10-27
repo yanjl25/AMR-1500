@@ -1,5 +1,5 @@
 param(
-    [ValidateSet('Host','Target')][string]$Mode = 'Host',
+    [ValidateSet('Host','Target','OffsetTarget')][string]$Mode = 'Host',
     [switch]$RunTests,
     [string]$HostCompiler = 'C:/Program Files/mingw64/bin/gcc.exe',
     [string]$ArmToolchain = 'F:/Program Files/13.2 Rel1'
@@ -10,10 +10,12 @@ $otaBuild = Join-Path $otaRoot ('build/ota-' + $Mode.ToLowerInvariant())
 if ($Mode -eq 'Host') {
     & cmake -S $otaRoot -B $otaBuild -G Ninja '-DAMR_TARGET=host' "-DCMAKE_C_COMPILER=$HostCompiler"
 } else {
+    $otaProfile = 'cmake/rk-velocity-topics.cmake'
+    if ($Mode -eq 'OffsetTarget') { $otaProfile = 'cmake/ota-application.cmake' }
     & python (Join-Path $otaRoot 'tools/prepare_ota_workspace.py') --verify-only
     if ($LASTEXITCODE -ne 0) { throw 'Pinned SDK verification failed' }
     & cmake -S $otaRoot -B $otaBuild -G Ninja `
-        -C (Join-Path $otaRoot 'cmake/rk-velocity-topics.cmake') `
+        -C (Join-Path $otaRoot $otaProfile) `
         '-DAMR_TARGET=target' `
         "-DCMAKE_TOOLCHAIN_FILE=$otaRoot/cmake/arm-none-eabi.cmake" `
         "-DAMR_TOOLCHAIN_ROOT=$ArmToolchain"
@@ -21,6 +23,14 @@ if ($Mode -eq 'Host') {
 if ($LASTEXITCODE -ne 0) { throw 'Configuration failed' }
 & cmake --build $otaBuild -j 6
 if ($LASTEXITCODE -ne 0) { throw 'Build failed' }
+if ($Mode -ne 'Host') {
+    $otaKind = 'normal'
+    if ($Mode -eq 'OffsetTarget') { $otaKind = 'offset' }
+    & python (Join-Path $otaRoot 'tools/check_ota_layout.py') `
+        (Join-Path $otaBuild 'amr_firmware.elf') --kind $otaKind `
+        --objdump (Join-Path $ArmToolchain 'bin/arm-none-eabi-objdump.exe')
+    if ($LASTEXITCODE -ne 0) { throw 'ELF startup/layout check failed' }
+}
 if ($RunTests) {
     if ($Mode -ne 'Host') { throw 'RunTests is host-only; target motion is never started' }
     & ctest --test-dir $otaBuild --output-on-failure

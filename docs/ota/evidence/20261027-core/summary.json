@@ -1,0 +1,42 @@
+{
+  "date": "2026-10-27",
+  "scope": "offline_only_no_board_RK_Agent",
+  "host_checks_passed": 63,
+  "host_checks_failed": 0,
+  "ota_core_assertions": 82504,
+  "nor_cut_points": 4225,
+  "package_python_groups": 6,
+  "metadata_bit_flips": 1024,
+  "state_event_pairs": 49,
+  "layouts": {
+    "normal": {
+      "result": "PASS",
+      "mode": "normal",
+      "vector_base": "0x8000000",
+      "initial_msp": "0x20020000",
+      "reset_handler": "0x8000ccd",
+      "flash_load_bytes": 307840,
+      "flash_capacity": 524288,
+      "system_init_wrapper": false,
+      "hardware_executed": false
+    },
+    "offset": {
+      "result": "PASS",
+      "mode": "offset",
+      "vector_base": "0x8010000",
+      "initial_msp": "0x20020000",
+      "reset_handler": "0x8010ccd",
+      "flash_load_bytes": 307880,
+      "flash_capacity": 458752,
+      "system_init_wrapper": true,
+      "hardware_executed": false
+    }
+  },
+  "real_offset_package_python_and_c": "PASS",
+  "legacy_bin_rejected": true,
+  "wrong_layout_modes_rejected": true,
+  "bootloader_implemented": false,
+  "hardware_tests_executed": false,
+  "production_authentication": "pending; unsigned lab only",
+  "sdk_interface_version": 401
+}

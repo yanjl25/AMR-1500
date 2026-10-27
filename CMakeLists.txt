@@ -27,6 +27,7 @@ project(amr_firmware LANGUAGES C ASM)
 # ===========================================================================
 set(AMR_TARGET "host" CACHE STRING "构建目标：host | target")
 set_property(CACHE AMR_TARGET PROPERTY STRINGS host target)
+option(AMR_OTA_APP "Build offset application only; requires a separate Bootloader" OFF)
 
 option(AMR_ENABLE_MICROROS "Build the STM32 micro-ROS task" OFF)
 option(AMR_RK_INTEGRATION "Unified low-speed RK/algorithm integration profile; no bench ownership" OFF)
@@ -311,6 +312,12 @@ endif()
 # ===========================================================================
 # 按目标分派
 # ===========================================================================
+add_library(amr_ota_core STATIC services/update/ota_update.c)
+target_include_directories(amr_ota_core PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/interfaces)
+if(NOT MSVC)
+    target_compile_options(amr_ota_core PRIVATE -Wall -Wextra -Werror -Wpedantic)
+endif()
+# OTA core is deliberately not linked to the running application yet.
 if(AMR_TARGET STREQUAL "host")
 
     enable_testing()
@@ -321,6 +328,13 @@ elseif(AMR_TARGET STREQUAL "target")
     include(cmake/sources.cmake)
 
     add_executable(amr_firmware ${AMR_TARGET_SOURCES})
+    if(AMR_OTA_APP)
+        target_sources(amr_firmware PRIVATE platform/ota_vectors.c)
+        set_source_files_properties(platform/ota_vectors.c PROPERTIES
+            COMPILE_OPTIONS "-Wextra;-Werror;-Wpedantic")
+        target_link_options(amr_firmware PRIVATE
+            -Wl,--defsym=__amr_ota_app=1 -Wl,--wrap=SystemInit)
+    endif()
 
     # -----------------------------------------------------------------------
     # 产物加 .elf 后缀
@@ -442,6 +456,7 @@ elseif(AMR_TARGET STREQUAL "target")
             "${CMAKE_CURRENT_SOURCE_DIR}/cmake/*.cmake"
             "${CMAKE_CURRENT_SOURCE_DIR}/ros_msgs/amr_msgs/msg/*.msg")
         list(APPEND identity_files "${CMAKE_CURRENT_SOURCE_DIR}/CMakeLists.txt"
+            "${CMAKE_CURRENT_SOURCE_DIR}/ld/STM32F407ZETx.ld"
             "${CMAKE_CURRENT_SOURCE_DIR}/cmake/rk-velocity-topics.cmake"
             "${CMAKE_CURRENT_SOURCE_DIR}/microros/colcon-velocity-topics.meta")
         list(APPEND identity_files "${AMR_MICROROS_LIB_DIR}/libmicroros.a")

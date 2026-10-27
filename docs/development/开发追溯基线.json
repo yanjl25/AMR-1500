@@ -1,6 +1,6 @@
 {
   "version": "BASE-01-v1",
-  "date": "2026-10-12",
+  "date": "2026-10-27",
   "source_roots": [
     "app",
     "control",
@@ -5540,6 +5540,327 @@
       "test": "TC-VT-09",
       "action": "新增：1m/s架空专用配置与双层限幅验证；硬件未执行",
       "kind": "主机测试"
+    },
+    {
+      "path": "app/agent_link_monitor.h",
+      "module": "MOD-09",
+      "requirements": [
+        "REQ-03",
+        "REQ-32"
+      ],
+      "interfaces": [],
+      "dependencies": [
+        "../config/agent_link_config.h"
+      ],
+      "test": "tests/unit/test_agent_link_monitor.c",
+      "action": "补登记已有基线文件；本轮不修改行为",
+      "kind": "原有实现/配置/主机桩件"
+    },
+    {
+      "path": "config/agent_link_config.h",
+      "module": "MOD-09",
+      "requirements": [
+        "REQ-03"
+      ],
+      "interfaces": [],
+      "dependencies": [],
+      "test": "tests/unit/test_agent_link_monitor.c",
+      "action": "补登记已有基线文件；本轮不修改行为",
+      "kind": "原有实现/配置/主机桩件"
+    },
+    {
+      "path": "config/mechanism_speed_limits.h",
+      "module": "MOD-06",
+      "requirements": [
+        "REQ-29"
+      ],
+      "interfaces": [],
+      "dependencies": [],
+      "test": "tests/unit/test_rk_speed_limits.c",
+      "action": "补登记已有基线文件；本轮不修改行为",
+      "kind": "原有实现/配置/主机桩件"
+    },
+    {
+      "path": "config/startup_boot_config.h",
+      "module": "MOD-11",
+      "requirements": [
+        "REQ-19",
+        "REQ-20",
+        "REQ-31"
+      ],
+      "interfaces": [],
+      "dependencies": [
+        "watchdog_if.h"
+      ],
+      "test": "tests/unit/test_startup_core.c",
+      "action": "补登记已有基线文件；本轮不修改行为",
+      "kind": "原有实现/配置/主机桩件"
+    },
+    {
+      "path": "config/startup_light_policy.h",
+      "module": "MOD-08",
+      "requirements": [
+        "REQ-14",
+        "REQ-31"
+      ],
+      "interfaces": [],
+      "dependencies": [
+        "mechanism_boot.h",
+        "startup_supervisor_core.h",
+        "dmx_device.h"
+      ],
+      "test": "tests/unit/test_startup_light.c",
+      "action": "补登记已有基线文件；本轮不修改行为",
+      "kind": "原有实现/配置/主机桩件"
+    },
+    {
+      "path": "tests/unit/test_agent_link_monitor.c",
+      "module": "MOD-09",
+      "requirements": [
+        "REQ-03",
+        "REQ-32"
+      ],
+      "interfaces": [],
+      "dependencies": [
+        "../../app/agent_link_monitor.h"
+      ],
+      "test": "agent_link_monitor",
+      "action": "补登记已有基线文件；本轮不修改行为",
+      "kind": "原有实现/配置/主机桩件"
+    },
+    {
+      "path": "tests/unit/test_bms_hold_nc.c",
+      "module": "MOD-01",
+      "requirements": [
+        "REQ-10",
+        "REQ-13"
+      ],
+      "interfaces": [],
+      "dependencies": [
+        "bms_hold.h",
+        "shutdown.h",
+        "safety_io.h",
+        "log_service.h",
+        "task.h"
+      ],
+      "test": "bms_hold_nc",
+      "action": "补登记已有基线文件；本轮不修改行为",
+      "kind": "原有实现/配置/主机桩件"
+    },
+    {
+      "path": "tests/unit/test_rk_speed_limits.c",
+      "module": "MOD-06",
+      "requirements": [
+        "REQ-28",
+        "REQ-29"
+      ],
+      "interfaces": [],
+      "dependencies": [
+        "../../config/velocity_topic_config.h",
+        "../../config/lift_vehicle_config.h",
+        "../../config/rotate_config.h",
+        "chassis_control.h",
+        "velocity_topics.h",
+        "cmd_snapshot.h"
+      ],
+      "test": "rk_speed_limits",
+      "action": "补登记已有基线文件；本轮不修改行为",
+      "kind": "原有实现/配置/主机桩件"
+    },
+    {
+      "path": "tests/unit/test_startup_core.c",
+      "module": "MOD-11",
+      "requirements": [
+        "REQ-19",
+        "REQ-20",
+        "REQ-31"
+      ],
+      "interfaces": [],
+      "dependencies": [
+        "startup_supervisor_core.h"
+      ],
+      "test": "startup_core",
+      "action": "补登记已有基线文件；本轮不修改行为",
+      "kind": "原有实现/配置/主机桩件"
+    },
+    {
+      "path": "tests/unit/test_startup_light.c",
+      "module": "MOD-08",
+      "requirements": [
+        "REQ-14",
+        "REQ-31"
+      ],
+      "interfaces": [],
+      "dependencies": [
+        "../../config/startup_light_policy.h",
+        "light_command.h"
+      ],
+      "test": "startup_light",
+      "action": "补登记已有基线文件；本轮不修改行为",
+      "kind": "原有实现/配置/主机桩件"
+    },
+    {
+      "path": "tests/host/power_hold/FreeRTOS.h",
+      "module": "MOD-01",
+      "requirements": [
+        "REQ-10",
+        "REQ-13"
+      ],
+      "interfaces": [],
+      "dependencies": [],
+      "test": "tests/unit/test_bms_hold_nc.c",
+      "action": "补登记已有基线文件；本轮不修改行为",
+      "kind": "原有实现/配置/主机桩件"
+    },
+    {
+      "path": "tests/host/power_hold/stm32f4xx_hal.h",
+      "module": "MOD-01",
+      "requirements": [
+        "REQ-10",
+        "REQ-13"
+      ],
+      "interfaces": [],
+      "dependencies": [],
+      "test": "tests/unit/test_bms_hold_nc.c",
+      "action": "补登记已有基线文件；本轮不修改行为",
+      "kind": "原有实现/配置/主机桩件"
+    },
+    {
+      "path": "tests/host/power_hold/task.h",
+      "module": "MOD-01",
+      "requirements": [
+        "REQ-10",
+        "REQ-13"
+      ],
+      "interfaces": [],
+      "dependencies": [
+        "FreeRTOS.h"
+      ],
+      "test": "tests/unit/test_bms_hold_nc.c",
+      "action": "补登记已有基线文件；本轮不修改行为",
+      "kind": "原有实现/配置/主机桩件"
+    },
+    {
+      "path": "interfaces/ota_update.h",
+      "module": "OTA-MOD01",
+      "requirements": [
+        "OTA-REQ01",
+        "OTA-REQ02",
+        "OTA-REQ03",
+        "OTA-REQ04",
+        "OTA-REQ05"
+      ],
+      "interfaces": [
+        "OTA-IF01",
+        "OTA-IF02",
+        "OTA-IF03"
+      ],
+      "dependencies": [],
+      "test": "OTA-TC01～05，见OTA设计与验证记录",
+      "action": "新增",
+      "kind": "公共接口"
+    },
+    {
+      "path": "services/update/ota_update.c",
+      "module": "OTA-MOD01",
+      "requirements": [
+        "OTA-REQ01",
+        "OTA-REQ02",
+        "OTA-REQ03",
+        "OTA-REQ04"
+      ],
+      "interfaces": [],
+      "dependencies": [
+        "ota_update.h"
+      ],
+      "test": "OTA-TC01～05，见OTA设计与验证记录",
+      "action": "新增",
+      "kind": "模块实现/配置/离线验证"
+    },
+    {
+      "path": "tests/unit/test_ota_update.c",
+      "module": "OTA-MOD01",
+      "requirements": [
+        "OTA-REQ01",
+        "OTA-REQ02",
+        "OTA-REQ03",
+        "OTA-REQ04"
+      ],
+      "interfaces": [],
+      "dependencies": [
+        "ota_update.h"
+      ],
+      "test": "OTA-TC01～05，见OTA设计与验证记录",
+      "action": "新增",
+      "kind": "模块实现/配置/离线验证"
+    },
+    {
+      "path": "tools/ota_package.py",
+      "module": "OTA-MOD01",
+      "requirements": [
+        "OTA-REQ01",
+        "OTA-REQ02",
+        "OTA-REQ03",
+        "OTA-REQ04"
+      ],
+      "interfaces": [],
+      "dependencies": [],
+      "test": "OTA-TC01～05，见OTA设计与验证记录",
+      "action": "新增",
+      "kind": "模块实现/配置/离线验证"
+    },
+    {
+      "path": "tests/test_ota_package.py",
+      "module": "OTA-MOD01",
+      "requirements": [
+        "OTA-REQ01",
+        "OTA-REQ02",
+        "OTA-REQ03",
+        "OTA-REQ04"
+      ],
+      "interfaces": [],
+      "dependencies": [],
+      "test": "OTA-TC01～05，见OTA设计与验证记录",
+      "action": "新增",
+      "kind": "模块实现/配置/离线验证"
+    },
+    {
+      "path": "platform/ota_vectors.c",
+      "module": "OTA-MOD01",
+      "requirements": [
+        "OTA-REQ05"
+      ],
+      "interfaces": [],
+      "dependencies": [
+        "stm32f4xx.h"
+      ],
+      "test": "OTA-TC01～05，见OTA设计与验证记录",
+      "action": "新增",
+      "kind": "模块实现/配置/离线验证"
+    },
+    {
+      "path": "cmake/ota-application.cmake",
+      "module": "OTA-MOD01",
+      "requirements": [
+        "OTA-REQ05"
+      ],
+      "interfaces": [],
+      "dependencies": [],
+      "test": "OTA-TC01～05，见OTA设计与验证记录",
+      "action": "新增",
+      "kind": "模块实现/配置/离线验证"
+    },
+    {
+      "path": "ld/STM32F407ZETx.ld",
+      "module": "OTA-MOD01",
+      "requirements": [
+        "OTA-REQ05"
+      ],
+      "interfaces": [],
+      "dependencies": [],
+      "test": "OTA-TC01～05，见OTA设计与验证记录",
+      "action": "仅显式OTA配置使用偏移；默认行为保留",
+      "kind": "模块实现/配置/离线验证"
     }
   ],
   "modules": [
@@ -5589,7 +5910,11 @@
         "config/lwipopts.h",
         "config/stm32f4xx_hal_conf.h",
         "tests/platform/test_hal_timebase.c",
-        "tests/unit/test_watchdog.c"
+        "tests/unit/test_watchdog.c",
+        "tests/unit/test_bms_hold_nc.c",
+        "tests/host/power_hold/FreeRTOS.h",
+        "tests/host/power_hold/stm32f4xx_hal.h",
+        "tests/host/power_hold/task.h"
       ]
     },
     {
@@ -5786,7 +6111,9 @@
         "interfaces/mechanism_boot.h",
         "control/mechanism/mechanism_boot.c",
         "app/mechanism_topics.h",
-        "app/mechanism_topics.c"
+        "app/mechanism_topics.c",
+        "config/mechanism_speed_limits.h",
+        "tests/unit/test_rk_speed_limits.c"
       ]
     },
     {
@@ -5834,7 +6161,9 @@
         "interfaces/light_command.h",
         "interfaces/status_led.h",
         "tests/unit/test_dmx_device.c",
-        "tests/unit/test_light_command.c"
+        "tests/unit/test_light_command.c",
+        "config/startup_light_policy.h",
+        "tests/unit/test_startup_light.c"
       ]
     },
     {
@@ -5910,7 +6239,10 @@
         "config/function_demo_config.h",
         "config/host_command_gate.h",
         "app/velocity_state.c",
-        "app/velocity_state.h"
+        "app/velocity_state.h",
+        "app/agent_link_monitor.h",
+        "config/agent_link_config.h",
+        "tests/unit/test_agent_link_monitor.c"
       ]
     },
     {
@@ -5998,7 +6330,32 @@
         "services/startup/startup_gate_private.h",
         "interfaces/startup_supervisor.h",
         "interfaces/startup_supervisor_core.h",
-        "tests/unit/test_startup_supervisor.c"
+        "tests/unit/test_startup_supervisor.c",
+        "config/startup_boot_config.h",
+        "tests/unit/test_startup_core.c"
+      ]
+    },
+    {
+      "id": "OTA-MOD01",
+      "name": "OTA离线核心与应用布局",
+      "requirements": [
+        "OTA-REQ01",
+        "OTA-REQ02",
+        "OTA-REQ03",
+        "OTA-REQ04",
+        "OTA-REQ05"
+      ],
+      "files": [
+        "interfaces/ota_update.h",
+        "services/update/ota_update.c",
+        "tests/unit/test_ota_update.c",
+        "tools/ota_package.py",
+        "tests/test_ota_package.py",
+        "platform/ota_vectors.c",
+        "cmake/ota-application.cmake",
+        "ld/STM32F407ZETx.ld",
+        "docs/ota/02-分区契约与离线核心设计.md",
+        "tools/check_ota_layout.py"
       ]
     }
   ],
@@ -7963,6 +8320,118 @@
         "docs/development/evidence/velocity-topics-final-20261021/result.json",
         "docs/development/evidence/rk-debug-update-20261021-918f99a3/summary.json",
         "docs/development/evidence/debug-env-target-20261021/summary.json"
+      ]
+    },
+    {
+      "id": "OTA-REQ01",
+      "name": "分区与范围保护",
+      "priority": "P0",
+      "source": "已确认OTA范围及docs/development/09-设计决策与待确认问题及风险.md#DEC-OTA-01",
+      "modules": [
+        "OTA-MOD01"
+      ],
+      "tests": [
+        "OTA-TC01",
+        "OTA-TC04"
+      ],
+      "packages": [
+        "OTA-WP01"
+      ],
+      "files": [
+        "docs/ota/02-分区契约与离线核心设计.md"
+      ],
+      "status": "offline_verified_target_pending",
+      "evidence": [
+        "docs/ota/evidence/20261027-core/summary.json"
+      ]
+    },
+    {
+      "id": "OTA-REQ02",
+      "name": "开发镜像格式和完整性检查",
+      "priority": "P0",
+      "source": "已确认OTA范围及docs/development/09-设计决策与待确认问题及风险.md#DEC-OTA-01",
+      "modules": [
+        "OTA-MOD01"
+      ],
+      "tests": [
+        "OTA-TC01",
+        "OTA-TC04"
+      ],
+      "packages": [
+        "OTA-WP01"
+      ],
+      "files": [
+        "docs/ota/02-分区契约与离线核心设计.md"
+      ],
+      "status": "offline_verified_target_pending",
+      "evidence": [
+        "docs/ota/evidence/20261027-core/summary.json"
+      ]
+    },
+    {
+      "id": "OTA-REQ03",
+      "name": "冗余元数据原子提交",
+      "priority": "P0",
+      "source": "已确认OTA范围及docs/development/09-设计决策与待确认问题及风险.md#DEC-OTA-01",
+      "modules": [
+        "OTA-MOD01"
+      ],
+      "tests": [
+        "OTA-TC02"
+      ],
+      "packages": [
+        "OTA-WP01"
+      ],
+      "files": [
+        "docs/ota/02-分区契约与离线核心设计.md"
+      ],
+      "status": "offline_verified_target_pending",
+      "evidence": [
+        "docs/ota/evidence/20261027-core/summary.json"
+      ]
+    },
+    {
+      "id": "OTA-REQ04",
+      "name": "安装试运行与回退决策",
+      "priority": "P0",
+      "source": "已确认OTA范围及docs/development/09-设计决策与待确认问题及风险.md#DEC-OTA-01",
+      "modules": [
+        "OTA-MOD01"
+      ],
+      "tests": [
+        "OTA-TC03"
+      ],
+      "packages": [
+        "OTA-WP01"
+      ],
+      "files": [
+        "docs/ota/02-分区契约与离线核心设计.md"
+      ],
+      "status": "offline_verified_target_pending",
+      "evidence": [
+        "docs/ota/evidence/20261027-core/summary.json"
+      ]
+    },
+    {
+      "id": "OTA-REQ05",
+      "name": "独立偏移应用构建",
+      "priority": "P0",
+      "source": "已确认OTA范围及docs/development/09-设计决策与待确认问题及风险.md#DEC-OTA-01",
+      "modules": [
+        "OTA-MOD01"
+      ],
+      "tests": [
+        "OTA-TC05"
+      ],
+      "packages": [
+        "OTA-WP02"
+      ],
+      "files": [
+        "docs/ota/02-分区契约与离线核心设计.md"
+      ],
+      "status": "offline_verified_target_pending",
+      "evidence": [
+        "docs/ota/evidence/20261027-core/summary.json"
       ]
     }
   ],
@@ -11066,6 +11535,67 @@
         "docs/development/evidence/velocity-topics-final-20261021/result.json",
         "docs/development/evidence/rk-debug-update-20261021-918f99a3/summary.json"
       ]
+    },
+    {
+      "id": "OTA-IF01",
+      "name": "镜像契约",
+      "requirements": [
+        "OTA-REQ01",
+        "OTA-REQ02"
+      ],
+      "modules": [
+        "OTA-MOD01"
+      ],
+      "files": [
+        "docs/ota/02-分区契约与离线核心设计.md",
+        "interfaces/ota_update.h"
+      ],
+      "status": "development_contract"
+    },
+    {
+      "id": "OTA-IF02",
+      "name": "元数据IO契约",
+      "requirements": [
+        "OTA-REQ03"
+      ],
+      "modules": [
+        "OTA-MOD01"
+      ],
+      "files": [
+        "docs/ota/02-分区契约与离线核心设计.md",
+        "interfaces/ota_update.h"
+      ],
+      "status": "development_contract"
+    },
+    {
+      "id": "OTA-IF03",
+      "name": "恢复决策契约",
+      "requirements": [
+        "OTA-REQ04"
+      ],
+      "modules": [
+        "OTA-MOD01"
+      ],
+      "files": [
+        "docs/ota/02-分区契约与离线核心设计.md",
+        "interfaces/ota_update.h"
+      ],
+      "status": "development_contract"
+    },
+    {
+      "id": "OTA-IF04",
+      "name": "偏移应用配置",
+      "requirements": [
+        "OTA-REQ05"
+      ],
+      "modules": [
+        "OTA-MOD01"
+      ],
+      "files": [
+        "docs/ota/02-分区契约与离线核心设计.md",
+        "interfaces/ota_update.h"
+      ],
+      "status": "development_contract"
     }
   ],
   "tests": [
@@ -12992,6 +13522,101 @@
       ],
       "execution_scope": "Six linear velocity segments, local HOME observed, explicit zero stop and diagnostic consistency only",
       "scope_limit": "No accuracy tolerance, ground qualification, yaw/lift/rotate/composite velocities or 300ms/fault-injection acceptance"
+    },
+    {
+      "id": "OTA-TC01",
+      "name": "范围、CRC、坏包与向量",
+      "requirements": [
+        "OTA-REQ01",
+        "OTA-REQ02"
+      ],
+      "status": "passed",
+      "environment": "离线主机/NOR模型或目标交叉编译；不连接实板",
+      "files": [
+        "interfaces/ota_update.h",
+        "services/update/ota_update.c",
+        "tests/unit/test_ota_update.c"
+      ],
+      "evidence": [
+        "docs/ota/evidence/20261027-core/summary.json"
+      ],
+      "execution_scope": "离线主机/编译及ELF检查；未执行目标硬件"
+    },
+    {
+      "id": "OTA-TC02",
+      "name": "双记录撕裂、读取失败与序号",
+      "requirements": [
+        "OTA-REQ03"
+      ],
+      "status": "passed",
+      "environment": "离线主机/NOR模型或目标交叉编译；不连接实板",
+      "files": [
+        "interfaces/ota_update.h",
+        "services/update/ota_update.c",
+        "tests/unit/test_ota_update.c"
+      ],
+      "evidence": [
+        "docs/ota/evidence/20261027-core/summary.json"
+      ],
+      "execution_scope": "离线主机/编译及ELF检查；未执行目标硬件"
+    },
+    {
+      "id": "OTA-TC03",
+      "name": "安装试运行回退状态与非法事件",
+      "requirements": [
+        "OTA-REQ04"
+      ],
+      "status": "passed",
+      "environment": "离线主机/NOR模型或目标交叉编译；不连接实板",
+      "files": [
+        "interfaces/ota_update.h",
+        "services/update/ota_update.c",
+        "tests/unit/test_ota_update.c"
+      ],
+      "evidence": [
+        "docs/ota/evidence/20261027-core/summary.json"
+      ],
+      "execution_scope": "离线主机/编译及ELF检查；未执行目标硬件"
+    },
+    {
+      "id": "OTA-TC04",
+      "name": "Python与C打包契约互验",
+      "requirements": [
+        "OTA-REQ01",
+        "OTA-REQ02"
+      ],
+      "status": "passed",
+      "environment": "离线主机/NOR模型或目标交叉编译；不连接实板",
+      "files": [
+        "interfaces/ota_update.h",
+        "services/update/ota_update.c",
+        "tests/unit/test_ota_update.c",
+        "tools/ota_package.py",
+        "tests/test_ota_package.py"
+      ],
+      "evidence": [
+        "docs/ota/evidence/20261027-core/summary.json"
+      ],
+      "execution_scope": "离线主机/编译及ELF检查；未执行目标硬件"
+    },
+    {
+      "id": "OTA-TC05",
+      "name": "普通与偏移应用ELF静态检查",
+      "requirements": [
+        "OTA-REQ05"
+      ],
+      "status": "passed",
+      "environment": "离线主机/NOR模型或目标交叉编译；不连接实板",
+      "files": [
+        "platform/ota_vectors.c",
+        "cmake/ota-application.cmake",
+        "ld/STM32F407ZETx.ld",
+        "tools/check_ota_layout.py"
+      ],
+      "evidence": [
+        "docs/ota/evidence/20261027-core/summary.json"
+      ],
+      "execution_scope": "离线主机/编译及ELF检查；未执行目标硬件"
     }
   ],
   "packages": [
@@ -13925,6 +14550,66 @@
         "target_hardware": "partial: raised_chassis_home_readonly_verified; remaining_axes_faults_floor_pending"
       },
       "session_uniqueness_followup": "Source review: one local node/session; stable device identity and abrupt-reset cleanup pending. Last observed Agent restart preceded firmware upgrade."
+    },
+    {
+      "id": "OTA-WP01",
+      "name": "分区契约与离线升级核心",
+      "requirements": [
+        "OTA-REQ01",
+        "OTA-REQ02",
+        "OTA-REQ03",
+        "OTA-REQ04"
+      ],
+      "tests": [
+        "OTA-TC01",
+        "OTA-TC02",
+        "OTA-TC03",
+        "OTA-TC04"
+      ],
+      "packages": [],
+      "files": [
+        "docs/ota/02-分区契约与离线核心设计.md"
+      ],
+      "status": "offline_scope_complete",
+      "completion_definition": "关联离线用例实际通过并保留证据；不包括引导程序或目标硬件功能验收",
+      "evidence": [
+        "docs/ota/evidence/20261027-core/summary.json"
+      ],
+      "stage_status": {
+        "design": "complete",
+        "code": "implemented_for_defined_offline_scope",
+        "host": "passed",
+        "target_build": "passed",
+        "target_hardware": "not_run"
+      }
+    },
+    {
+      "id": "OTA-WP02",
+      "name": "普通兼容与偏移应用构建",
+      "requirements": [
+        "OTA-REQ05"
+      ],
+      "tests": [
+        "OTA-TC05"
+      ],
+      "packages": [
+        "OTA-WP01"
+      ],
+      "files": [
+        "docs/ota/02-分区契约与离线核心设计.md"
+      ],
+      "status": "offline_scope_complete",
+      "completion_definition": "关联离线用例实际通过并保留证据；不包括引导程序或目标硬件功能验收",
+      "evidence": [
+        "docs/ota/evidence/20261027-core/summary.json"
+      ],
+      "stage_status": {
+        "design": "complete",
+        "code": "implemented_for_defined_offline_scope",
+        "host": "passed",
+        "target_build": "passed",
+        "target_hardware": "not_run"
+      }
     }
   ],
   "planned_files": [
@@ -13954,5 +14639,6 @@
     "current_board_profile": "raised-speed-test + target submit trace; max1m/s wheels raised only; control unchanged",
     "latest_target_evidence": "docs/development/evidence/rx-timeout-20261022/summary.json",
     "current_boot": "0d92089c local IN03/HOME READY; references valid; actual wheel SDO velocity valid zero; waiting manual low-speed re-test"
-  }
+  },
+  "ota_note": "OTA条目仅在codex/ota实施；新增签名与真实引导集成另行验收，不改日常main。"
 }

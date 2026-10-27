@@ -32,7 +32,9 @@ _Min_Stack_Size = 0x400;   /* 1024 B */
 
 MEMORY
 {
-  FLASH (rx)  : ORIGIN = 0x08000000, LENGTH = 512K
+  /* Explicit OTA profile reserves sectors 0..3; ordinary builds stay unchanged. */
+  FLASH (rx)  : ORIGIN = DEFINED(__amr_ota_app) ? 0x08010000 : 0x08000000,
+               LENGTH = DEFINED(__amr_ota_app) ? 448K : 512K
   RAM   (rwx) : ORIGIN = 0x20000000, LENGTH = 128K
   CCM   (rwx) : ORIGIN = 0x10000000, LENGTH = 64K
 }
