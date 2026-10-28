@@ -1,0 +1,28 @@
+services:
+  amr-debug:
+    image: amr-debug:0.4.1
+    platform: linux/arm64
+    profiles: [debug]
+    build:
+      context: ../..
+      dockerfile: rk3576/debug/Dockerfile
+    network_mode: host
+    init: true
+    user: "${AMR_DEBUG_UID:-1000}:${AMR_DEBUG_GID:-1000}"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    environment:
+      ROS_DOMAIN_ID: "0"
+      ROS_LOCALHOST_ONLY: "0"
+      RMW_IMPLEMENTATION: rmw_fastrtps_cpp
+      ROS_LOG_DIR: /tmp/ros_logs
+      PYTHONDONTWRITEBYTECODE: "1"
+    tmpfs:
+      - /tmp:size=64m
+    volumes:
+      - ${AMR_DEBUG_RECORDS:-./records}:/records
+    command: [--build-id, "${AMR_FIRMWARE_BUILD_ID:?Set matching manifest build_id}",
+              --seconds, "${AMR_DEBUG_SECONDS:-60}",
+              --out, "/records/${AMR_DEBUG_RECORD_NAME:?Set a new JSONL filename}"]
+    restart: "no"

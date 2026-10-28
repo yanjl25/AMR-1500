@@ -1,0 +1,42 @@
+#ifndef AMR_STARTUP_SUPERVISOR_H
+#define AMR_STARTUP_SUPERVISOR_H
+#include "startup_supervisor_core.h"
+#include "mechanism_action.h"
+
+#define AMR_STARTUP_TTL_US 30000u
+#define SS_B_READONLY (1u << 14)
+
+typedef struct {
+    bool readonly, in03_enabled, require_manual_boot;
+    ss_config_t timing;
+} amr_startup_config_t;
+
+typedef struct {
+    ss_output_t decision;
+    bool enabled, readonly, in03_enabled, have_sample;
+    amr_time_us_t stamp;
+    uint32_t action_epoch, recovery_epoch, reset_accepted, reset_rejected;
+    ss_reset_result_t last_reset_result;
+    uint32_t last_reset_blocks;
+} amr_startup_status_t;
+
+/** Boot-only after safety init. Never grants a permission at initialization. */
+amr_rc_t amr_startup_init(const amr_startup_config_t *config);
+/** SupervisorTask-only. Input is collected from actual fresh source evidence.
+ * Revalidates safety owner generation and performs guarded local reset only.
+ * No CAN, reset/NRST, output power control, allocations or networking. */
+amr_rc_t amr_startup_update(const ss_input_t *input);
+void amr_startup_read(amr_startup_status_t *out);
+/** Defaults to legacy behavior only when never enabled in this build/runtime.
+ * Enabled supervision fails closed when its own heartbeat is stale. */
+bool amr_startup_permitted(uint32_t permit, amr_time_us_t now);
+bool amr_startup_command_allowed(uint32_t permit, amr_time_us_t now,
+                                 uint32_t source_age_us);
+bool amr_startup_axis_allowed(mechanism_axis_t axis, mechanism_phase_t phase,
+                              amr_time_us_t now);
+/** True only when no real safety/manual/driver/charging block is present.
+ * Used for a zero-only communication pause; never grants actuator permission. */
+bool amr_startup_link_pause_only(amr_time_us_t now);
+uint32_t amr_startup_action_epoch(void);
+uint32_t amr_startup_recovery_epoch(void);
+#endif

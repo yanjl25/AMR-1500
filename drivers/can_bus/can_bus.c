@@ -28,6 +28,9 @@
  * 两者的共同点是都把丢弃**计数并暴露**（`rx_dropped`），不做静默丢弃。
  */
 #include "can_bus.h"
+#include "critical.h"
+#include "can_tx_gate.h"
+#include "target_submit_trace.h"
 
 #include "stm32f4xx_hal.h"
 
@@ -53,9 +56,12 @@ static volatile uint32_t s_head;   /**< 生产者（ISR）写        */
 static volatile uint32_t s_tail;   /**< 消费者（任务）写       */
 
 static amr_can_stats_t   s_stats;
+static amr_can_tx_failure_t s_tx_failure;
+static amr_can_tx_gate_t s_tx_gate;
+static amr_can_target_submit_t s_target_submit;
+static amr_time_us_t (*s_target_clock)(void);
 
 /** dlc=0 时代替 NULL 传给 HAL 的哑指针，避免在库内部空指针解引用。 */
-static const uint8_t s_zero[AMR_CAN_DLC_MAX] = {0};
 
 /* ------------------------------------------------------------------ */
 /* 验收滤波器                                                          */
@@ -68,10 +74,30 @@ static const uint8_t s_zero[AMR_CAN_DLC_MAX] = {0};
 /*    若将来要按 ID 分流到两个 FIFO，这里和回调都得改。                 */
 /* ------------------------------------------------------------------ */
 
+/**
+ * ⚠️ **临时开关：把所有标准帧都放进来（bring-up 用）。**
+ *
+ * 起因（2026-10-08 台架）：按上面的四组 ID 收，板上只看到 8 帧，而 CAN 分析仪
+ * 同时看到 51 帧。**差的那些不是丢了，是被这里拒了** —— 抓包显示总线上还有
+ * `0x181~0x184`（TPDO1）与 `0x381~0x384`（TPDO3），而这两组不在白名单里。
+ *
+ * ⇒ 排查"总线为什么不说话"时，**窄滤波会把"我没听"伪装成"它没说"**。
+ *    这是最容易走错的一步，所以 bring-up 阶段先全通，用软件侧统计
+ *    （app/tasks.c 的 `[can]` 直方图）看清总线上到底有什么，
+ *    等 CANopen 实现落地、确实需要硬件分流时再收回白名单。
+ *
+ * ⚠️ 收回时**不要直接删这一条**：白名单那四组也要重新核对一遍 ——
+ *    本车实测存在 `0x18x`/`0x38x`，将来用不用它们要看 PDO 映射的最终结论。
+ */
+#define AMR_CAN_ACCEPT_ALL   1u
+
 static const struct {
     uint16_t id;      /**< 期望 ID（高 4 位有效） */
-    uint16_t mask;    /**< 0x780 = 只比高 4 位     */
+    uint16_t mask;    /**< 0x780 = 只比高 4 位；0 = 全通 */
 } s_filter[] = {
+#if AMR_CAN_ACCEPT_ALL
+    { 0x000u, 0x000u },   /* mask=0 ⇒ 全部放行（bring-up，见上面的说明）      */
+#endif
     { 0x280u, 0x780u },   /* TPDO2 反馈  0x281~0x284（四台电机的实际位置+速度） */
     { 0x700u, 0x780u },   /* Heartbeat   0x701~0x704                           */
     { 0x580u, 0x780u },   /* SDO 响应    0x581~0x5FF（读 0x6041 状态字要用）     */
@@ -129,6 +155,9 @@ amr_rc_t amr_can_bus_init(void)
     s_stats.rx_dropped = 0u;
     s_stats.tx_frames  = 0u;
     s_stats.tx_failed  = 0u;
+    s_stats.tx_deferred = 0u;
+    s_tx_failure = (amr_can_tx_failure_t){0};
+    s_tx_gate = (amr_can_tx_gate_t){0};
     s_stats.errors     = 0u;
     s_stats.busoff     = 0u;
 
@@ -181,40 +210,100 @@ bool amr_can_bus_is_ready(void)
 /* 发送                                                                */
 /* ------------------------------------------------------------------ */
 
-amr_rc_t amr_can_bus_send(uint32_t id, const uint8_t *data, uint8_t dlc)
+static amr_rc_t submit_frame(const amr_can_frame_t *frame)
 {
     CAN_TxHeaderTypeDef h;
     uint32_t            mailbox;
-    const uint8_t      *p;
 
-    if (!s_ready) {
-        return AMR_ERR_NOT_READY;
-    }
-    if ((id > AMR_CAN_STD_ID_MAX) || (dlc > AMR_CAN_DLC_MAX)) {
-        return AMR_ERR_PARAM;
-    }
-    if ((dlc > 0u) && (data == NULL)) {
-        return AMR_ERR_PARAM;
-    }
-
-    p = (data != NULL) ? data : s_zero;
-
-    h.StdId  = id;
+    h.StdId  = frame->id;
     h.ExtId  = 0u;
     h.IDE    = CAN_ID_STD;
     h.RTR    = CAN_RTR_DATA;
-    h.DLC    = dlc;
+    h.DLC    = frame->dlc;
     h.TransmitGlobalTime = DISABLE;
 
-    if (HAL_CAN_AddTxMessage(&s_hcan, &h, (uint8_t *)p, &mailbox) != HAL_OK) {
-        /* 三个邮箱全满。**不阻塞等待** —— 调用方跑在 5 ms 控制环里，
+    /* HAL reads all eight bytes even when DLC is shorter. frame owns all eight. */
+    const HAL_StatusTypeDef status = HAL_CAN_AddTxMessage(&s_hcan, &h, (uint8_t *)frame->data, &mailbox);
+    if (status != HAL_OK) {
+        /* HAL添加消息失败（可能邮箱满）。保留既有BUSY返回策略，不阻塞等待。
+           具体HAL结果另记，不能仅凭BUSY断言邮箱满。调用方跑在5ms控制环里，
            在这里等会把整个环拖死（见 interfaces/can_bus.h 的说明）。 */
         s_stats.tx_failed++;
+        const uint32_t error_code = HAL_CAN_GetError(&s_hcan);
+        const uint32_t free_mailboxes = HAL_CAN_GetTxMailboxesFreeLevel(&s_hcan);
+        const uint32_t tsr = s_hcan.Instance->TSR;
+        const uint32_t esr = s_hcan.Instance->ESR;
+        amr_critical_enter();
+        s_tx_failure.seq++;
+        s_tx_failure.id = frame->id;
+        s_tx_failure.hal_status = (uint32_t)status;
+        s_tx_failure.error_code = error_code;
+        s_tx_failure.free_mailboxes = free_mailboxes;
+        s_tx_failure.tsr = tsr;
+        s_tx_failure.esr = esr;
+        amr_critical_exit();
         return AMR_ERR_BUSY;
     }
 
     s_stats.tx_frames++;
+#if (defined(AMR_ENABLE_WHEEL_TRACE) && AMR_ENABLE_WHEEL_TRACE) || \
+    (defined(AMR_ENABLE_TARGET_SUBMIT_TRACE) && AMR_ENABLE_TARGET_SUBMIT_TRACE)
+    if (frame->id >= 0x401u && frame->id <= 0x404u && frame->dlc == 4u) {
+        const unsigned index = frame->id - 0x401u;
+        const uint32_t raw = (uint32_t)frame->data[0] | ((uint32_t)frame->data[1] << 8u) |
+            ((uint32_t)frame->data[2] << 16u) | ((uint32_t)frame->data[3] << 24u);
+        /* Caller holds the gate critical section. Failed HAL calls never reach here. */
+        amr_target_submit_record(&s_target_submit,index,(int32_t)raw,
+                                s_target_clock != NULL ? s_target_clock() : 0u);
+    }
+#endif
     return AMR_OK;
+}
+
+static bool tx_ready(void) { return s_ready; }
+static uint32_t tx_free(void) { return HAL_CAN_GetTxMailboxesFreeLevel(&s_hcan); }
+static amr_can_tx_ops_t s_tx_ops = {.ready=tx_ready, .free_slots=tx_free, .submit=submit_frame};
+
+void amr_can_bus_set_tx_clock(amr_time_us_t (*clock_us)(void))
+{
+    s_tx_ops.clock_us = clock_us;
+    s_target_clock = clock_us;
+    s_target_submit = (amr_can_target_submit_t){0};
+    s_tx_gate = (amr_can_tx_gate_t){0};
+}
+
+static amr_can_tx_result_t submit_group(const amr_can_frame_t *frames, unsigned count)
+{
+    const amr_can_tx_result_t result = amr_can_tx_submit(frames, count, &s_tx_ops, &s_tx_gate);
+    if (result.deferred) {
+        amr_critical_enter();
+        s_stats.tx_deferred++;
+        amr_critical_exit();
+    }
+    return result;
+}
+
+amr_can_tx_result_t amr_can_bus_send_result(uint32_t id, const uint8_t *data, uint8_t dlc)
+{
+    if ((id > AMR_CAN_STD_ID_MAX) || (dlc > AMR_CAN_DLC_MAX) ||
+        ((dlc > 0u) && data == NULL)) {
+        return (amr_can_tx_result_t){AMR_ERR_PARAM,0u,false};
+    }
+    amr_can_frame_t frame = {0};
+    frame.id = id;
+    frame.dlc = dlc;
+    for (unsigned i = 0u; i < dlc; ++i) { frame.data[i] = data[i]; }
+    return submit_group(&frame, 1u);
+}
+
+amr_rc_t amr_can_bus_send(uint32_t id, const uint8_t *data, uint8_t dlc)
+{
+    return amr_can_bus_send_result(id,data,dlc).rc;
+}
+
+amr_can_tx_result_t amr_can_bus_send_pair(const amr_can_frame_t frames[2])
+{
+    return submit_group(frames, 2u);
 }
 
 /* ------------------------------------------------------------------ */
@@ -235,6 +324,22 @@ bool amr_can_bus_recv(amr_can_frame_t *out)
     *out   = s_ring[tail & AMR_CAN_RING_MASK];
     s_tail = tail + 1u;                   /* 读走之后才推进：单消费者 */
     return true;
+}
+
+void amr_can_bus_get_target_submit(amr_can_target_submit_t *out)
+{
+    if (out == NULL) { return; }
+    amr_critical_enter();
+    *out = s_target_submit;
+    amr_critical_exit();
+}
+
+void amr_can_bus_get_tx_failure(amr_can_tx_failure_t *out)
+{
+    if (out == NULL) { return; }
+    amr_critical_enter();
+    *out = s_tx_failure;
+    amr_critical_exit();
 }
 
 void amr_can_bus_get_stats(amr_can_stats_t *out)

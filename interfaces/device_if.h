@@ -45,14 +45,23 @@ typedef uint32_t fault_bitmap_t;
 #define FAULT_BIT_MOTOR_EMCY        (1u << 11)
 #define FAULT_BIT_MOTOR_CIA402      (1u << 12)  /**< 状态机异常迁移 */
 #define FAULT_BIT_MOTOR_OVERRUN     (1u << 13)  /**< 跟随误差超限   */
+/**
+ * **发了停止命令、三级都试过、仍未确认停下。**
+ *
+ * 2026-10-09 新增。旋转 / 顶升**没有急停硬回路**（驱动器主电源无独立接触器）
+ * ⇒ 软件是它们唯一的停止手段 ⇒ **"我试过了但没停下来"必须是一个显式状态**，
+ * 否则上层分不清"停住了"和"我发过命令了" —— 而那正是两次失控的共同点。
+ */
+#define FAULT_BIT_MOTOR_STOP_UNCONFIRMED (1u << 14)
 
-/* --- 16～23：机构与电池（唯一置位者：L2 mechanism / bms） --- */
+/* --- 16～23：机构与电池（BMS_OFFLINE由安全监督置位，其余由设备层置位） --- */
 #define FAULT_BIT_LIFT_TIMEOUT      (1u << 16)
 #define FAULT_BIT_ROTATE_TIMEOUT    (1u << 17)
-#define FAULT_BIT_BMS_OFFLINE       (1u << 18)
+#define FAULT_BIT_BMS_OFFLINE       (1u << 18) /**< Reserved legacy bit, no longer raised. */
 #define FAULT_BIT_BMS_PROTECT       (1u << 19)
 #define FAULT_BIT_BMS_OVERTEMP      (1u << 20)
 #define FAULT_BIT_CHARGE_STUCK      (1u << 21)
+#define FAULT_BIT_BMS_LOW_SOC       (1u << 22) /**< Reserved former SOC latch; no longer raised by STM32. */
 
 /* --- 24～31：链路与系统（唯一置位者：L6 app_bridge / L4） --- */
 #define FAULT_BIT_LINK_LOST         (1u << 24)  /**< agent 断连 */

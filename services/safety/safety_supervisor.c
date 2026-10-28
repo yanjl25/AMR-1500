@@ -43,6 +43,13 @@ static bool           s_active[AMR_SSRC_COUNT];
 static fault_bitmap_t s_latched;     /**< 已锁存的故障位            */
 static uint32_t       s_dir_block;   /**< bit(amr_move_dir_t) 禁止   */
 static bool           s_have_input;  /**< 是否至少收到过一次表决     */
+static bool           s_bms_required, s_bms_online;
+static uint32_t       s_fault_generation;
+
+static void fault_event(void)
+{
+    if (++s_fault_generation == 0u) { ++s_fault_generation; }
+}
 
 /* ------------------------------------------------------------------ */
 /* 映射                                                                */
@@ -79,9 +86,44 @@ void amr_safety_init(void)
     s_latched    = FAULT_BIT_NONE;
     s_dir_block  = 0u;
     s_have_input = false;
+    s_bms_required = false; /* Builds without a BMS transport retain DI-only behavior. */
+    s_bms_online = true;
+    s_fault_generation = 0u;
 
     amr_critical_exit();
 }
+
+void amr_safety_require_bms(bool required)
+{
+    amr_critical_enter();
+    s_bms_required = required;
+    s_bms_online = !required;
+    amr_critical_exit();
+}
+
+void amr_safety_update_bms_online(bool online)
+{
+    amr_critical_enter();
+    if (s_bms_required) {
+        /* Telemetry only: never create a communication fault latch. */
+        s_bms_online = online;
+    }
+    amr_critical_exit();
+}
+
+uint32_t amr_safety_fault_generation(void)
+{
+    uint32_t generation;
+    amr_critical_enter(); generation = s_fault_generation; amr_critical_exit();
+    return generation;
+}
+
+bool amr_safety_bms_motion_allowed(void)
+{
+    return true; /* compatibility API: BMS communication does not gate motion */
+}
+bool amr_safety_bms_online(void)
+{bool online;amr_critical_enter();online=!s_bms_required || s_bms_online;amr_critical_exit();return online;}
 
 /* ------------------------------------------------------------------ */
 /* 表决                                                                */
@@ -98,6 +140,9 @@ amr_rc_t amr_safety_update(const bool *active)
     amr_critical_enter();
 
     for (i = 0u; i < (unsigned)AMR_SSRC_COUNT; i++) {
+        if (active[i] && !s_active[i] && src_fault_bit((amr_safety_src_t)i) != 0u) {
+            fault_event();
+        }
         s_active[i] = active[i];
     }
 
@@ -193,11 +238,12 @@ bool amr_safety_src_active(amr_safety_src_t src)
 fault_bitmap_t amr_safety_owned_mask(void)
 {
     unsigned i;
-    fault_bitmap_t mask = FAULT_BIT_NONE;
+    fault_bitmap_t mask = FAULT_BIT_BMS_OFFLINE | FAULT_BIT_BMS_LOW_SOC;
 
     for (i = 0u; i < (sizeof(k_latching) / sizeof(k_latching[0])); i++) {
         mask |= src_fault_bit(k_latching[i]);
     }
+
     return mask;
 }
 
@@ -230,6 +276,7 @@ amr_rc_t amr_safety_clear(fault_bitmap_t mask)
             break;
         }
     }
+
 
     if (rc == AMR_OK) {
         /* 只清本模块名下的位：mask 里别的位（例如 CAN 总线故障）

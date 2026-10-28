@@ -383,6 +383,21 @@ void HAL_ETH_ErrorCallback(ETH_HandleTypeDef *heth)
     BaseType_t higher_prio_woken = pdFALSE;
 
     s_stats.dma_errors++;
+    /* HAL has already W1C-cleared IRQ flags: preserve its latched cause before
+     * clearing the handle. DMASR alone here would lose the actual IRQ cause. */
+    const uint32_t error=heth->ErrorCode, dma=heth->DMAErrorCode;
+    s_stats.last_hal_error=error;s_stats.last_dma_error=dma;
+    s_stats.last_dma_status=heth->Instance->DMASR;
+    s_stats.last_error_ms=HAL_GetTick();
+    s_stats.hal_error_or|=error;s_stats.dma_error_or|=dma;
+    if(dma&ETH_DMASR_RBUS){++s_stats.rx_buffer_unavailable;}
+    if(dma&ETH_DMASR_RWTS){++s_stats.rx_watchdog;}
+    if(dma&ETH_DMASR_ETS){++s_stats.tx_early;}
+    if(dma&ETH_DMASR_FBES){++s_stats.fatal_bus_errors;}
+    if(dma&ETH_DMASR_RPSS){++s_stats.rx_process_stopped;}
+    if(dma&ETH_DMASR_TPSS){++s_stats.tx_process_stopped;}
+    if(!(dma&(ETH_DMASR_RBUS|ETH_DMASR_RWTS|ETH_DMASR_ETS|ETH_DMASR_FBES|
+              ETH_DMASR_RPSS|ETH_DMASR_TPSS))){++s_stats.dma_other;}
     s_eth.ErrorCode    = 0U;   /* 清掉，避免 HAL 状态机卡在错误态 */
     s_eth.DMAErrorCode = 0U;
 

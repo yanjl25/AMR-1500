@@ -27,6 +27,9 @@
 #include "watchdog.h"
 #include "watchdog_if.h"
 #include "watchdog_service.h"
+#if defined(AMR_ENABLE_STARTUP_SUPERVISOR) && AMR_ENABLE_STARTUP_SUPERVISOR
+#include "startup_board.h"
+#endif
 
 /**
  * 超期告警的限流周期。
@@ -74,7 +77,11 @@ void amr_supervisor_task(void *argument)
            顺序不能反 —— 反过来会让本任务永远显示为"上一周期的旧值"。 */
         (void)watchdog_service_alive(AMR_WD_SUPERVISOR, now);
 
-        if (watchdog_service_check(now)) {
+        const bool healthy=watchdog_service_check(now);
+#if defined(AMR_ENABLE_STARTUP_SUPERVISOR) && AMR_ENABLE_STARTUP_SUPERVISOR
+        amr_startup_board_tick(now,healthy);
+#endif
+        if (healthy) {
             /* 全部任务在线：允许喂狗 */
             amr_watchdog_hw_feed();
         } else {

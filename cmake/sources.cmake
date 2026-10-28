@@ -170,6 +170,20 @@ set(AMR_APP_SOURCES
     "${AMR_ROOT}/app/supervisor.c"
 )
 
+if(AMR_ENABLE_MICROROS)
+    list(APPEND AMR_APP_SOURCES "${AMR_ROOT}/app/microros_task.c")
+    list(APPEND AMR_PLATFORM_SOURCES
+        "${AMR_ROOT}/platform/rtos_heap_ccm.c"
+        "${AMR_ROOT}/comm/microros/allocator.c"
+        "${AMR_ROOT}/comm/microros/time.c"
+        "${AMR_ROOT}/comm/microros/udp_transport.c")
+endif()
+
+if(AMR_ENABLE_BMS_TCP)
+    list(APPEND AMR_PLATFORM_SOURCES "${AMR_ROOT}/comm/bms/tcp_link.c")
+    list(APPEND AMR_APP_SOURCES "${AMR_ROOT}/app/bms_task.c")
+endif()
+
 # ---------------------------------------------------------------------------
 # L2 设备抽象层
 #
@@ -184,6 +198,9 @@ set(AMR_DRIVER_SOURCES
     "${AMR_ROOT}/drivers/can_bus/can_bus.c"
     "${AMR_ROOT}/drivers/safety_io/safety_io.c"
     "${AMR_ROOT}/drivers/status_led/status_led.c"
+    # 灯带物理层：USART3 + Break/MAB 波形要碰 HAL ⇒ 只能目标端编。
+    # （协议/组帧那半在 amr_core 里，见顶层 CMakeLists）
+    "${AMR_ROOT}/drivers/dmx/dmx_link.c"
 )
 
 # ---------------------------------------------------------------------------

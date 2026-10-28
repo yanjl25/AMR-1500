@@ -26,7 +26,7 @@ void amr_runtime_stats_init(void)
     /* 使能跟踪与调试模块（TRCENA），否则 DWT 的寄存器不可访问 */
     CoreDebug->DEMCR |= CoreDebug_DEMCR_TRCENA_Msk;
 
-    DWT->CYCCNT = 0u;
+    /* 与 HAL 时基共享 CYCCNT；调度器启动时不能重置它。 */
     DWT->CTRL  |= DWT_CTRL_CYCCNTENA_Msk;
 }
 

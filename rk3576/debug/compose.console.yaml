@@ -1,0 +1,13 @@
+# Persistent idle console. The monitor is started only by an explicit command.
+services:
+  amr-debug:
+    container_name: amr_debug
+    entrypoint: [/bin/bash, --noprofile, --norc, -c]
+    command: ["source /opt/amr_debug/ros-env.sh && exec sleep infinity"]
+    stdin_open: true
+    tty: true
+    labels:
+      amr.debug.role: console
+    environment:
+      FASTRTPS_DEFAULT_PROFILES_FILE: /opt/amr_debug/fastdds_udp_only.xml
+    restart: "no"

@@ -23,12 +23,16 @@ typedef struct {
     uint32_t rx_frames;         /**< 成功交给 LwIP 的帧数            */
     uint32_t rx_alloc_fail;     /**< DMA 侧缓冲池取不到缓冲的次数    */
     uint32_t rx_pbuf_fail;      /**< pbuf 分配失败（LwIP 池耗尽）    */
-    uint32_t rx_link_errors;    /**< DMA 报告接收错误的帧数          */
+    uint32_t rx_link_errors;    /**< HAL ReadData非OK次数，包含无包；非坏帧数 */
     uint32_t tx_frames;         /**< 成功发出的帧数                  */
     uint32_t tx_busy;           /**< HAL 报 BUSY（描述符未就绪）     */
     uint32_t tx_timeout;        /**< 发送超时                        */
     uint32_t tx_too_long;       /**< 帧长超过单缓冲上限，无法发送    */
     uint32_t dma_errors;        /**< DMA 报错次数（IRQ 累计）        */
+    uint32_t last_hal_error, last_dma_error, last_dma_status, last_error_ms;
+    uint32_t hal_error_or, dma_error_or;
+    uint32_t rx_buffer_unavailable, rx_watchdog, tx_early;
+    uint32_t fatal_bus_errors, rx_process_stopped, tx_process_stopped, dma_other;
 } amr_eth_stats_t;
 
 /** @brief 取诊断计数（只读，随时可调）。 */

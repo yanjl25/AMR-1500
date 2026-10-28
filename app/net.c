@@ -10,6 +10,9 @@
  */
 
 #include "net.h"
+#ifndef AMR_ENABLE_VELOCITY_TOPICS
+#define AMR_ENABLE_VELOCITY_TOPICS 0
+#endif
 
 #include "lwip/opt.h"
 #include "lwip/init.h"
@@ -159,7 +162,7 @@ static void link_monitor_task(void *argument)
     TickType_t last_wake = xTaskGetTickCount();
 
     /* 第一拍就把 socket 建好（此时调度器已运行），后续日志才有出口。 */
-    log_sock_ensure();
+    if(!AMR_ENABLE_VELOCITY_TOPICS){log_sock_ensure();}
 
     for (;;) {
         amr_ethernet_link_check(netif);
@@ -241,6 +244,11 @@ struct netif *amr_net_netif(void)
 
 bool amr_net_log_write(const char *buf, int len)
 {
+#if AMR_ENABLE_VELOCITY_TOPICS
+    /* v0.4 uses read-only ROS diagnostics. Return to the existing UART path;
+     * never create/send to the historical hard-coded PC UDP log destination. */
+    (void)buf;(void)len;return false;
+#endif
     bool all_ok = true;
     int  i;
 

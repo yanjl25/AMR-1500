@@ -16,8 +16,9 @@
  * 放在 HAL_Init() 之后、其余任何初始化之前即可（见 app/main.c）。
  *
  * 与前一版（TIM7 中断）不同，本实现**不依赖系统时钟已配置好**：
- * HAL_GetTick() 每次都用当前的 SystemCoreClock 换算，因此时钟配置
- * 前后都自洽 —— 这也正是把调用点尽量提前的前提。
+ * HAL_GetTick() 累计硬件周期差；启动时切换系统时钟不会重置累计时间。
+ * 连续采样间隔须小于 DWT 回绕周期（168 MHz 下约 25.6 秒），调度器
+ * 启动后 tick hook 定期采样。禁止其他代码重置 CYCCNT。
  */
 void amr_hal_timebase_init(void);
 

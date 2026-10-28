@@ -68,10 +68,10 @@ void test_task_table(void)
         TEST_EQ(amr_task_stack_total_words(), AMR_TASK_STACK_TOTAL_WORDS);
     }
 
-    /* 26 KB：初值 25 KB，首次上板后按 DiagnosisTask 的实测栈高水位调高。
+    /* 29.5 KB：DevicePollTask 3 KB，DiagnosisTask 2.5 KB，MicroRosTask 12 KB。
        这条断言把"预算"钉在指南 5.8 的承诺上 —— 改表就必须同步改它和文档。 */
-    TEST_BEGIN("栈预算总量与指南 5.8 的 26 KB 一致");
-    TEST_EQ((unsigned long)AMR_TASK_STACK_TOTAL_WORDS * 4u, 26u * 1024u);
+    TEST_BEGIN("栈预算总量为 29.5 KB，诊断栈补足演示中仅208B的余量");
+    TEST_EQ((unsigned long)AMR_TASK_STACK_TOTAL_WORDS * 4u, 29u * 1024u + 512u);
 
     /* ---------- 周期 / 时限 ---------- */
     /* 核心不变量：**周期与时限必须同为 0 或同为正数**。

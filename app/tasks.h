@@ -28,5 +28,8 @@ amr_rc_t amr_tasks_start(void);
  *    多任务并发 printf 不安全（见 config/FreeRTOSConfig.h 打印约定）。
  */
 const char *amr_tasks_stack_report(void);
+/** Read-only numeric minimum over the application task table, bytes not words;
+ * excludes lwIP/ETH/idle internal tasks. No formatting or allocation. */
+bool amr_tasks_stack_min(uint8_t *task,uint32_t *free_bytes);
 
 #endif /* AMR_TASKS_H */

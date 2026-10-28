@@ -9,7 +9,7 @@ void test_state_snapshot(void)
 {
     state_snapshot_t s;
     state_chassis_t  ch;
-    state_bms_t      bms;
+    state_bms_t      bms = {0};
     state_safety_t   sf;
     uint32_t         seq_before;
 
@@ -122,4 +122,13 @@ void test_state_snapshot(void)
     TEST_BEGIN("refresh 后到期");
     TEST_CHECK(amr_validity_ok(&s.validity, 104999u));
     TEST_CHECK(!amr_validity_ok(&s.validity, 105000u));
+    TEST_BEGIN("独立里程计快照不覆盖速度、旧底盘块或BMS");
+    state_snapshot_read(&s);
+    const state_chassis_t old_chassis=s.chassis;
+    const int32_t old_voltage=s.bms.pack_mv;
+    state_drive_odometry_t pose={.x=123,.y=-456,.yaw=789,.sampled=true,.continuous=true,
+                               .left_stamp=500,.right_stamp=600,.stamp=700};
+    state_snapshot_set_odometry(&pose);state_snapshot_read(&s);
+    TEST_EQ(s.odometry.x,123);TEST_EQ(s.odometry.y,-456);TEST_EQ(s.odometry.yaw,789);
+    TEST_EQ(s.chassis.odom_x,old_chassis.odom_x);TEST_EQ(s.bms.pack_mv,old_voltage);
 }

@@ -1,0 +1,35 @@
+uint32 uptime_ms
+uint16 interface_version       # 401表示0.4.1；布局与400诊断消息相同，用于识别其他状态消息的布局版本
+uint32 build_id                # 构建清单中的源码+配置标识，不冒充ELF哈希
+uint32 startup_blocks
+uint32 startup_permits
+uint8 last_reset_result
+uint32 reset_accepted
+uint32 reset_rejected
+uint32[2] command_rx_count
+uint32[2] command_rejected_count
+uint32[2] command_clamped_count
+uint32[2] command_age_ms
+uint16[2] command_last_reject
+uint8 command_timeout_bits
+uint8 motor_status_valid_bits
+uint8 motor_feedback_valid_bits
+uint8 motor_target_valid_bits
+uint16[4] motor_status_word
+int32[4] motor_target_raw
+int32[4] motor_velocity_raw
+uint32[4] motor_status_age_ms
+uint32[4] motor_feedback_age_ms
+uint32[4] motor_target_age_ms
+uint32 can_rx_dropped
+uint32 can_busoff_count
+uint32 can_tx_failed
+uint32 ethernet_dma_errors
+uint32 watchdog_unhealthy_count
+uint32 free_heap_bytes
+uint32 min_free_heap_bytes
+bool stack_measurement_valid
+uint8 minimum_stack_task
+uint32 minimum_stack_free_bytes
+uint32 light_tx_frames
+uint32 light_tx_errors

@@ -1,0 +1,28 @@
+{
+  "scope": "offline host logic only; no firmware/board/ROS operations",
+  "compiler": "gcc.EXE (x86_64-win32-seh-rev0, Built by MinGW-W64 project) 8.1.0",
+  "flags": [
+    "-std=c11",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-Wconversion",
+    "-pedantic"
+  ],
+  "runs": [
+    {
+      "optimization": "-O0",
+      "result": "PASS: 12 scenario groups, 18446 assertions"
+    },
+    {
+      "optimization": "-O2",
+      "result": "PASS: 12 scenario groups, 18446 assertions"
+    }
+  ],
+  "sha256": {
+    "supervisor.h": "d8aadf0be58c2fe33c20d50c69da7b75e36cf6acb7c82bb8262fabfc258c3db1",
+    "supervisor.c": "9ea866a0e6bd9e961f40242e842775d574b2fb9094304b94d13d140a17c66ca3",
+    "test_supervisor.c": "fbd07cf5aaabe7996e9a4689adf65a427b774e7e08a3e64d51f84053c89ceafd",
+    "run_checks.py": "d75a5e8d5973c099192dd6dbb09969373cfc2023f424671c5fcba28f709d367c"
+  }
+}
