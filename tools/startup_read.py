@@ -28,6 +28,7 @@ WANTED = {
     ("tasks.c", "amr_lift_config"): "lift_config",
 }
 OPTIONAL_WANTED = {
+    ('mechanism_topics.c', 's_first_fault'): 'first_mechanism_fault',
     ('bms_task.c', 's_status'): 'bms_client_status',
     ('microros_task.c', 's_agent_monitor'): 'agent_monitor',
     ('bms_task.c', 's_soc_bench_request'): 'soc_bench_request',

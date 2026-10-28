@@ -37,6 +37,8 @@ int main(void)
     loss.reason=AMR_AGENT_EXIT_INIT;
     amr_agent_monitor_exit(&m,&loss);
     assert(m.init_failures==1 && m.disconnects==2);
+    assert(m.last_exit.reason==AMR_AGENT_EXIT_INIT);
+    assert(m.last_disconnect.reason==AMR_AGENT_EXIT_NET && m.last_disconnect.stamp_ms==4001);
     /* Unsigned clock wrap and a recovered streak immediately before it. */
     amr_agent_monitor_connected(&m,UINT32_MAX-499);
     assert(!amr_agent_probe_due(&m,499));assert(amr_agent_probe_due(&m,500));

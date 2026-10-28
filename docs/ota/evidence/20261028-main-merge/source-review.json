@@ -1,0 +1,13 @@
+{
+  "incoming": "989a383efb97cd13c9f1bff9793a327a3f707d33",
+  "ota_parent": "4052910d1b560231ad14a805854745ad8a1d948d",
+  "snapshot_reference": "0a5d20e1aad3e653ca7c4a49848c8637789786db",
+  "incoming_tracked_c_h_with_ota_differences": [
+    "app/main.c",
+    "app/startup_board.c",
+    "app/tasks.c"
+  ],
+  "sdk_message_changes": "none; original CRLF retained for pinned SDK",
+  "traceability_resolution": "merge by id/path; retain detailed OTA inventory for concurrent baseline registrations; preserve incoming new motor_stop_config and its mapping",
+  "hardware_executed": false
+}

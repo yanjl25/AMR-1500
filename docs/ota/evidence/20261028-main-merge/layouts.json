@@ -1,0 +1,72 @@
+{
+  "Target": {
+    "result": "PASS",
+    "mode": "normal",
+    "vector_base": "0x8000000",
+    "initial_msp": "0x20020000",
+    "reset_handler": "0x8000ccd",
+    "flash_load_bytes": 310328,
+    "flash_capacity": 524288,
+    "system_init_wrapper": false,
+    "migration_readonly": false,
+    "unsigned_lab": null,
+    "ram_busy_bytes": 0,
+    "hardware_executed": false
+  },
+  "OffsetTarget": {
+    "result": "PASS",
+    "mode": "offset",
+    "vector_base": "0x8010000",
+    "initial_msp": "0x2001ff80",
+    "reset_handler": "0x8010ccd",
+    "flash_load_bytes": 313432,
+    "flash_capacity": 458752,
+    "system_init_wrapper": true,
+    "migration_readonly": false,
+    "unsigned_lab": null,
+    "ram_busy_bytes": 0,
+    "hardware_executed": false
+  },
+  "MigrationBaseline": {
+    "result": "PASS",
+    "mode": "migration",
+    "vector_base": "0x8010000",
+    "initial_msp": "0x2001ff80",
+    "reset_handler": "0x8010ccd",
+    "flash_load_bytes": 313376,
+    "flash_capacity": 458752,
+    "system_init_wrapper": true,
+    "migration_readonly": true,
+    "unsigned_lab": null,
+    "ram_busy_bytes": 0,
+    "hardware_executed": false
+  },
+  "Bootloader": {
+    "result": "PASS",
+    "mode": "bootloader",
+    "vector_base": "0x8000000",
+    "initial_msp": "0x2001ff80",
+    "reset_handler": "0x8001b45",
+    "flash_load_bytes": 7520,
+    "flash_capacity": 65536,
+    "system_init_wrapper": false,
+    "migration_readonly": false,
+    "unsigned_lab": false,
+    "ram_busy_bytes": 228,
+    "hardware_executed": false
+  },
+  "Bootloader-lab": {
+    "result": "PASS",
+    "mode": "bootloader",
+    "vector_base": "0x8000000",
+    "initial_msp": "0x2001ff80",
+    "reset_handler": "0x8001b4d",
+    "flash_load_bytes": 7528,
+    "flash_capacity": 65536,
+    "system_init_wrapper": false,
+    "migration_readonly": false,
+    "unsigned_lab": true,
+    "ram_busy_bytes": 228,
+    "hardware_executed": false
+  }
+}

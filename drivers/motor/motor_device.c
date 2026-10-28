@@ -15,6 +15,7 @@
 #include "motor_device.h"
 
 #include "canopen.h"
+#include "../../config/motor_stop_config.h"
 
 #include <string.h>
 
@@ -870,13 +871,15 @@ static void status_poll_run(motor_rt_t *m, uint8_t node, amr_time_us_t now)
               `take_result` 是谁先调谁拿 —— 诊断行取走会让本层永远等不到结果，
               反过来本层会把 `0x60FF` 的值当成状态字判故障（见上面 finish 处）。
               ⇒ 回读只能有一个使用者，就是本函数。 */
-        m->poll_tick++;
-        if (m->poll_tick >= AMR_MOTOR_TGT_POLL_DIV) {
-            m->poll_tick = 0u;
+        /* Count admitted requests, not attempts. A deferred CAN mailbox must
+         * retry the same object instead of skipping a health-status slot. */
+        const uint8_t next_tick=(uint8_t)((m->poll_tick+1u)%AMR_MOTOR_TGT_POLL_DIV);
+        if (next_tick == 0u) {
             obj          = AMR_MOTOR_OBJ_TARGET_VEL;
         }
 
         if (amr_canopen_sdo_read_u32(node, obj, 0u, now) == AMR_OK) {
+            m->poll_tick   = next_tick;
             m->poll_obj    = obj;
             m->sdo_pending = true;
             m->sw_poll_at  = now;      /* 只在真的发出去了才推进计时 */
@@ -884,8 +887,8 @@ static void status_poll_run(motor_rt_t *m, uint8_t node, amr_time_us_t now)
         }
         return; /* 现有健康/目标读取始终优先，不被补采改变周期。 */
     }
-    if(((s_lift_target_poll && node==3u) || (s_rotate_target_poll && node==4u) || m->walk_inhibit) &&
-       amr_time_diff(now,m->lift_target_poll_at)>=50000u){
+    if(((s_lift_target_poll && node==3u) || (s_rotate_target_poll && node==4u) || m->walk_inhibit || m->stop_req) &&
+       amr_time_diff(now,m->lift_target_poll_at)>=AMR_MOTOR_STOP_POLL_US){
         m->lift_target_poll_at=now;
         const amr_rc_t rc=amr_canopen_sdo_read_u32(node,AMR_MOTOR_OBJ_TARGET_VEL,0u,now);
         if(rc==AMR_OK){
@@ -949,10 +952,11 @@ static void status_poll_run(motor_rt_t *m, uint8_t node, amr_time_us_t now)
             return;
         }
     }
-    if ((s_velocity_poll || m->walk_inhibit) && node <= 2u) {
+    if (((s_velocity_poll || m->walk_inhibit) && node <= 2u) || m->stop_req) {
         const bool tpdo_fresh = m->fb_seen && amr_time_reached(now, m->last_fb) &&
                                amr_time_diff(now, m->last_fb) < 50000u;
-        if ((!tpdo_fresh || m->walk_inhibit) && amr_time_diff(now, m->velocity_poll_at) >= 50000u) {
+        if ((!tpdo_fresh || m->walk_inhibit || m->stop_req) &&
+            amr_time_diff(now, m->velocity_poll_at) >= AMR_MOTOR_STOP_POLL_US) {
             m->velocity_poll_at = now; /* 包括BUSY，限制补采尝试频率。 */
             const amr_rc_t rc=amr_canopen_sdo_read_u32(node,0x606cu,0u,now);
             if (rc == AMR_OK) {
@@ -964,7 +968,7 @@ static void status_poll_run(motor_rt_t *m, uint8_t node, amr_time_us_t now)
                  * same SYNC phase 50ms later. No frame or sample timestamp is renewed. */
                 m->velocity_poll_at = now - 49000u;
             }
-        } else if (m->tpdo2_config_next < 4u) {
+        } else if (node<=2u && m->tpdo2_config_next < 4u) {
             static const uint8_t sub[4] = {1u, 2u, 3u, 5u};
             if (amr_canopen_sdo_read_u32(node, 0x1801u,
                                          sub[m->tpdo2_config_next], now) == AMR_OK) {
@@ -1026,15 +1030,33 @@ static void stop_verify_run(motor_rt_t *m, uint8_t node, amr_time_us_t now)
         break;
 
     case 1u:
-        /* ② 等确认。**两个条件都要**：
-              `target_cmd`（0x60FF 回读）为 0 ⇒ 驱动器**认**了这条 0；
-              `velocity`（TPDO2，100 Hz）为 0 ⇒ 它**真的没在转**。
-           ⚠️ 只凭 `target_cmd` 不行：它是 ~2 s 一次的回读，刷新慢；
-              只凭 `velocity` 也不行：驱动器可能正"服从着一条非零设定值"。 */
-        if ((m->target_cmd == 0) && (m->velocity == 0)) {
+        /* Fresh post-STOP target must be zero. Prefer the newest velocity
+         * sample, so an older near-zero SDO cannot hide a newer moving TPDO.
+         * SDO 606C also works when an event-triggered TPDO stops updating. */
+        {
+        /* Compare only recent sources: an event-triggered TPDO can remain
+         * cached for >2^31 us, beyond signed timestamp-ordering range. Without
+         * filtering first, that stale TPDO can outrank a fresh zero SDO. */
+        const bool tpdo_recent=m->fb_seen && amr_time_reached(now,m->last_fb) &&
+            amr_time_diff(now,m->last_fb)<AMR_MOTOR_STOP_SAMPLE_TTL_US;
+        const bool sdo_recent=m->velocity_sdo_seen && amr_time_reached(now,m->last_velocity_sdo) &&
+            amr_time_diff(now,m->last_velocity_sdo)<AMR_MOTOR_STOP_SAMPLE_TTL_US;
+        const bool use_sdo=sdo_recent && (!tpdo_recent ||
+            (int32_t)(m->last_velocity_sdo-m->last_fb)>0);
+        const amr_time_us_t velocity_at=use_sdo?m->last_velocity_sdo:m->last_fb;
+        const int64_t velocity=use_sdo?m->velocity_sdo:m->velocity;
+        const bool target_fresh=m->target_cmd_seen &&
+            amr_time_reached(m->last_target_cmd,m->stop_at+1u) &&
+            amr_time_reached(now,m->last_target_cmd) &&
+            amr_time_diff(now,m->last_target_cmd)<AMR_MOTOR_STOP_SAMPLE_TTL_US;
+        const bool velocity_fresh=(use_sdo || tpdo_recent) &&
+            amr_time_reached(velocity_at,m->stop_at+1u);
+        if (target_fresh && m->target_cmd==0 && velocity_fresh &&
+            velocity>=-AMR_MOTOR_STOP_SPEED_RAW && velocity<=AMR_MOTOR_STOP_SPEED_RAW) {
             m->stop_req = false;
             (void)fault_set(m, FAULT_BIT_MOTOR_STOP_UNCONFIRMED, false);
             break;
+        }
         }
         if (amr_time_diff(now, m->stop_at) < AMR_MOTOR_STOP_WAIT_US) {
             break;
@@ -1424,6 +1446,7 @@ void amr_motor_read_status(amr_motor_role_t role, amr_motor_status_t *out)
     }
     out->ctrl_word       = m->ctrl_word;
     out->stop_shutdown_n = m->stop_shutdown_n;
+    out->stop_pending = m->stop_req;
     out->target_cmd   = m->target_cmd;
     out->target_cmd_seen=m->target_cmd_seen;
     out->last_target_cmd=m->last_target_cmd;

@@ -148,7 +148,11 @@ void amr_rotate_runtime_step(const amr_motor_status_t *m,const state_safety_t *s
         if(s_config.recover_output_on_local_reset){next.output_fault=false;}
     }
     if(s_recovery_pending){allowed=false;next.motion_permitted=false;}
-    if(changed){amr_rotate_action_step(&s_action,&next.feedback,false,n);}
+    const bool link_pause=safe && battery && !s_recovery_pending && !next.output_fault &&
+        amr_startup_link_pause_only(n) && (!online || changed ||
+        !amr_startup_axis_allowed(MECHANISM_ROTATE,s_action.status.phase,n));
+    if(link_pause){hm=hc=false;}
+    if(changed && !link_pause){amr_rotate_action_step(&s_action,&next.feedback,false,n);}
     if(!hm && !hc && !s_auto_attempted && s_config.auto_home && allowed && !changed &&
        next.feedback.position_valid && next.feedback.stopped_confirmed && next.feedback.holding_verified &&
        next.feedback.faults==0 && s_action.status.result!=MECHANISM_ACCEPTED){
@@ -168,7 +172,8 @@ void amr_rotate_runtime_step(const amr_motor_status_t *m,const state_safety_t *s
         next.submission_rc=amr_rotate_action_submit(&s_action,&control,&next.feedback,allowed && !changed,n);
         if(next.submission_rc==AMR_OK){s_stop_at=n;s_zero=false;next.feedback.stopped_confirmed=next.feedback.holding_verified=false;}
     }
-    if(s_velocity_enabled){amr_rotate_velocity_step(&s_action,&next.feedback,allowed && !changed,s_velocity_target,n);}
+    if(link_pause){amr_rotate_action_link_stop(&s_action,&next.feedback,n);}
+    else if(s_velocity_enabled){amr_rotate_velocity_step(&s_action,&next.feedback,allowed && !changed,s_velocity_target,n);}
     else{amr_rotate_action_step(&s_action,&next.feedback,allowed && !changed,n);}
     if((s_action.status.velocity_intent>0 && !ccw) || (s_action.status.velocity_intent<0 && !cw)){
         amr_rotate_action_step(&s_action,&next.feedback,false,n);

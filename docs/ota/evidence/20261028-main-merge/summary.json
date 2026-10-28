@@ -1,0 +1,32 @@
+{
+  "date": "2026-10-28",
+  "incoming_commit": "989a383efb97cd13c9f1bff9793a327a3f707d33",
+  "ota_parent": "4052910d1b560231ad14a805854745ad8a1d948d",
+  "host_passed": 68,
+  "host_failed": 0,
+  "aggregate_unit_assertions": 3957,
+  "trial_assertions_each_mode": 1362,
+  "busy_poll_max_status_age_us": [
+    999000,
+    1002000
+  ],
+  "layouts": "layouts.json",
+  "application_build_ids": {
+    "normal": "a91bef96",
+    "offset": "14d9bb61",
+    "migration": "48a54e29"
+  },
+  "sdk_verified_files": 2123,
+  "ros_interface_version": 401,
+  "sdk_package_version": "0.4.1",
+  "source_alignment": "user-specified commit merged; no claim of current device binary identity",
+  "hardware_executed": false,
+  "flashed": false,
+  "rk_modified": false,
+  "deployment_ready": false,
+  "remaining": [
+    "current-device rescue dual reads and wiring check",
+    "hardware reset/SRAM/watchdog/rollback validation",
+    "production signing and download transport"
+  ]
+}

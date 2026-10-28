@@ -36,6 +36,11 @@ int main(void)
     i.rotate=(mechanism_action_status_t){.boot_generation=1,.action_id=c.request_id,.phase=MECHANISM_IDLE,
         .result=MECHANISM_SUCCEEDED,.homed=true,.position_valid=true};
     amr_mechanism_boot_step(&c,&i,6000);assert(c.phase==MB_READY);
+    i.online=false;i.permitted=false;i.link_wait=true;
+    amr_mechanism_boot_step(&c,&i,6100);assert(c.phase==MB_READY && !c.waiting_reset);
+    i.online=true;i.permitted=true;
+    amr_mechanism_boot_step(&c,&i,6200);assert(c.phase==MB_READY && !c.send_lift && !c.send_rotate);
+    i.link_wait=false;
     i.online=false;amr_mechanism_boot_step(&c,&i,7000);assert(c.phase==MB_FAULT);
     i=input();amr_mechanism_boot_step(&c,&i,8000);assert(c.phase==MB_FAULT);
     i.recovery_epoch=2;i.rearmed=false;amr_mechanism_boot_step(&c,&i,8500);
@@ -49,5 +54,14 @@ int main(void)
     assert(c.send_lift);
     amr_mechanism_boot_step(&c,&i,UINT32_MAX-50000+120000000u);
     assert(c.phase==MB_FAULT && c.reason==2);
+    amr_mechanism_boot_init(&c);i=input();
+    amr_mechanism_boot_step(&c,&i,1000);assert(c.send_lift);
+    i.online=false;i.permitted=false;i.link_wait=true;
+    amr_mechanism_boot_step(&c,&i,2000);
+    assert(c.phase==MB_WAITING && c.reason==9 && c.waiting_reset && !c.send_lift);
+    i.online=true;i.permitted=true;
+    amr_mechanism_boot_step(&c,&i,3000);assert(c.waiting_reset && !c.send_lift);
+    ++i.recovery_epoch;
+    amr_mechanism_boot_step(&c,&i,4000);assert(!c.waiting_reset && c.send_lift);
     puts("mechanism_boot: order, stop/hold, once-only, manual recovery and wrap PASS");return 0;
 }

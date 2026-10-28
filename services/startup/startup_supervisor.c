@@ -124,4 +124,3 @@ amr_rc_t amr_startup_update(const ss_input_t *input)
     amr_critical_exit();
     return rc;
 }
-

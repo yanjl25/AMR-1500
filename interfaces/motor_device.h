@@ -162,6 +162,7 @@ typedef struct {
     uint16_t din_func[5];     /**< 随之抓下的 DIN1~5 功能编码（0x2010.03~07）   */
     uint16_t ctrl_word;       /**< 随之抓下的 0x6040 控制字（0x0006=有 Shutdown 写）*/
     uint32_t stop_shutdown_n; /**< stop_verify 累计写 0x0006 撤使能的次数        */
+    bool stop_pending;       /**< 普通零速停车仍在等待新反馈证明；不等于故障 */
     fault_bitmap_t faults;    /**< 本节点故障位 */
 } amr_motor_status_t;
 

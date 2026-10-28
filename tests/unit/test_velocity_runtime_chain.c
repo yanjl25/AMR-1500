@@ -55,7 +55,7 @@ static void tick(void)
         .rotate_homed=rotate.action.homed,.rotate_position_valid=rotate.action.position_valid,
         .running=lift.drive_target!=0 || rotate.drive_target!=0 ||
             lift.action.result==MECHANISM_ACCEPTED || rotate.action.result==MECHANISM_ACCEPTED,
-        .mechanism_recovery_required=boot.phase==MB_FAULT || lift.output_fault || rotate.output_fault,
+        .mechanism_recovery_required=boot.phase==MB_FAULT || boot.waiting_reset || lift.output_fault || rotate.output_fault,
         .mechanism_recovery_generation=boot.request_id};
     assert(amr_startup_update(&in)==AMR_OK);
     amr_mechanism_topics_tick(now);
@@ -102,10 +102,19 @@ int main(void)
         motors[i]=(amr_motor_status_t){.online=true,.state=AMR_MOTOR_ST_READY,.mode_actual=3,
             .sw_seen=true,.fb_seen=true,.target_cmd_seen=true,.status_word=0x5637};
     }
-    motors[0].position_inc=-25000;
+    motors[0].position_inc=-150000;
     battery=(state_bms_t){.online=false,.data_valid=false,.have_sample=true,.have_monitor=true,
         .have_temperature=true,.temperature_valid=true,.sample_ttl=3000000,.temperature_ttl=10000000,.soc_permille=0};
     amr_velocity_topics_set_online(true);amr_lift_runtime_set_online(true);amr_rotate_runtime_set_online(true);
+    for(unsigned i=0;i<100;i++){tick();}
+    assert(boot.phase==MB_HOME_LIFT);
+    amr_velocity_topics_set_online(false);amr_lift_runtime_set_online(false);amr_rotate_runtime_set_online(false);
+    for(unsigned i=0;i<100;i++){tick();}
+    assert(boot.phase==MB_WAITING && boot.waiting_reset && boot.reason==9);
+    amr_velocity_topics_set_online(true);amr_lift_runtime_set_online(true);amr_rotate_runtime_set_online(true);
+    for(unsigned i=0;i<100;i++){tick();assert(lift.drive_target==0 && rotate.drive_target==0);}
+    assert(boot.phase==MB_WAITING && boot.waiting_reset);
+    confirm();
     /* External messages during HOME are discarded, never abort local HOME. */
     const amr_mechanism_input_t command={.lift_velocity=.01,.rotate_velocity=.5};
     assert(amr_velocity_topics_mechanism(&command,now)==AMR_ERR_NOT_READY);
@@ -157,12 +166,32 @@ int main(void)
     for(unsigned i=0;i<100;i++){tick();}
     assert(lift.drive_target==0 && rotate.drive_target==0);
     const uint32_t attempt=boot.request_id;
+    /* Disconnect during real simulated motion; stop, retain references, fence
+     * old commands, then accept only a newly received command after re-admission. */
+    for(unsigned i=0;i<30;i++){
+        if(i%10==0){assert(amr_velocity_topics_mechanism(&command,now)==AMR_OK);}
+        tick();
+    }
+    assert(lift.drive_target!=0 && rotate.drive_target!=0);
     amr_velocity_topics_set_online(false);amr_lift_runtime_set_online(false);amr_rotate_runtime_set_online(false);
+    for(unsigned i=0;i<100;i++){tick();}
+    assert(boot.phase==MB_READY && lift.drive_target==0 && rotate.drive_target==0);
+    assert(lift.action.homed && rotate.action.homed);
     amr_velocity_topics_set_online(true);amr_lift_runtime_set_online(true);amr_rotate_runtime_set_online(true);
     for(unsigned i=0;i<100;i++){tick();}
-    assert(boot.phase==MB_FAULT && boot.request_id==attempt && lift.drive_target==0 && rotate.drive_target==0);
-    confirm();until_ready();tick();
-    assert(boot.request_id>attempt && !cmd_snapshot_read_valid(&chassis,now));
+    assert(boot.phase==MB_READY && boot.request_id==attempt && lift.drive_target==0 && rotate.drive_target==0);
+    assert(lift.action.homed && rotate.action.homed && !cmd_snapshot_read_valid(&chassis,now));
+    assert(amr_velocity_topics_mechanism(&command,now)==AMR_OK);
+    for(unsigned i=0;i<20;i++){tick();}
+    if(lift.drive_target==0 || rotate.drive_target==0){fprintf(stderr,
+        "reconnect lift=%d/%d/%d h=%d v=%ld out=%ld rotate=%d/%d/%d h=%d v=%ld out=%ld boot=%d/%u\n",
+        lift.action.phase,lift.action.result,lift.action.reason,lift.action.homed,
+        (long)lift.action.velocity_intent,(long)lift.drive_target,
+        rotate.action.phase,rotate.action.result,rotate.action.reason,rotate.action.homed,
+        (long)rotate.action.velocity_intent,(long)rotate.drive_target,boot.phase,boot.reason);}
+    assert(lift.drive_target!=0 && rotate.drive_target!=0);
+    assert(amr_velocity_topics_mechanism(&zero,now)==AMR_OK);
+    for(unsigned i=0;i<100;i++){tick();}
     /* A hard output error remains latched until IN03 and real fresh stop/hold.
      * Recovery must not deadlock because the artificial latch poisons feedback. */
     amr_lift_runtime_report_output(123,AMR_ERR_IO);tick();tick();
@@ -182,6 +211,13 @@ int main(void)
     assert(amr_safety_faults()==0 && cmd_snapshot_read_valid(&chassis,now));
     battery.online=battery.data_valid=battery.temperature_valid=true;tick();
     assert(boot.phase==MB_READY);
+    amr_mechanism_fault_snapshot_t first,again;
+    assert(amr_mechanism_topics_fault_read(&first));
+    assert(first.events==1 && first.init_reason==7);
+    amr_lift_runtime_report_output(123,AMR_ERR_IO);tick();tick();
+    assert(amr_mechanism_topics_fault_read(&again));
+    assert(again.events==2 && again.stamp_us==first.stamp_us &&
+        again.startup_blocks==first.startup_blocks && again.init_reason==first.init_reason);
     puts("velocity_runtime_chain: actual runtimes + coordinator + startup + independent receive timeouts + IN03 recovery PASS");
     return 0;
 }

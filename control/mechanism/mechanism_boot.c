@@ -16,9 +16,10 @@ void amr_mechanism_boot_step(mechanism_boot_t *c,const mechanism_boot_input_t *i
     c->send_lift=c->send_rotate=false;
     if(!c->have_epoch){c->have_epoch=true;c->recovery_epoch=i->recovery_epoch;}
     else if(i->recovery_epoch!=c->recovery_epoch){
-        c->recovery_epoch=i->recovery_epoch;c->phase=MB_WAITING;c->reason=1;
+        c->recovery_epoch=i->recovery_epoch;c->phase=MB_WAITING;c->reason=1;c->waiting_reset=false;
     }
     if(c->phase==MB_FAULT){return;}
+    if(c->waiting_reset){return;}
     if(c->phase==MB_WAITING){
         c->reason=1;
         if(i->permitted && i->online && i->rearmed && i->lift.phase==MECHANISM_UNHOMED &&
@@ -26,7 +27,13 @@ void amr_mechanism_boot_step(mechanism_boot_t *c,const mechanism_boot_input_t *i
            i->lift_stopped && i->lift_holding && i->rotate_stopped && i->rotate_holding){start(c,false,now);}
         return;
     }
-    if(!i->permitted || !i->online){fault(c,4);return;}
+    if(!i->permitted || !i->online){
+        if(i->link_wait){
+            if(c->phase!=MB_READY){c->phase=MB_WAITING;c->reason=9;c->waiting_reset=true;}
+            return;
+        }
+        fault(c,4);return;
+    }
     if(!i->lift_feedback_valid || !i->rotate_feedback_valid){fault(c,6);return;}
     if(c->phase==MB_READY){
         if(!i->lift.homed || !i->lift.position_valid || !i->rotate.homed || !i->rotate.position_valid){fault(c,8);}

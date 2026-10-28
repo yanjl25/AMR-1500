@@ -109,6 +109,10 @@ amr_rc_t amr_mechanism_action_submit(mechanism_action_t *ctx,
 amr_rc_t amr_mechanism_action_step(mechanism_action_t *ctx,
     const mechanism_action_feedback_t *feedback,bool motion_allowed,amr_time_us_t now);
 void amr_mechanism_action_read(const mechanism_action_t *ctx,mechanism_action_status_t *out);
+/** Zero-only link interruption, preserving an established reference. Feedback,
+ * limit and stopping guards remain active. Unfinished HOME still aborts. */
+void amr_mechanism_action_link_stop(mechanism_action_t *ctx,
+    const mechanism_action_feedback_t *feedback,amr_time_us_t now);
 amr_rc_t amr_mechanism_action_physical_feedback(const mechanism_action_t *ctx,
     const mechanism_action_feedback_t *encoder,mechanism_action_feedback_t *physical);
 amr_rc_t amr_mechanism_action_encoder_velocity(const mechanism_action_t *ctx,int64_t *velocity);

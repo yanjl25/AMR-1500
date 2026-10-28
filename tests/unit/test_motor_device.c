@@ -14,6 +14,7 @@
 #include "amr_test.h"
 #include "canopen.h"
 #include "motor_device.h"
+#include "../../config/motor_stop_config.h"
 
 #include <string.h>
 
@@ -638,6 +639,99 @@ void test_motor_device(void)
         TEST_CHECK(st.walk_release_inhibited && !st.walk_release_verified);
         TEST_CHECK(st.faults&FAULT_BIT_MOTOR_STOP_UNCONFIRMED);
         TEST_EQ(s_fd[1].enable_writes,enables);
+    }
+
+    TEST_BEGIN("normal STOP: fresh SDO replaces old moving TPDO; signed tolerance boundaries");
+    {
+        const int32_t speeds[]={AMR_MOTOR_STOP_SPEED_RAW,-AMR_MOTOR_STOP_SPEED_RAW,
+            AMR_MOTOR_STOP_SPEED_RAW+1,-AMR_MOTOR_STOP_SPEED_RAW-1,INT32_MIN};
+        for(unsigned k=0;k<sizeof(speeds)/sizeof(speeds[0]);k++){
+            reset_all();amr_time_us_t t=start_walk_pair();
+            TEST_CHECK(run_until(AMR_MOTOR_WALK_LEFT,AMR_MOTOR_ST_READY,&t,3000000u));
+            amr_can_frame_t old={.id=0x281u,.dlc=8u,.data={0,0,0,0,0x40,0x0d,0x03,0}};
+            amr_canopen_rx(&old,t); /* Old actual velocity=200000; no later TPDO. */
+            s_fd[1].velocity=speeds[k];
+            amr_motor_stop_verified(1u<<AMR_MOTOR_WALK_LEFT,t);
+            for(unsigned i=0;i<500;i++){t+=1000;feed_hb(1,t);feed_hb(2,t);tick(t);}
+            amr_motor_status_t st;amr_motor_read_status(AMR_MOTOR_WALK_LEFT,&st);
+            TEST_EQ(st.target_cmd,0);TEST_CHECK(st.velocity_sdo_seen);
+            TEST_EQ(st.velocity,200000); /* Cache is retained, but not trusted over fresh SDO. */
+            TEST_EQ(st.stop_pending,k>=2u);
+            TEST_EQ(st.stop_shutdown_n,0);
+            TEST_EQ(st.faults&FAULT_BIT_MOTOR_STOP_UNCONFIRMED,0);
+        }
+    }
+    TEST_BEGIN("normal STOP: cached pre-request zeros cannot prove a new stop");
+    reset_all();
+    {
+        amr_time_us_t t=start_walk_pair();amr_motor_status_t st;
+        TEST_CHECK(run_until(AMR_MOTOR_WALK_LEFT,AMR_MOTOR_ST_READY,&t,3000000u));
+        amr_motor_stop_verified(1u<<AMR_MOTOR_WALK_LEFT,t);
+        for(unsigned i=0;i<500;i++){t+=1000;feed_hb(1,t);feed_hb(2,t);tick(t);}
+        amr_motor_read_status(AMR_MOTOR_WALK_LEFT,&st);TEST_CHECK(!st.stop_pending);
+        s_fd[1].respond=false;
+        amr_motor_stop_verified(1u<<AMR_MOTOR_WALK_LEFT,t);
+        for(unsigned i=0;i<200;i++){t+=1000;feed_hb(1,t);feed_hb(2,t);tick(t);}
+        amr_motor_read_status(AMR_MOTOR_WALK_LEFT,&st);TEST_CHECK(st.stop_pending);
+        s_fd[1].respond=true;s_fd[1].velocity=-AMR_MOTOR_STOP_SPEED_RAW;
+        for(unsigned i=0;i<800;i++){t+=1000;feed_hb(1,t);feed_hb(2,t);tick(t);}
+        amr_motor_read_status(AMR_MOTOR_WALK_LEFT,&st);
+        TEST_CHECK(!st.stop_pending);TEST_EQ(st.stop_shutdown_n,0);
+    }
+
+    TEST_BEGIN("normal STOP: long-idle TPDO must not outrank fresh zero SDO");
+    {
+        const uint32_t gaps[]={UINT32_C(2147480000),UINT32_C(2147488000),
+            UINT32_C(2200000000),UINT32_C(4200000000)};
+        for(unsigned k=0;k<sizeof(gaps)/sizeof(gaps[0]);k++){
+            reset_all();amr_time_us_t t=start_walk_pair();amr_motor_status_t st;
+            TEST_CHECK(run_until(AMR_MOTOR_WALK_LEFT,AMR_MOTOR_ST_READY,&t,3000000u));
+            amr_can_frame_t old={.id=0x281u,.dlc=8u};
+            /* Both stale zero and stale moving PDO must be excluded before
+             * comparing timestamps. The real drive still answers with zero. */
+            if(k%2u){old.data[4]=0x40u;old.data[5]=0x0du;old.data[6]=0x03u;}
+            amr_canopen_rx(&old,t);
+            t+=gaps[k];
+            amr_motor_enable_velocity_poll(true);
+            amr_motor_stop_verified(1u,t);
+            for(unsigned i=0;i<12000u;i++){t+=1000u;feed_hb(1u,t);feed_hb(2u,t);tick(t);}
+            amr_motor_read_status(AMR_MOTOR_WALK_LEFT,&st);
+            TEST_EQ(st.target_cmd,0);TEST_EQ(st.velocity_sdo,0);
+            TEST_CHECK(st.velocity_sdo_seen);
+            TEST_CHECK(amr_time_diff(t,st.last_velocity_sdo)<AMR_MOTOR_STOP_SAMPLE_TTL_US);
+            TEST_CHECK(!st.stop_pending);TEST_EQ(st.stop_shutdown_n,0);
+            TEST_EQ(st.faults&FAULT_BIT_MOTOR_STOP_UNCONFIRMED,0);
+        }
+    }
+    TEST_BEGIN("normal STOP: fresh SDO proof remains valid across clock wrap");
+    reset_all();
+    {
+        amr_time_us_t t=start_walk_pair();amr_motor_status_t st;
+        TEST_CHECK(run_until(AMR_MOTOR_WALK_LEFT,AMR_MOTOR_ST_READY,&t,3000000u));
+        t=UINT32_MAX-20000u;
+        amr_can_frame_t old={.id=0x281u,.dlc=8u,.data={0,0,0,0,0x40,0x0d,0x03,0}};
+        amr_canopen_rx(&old,t-200000u);
+        amr_motor_stop_verified(1u,t);
+        for(unsigned i=0;i<500u;i++){t+=1000u;feed_hb(1u,t);feed_hb(2u,t);tick(t);}
+        amr_motor_read_status(AMR_MOTOR_WALK_LEFT,&st);
+        TEST_CHECK(t<500000u);TEST_CHECK(!st.stop_pending);
+        TEST_EQ(st.stop_shutdown_n,0);TEST_EQ(st.faults&FAULT_BIT_MOTOR_STOP_UNCONFIRMED,0);
+    }
+    TEST_BEGIN("normal STOP: new moving PDO defeats fresh but older zero SDO");
+    reset_all();
+    {
+        amr_time_us_t t=start_walk_pair();amr_motor_status_t st;
+        TEST_CHECK(run_until(AMR_MOTOR_WALK_LEFT,AMR_MOTOR_ST_READY,&t,3000000u));
+        amr_motor_stop_verified(1u,t);
+        for(unsigned i=0;i<500u;i++){
+            t+=1000u;feed_hb(1u,t);feed_hb(2u,t);
+            amr_can_frame_t moving={.id=0x281u,.dlc=8u,.data={0,0,0,0,0x40,0x0d,0x03,0}};
+            amr_canopen_rx(&moving,t);tick(t);
+        }
+        amr_motor_read_status(AMR_MOTOR_WALK_LEFT,&st);
+        TEST_EQ(st.target_cmd,0);TEST_EQ(st.velocity_sdo,0);
+        TEST_CHECK(st.velocity_sdo_seen && st.stop_pending);
+        TEST_EQ(st.stop_shutdown_n,0);
     }
 
     /* ---------- 参数校验与边界 ---------- */

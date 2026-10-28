@@ -145,7 +145,7 @@ void amr_rotate_action_link_update(rotate_action_link_t *l,const rotate_runtime_
     const bool interrupted=r->action.interrupted_action_id==record->internal_id;
     if(direct || interrupted){
         record->homed=r->action.homed;record->position_valid=r->action.position_valid;
-        
+
         record->angle_mdeg=(int32_t)(amr_rotate_wrap(r->action.position)/1000);
         record->stopped_confirmed=r->feedback.stopped_confirmed;
         record->holding_verified=r->feedback.holding_verified;record->reason=(uint16_t)r->action.reason;

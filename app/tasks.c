@@ -2674,6 +2674,28 @@ static void diag_tick(void)
                (unsigned)xPortGetFreeHeapSize(),
                (unsigned)xPortGetMinimumEverFreeHeapSize(),
                amr_tasks_stack_report());
+        printf("[eth] rbu=%lu fatal=%lu rw=%lu txe=%lu hal=%lX dma=%lX sr=%lX at=%lu\r\n",
+               (unsigned long)eth->rx_buffer_unavailable,(unsigned long)eth->fatal_bus_errors,
+               (unsigned long)eth->rx_watchdog,(unsigned long)eth->tx_early,
+               (unsigned long)eth->last_hal_error,(unsigned long)eth->last_dma_error,
+               (unsigned long)eth->last_dma_status,(unsigned long)eth->last_error_ms);
+#if AMR_ENABLE_VELOCITY_TOPICS
+        {
+            static amr_mechanism_fault_snapshot_t first;
+            static bool reported;
+            if(!reported && amr_mechanism_topics_fault_read(&first)){
+                printf("[init-fault] at=%lu from=%lu why=%lu blk=%lX p=%lX di=%02X latch=%lX agent=%u charge=%u ma=%ld sw=%X/%X/%X/%X\r\n",
+                    (unsigned long)first.stamp_us,(unsigned long)first.previous_init_state,
+                    (unsigned long)first.init_reason,(unsigned long)first.startup_blocks,
+                    (unsigned long)first.startup_permits,(unsigned)first.di_bits,
+                    (unsigned long)first.safety_latches,(unsigned)first.agent_online,
+                    (unsigned)first.charging_inhibit,(long)first.battery_current_ma,
+                    (unsigned)first.motor_status_word[0],(unsigned)first.motor_status_word[1],
+                    (unsigned)first.motor_status_word[2],(unsigned)first.motor_status_word[3]);
+                reported=true;
+            }
+        }
+#endif
 
         /* Preserve the rejection's original command/time across later zeros.
          * MicroRosTask owns the statistics; serialize this diagnostic copy. */

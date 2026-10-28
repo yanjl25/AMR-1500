@@ -19,6 +19,10 @@ static bool audit_fixture;
 static unsigned audit_failure,audit_identity_reads[5];
 static bool rotate_audit_fixture,rotate_moving;
 static unsigned rotate_audit_failure,rotate_identity_reads[5];
+static bool poll_trace;
+static unsigned status_busy_budget,poll_trace_count;
+static uint16_t poll_trace_objects[32];
+static uint32_t trace_max_sw_age;
 
 static amr_rc_t send_frame(uint32_t id, const uint8_t *data, uint8_t dlc)
 {
@@ -124,6 +128,11 @@ static void run_ms(unsigned milliseconds)
         for (unsigned j = 0u; j < n; j++) { amr_canopen_rx(&replies[j], clock_us); }
         amr_canopen_update(clock_us);
         amr_motor_update(clock_us);
+        if(poll_trace){
+            amr_motor_status_t st;amr_motor_read_status(AMR_MOTOR_WALK_LEFT,&st);
+            const uint32_t age=clock_us-st.last_sw;
+            if(age>trace_max_sw_age){trace_max_sw_age=age;}
+        }
         if(rotate_audit_fixture && i%10u==0u){
             amr_can_frame_t fb={.id=0x284u,.dlc=8u};
             if(rotate_moving){fb.data[4]=1u;}
@@ -134,6 +143,10 @@ static void run_ms(unsigned milliseconds)
 
 static amr_can_tx_result_t send_result(uint32_t id,const uint8_t *data,uint8_t dlc)
 {
+    if(poll_trace && status_busy_budget && id==0x601u && dlc==8u &&
+       data[0]==0x40u && data[1]==0x41u && data[2]==0x60u){
+        --status_busy_budget;return (amr_can_tx_result_t){AMR_ERR_BUSY,0u,true};
+    }
     if(rotate_audit_fixture && rotate_audit_failure==3u && id==0x604u && data[0]==0x40u &&
        data[1]==0x18u && data[2]==0x10u){
         rotate_identity_reads[4]++;
@@ -155,6 +168,10 @@ static amr_can_tx_result_t send_result(uint32_t id,const uint8_t *data,uint8_t d
         return (amr_can_tx_result_t){AMR_ERR_BUSY,0u,true};
     }
     const amr_rc_t rc=send_frame(id,data,dlc);
+    if(poll_trace && rc==AMR_OK && id==0x601u && dlc==8u && data[0]==0x40u){
+        const uint16_t obj=(uint16_t)(data[1]|((uint16_t)data[2]<<8));
+        if((obj==0x6041u || obj==0x60ffu) && poll_trace_count<32u){poll_trace_objects[poll_trace_count++]=obj;}
+    }
     return (amr_can_tx_result_t){rc,rc==AMR_OK ? 1u : 0u,false};
 }
 
@@ -447,4 +464,23 @@ void test_motor_velocity_poll(void)
     rotate_audit_failure=0u;TEST_EQ(amr_motor_init(),AMR_OK);
     amr_motor_read_rotate_audit(&rotary);TEST_CHECK(!rotary.enabled && !rotary.complete);
     rotate_audit_fixture=false;
+    TEST_BEGIN("status poll: three temporary BUSY deferrals must not consume object slots");
+    {
+        uint16_t baseline[6];
+        audit_fixture=rotate_audit_fixture=false;failure=0;
+        for(unsigned round=0;round<2;round++){
+            poll_trace=false;status_busy_budget=0;reply_count=0;clock_us=0;
+            amr_canopen_init(&ops);TEST_EQ(amr_motor_init(),AMR_OK);
+            TEST_EQ(amr_motor_start(15u,0),AMR_OK);run_ms(8000u);
+            poll_trace_count=0;trace_max_sw_age=0;poll_trace=true;status_busy_budget=round?3u:0u;
+            run_ms(5000u);poll_trace=false;
+            TEST_CHECK(poll_trace_count>=6u);TEST_EQ(status_busy_budget,0u);
+            printf("status polling round=%u max_status_age_us=%lu\n",round,(unsigned long)trace_max_sw_age);
+            TEST_CHECK(trace_max_sw_age<1500000u);
+            for(unsigned i=0;i<6u;i++){
+                if(round==0){baseline[i]=poll_trace_objects[i];}
+                else{TEST_EQ(poll_trace_objects[i],baseline[i]);}
+            }
+        }
+    }
 }

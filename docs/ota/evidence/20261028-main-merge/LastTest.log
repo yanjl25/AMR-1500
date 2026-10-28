@@ -1,0 +1,1648 @@
+Start testing: Oct 28 15:02 �й���׼ʱ��
+----------------------------------------------------------
+1/68 Testing: amr_unit
+1/68 Test: amr_unit
+Command: "E:/200 project/45 AMR/firmware-ota/build/ota-host/tests/amr_tests.exe"
+Directory: E:/200 project/45 AMR/firmware-ota/build/ota-host/tests
+"amr_unit" start time: Oct 28 15:02 �й���׼ʱ��
+Output:
+----------------------------------------------------------
+=== AMR firmware host unit tests ===
+
+[CASE] amr_validity_ok : seq=0 表示从未写入，恒无效
+[CASE] amr_validity_ok : valid_until=0 表示永不过期
+[CASE] amr_validity_ok : 正常有效期
+[CASE] amr_validity_ok : 跨计数器回绕
+[CASE] amr_time_reached
+[CASE] amr_time_diff
+[CASE] amr_clamp_i32
+[CASE] init 后无有效命令
+[CASE] 入参校验
+[CASE] 正常写入并可读回
+[CASE] seq 单调递增，回绕不落到 0
+[CASE] 命令到期（now=1000, ttl=100000 -> valid_until=101000）
+[CASE] ttl=0 表示永不过期
+[CASE] ESTOP 锁存后应用层无法写回
+[CASE] 重新 init 可清除锁存（走显式复位流程）
+[CASE] ROS command boundary: offline and replay are rejected
+[CASE] ROS command boundary: invalid TTL and ESTOP request are rejected
+[CASE] ROS command boundary: queued command keeps only remaining TTL
+[CASE] ROS command boundary: disconnect invalidates immediately
+[CASE] ROS command boundary: new Agent session and ESTOP latch
+[CASE] ROS command boundary: timer wrap cannot make TTL infinite
+[CASE] ROS command contract: STOP, disable, and enabled standstill
+[CASE] ROS command contract: sequence rollover skips reserved zero
+[CASE] ROS rejection diagnostic resets and handles NULL without dereference
+[CASE] init 默认值
+[CASE] 非法状态值被丢弃
+[CASE] 合法状态写入生效
+[CASE] chassis 写入生效
+[CASE] NULL 入参不得写坏快照
+[CASE] bms / safety 写入不影响 chassis
+[CASE] 执行序号只增不减
+[CASE] refresh 刷新有效性并递增 seq
+[CASE] refresh 后到期
+[CASE] 独立里程计快照不覆盖速度、旧底盘块或BMS
+[CASE] 灯带初始化不能当作已发送或灯带在线
+[CASE] 发送失败仍可提供新鲜有效的诊断，源时间独立
+[CASE] 零时间戳与微秒回绕合法；复位清除旧灯效
+[CASE] 灯光SET有效期边界，重复与乱序不续期
+[CASE] 清充电层回退普通层，主控永远不能写/清SAFETY
+[CASE] 非法末灯位整条拒绝，SET必须有有限TTL，闪烁频率1～10Hz
+[CASE] 会话重建允许seq从1开始，序号和微秒回绕正常，低层超时不复活
+[CASE] 高层覆盖时低层也会过期，刷新新序号延长租期
+[CASE] 渲染tick早于并发新命令时间戳时，不错误判定过期
+[CASE] 从未上报时禁止喂狗（启动阶段行为）
+[CASE] 全部任务上报后允许喂狗
+[CASE] 时限边界：恰好到期仍算健康，超出 1 us 即不合格
+[CASE] 关键不变量：任一任务超期即禁止喂狗
+[CASE] 事件驱动任务不上报也不影响判定（否则必然误复位）
+[CASE] 入参校验
+[CASE] 超期次数与上报次数可查（二级监督要用）
+[CASE] 回绕安全：跨过 uint32 时间基回绕点仍正确
+[CASE] 重新 init 后回到未上报状态
+[CASE] 表项数量与看门狗枚举一致
+[CASE] 每个看门狗标识恰好出现一次（无重复、无遗漏）
+[CASE] 每个任务都有非空名字
+[CASE] 栈池容量 == 各任务栈之和
+[CASE] 栈预算总量为 29.5 KB，诊断栈补足演示中仅208B的余量
+[CASE] 核心不变量：周期与时限同为 0 或同为正
+[CASE] 受监督任务：时限 >= 周期，且不超过周期的 10 倍
+[CASE] 优先级落在合法范围且不超过预留上限
+[CASE] 速率单调：周期越短优先级越高（允许同级并列）
+[CASE] 事件驱动任务的优先级不高于任何周期任务
+[CASE] 访问器取回的时限/名字与表一致
+[CASE] 按标识查找与顺序遍历结果一致
+[CASE] MicroRosTask 与 StorageTask 不参与一级看门狗
+[CASE] 上电初值 = 传入的失效安全值
+[CASE] 连续 need 次才翻转，第 need-1 次不动
+[CASE] 翻转后继续同值保持稳定
+[CASE] 单次毛刺被吞掉（不得产生边沿）
+[CASE] 累积到 need-1 次后回退，计数必须清零
+[CASE] 交替抖动：主输出不翻转，但窗口结束后强制取失效安全值
+[CASE] 失稳恢复：下一个窗口边沿少就自动解除
+[CASE] 一次正常翻转只产生 1 个边沿，不触发失稳
+[CASE] 周期性真实动作：门限必须按真实动作率来定，不能照抄
+[CASE] need=0 提到 1：等价于不消抖，但不得崩溃
+[CASE] window_len=0 提到 1：窗口不会永远不结束
+[CASE] edge_limit=0 提到 1：稳定输入不会永久判失稳
+[CASE] NULL 防护
+[CASE] 尚未收到任何表决输入时不允许运动（上电即动是危险的）
+[CASE] 收到一次全无效的表决后才放行
+[CASE] 急停有效 -> 全部方向禁止 + 置故障位
+[CASE] 急停信号消失后**仍然**禁止（这就是锁存）
+[CASE] 急停仍有效时拒绝清除锁存
+[CASE] 急停解除后可以清除，清除后恢复
+[CASE] 前防撞条：锁存 + 全方向禁止
+[CASE] 后防撞条：与前者独立，清除其一不影响其二
+[CASE] 举升上限位：只禁上升，下降与底盘不受影响
+[CASE] 举升上限位不得进故障位域（正常到限不是故障）
+[CASE] 举升上限位**不锁存**：机构离开后立刻恢复（否则永远下不来）
+[CASE] 举升下限位：只禁下降
+[CASE] 机构旋转限位：两个方向互相独立
+[CASE] 急停 + 限位同时存在：锁存优先，全部禁止
+[CASE] 入参校验
+[CASE] 清除与本模块无关的位：静默忽略，不影响自己的锁存
+[CASE] owned_mask 包含DI锁存与BMS失联锁存
+[CASE] 重新 init 后回到未收到输入的状态
+[CASE] 映射表每个 DI 通道恰好一行，且 ch 等于下标
+[CASE] 极性：常开类低有效、常闭类高有效（配反会让整车动不了）
+[CASE] 每路消抖参数落在硬件文档建议的 5~20ms 区间
+[CASE] 参与表决的信号恰好是这 5 个（新增信号必须同步配通道）
+[CASE] 上电初始化后：所有 DI 无信号，表决输入全为 false
+[CASE] 前防撞条(IN10)：低电平持续 need 次才认，少一次不认
+[CASE] 信号消失后同样要消抖才恢复
+[CASE] 后防撞条(IN11)独立于前防撞条(IN10)
+[CASE] 急停反馈(IN13)映射到 ESTOP —— 常闭回路**断开**（拉高）才触发
+[CASE] 举升上下限位(IN00/IN01)分别映射，互不影响
+[CASE] 旋转原点(IN02)/限位(IN03)/开关机(IN12) 可读但不影响表决
+[CASE] 前防撞条持续抖动：判失稳并强制为'有信号'
+[CASE] 通道越界一律返回 false
+[CASE] channel_map 允许 count 传 NULL
+[CASE] 未采样、首次时间零、TTL边界、IO失败与时间回绕
+[CASE] IN13当前DI与急停事件锁存独立，解除输入不解除锁存
+[CASE] 防撞锁存映射与限位方向禁止不会混入急停锁存
+[CASE] 快照复位与独立源时间，写入不会改变源戳
+[CASE] 空缓冲：计数为 0、取不出条目
+[CASE] 未满：按写入顺序可取回，idx=0 是最新
+[CASE] 条目字段完整保留（stamp / level / code / a / b）
+[CASE] 恰好写满：不产生覆盖
+[CASE] 溢出 1 条：丢最旧、留最新，覆盖计数 +1
+[CASE] 溢出远多于容量：计数与覆盖数都对得上
+[CASE] 重新 init 后回到空缓冲
+[CASE] 入参：out 为 NULL 一律返回 false，不崩溃
+[CASE] 条目恰好 16 字节（结构体填充不得浪费：每条省 4 字节即省 25%）
+[CASE] 未初始化、位置零点与回零不可伪造
+[CASE] 实际速度判定运动，轴独立、命令不影响反馈
+[CASE] 故障分类与历史错误码隔离
+[CASE] DI新鲜限位独立于电机；原点和IN03不冒充旋转方向限位
+[CASE] 时间回绕、未来时间戳与快照复位
+[CASE] 状态字独立过期，持续TPDO不延长故障状态字寿命
+[CASE] 机械参数未实测时，车速换算必须返回错误而不是给数
+[CASE] 前进：左轮目标为负、右轮为正（镜像安装的符号约定）
+[CASE] 后退：与前进恰好反号
+[CASE] 原地逆时针（ω>0）：**两台同号**，大小相等
+[CASE] 顺时针（ω<0）：与逆时针反号
+[CASE] 整车线速度超限时被夹到上限，且左右仍等比
+[CASE] 驱动器幅值限幅是等比缩放，不是各自截断（否则转弯半径会变）
+[CASE] 未超限时原样通过（不会被缩放）
+[CASE] 整车极限内**不得被限幅**：曾经误把 717,088 当上限，车速被压到 28%
+[CASE] 里程计：两轮都前进 ⇒ 两个转数都为正（符号不能反两次，也不能只反一次）
+[CASE] 里程计直行：距离≈周长、转角为 0
+[CASE] 里程计原地逆时针：距离为 0、转角为正
+[CASE] 位置跨过 int32 回绕点：只应看到一小步，不能出现巨大跳变
+[CASE] 真实参数（r=100, 轮距=785, 减速比=10）：直行、原地转、里程计
+[CASE] 轮距未量到（=0）：直行照常放行、转弯明确拒绝
+[CASE] 参数未实测时：距离/转角都不产出，但转数照常
+[CASE] 初始化、时间零与真实零反馈
+[CASE] 当前标定60rpm、前进符号与逆时针符号
+[CASE] 实际反馈不使用目标值或控制限速
+[CASE] 离线、未收到反馈、独立100ms反馈过期与未来时间
+[CASE] 参数未标定、缺轮距、分母零与极端溢出
+[CASE] 回绕、时间倒退、源时间戳保留与快照复位
+[CASE] TPDO/SDO择新、SDO速度不要求TPDO位置、迟到结果不续期
+[CASE] COB-ID 反解：四个通道各自认领自己的 ID，SYNC 不属于任何节点
+[CASE] RPDO3：4 字节小端、COB-ID 正确、负值原样（本层不做符号映射）
+[CASE] RPDO失败诊断：节点、返回码、时间与恢复不改变旧记录
+[CASE] SDO 写：cmd/索引/子索引/值 的字节布局，及 0x60 确认
+[CASE] SDO 读：0x40 请求；0x43/0x4B 响应的字节数判定与零扩展
+[CASE] SDO 中止：0x80 的中止码要原样带出来（不是笼统的'失败'）
+[CASE] 索引/子索引不符的响应：丢弃而不是当成本作业的结果
+[CASE] 超时不答：重发 2 次后报超时，且不能永远挂着
+[CASE] TPDO2：位置/速度各 4 字节小端，负值要能正确解出
+[CASE] 心跳是 node1/2 唯一可靠的在线依据；SYNC 计未识别
+[CASE] 空指针与非法参数：不崩、不误报
+[CASE] Mailbox gate: pair capacity rejection never submits a half pair
+[CASE] Background traffic reserves two slots; parking zero uses the last slot
+[CASE] Pending pair temporarily blocks background; abandoned reservation expires
+[CASE] 100ms saturated background offers: pairs and background both make progress
+[CASE] Unexpected second hardware error reports partial submission honestly
+[CASE] Real CANopen pair path: deferred targets cannot imply success
+[CASE] Busy zero keeps the same role and retries only every 10ms
+[CASE] 默认关闭，不干扰原有初始化和健康读取
+[CASE] 单一SDO消费、只读补采、发送参数只读核对
+[CASE] 新鲜TPDO存在时暂停补采，TPDO停发后恢复补采
+[CASE] 远端中止与错误长度，不污染状态字或TPDO缓存
+[CASE] 超时按原SDO退避，源失效，恢复后重新有效
+[CASE] BUSY尝试限频、可关闭、不会追加配置写入
+[CASE] 发送门禁延后可在下一tick重试，不在50ms的同一相位永久饥饿
+[CASE] 6063静止位置独立补采，与606C共享SDO但不污染TPDO
+[CASE] 静止无TPDO：SDO真实新样本支撑50Hz里程计，速度补采不饥饿
+[CASE] 6063中止、长度、超时、门控延后均保持原缓存边界
+[CASE] 顶升60FF独立补采只读、原始请求时间、畸形回读不续期
+[CASE] 顶升参数核查默认关闭，单一SDO消费者及有限只读扫描
+[CASE] 远端中止和短回读不污染状态字或停留在失败项
+[CASE] 无响应、发送门控饥饿均有界且扫描继续，跨时钟回绕可工作
+[CASE] 旋转node4扫描默认禁用、只有静止新鲜反馈才读取且不新增写入
+[CASE] 旋转中止/短宽度/超时/门控饥饿均记录并继续，不污染健康状态
+[CASE] status poll: three temporary BUSY deferrals must not consume object slots
+status polling round=0 max_status_age_us=999000
+status polling round=1 max_status_age_us=1002000
+[CASE] 角色映射：左=node1、右=node2（实测定的，不是按号猜）
+[CASE] 正常序列：跑完进 READY，且控制字、加速度、模式都真的写下去了
+[CASE] 目标值：经 RPDO3、**符号原样**（镜像只在 chassis_control 一处）
+[CASE] 未 READY 就发目标值：报 NOT_READY，不假装已下达
+[CASE] 0x6061 实际模式不是 3：直接判故障（模式不对，设定值的含义就是错的）
+[CASE] 0x6083 回读不符：判故障（实测里它就是'电机不动'的根因）
+[CASE] 使能后进不了 OP_EN：等满时限再报故障，不带病继续跑
+[CASE] 驱动器不回应：SDO 超时后判故障（不在原地无限重试）
+[CASE] 不发心跳但 SDO 通 ⇒ 仍在线（实测这四台根本不发心跳）
+[CASE] 彻底不应答 ⇒ 判离线 + 兜底发 0，且**限流**（不能每毫秒一帧）
+[CASE] READY 后轮询状态字：驱动器侧报故障要能看出来
+[CASE] EMCY 帧：置故障位
+[CASE] restart：从故障恢复，并重新走完整序列
+[CASE] ESTOP: fresh stop proof, wheel release stays until explicit recovery epoch
+[CASE] ESTOP held during boot: no enable and released status must be verified
+[CASE] Release ACK alone is insufficient: bad status remains blocked and faults
+[CASE] Release communication loss: no false success, no re-enable
+[CASE] normal STOP: fresh SDO replaces old moving TPDO; signed tolerance boundaries
+[CASE] normal STOP: cached pre-request zeros cannot prove a new stop
+[CASE] normal STOP: long-idle TPDO must not outrank fresh zero SDO
+[CASE] normal STOP: fresh SDO proof remains valid across clock wrap
+[CASE] normal STOP: new moving PDO defeats fresh but older zero SDO
+[CASE] 参数校验：空掩码/未实测通道一律拒绝
+[CASE] BMS loss is telemetry only: chassis continues until normal command expiry
+[CASE] 没有有效命令：报 NOCMD，并给已 READY 的电机主动发 0
+[CASE] 正常命令：RUN，两台 RPDO3 是镜像后的值（直行时异号）
+[CASE] 平滑已接入：第一拍远小于目标，1.6 s 后精确收敛到无平滑值
+[CASE] 命令过期：判 NO_CMD（不是继续按旧速度跑）
+[CASE] 安全未放行：判 SAFETY（急停/防撞锁存后必须立刻归零）
+[CASE] 命令未使能 / 模式不对：分别判 DISABLED 与 MODE
+[CASE] 机械参数未实测：判 PARAM，**不拿 TBD 换算**（那是看着像数的错）
+[CASE] 电机未使能：判 MOTOR（而不是'发了但没动'）
+[CASE] 半条命令（第二台 BUSY）：状态保持不动，下拍重发补上
+[CASE] Live pair adapter: one/two available slots reject a nonzero pair, then recover
+[CASE] 里程计：走真实 TPDO2 → 位置反馈路径，距离与转角都要对
+[CASE] 电机未就绪时的反馈不进里程计（使能过程产生的反馈不算位移）
+[CASE] 电机已就绪但**没下过命令** ⇒ 反馈照样不进里程计
+[CASE] 停止原因短名：诊断行可读，未知值不崩
+[CASE] 从静止起步：第一拍走 a × DT_MAX = 25 mm/s，而不是直接到 800
+[CASE] 追平：310 拍后精确到 800，且全程不超过目标（不会过冲）
+[CASE] 目标不再增长时输出稳住（不是每拍都往前挪一点）
+[CASE] 单拍跨 500 ms：按 50 ms 上限算 ⇒ 只走 40 mm/s（否则会走 400）
+[CASE] 减速 800 mm/s²：从 760 起 90 拍到 400，190 拍到 0
+[CASE] 零目标 + 零当前值：输出恒为 0（无蠕动）
+[CASE] 从 +800 反向到 −800：经 0 平滑穿过，1.6 s 后换向
+[CASE] 停车复位：复位后不会从旧速度起步（否则起步会带冲击）
+[CASE] 角速度：1000 mrad/s² ⇒ 每拍 5 mrad/s，400 拍到 2000
+[CASE] 上电即拒：参数未实测时报 PARAM，不许拿 0 值换算下发
+[CASE] 急停：报 SAFETY（全局，不动任何轴）
+[CASE] 没有命令（cmd = NULL 或 enable = false）：报 NOCMD
+[CASE] 举升上限位：**上升被砍掉、旋转照常推导**（逐轴，不连坐）
+[CASE] 举升上限位：**下降不受影响**（否则到顶就永远下不来）
+[CASE] 举升下限位：只禁下降
+[CASE] ⚠️ 极性填反 ⇒ 门控整体反向（所以它必须是实测参数，不能猜）
+[CASE] 限位解除后同一条命令立刻放行（限位不是故障，不锁存）
+[CASE] 速度越上限：夹到上限后换算（5 mm/s × 60 × 17942 / 10 = 538260）
+[CASE] 链路已具备、但电机未使能 ⇒ 报 MOTOR（不是 PARAM，也不是 TXBUSY）
+[CASE] set_params：声称已实测却给 0 值 ⇒ 拒绝
+[CASE] 停止原因短名：诊断行可读，未知值不崩
+[CASE] 组帧：0x11 请求 = SOI/ADD/VER/LEN/FUN/CKS，与手册逐字节一致
+[CASE] 组帧：不支持的功能码 / 缓冲不足 一律返回 0，不写坏缓冲
+[CASE] 校验：合法帧通过，CKS/长度/头 任一错误都拒
+[CASE] 解析：单位换算与符号逐字段核对
+[CASE] 解析：放电帧——电流为负值，反号后 pack_ma 为正（放电）
+[CASE] 解析：CKS 错 → AMR_ERR_CRC
+[CASE] 解析：错误应答（FUN=0x00）→ AMR_ERR_FAULT
+[CASE] 解析：合法高温必须传给上层保护判断
+[CASE] 解析：合法过压必须传给上层保护判断
+[CASE] 解析：FUN 不是 0x11 → AMR_ERR_PARAM
+[CASE] BMS实车监控2：电流反号、51.4Ah、整数SOC与故障位
+[CASE] BMS实车监控3：15芯、2路电芯温度、1路MOS温度独立保留
+[CASE] BMS独立查询：实车状态、电流、电芯、温度、容量
+[CASE] 只读组帧白名单：校验、缓冲与写命令拒绝
+[CASE] 错误响应是6字节；帧长不允许uint8截断；错地址、版本和功能拒绝
+[CASE] 容量零/剩余超总量拒绝；失败不保留部分数据
+[CASE] 动态数组：0/33芯拒绝；32芯及32+32温感、无温感、负温度
+[CASE] 有效校验但负载截断/多余字节拒绝，不越界
+[CASE] TCP监控3任意切分边界：前半包不输出，后半包恰好一帧
+[CASE] 粘包、噪声、坏校验及实车错帧后恢复同步
+[CASE] 255字节帧与含SOI的负载；超时清空半包后下一请求正常
+[CASE] 默认配置：上板实测映射（**下标=物理位置**，值=通道号）+ W 分离法
+[CASE] 便捷接口：scene_clear / set_lamp / set_all
+[CASE] 组帧：Start Code=0x00、帧长按需+余量、帧内未用通道为 0
+[CASE] 通道映射：灯1 落在 5~8、灯2 落 9~12、灯3 落 13~16
+[CASE] RGB→RGBW 分离法：纯白变 W=255/RGB=0（真白光，不费 RGB）
+[CASE] RGB→RGBW 分离法：混色按 min 拆分（255,128,64 → 191/64/0 + W64）
+[CASE] RGB→RGBW 直接法：W 恒 0，颜色 1:1 复现上位机配置
+[CASE] 通道顺序 RWBG（实测）：红⇒槽1、白⇒槽2、绿⇒槽3、蓝⇒槽4
+[CASE] 自检帧：4 条同时亮，每条只点一个槽位，且与 ch_order 无关
+[CASE] 定位帧：只亮指定那一条，其余全 0（位置判读的前提）
+[CASE] 灯效 OFF ⇒ 四通道全 0（哪怕颜色是红的）
+[CASE] 灯效 BLINK 2Hz：前半周期满亮、后半周期灭，周期 500ms
+[CASE] 灯效 BREATH 2Hz：0→255→0 三角波，中点约 127
+[CASE] 灯效防呆：freq=0 不除零（退化为 1Hz 照常工作）
+[CASE] 灯效防呆：非法模式 ⇒ 熄灭（失效安全，而不是乱闪）
+[CASE] 参数：容量不足 / 映射越界 必须报错，不能静默跳过
+[CASE] 优先级：分层抢占 NORMAL < CHARGING < SAFETY
+[CASE] 优先级：清掉高层后回退到下一层（故障恢复 ⇒ 回到充电显示）
+[CASE] 无有效层 ⇒ 返回全灭场景（宁可全灭，不显示不确定颜色）
+[CASE] BMS客户端：先基础后全量，保留温度来源与独立采样年龄
+[CASE] 短发送/BUSY与半包：只完成一条请求，不重复发送已交付字节
+[CASE] 请求超时清空半包并关闭连接，重连必须从基础监测开始
+[CASE] Single failed transaction preserves fresh complete data; TTL defines offline
+[CASE] 连接一直BUSY有期限；发送BUSY有期限；退避上限
+[CASE] 错功能、重复回应尾部、EOF、坏校验：不能更新有效快照
+[CASE] 到期回应拒绝；微秒时钟回绕仍正确；停用与非法配置
+[CASE] BMS快照：初始化与未采样年龄哨兵
+[CASE] 基础采样可在线，但全量温度未到前整块无效
+[CASE] 全量温度到达：26℃来自全量，不采用24℃简版汇总
+[CASE] 生产者停更：全局快照刷新不能让BMS读数重新变新
+[CASE] 基础新帧不能恢复过期温度；在线与完整数据有效分开
+[CASE] 零时间戳是合法采样；跨微秒回绕与无温感回应
+[CASE] NULL/无TTL输入安全；快照重置清空新字段
+[CASE] No BMS at startup is telemetry only; commands remain admissible
+[CASE] Freshness expiry reports offline without invalidating a live command
+[CASE] BMS recovery is automatic, with no IN03 or command replay
+[CASE] Explicit loss still permits new commands; ESTOP remains authoritative
+
+=== 3957 checks, 0 failures ===
+RESULT: PASS
+<end of output>
+Test time =   0.54 sec
+----------------------------------------------------------
+Test Passed.
+"amr_unit" end time: Oct 28 15:02 �й���׼ʱ��
+"amr_unit" time elapsed: 00:00:00
+----------------------------------------------------------
+
+2/68 Testing: bms_hold_nc
+2/68 Test: bms_hold_nc
+Command: "E:/200 project/45 AMR/firmware-ota/build/ota-host/tests/amr_bms_hold_nc_tests.exe"
+Directory: E:/200 project/45 AMR/firmware-ota/build/ota-host/tests
+"bms_hold_nc" start time: Oct 28 15:02 �й���׼ʱ��
+Output:
+----------------------------------------------------------
+[shutdown] 开关机按钮长按 3000ms => 开启OUT00，断开BMS常闭保持触点
+BMS NC: boot/run coil OFF, long-press coil ON, grace/hold timing, errors and one-shot PASS
+<end of output>
+Test time =   0.16 sec
+----------------------------------------------------------
+Test Passed.
+"bms_hold_nc" end time: Oct 28 15:02 �й���׼ʱ��
+"bms_hold_nc" time elapsed: 00:00:00
+----------------------------------------------------------
+
+3/68 Testing: startup_supervisor
+3/68 Test: startup_supervisor
+Command: "E:/200 project/45 AMR/firmware-ota/build/ota-host/tests/amr_startup_supervisor_tests.exe"
+Directory: E:/200 project/45 AMR/firmware-ota/build/ota-host/tests
+"startup_supervisor" start time: Oct 28 15:02 �й���׼ʱ��
+Output:
+----------------------------------------------------------
+PASS: startup integration, 4504456 assertions
+<end of output>
+Test time =   0.58 sec
+----------------------------------------------------------
+Test Passed.
+"startup_supervisor" end time: Oct 28 15:02 �й���׼ʱ��
+"startup_supervisor" time elapsed: 00:00:00
+----------------------------------------------------------
+
+4/68 Testing: startup_supervisor_core
+4/68 Test: startup_supervisor_core
+Command: "E:/200 project/45 AMR/firmware-ota/build/ota-host/tests/amr_startup_core_tests.exe"
+Directory: E:/200 project/45 AMR/firmware-ota/build/ota-host/tests
+"startup_supervisor_core" start time: Oct 28 15:02 �й���׼ʱ��
+Output:
+----------------------------------------------------------
+PASS: 12 scenario groups, 18453 assertions
+<end of output>
+Test time =   0.27 sec
+----------------------------------------------------------
+Test Passed.
+"startup_supervisor_core" end time: Oct 28 15:02 �й���׼ʱ��
+"startup_supervisor_core" time elapsed: 00:00:00
+----------------------------------------------------------
+
+5/68 Testing: bms_motion_guard
+5/68 Test: bms_motion_guard
+Command: "E:/200 project/45 AMR/firmware-ota/build/ota-host/tests/amr_bms_guard_tests.exe"
+Directory: E:/200 project/45 AMR/firmware-ota/build/ota-host/tests
+"bms_motion_guard" start time: Oct 28 15:02 �й���׼ʱ��
+Output:
+----------------------------------------------------------
+=== AMR firmware host unit tests ===
+
+[CASE] No BMS at startup is telemetry only; commands remain admissible
+[CASE] Freshness expiry reports offline without invalidating a live command
+[CASE] BMS recovery is automatic, with no IN03 or command replay
+[CASE] Explicit loss still permits new commands; ESTOP remains authoritative
+
+=== 21 checks, 0 failures ===
+RESULT: PASS
+<end of output>
+Test time =   0.17 sec
+----------------------------------------------------------
+Test Passed.
+"bms_motion_guard" end time: Oct 28 15:02 �й���׼ʱ��
+"bms_motion_guard" time elapsed: 00:00:00
+----------------------------------------------------------
+
+6/68 Testing: bms_protocol
+6/68 Test: bms_protocol
+Command: "E:/200 project/45 AMR/firmware-ota/build/ota-host/tests/amr_bms_tests.exe"
+Directory: E:/200 project/45 AMR/firmware-ota/build/ota-host/tests
+"bms_protocol" start time: Oct 28 15:02 �й���׼ʱ��
+Output:
+----------------------------------------------------------
+=== AMR firmware host unit tests ===
+
+[CASE] 组帧：0x11 请求 = SOI/ADD/VER/LEN/FUN/CKS，与手册逐字节一致
+[CASE] 组帧：不支持的功能码 / 缓冲不足 一律返回 0，不写坏缓冲
+[CASE] 校验：合法帧通过，CKS/长度/头 任一错误都拒
+[CASE] 解析：单位换算与符号逐字段核对
+[CASE] 解析：放电帧——电流为负值，反号后 pack_ma 为正（放电）
+[CASE] 解析：CKS 错 → AMR_ERR_CRC
+[CASE] 解析：错误应答（FUN=0x00）→ AMR_ERR_FAULT
+[CASE] 解析：合法高温必须传给上层保护判断
+[CASE] 解析：合法过压必须传给上层保护判断
+[CASE] 解析：FUN 不是 0x11 → AMR_ERR_PARAM
+[CASE] BMS实车监控2：电流反号、51.4Ah、整数SOC与故障位
+[CASE] BMS实车监控3：15芯、2路电芯温度、1路MOS温度独立保留
+[CASE] BMS独立查询：实车状态、电流、电芯、温度、容量
+[CASE] 只读组帧白名单：校验、缓冲与写命令拒绝
+[CASE] 错误响应是6字节；帧长不允许uint8截断；错地址、版本和功能拒绝
+[CASE] 容量零/剩余超总量拒绝；失败不保留部分数据
+[CASE] 动态数组：0/33芯拒绝；32芯及32+32温感、无温感、负温度
+[CASE] 有效校验但负载截断/多余字节拒绝，不越界
+[CASE] TCP监控3任意切分边界：前半包不输出，后半包恰好一帧
+[CASE] 粘包、噪声、坏校验及实车错帧后恢复同步
+[CASE] 255字节帧与含SOI的负载；超时清空半包后下一请求正常
+[CASE] BMS客户端：先基础后全量，保留温度来源与独立采样年龄
+[CASE] 短发送/BUSY与半包：只完成一条请求，不重复发送已交付字节
+[CASE] 请求超时清空半包并关闭连接，重连必须从基础监测开始
+[CASE] Single failed transaction preserves fresh complete data; TTL defines offline
+[CASE] 连接一直BUSY有期限；发送BUSY有期限；退避上限
+[CASE] 错功能、重复回应尾部、EOF、坏校验：不能更新有效快照
+[CASE] 到期回应拒绝；微秒时钟回绕仍正确；停用与非法配置
+[CASE] BMS快照：初始化与未采样年龄哨兵
+[CASE] 基础采样可在线，但全量温度未到前整块无效
+[CASE] 全量温度到达：26℃来自全量，不采用24℃简版汇总
+[CASE] 生产者停更：全局快照刷新不能让BMS读数重新变新
+[CASE] 基础新帧不能恢复过期温度；在线与完整数据有效分开
+[CASE] 零时间戳是合法采样；跨微秒回绕与无温感回应
+[CASE] NULL/无TTL输入安全；快照重置清空新字段
+
+=== 645 checks, 0 failures ===
+RESULT: PASS
+<end of output>
+Test time =   0.18 sec
+----------------------------------------------------------
+Test Passed.
+"bms_protocol" end time: Oct 28 15:02 �й���׼ʱ��
+"bms_protocol" time elapsed: 00:00:00
+----------------------------------------------------------
+
+7/68 Testing: light_status
+7/68 Test: light_status
+Command: "E:/200 project/45 AMR/firmware-ota/build/ota-host/tests/amr_light_tests.exe"
+Directory: E:/200 project/45 AMR/firmware-ota/build/ota-host/tests
+"light_status" start time: Oct 28 15:02 �й���׼ʱ��
+Output:
+----------------------------------------------------------
+=== AMR firmware host unit tests ===
+
+[CASE] 灯带初始化不能当作已发送或灯带在线
+[CASE] 发送失败仍可提供新鲜有效的诊断，源时间独立
+[CASE] 零时间戳与微秒回绕合法；复位清除旧灯效
+[CASE] 灯光SET有效期边界，重复与乱序不续期
+[CASE] 清充电层回退普通层，主控永远不能写/清SAFETY
+[CASE] 非法末灯位整条拒绝，SET必须有有限TTL，闪烁频率1～10Hz
+[CASE] 会话重建允许seq从1开始，序号和微秒回绕正常，低层超时不复活
+[CASE] 高层覆盖时低层也会过期，刷新新序号延长租期
+[CASE] 渲染tick早于并发新命令时间戳时，不错误判定过期
+[CASE] 默认配置：上板实测映射（**下标=物理位置**，值=通道号）+ W 分离法
+[CASE] 便捷接口：scene_clear / set_lamp / set_all
+[CASE] 组帧：Start Code=0x00、帧长按需+余量、帧内未用通道为 0
+[CASE] 通道映射：灯1 落在 5~8、灯2 落 9~12、灯3 落 13~16
+[CASE] RGB→RGBW 分离法：纯白变 W=255/RGB=0（真白光，不费 RGB）
+[CASE] RGB→RGBW 分离法：混色按 min 拆分（255,128,64 → 191/64/0 + W64）
+[CASE] RGB→RGBW 直接法：W 恒 0，颜色 1:1 复现上位机配置
+[CASE] 通道顺序 RWBG（实测）：红⇒槽1、白⇒槽2、绿⇒槽3、蓝⇒槽4
+[CASE] 自检帧：4 条同时亮，每条只点一个槽位，且与 ch_order 无关
+[CASE] 定位帧：只亮指定那一条，其余全 0（位置判读的前提）
+[CASE] 灯效 OFF ⇒ 四通道全 0（哪怕颜色是红的）
+[CASE] 灯效 BLINK 2Hz：前半周期满亮、后半周期灭，周期 500ms
+[CASE] 灯效 BREATH 2Hz：0→255→0 三角波，中点约 127
+[CASE] 灯效防呆：freq=0 不除零（退化为 1Hz 照常工作）
+[CASE] 灯效防呆：非法模式 ⇒ 熄灭（失效安全，而不是乱闪）
+[CASE] 参数：容量不足 / 映射越界 必须报错，不能静默跳过
+[CASE] 优先级：分层抢占 NORMAL < CHARGING < SAFETY
+[CASE] 优先级：清掉高层后回退到下一层（故障恢复 ⇒ 回到充电显示）
+[CASE] 无有效层 ⇒ 返回全灭场景（宁可全灭，不显示不确定颜色）
+
+=== 428 checks, 0 failures ===
+RESULT: PASS
+<end of output>
+Test time =   0.18 sec
+----------------------------------------------------------
+Test Passed.
+"light_status" end time: Oct 28 15:02 �й���׼ʱ��
+"light_status" time elapsed: 00:00:00
+----------------------------------------------------------
+
+8/68 Testing: task_table
+8/68 Test: task_table
+Command: "E:/200 project/45 AMR/firmware-ota/build/ota-host/tests/amr_task_table_tests.exe"
+Directory: E:/200 project/45 AMR/firmware-ota/build/ota-host/tests
+"task_table" start time: Oct 28 15:02 �й���׼ʱ��
+Output:
+----------------------------------------------------------
+=== AMR firmware host unit tests ===
+
+[CASE] 表项数量与看门狗枚举一致
+[CASE] 每个看门狗标识恰好出现一次（无重复、无遗漏）
+[CASE] 每个任务都有非空名字
+[CASE] 栈池容量 == 各任务栈之和
+[CASE] 栈预算总量为 29.5 KB，诊断栈补足演示中仅208B的余量
+[CASE] 核心不变量：周期与时限同为 0 或同为正
+[CASE] 受监督任务：时限 >= 周期，且不超过周期的 10 倍
+[CASE] 优先级落在合法范围且不超过预留上限
+[CASE] 速率单调：周期越短优先级越高（允许同级并列）
+[CASE] 事件驱动任务的优先级不高于任何周期任务
+[CASE] 访问器取回的时限/名字与表一致
+[CASE] 按标识查找与顺序遍历结果一致
+[CASE] MicroRosTask 与 StorageTask 不参与一级看门狗
+
+=== 174 checks, 0 failures ===
+RESULT: PASS
+<end of output>
+Test time =   0.14 sec
+----------------------------------------------------------
+Test Passed.
+"task_table" end time: Oct 28 15:02 �й���׼ʱ��
+"task_table" time elapsed: 00:00:00
+----------------------------------------------------------
+
+9/68 Testing: safety_status
+9/68 Test: safety_status
+Command: "E:/200 project/45 AMR/firmware-ota/build/ota-host/tests/amr_safety_status_tests.exe"
+Directory: E:/200 project/45 AMR/firmware-ota/build/ota-host/tests
+"safety_status" start time: Oct 28 15:02 �й���׼ʱ��
+Output:
+----------------------------------------------------------
+=== AMR firmware host unit tests ===
+
+[CASE] 未采样、首次时间零、TTL边界、IO失败与时间回绕
+[CASE] IN13当前DI与急停事件锁存独立，解除输入不解除锁存
+[CASE] 防撞锁存映射与限位方向禁止不会混入急停锁存
+[CASE] 快照复位与独立源时间，写入不会改变源戳
+
+=== 51 checks, 0 failures ===
+RESULT: PASS
+<end of output>
+Test time =   0.19 sec
+----------------------------------------------------------
+Test Passed.
+"safety_status" end time: Oct 28 15:02 �й���׼ʱ��
+"safety_status" time elapsed: 00:00:00
+----------------------------------------------------------
+
+10/68 Testing: mechanism_status
+10/68 Test: mechanism_status
+Command: "E:/200 project/45 AMR/firmware-ota/build/ota-host/tests/amr_mechanism_status_tests.exe"
+Directory: E:/200 project/45 AMR/firmware-ota/build/ota-host/tests
+"mechanism_status" start time: Oct 28 15:02 �й���׼ʱ��
+Output:
+----------------------------------------------------------
+=== AMR firmware host unit tests ===
+
+[CASE] 未初始化、位置零点与回零不可伪造
+[CASE] 实际速度判定运动，轴独立、命令不影响反馈
+[CASE] 故障分类与历史错误码隔离
+[CASE] DI新鲜限位独立于电机；原点和IN03不冒充旋转方向限位
+[CASE] 时间回绕、未来时间戳与快照复位
+[CASE] 状态字独立过期，持续TPDO不延长故障状态字寿命
+
+=== 47 checks, 0 failures ===
+RESULT: PASS
+<end of output>
+Test time =   0.16 sec
+----------------------------------------------------------
+Test Passed.
+"mechanism_status" end time: Oct 28 15:02 �й���׼ʱ��
+"mechanism_status" time elapsed: 00:00:00
+----------------------------------------------------------
+
+11/68 Testing: drive_status
+11/68 Test: drive_status
+Command: "E:/200 project/45 AMR/firmware-ota/build/ota-host/tests/amr_drive_status_tests.exe"
+Directory: E:/200 project/45 AMR/firmware-ota/build/ota-host/tests
+"drive_status" start time: Oct 28 15:02 �й���׼ʱ��
+Output:
+----------------------------------------------------------
+=== AMR firmware host unit tests ===
+
+[CASE] 初始化、时间零与真实零反馈
+[CASE] 当前标定60rpm、前进符号与逆时针符号
+[CASE] 实际反馈不使用目标值或控制限速
+[CASE] 离线、未收到反馈、独立100ms反馈过期与未来时间
+[CASE] 参数未标定、缺轮距、分母零与极端溢出
+[CASE] 回绕、时间倒退、源时间戳保留与快照复位
+[CASE] TPDO/SDO择新、SDO速度不要求TPDO位置、迟到结果不续期
+
+=== 54 checks, 0 failures ===
+RESULT: PASS
+<end of output>
+Test time =   0.17 sec
+----------------------------------------------------------
+Test Passed.
+"drive_status" end time: Oct 28 15:02 �й���׼ʱ��
+"drive_status" time elapsed: 00:00:00
+----------------------------------------------------------
+
+12/68 Testing: motor_velocity
+12/68 Test: motor_velocity
+Command: "E:/200 project/45 AMR/firmware-ota/build/ota-host/tests/amr_motor_velocity_tests.exe"
+Directory: E:/200 project/45 AMR/firmware-ota/build/ota-host/tests
+"motor_velocity" start time: Oct 28 15:02 �й���׼ʱ��
+Output:
+----------------------------------------------------------
+=== AMR firmware host unit tests ===
+
+[CASE] 默认关闭，不干扰原有初始化和健康读取
+[CASE] 单一SDO消费、只读补采、发送参数只读核对
+[CASE] 新鲜TPDO存在时暂停补采，TPDO停发后恢复补采
+[CASE] 远端中止与错误长度，不污染状态字或TPDO缓存
+[CASE] 超时按原SDO退避，源失效，恢复后重新有效
+[CASE] BUSY尝试限频、可关闭、不会追加配置写入
+[CASE] 发送门禁延后可在下一tick重试，不在50ms的同一相位永久饥饿
+[CASE] 6063静止位置独立补采，与606C共享SDO但不污染TPDO
+[CASE] 静止无TPDO：SDO真实新样本支撑50Hz里程计，速度补采不饥饿
+[CASE] 6063中止、长度、超时、门控延后均保持原缓存边界
+[CASE] 顶升60FF独立补采只读、原始请求时间、畸形回读不续期
+[CASE] 顶升参数核查默认关闭，单一SDO消费者及有限只读扫描
+[CASE] 远端中止和短回读不污染状态字或停留在失败项
+[CASE] 无响应、发送门控饥饿均有界且扫描继续，跨时钟回绕可工作
+[CASE] 旋转node4扫描默认禁用、只有静止新鲜反馈才读取且不新增写入
+[CASE] 旋转中止/短宽度/超时/门控饥饿均记录并继续，不污染健康状态
+[CASE] status poll: three temporary BUSY deferrals must not consume object slots
+status polling round=0 max_status_age_us=999000
+status polling round=1 max_status_age_us=1002000
+
+=== 338 checks, 0 failures ===
+RESULT: PASS
+<end of output>
+Test time =   0.35 sec
+----------------------------------------------------------
+Test Passed.
+"motor_velocity" end time: Oct 28 15:02 �й���׼ʱ��
+"motor_velocity" time elapsed: 00:00:00
+----------------------------------------------------------
+
+13/68 Testing: command_tracking
+13/68 Test: command_tracking
+Command: "E:/200 project/45 AMR/firmware-ota/build/ota-host/tests/amr_command_tracking_tests.exe"
+Directory: E:/200 project/45 AMR/firmware-ota/build/ota-host/tests
+"command_tracking" start time: Oct 28 15:02 �й���׼ʱ��
+Output:
+----------------------------------------------------------
+=== AMR firmware host unit tests ===
+
+[CASE] init 后无有效命令
+[CASE] 入参校验
+[CASE] 正常写入并可读回
+[CASE] seq 单调递增，回绕不落到 0
+[CASE] 命令到期（now=1000, ttl=100000 -> valid_until=101000）
+[CASE] ttl=0 表示永不过期
+[CASE] ESTOP 锁存后应用层无法写回
+[CASE] 重新 init 可清除锁存（走显式复位流程）
+[CASE] ROS command boundary: offline and replay are rejected
+[CASE] ROS command boundary: invalid TTL and ESTOP request are rejected
+[CASE] ROS command boundary: queued command keeps only remaining TTL
+[CASE] ROS command boundary: disconnect invalidates immediately
+[CASE] ROS command boundary: new Agent session and ESTOP latch
+[CASE] ROS command boundary: timer wrap cannot make TTL infinite
+[CASE] ROS command contract: STOP, disable, and enabled standstill
+[CASE] ROS command contract: sequence rollover skips reserved zero
+[CASE] ROS rejection diagnostic resets and handles NULL without dereference
+[CASE] Reception alone and safety rejection do not imply execution
+[CASE] Partial submission, not ready and invalid geometry
+[CASE] Stop requires successful zero submission for both wheels
+[CASE] Disabled velocity and stop replacement retain separate evidence
+[CASE] Expired, superseded, ESTOP and disconnected results are rejected
+[CASE] Sequence wrap and sender restart are session scoped
+[CASE] Control stop path retries the same BUSY wheel after 10ms, not 200ms
+[CASE] Mechanism stop uses the same bounded retry and retains the failed axis
+
+=== 195 checks, 0 failures ===
+RESULT: PASS
+<end of output>
+Test time =   0.18 sec
+----------------------------------------------------------
+Test Passed.
+"command_tracking" end time: Oct 28 15:02 �й���׼ʱ��
+"command_tracking" time elapsed: 00:00:00
+----------------------------------------------------------
+
+14/68 Testing: wheel_trace
+14/68 Test: wheel_trace
+Command: "E:/200 project/45 AMR/firmware-ota/build/ota-host/tests/amr_wheel_trace_tests.exe"
+Directory: E:/200 project/45 AMR/firmware-ota/build/ota-host/tests
+"wheel_trace" start time: Oct 28 15:02 �й���׼ʱ��
+Output:
+----------------------------------------------------------
+PASS: idle exclusion, ring wrap, trigger row retention, freeze, post-stop timer wrap
+<end of output>
+Test time =   0.15 sec
+----------------------------------------------------------
+Test Passed.
+"wheel_trace" end time: Oct 28 15:02 �й���׼ʱ��
+"wheel_trace" time elapsed: 00:00:00
+----------------------------------------------------------
+
+15/68 Testing: stop_timing
+15/68 Test: stop_timing
+Command: "E:/200 project/45 AMR/firmware-ota/build/ota-host/tests/amr_stop_timing_tests.exe"
+Directory: E:/200 project/45 AMR/firmware-ota/build/ota-host/tests
+"stop_timing" start time: Oct 28 15:02 �й���׼ʱ��
+Output:
+----------------------------------------------------------
+PASS: STOP/TTL, wrap, zero transitions, source ambiguity, freshness, stable stop, freeze and abort
+<end of output>
+Test time =   0.19 sec
+----------------------------------------------------------
+Test Passed.
+"stop_timing" end time: Oct 28 15:02 �й���׼ʱ��
+"stop_timing" time elapsed: 00:00:00
+----------------------------------------------------------
+
+16/68 Testing: planar_odometry
+16/68 Test: planar_odometry
+Command: "E:/200 project/45 AMR/firmware-ota/build/ota-host/tests/amr_planar_odometry_tests.exe"
+Directory: E:/200 project/45 AMR/firmware-ota/build/ota-host/tests
+"planar_odometry" start time: Oct 28 15:02 �й���׼ʱ��
+Output:
+----------------------------------------------------------
+PASS: analytic straight/reverse/spin/arcs/full turn, sub-mm accumulation, counter/time wrap, gaps, jumps, producer freshness
+trajectory 200/200 n=1000: actual 844678.000/0.000 expected 844678.165/0.000 yaw=0
+trajectory -200/-200 n=1000: actual -844678.000/0.000 expected -844678.165/0.000 yaw=0
+trajectory -200/200 n=1000: actual 0.000/0.000 expected 0.000/0.000 yaw=2152045
+trajectory 200/-200 n=1000: actual 0.000/0.000 expected 0.000/-0.000 yaw=-2152045
+trajectory 200/400 n=1000: actual 1036289.000/618384.000 expected 1036289.997/618385.260 yaw=1076022
+trajectory 400/200 n=1000: actual 1036289.000/-618384.000 expected 1036289.997/-618385.260 yaw=-1076022
+trajectory 200/201 n=1000: actual 846784.000/2277.000 expected 846785.775/2277.908 yaw=5379
+trajectory -200/-201 n=1000: actual -846784.000/2277.000 expected -846785.775/2277.908 yaw=-5379
+trajectory 201/200 n=1000: actual 846784.000/-2277.000 expected 846785.775/-2277.908 yaw=-5379
+trajectory -201/-200 n=1000: actual -846784.000/-2277.000 expected -846785.775/-2277.908 yaw=5379
+trajectory 0/200 n=6000: actual 67545.000/5855.000 expected 67546.330/5855.792 yaw=172951
+trajectory 1/1 n=10000: actual 42233.000/0.000 expected 42233.908/0.000 yaw=0
+<end of output>
+Test time =   0.37 sec
+----------------------------------------------------------
+Test Passed.
+"planar_odometry" end time: Oct 28 15:02 �й���׼ʱ��
+"planar_odometry" time elapsed: 00:00:00
+----------------------------------------------------------
+
+17/68 Testing: odom_gap_bench
+17/68 Test: odom_gap_bench
+Command: "E:/200 project/45 AMR/firmware-ota/build/ota-host/tests/amr_odom_gap_bench_tests.exe"
+Directory: E:/200 project/45 AMR/firmware-ota/build/ota-host/tests
+"odom_gap_bench" start time: Oct 28 15:02 �й���׼ʱ��
+Output:
+----------------------------------------------------------
+PASS: bounded consumer-copy gap, expiry, sticky invalidity, reset recovery, safety abort
+<end of output>
+Test time =   0.28 sec
+----------------------------------------------------------
+Test Passed.
+"odom_gap_bench" end time: Oct 28 15:02 �й���׼ʱ��
+"odom_gap_bench" time elapsed: 00:00:00
+----------------------------------------------------------
+
+18/68 Testing: mechanism_action
+18/68 Test: mechanism_action
+Command: "E:/200 project/45 AMR/firmware-ota/build/ota-host/tests/amr_mechanism_action_tests.exe"
+Directory: E:/200 project/45 AMR/firmware-ota/build/ota-host/tests
+"mechanism_action" start time: Oct 28 15:02 �й���׼ʱ��
+Output:
+----------------------------------------------------------
+PASS: simulated lift HOME/POSITION/CANCEL/STOP, bounds, freshness, identity and wrap; no hardware acceptance
+<end of output>
+Test time =   0.21 sec
+----------------------------------------------------------
+Test Passed.
+"mechanism_action" end time: Oct 28 15:02 �й���׼ʱ��
+"mechanism_action" time elapsed: 00:00:00
+----------------------------------------------------------
+
+19/68 Testing: lift_runtime
+19/68 Test: lift_runtime
+Command: "E:/200 project/45 AMR/firmware-ota/build/ota-host/tests/amr_lift_runtime_tests.exe"
+Directory: E:/200 project/45 AMR/firmware-ota/build/ota-host/tests
+"lift_runtime" start time: Oct 28 15:02 �й���׼ʱ��
+Output:
+----------------------------------------------------------
+lift_runtime: 9 safety and handoff scenarios passed
+<end of output>
+Test time =   0.54 sec
+----------------------------------------------------------
+Test Passed.
+"lift_runtime" end time: Oct 28 15:02 �й���׼ʱ��
+"lift_runtime" time elapsed: 00:00:00
+----------------------------------------------------------
+
+20/68 Testing: lift_powered_hold
+20/68 Test: lift_powered_hold
+Command: "E:/200 project/45 AMR/firmware-ota/build/ota-host/tests/amr_lift_powered_hold_tests.exe"
+Directory: E:/200 project/45 AMR/firmware-ota/build/ota-host/tests
+"lift_powered_hold" start time: Oct 28 15:02 �й���׼ʱ��
+Output:
+----------------------------------------------------------
+lift_powered_hold: freshness, drift, exact zero, causal order, gap and wrap passed
+<end of output>
+Test time =   0.40 sec
+----------------------------------------------------------
+Test Passed.
+"lift_powered_hold" end time: Oct 28 15:02 �й���׼ʱ��
+"lift_powered_hold" time elapsed: 00:00:00
+----------------------------------------------------------
+
+21/68 Testing: lift_commission
+21/68 Test: lift_commission
+Command: "E:/200 project/45 AMR/firmware-ota/build/ota-host/tests/amr_lift_commission_tests.exe"
+Directory: E:/200 project/45 AMR/firmware-ota/build/ota-host/tests
+"lift_commission" start time: Oct 28 15:02 �й���׼ʱ��
+Output:
+----------------------------------------------------------
+lift_commission: raw encoder/hysteresis HOME, bounded POSITION and verified CANCEL passed
+<end of output>
+Test time =   0.29 sec
+----------------------------------------------------------
+Test Passed.
+"lift_commission" end time: Oct 28 15:02 �й���׼ʱ��
+"lift_commission" time elapsed: 00:00:00
+----------------------------------------------------------
+
+22/68 Testing: lift_extended_commission
+22/68 Test: lift_extended_commission
+Command: "E:/200 project/45 AMR/firmware-ota/build/ota-host/tests/amr_lift_extended_commission_tests.exe"
+Directory: E:/200 project/45 AMR/firmware-ota/build/ota-host/tests
+"lift_extended_commission" start time: Oct 28 15:02 �й���׼ʱ��
+Output:
+----------------------------------------------------------
+extended lift: HOME, 65mm bidirectional travel, 2/5/10mm_s, bounds and cancel passed (ideal plant)
+<end of output>
+Test time =   0.43 sec
+----------------------------------------------------------
+Test Passed.
+"lift_extended_commission" end time: Oct 28 15:02 �й���׼ʱ��
+"lift_extended_commission" time elapsed: 00:00:00
+----------------------------------------------------------
+
+23/68 Testing: lift_height_map
+23/68 Test: lift_height_map
+Command: "E:/200 project/45 AMR/firmware-ota/build/ota-host/tests/amr_lift_height_map_tests.exe"
+Directory: E:/200 project/45 AMR/firmware-ota/build/ota-host/tests
+"lift_height_map" start time: Oct 28 15:02 �й���׼ʱ��
+Output:
+----------------------------------------------------------
+height map: bounds, interpolation, speed, HOME/35/65/return, re-HOME, cancel, safety, session and out-of-map stop passed (ideal plant)
+<end of output>
+Test time =   0.36 sec
+----------------------------------------------------------
+Test Passed.
+"lift_height_map" end time: Oct 28 15:02 �й���׼ʱ��
+"lift_height_map" time elapsed: 00:00:00
+----------------------------------------------------------
+
+24/68 Testing: lift_height_speed10
+24/68 Test: lift_height_speed10
+Command: "E:/200 project/45 AMR/firmware-ota/build/ota-host/tests/amr_lift_height_speed10_tests.exe"
+Directory: E:/200 project/45 AMR/firmware-ota/build/ota-host/tests
+"lift_height_speed10" start time: Oct 28 15:02 �й���׼ʱ��
+Output:
+----------------------------------------------------------
+height map: bounds, interpolation, speed, HOME/35/65/return, re-HOME, cancel, safety, session and out-of-map stop passed (ideal plant)
+<end of output>
+Test time =   0.48 sec
+----------------------------------------------------------
+Test Passed.
+"lift_height_speed10" end time: Oct 28 15:02 �й���׼ʱ��
+"lift_height_speed10" time elapsed: 00:00:00
+----------------------------------------------------------
+
+25/68 Testing: lift_endpoints
+25/68 Test: lift_endpoints
+Command: "E:/200 project/45 AMR/firmware-ota/build/ota-host/tests/amr_lift_endpoint_tests.exe"
+Directory: E:/200 project/45 AMR/firmware-ota/build/ota-host/tests
+"lift_endpoints" start time: Oct 28 15:02 �й���׼ʱ��
+Output:
+----------------------------------------------------------
+lift endpoints: nonlinear references, 0/72 limits, repeated trips, 10mm guards, raw encoder stall, cancel, hold, safety and stale inputs passed (simulated plant)
+<end of output>
+Test time =   0.50 sec
+----------------------------------------------------------
+Test Passed.
+"lift_endpoints" end time: Oct 28 15:02 �й���׼ʱ��
+"lift_endpoints" time elapsed: 00:00:00
+----------------------------------------------------------
+
+26/68 Testing: wheel_odom_message
+26/68 Test: wheel_odom_message
+Command: "E:/200 project/45 AMR/firmware-ota/build/ota-host/tests/amr_wheel_odom_message_tests.exe"
+Directory: E:/200 project/45 AMR/firmware-ota/build/ota-host/tests
+"wheel_odom_message" start time: Oct 28 15:02 �й���׼ʱ��
+Output:
+----------------------------------------------------------
+wheel odometry: SI, quaternion, sample epoch, duplicate/invalid suppression, deadlines, clock reversal and wrap passed
+<end of output>
+Test time =   0.17 sec
+----------------------------------------------------------
+Test Passed.
+"wheel_odom_message" end time: Oct 28 15:02 �й���׼ʱ��
+"wheel_odom_message" time elapsed: 00:00:00
+----------------------------------------------------------
+
+27/68 Testing: lift_jog_bench
+27/68 Test: lift_jog_bench
+Command: "E:/200 project/45 AMR/firmware-ota/build/ota-host/tests/amr_lift_jog_bench_tests.exe"
+Directory: E:/200 project/45 AMR/firmware-ota/build/ota-host/tests
+"lift_jog_bench" start time: Oct 28 15:02 �й���׼ʱ��
+Output:
+----------------------------------------------------------
+lift_jog_bench: down/upper-return, duration/TTL, single-shot, safety, feedback, stop/hold, bounds and wrap passed
+<end of output>
+Test time =   0.41 sec
+----------------------------------------------------------
+Test Passed.
+"lift_jog_bench" end time: Oct 28 15:02 �й���׼ʱ��
+"lift_jog_bench" time elapsed: 00:00:00
+----------------------------------------------------------
+
+28/68 Testing: lift_lower_home_bench
+28/68 Test: lift_lower_home_bench
+Command: "E:/200 project/45 AMR/firmware-ota/build/ota-host/tests/amr_lift_lower_home_bench_tests.exe"
+Directory: E:/200 project/45 AMR/firmware-ota/build/ota-host/tests
+"lift_lower_home_bench" start time: Oct 28 15:02 �й���׼ʱ��
+Output:
+----------------------------------------------------------
+lower home bench: seek/backoff/fine, zero barrier, live TTL, bounds, sensors, hold and wrap passed
+<end of output>
+Test time =   0.61 sec
+----------------------------------------------------------
+Test Passed.
+"lift_lower_home_bench" end time: Oct 28 15:02 �й���׼ʱ��
+"lift_lower_home_bench" time elapsed: 00:00:00
+----------------------------------------------------------
+
+29/68 Testing: lift_action_link
+29/68 Test: lift_action_link
+Command: "E:/200 project/45 AMR/firmware-ota/build/ota-host/tests/amr_lift_action_link_tests.exe"
+Directory: E:/200 project/45 AMR/firmware-ota/build/ota-host/tests
+"lift_action_link" start time: Oct 28 15:02 �й���׼ʱ��
+Output:
+----------------------------------------------------------
+lift_action_link: 6 admission/clock/cache/cancel/result/session groups passed
+<end of output>
+Test time =   0.22 sec
+----------------------------------------------------------
+Test Passed.
+"lift_action_link" end time: Oct 28 15:02 �й���׼ʱ��
+"lift_action_link" time elapsed: 00:00:00
+----------------------------------------------------------
+
+30/68 Testing: rotate_action
+30/68 Test: rotate_action
+Command: "E:/200 project/45 AMR/firmware-ota/build/ota-host/tests/amr_rotate_action_tests.exe"
+Directory: E:/200 project/45 AMR/firmware-ota/build/ota-host/tests
+"rotate_action" start time: Oct 28 15:02 �й���׼ʱ��
+Output:
+----------------------------------------------------------
+rotate_action: 153 checks passed
+<end of output>
+Test time =   0.30 sec
+----------------------------------------------------------
+Test Passed.
+"rotate_action" end time: Oct 28 15:02 �й���׼ʱ��
+"rotate_action" time elapsed: 00:00:00
+----------------------------------------------------------
+
+31/68 Testing: rotate_runtime
+31/68 Test: rotate_runtime
+Command: "E:/200 project/45 AMR/firmware-ota/build/ota-host/tests/amr_rotate_runtime_tests.exe"
+Directory: E:/200 project/45 AMR/firmware-ota/build/ota-host/tests
+"rotate_runtime" start time: Oct 28 15:02 �й���׼ʱ��
+Output:
+----------------------------------------------------------
+rotate_runtime: readonly/charging/startup/session/cancel/output/wrap/gap passed
+<end of output>
+Test time =   0.54 sec
+----------------------------------------------------------
+Test Passed.
+"rotate_runtime" end time: Oct 28 15:02 �й���׼ʱ��
+"rotate_runtime" time elapsed: 00:00:00
+----------------------------------------------------------
+
+32/68 Testing: rotate_action_link
+32/68 Test: rotate_action_link
+Command: "E:/200 project/45 AMR/firmware-ota/build/ota-host/tests/amr_rotate_action_link_tests.exe"
+Directory: E:/200 project/45 AMR/firmware-ota/build/ota-host/tests
+"rotate_action_link" start time: Oct 28 15:02 �й���׼ʱ��
+Output:
+----------------------------------------------------------
+rotate_action_link: 6 admission/clock/cache/cancel/result/session groups passed
+<end of output>
+Test time =   0.24 sec
+----------------------------------------------------------
+Test Passed.
+"rotate_action_link" end time: Oct 28 15:02 �й���׼ʱ��
+"rotate_action_link" time elapsed: 00:00:00
+----------------------------------------------------------
+
+33/68 Testing: lift_autohome
+33/68 Test: lift_autohome
+Command: "E:/200 project/45 AMR/firmware-ota/build/ota-host/tests/amr_lift_autohome_tests.exe"
+Directory: E:/200 project/45 AMR/firmware-ota/build/ota-host/tests
+"lift_autohome" start time: Oct 28 15:02 �й���׼ʱ��
+Output:
+----------------------------------------------------------
+lift_autohome: gate/one-shot/observe/rearm/null passed
+<end of output>
+Test time =   0.24 sec
+----------------------------------------------------------
+Test Passed.
+"lift_autohome" end time: Oct 28 15:02 �й���׼ʱ��
+"lift_autohome" time elapsed: 00:00:00
+----------------------------------------------------------
+
+34/68 Testing: hal_timebase
+34/68 Test: hal_timebase
+Command: "E:/200 project/45 AMR/firmware-ota/build/ota-host/tests/amr_hal_timebase_tests.exe"
+Directory: E:/200 project/45 AMR/firmware-ota/build/ota-host/tests
+"hal_timebase" start time: Oct 28 15:02 �й���׼ʱ��
+Output:
+----------------------------------------------------------
+PASS HAL timebase: DWT wrap, fractions, IRQ restore, reinit, ms wrap, clock transition
+<end of output>
+Test time =   0.35 sec
+----------------------------------------------------------
+Test Passed.
+"hal_timebase" end time: Oct 28 15:02 �й���׼ʱ��
+"hal_timebase" time elapsed: 00:00:00
+----------------------------------------------------------
+
+35/68 Testing: velocity_topics
+35/68 Test: velocity_topics
+Command: "E:/200 project/45 AMR/firmware-ota/build/ota-host/tests/amr_velocity_topics_tests.exe"
+Directory: E:/200 project/45 AMR/firmware-ota/build/ota-host/tests
+"velocity_topics" start time: Oct 28 15:02 �й���׼ʱ��
+Output:
+----------------------------------------------------------
+velocity_topics: normal 300ms idle stop without alarm, gates and wrap PASS
+<end of output>
+Test time =   0.18 sec
+----------------------------------------------------------
+Test Passed.
+"velocity_topics" end time: Oct 28 15:02 �й���׼ʱ��
+"velocity_topics" time elapsed: 00:00:00
+----------------------------------------------------------
+
+36/68 Testing: velocity_runtime_chain
+36/68 Test: velocity_runtime_chain
+Command: "E:/200 project/45 AMR/firmware-ota/build/ota-host/tests/amr_velocity_runtime_chain_tests.exe"
+Directory: E:/200 project/45 AMR/firmware-ota/build/ota-host/tests
+"velocity_runtime_chain" start time: Oct 28 15:02 �й���׼ʱ��
+Output:
+----------------------------------------------------------
+velocity_runtime_chain: actual runtimes + coordinator + startup + independent receive timeouts + IN03 recovery PASS
+<end of output>
+Test time =   0.58 sec
+----------------------------------------------------------
+Test Passed.
+"velocity_runtime_chain" end time: Oct 28 15:02 �й���׼ʱ��
+"velocity_runtime_chain" time elapsed: 00:00:00
+----------------------------------------------------------
+
+37/68 Testing: mechanism_boot
+37/68 Test: mechanism_boot
+Command: "E:/200 project/45 AMR/firmware-ota/build/ota-host/tests/amr_mechanism_boot_tests.exe"
+Directory: E:/200 project/45 AMR/firmware-ota/build/ota-host/tests
+"mechanism_boot" start time: Oct 28 15:02 �й���׼ʱ��
+Output:
+----------------------------------------------------------
+mechanism_boot: order, stop/hold, once-only, manual recovery and wrap PASS
+<end of output>
+Test time =   0.19 sec
+----------------------------------------------------------
+Test Passed.
+"mechanism_boot" end time: Oct 28 15:02 �й���׼ʱ��
+"mechanism_boot" time elapsed: 00:00:00
+----------------------------------------------------------
+
+38/68 Testing: mechanism_velocity
+38/68 Test: mechanism_velocity
+Command: "E:/200 project/45 AMR/firmware-ota/build/ota-host/tests/amr_mechanism_velocity_tests.exe"
+Directory: E:/200 project/45 AMR/firmware-ota/build/ota-host/tests
+"mechanism_velocity" start time: Oct 28 15:02 �й���׼ʱ��
+Output:
+----------------------------------------------------------
+mechanism_velocity: physical HOME, full stroke, 10mm/s, limits, stop, stall, multi-turn PASS
+<end of output>
+Test time =   0.70 sec
+----------------------------------------------------------
+Test Passed.
+"mechanism_velocity" end time: Oct 28 15:02 �й���׼ʱ��
+"mechanism_velocity" time elapsed: 00:00:00
+----------------------------------------------------------
+
+39/68 Testing: firmware_diagnostics
+39/68 Test: firmware_diagnostics
+Command: "E:/200 project/45 AMR/firmware-ota/build/ota-host/tests/amr_firmware_diagnostics_tests.exe"
+Directory: E:/200 project/45 AMR/firmware-ota/build/ota-host/tests
+"firmware_diagnostics" start time: Oct 28 15:02 �й���׼ʱ��
+Output:
+----------------------------------------------------------
+firmware_diagnostics: zero-time observations, freshness, true readback and wrap PASS
+<end of output>
+Test time =   0.30 sec
+----------------------------------------------------------
+Test Passed.
+"firmware_diagnostics" end time: Oct 28 15:02 �й���׼ʱ��
+"firmware_diagnostics" time elapsed: 00:00:00
+----------------------------------------------------------
+
+40/68 Testing: ota_update_core
+40/68 Test: ota_update_core
+Command: "E:/200 project/45 AMR/firmware-ota/build/ota-host/tests/amr_ota_update_tests.exe"
+Directory: E:/200 project/45 AMR/firmware-ota/build/ota-host/tests
+"ota_update_core" start time: Oct 28 15:02 �й���׼ʱ��
+Output:
+----------------------------------------------------------
+OTA offline core: 82506 checks PASS (4225 erase/program cut points)
+<end of output>
+Test time =   0.60 sec
+----------------------------------------------------------
+Test Passed.
+"ota_update_core" end time: Oct 28 15:02 �й���׼ʱ��
+"ota_update_core" time elapsed: 00:00:00
+----------------------------------------------------------
+
+41/68 Testing: ota_trial
+41/68 Test: ota_trial
+Command: "E:/200 project/45 AMR/firmware-ota/build/ota-host/tests/amr_ota_trial_tests.exe"
+Directory: E:/200 project/45 AMR/firmware-ota/build/ota-host/tests
+"ota_trial" start time: Oct 28 15:02 �й���׼ʱ��
+Output:
+----------------------------------------------------------
+OTA trial: 1362 checks; migration_readonly=0; adapter and HOME/IN03 chain PASS
+<end of output>
+Test time =   0.23 sec
+----------------------------------------------------------
+Test Passed.
+"ota_trial" end time: Oct 28 15:02 �й���׼ʱ��
+"ota_trial" time elapsed: 00:00:00
+----------------------------------------------------------
+
+42/68 Testing: ota_migration_gate
+42/68 Test: ota_migration_gate
+Command: "E:/200 project/45 AMR/firmware-ota/build/ota-host/tests/amr_ota_migration_gate_tests.exe"
+Directory: E:/200 project/45 AMR/firmware-ota/build/ota-host/tests
+"ota_migration_gate" start time: Oct 28 15:02 �й���׼ʱ��
+Output:
+----------------------------------------------------------
+OTA trial: 1362 checks; migration_readonly=1; adapter and HOME/IN03 chain PASS
+<end of output>
+Test time =   0.20 sec
+----------------------------------------------------------
+Test Passed.
+"ota_migration_gate" end time: Oct 28 15:02 �й���׼ʱ��
+"ota_migration_gate" time elapsed: 00:00:00
+----------------------------------------------------------
+
+43/68 Testing: ota_boot
+43/68 Test: ota_boot
+Command: "E:/200 project/45 AMR/firmware-ota/build/ota-host/tests/amr_ota_boot_tests.exe"
+Directory: E:/200 project/45 AMR/firmware-ota/build/ota-host/tests
+"ota_boot" start time: Oct 28 15:02 �й���׼ʱ��
+Output:
+----------------------------------------------------------
+Boot executor: 126 install, 69 restore, 24 confirmation IO fault points recovered; backup and request gates PASS
+<end of output>
+Test time =   0.50 sec
+----------------------------------------------------------
+Test Passed.
+"ota_boot" end time: Oct 28 15:02 �й���׼ʱ��
+"ota_boot" time elapsed: 00:00:00
+----------------------------------------------------------
+
+44/68 Testing: ota_nor
+44/68 Test: ota_nor
+Command: "E:/200 project/45 AMR/firmware-ota/build/ota-host/tests/amr_ota_nor_tests.exe"
+Directory: E:/200 project/45 AMR/firmware-ota/build/ota-host/tests
+"ota_nor" start time: Oct 28 15:02 �й���׼ʱ��
+Output:
+----------------------------------------------------------
+NOR protocol: range/page/timeout/protection/readback and 83 SPI-byte fault points PASS
+<end of output>
+Test time =   0.16 sec
+----------------------------------------------------------
+Test Passed.
+"ota_nor" end time: Oct 28 15:02 �й���׼ʱ��
+"ota_nor" time elapsed: 00:00:00
+----------------------------------------------------------
+
+45/68 Testing: ota_package
+45/68 Test: ota_package
+Command: "D:/python/python.exe" "E:/200 project/45 AMR/firmware-ota/tests/test_ota_package.py" "E:/200 project/45 AMR/firmware-ota/build/ota-host/tests/amr_ota_update_tests.exe"
+Directory: E:/200 project/45 AMR/firmware-ota/build/ota-host/tests
+"ota_package" start time: Oct 28 15:02 �й���׼ʱ��
+Output:
+----------------------------------------------------------
+.......
+----------------------------------------------------------------------
+Ran 7 tests in 2.309s
+
+OK
+<end of output>
+Test time =   2.51 sec
+----------------------------------------------------------
+Test Passed.
+"ota_package" end time: Oct 28 15:02 �й���׼ʱ��
+"ota_package" time elapsed: 00:00:02
+----------------------------------------------------------
+
+46/68 Testing: ota_migration_package
+46/68 Test: ota_migration_package
+Command: "D:/python/python.exe" "E:/200 project/45 AMR/firmware-ota/tests/test_ota_migration.py" "E:/200 project/45 AMR/firmware-ota/build/ota-host/tests/amr_ota_update_tests.exe"
+Directory: E:/200 project/45 AMR/firmware-ota/build/ota-host/tests
+"ota_migration_package" start time: Oct 28 15:02 �й���׼ʱ��
+Output:
+----------------------------------------------------------
+.........
+----------------------------------------------------------------------
+Ran 9 tests in 1.539s
+
+OK
+<end of output>
+Test time =   2.02 sec
+----------------------------------------------------------
+Test Passed.
+"ota_migration_package" end time: Oct 28 15:02 �й���׼ʱ��
+"ota_migration_package" time elapsed: 00:00:02
+----------------------------------------------------------
+
+47/68 Testing: agent_link_monitor
+47/68 Test: agent_link_monitor
+Command: "E:/200 project/45 AMR/firmware-ota/build/ota-host/tests/amr_agent_link_monitor_tests.exe"
+Directory: E:/200 project/45 AMR/firmware-ota/build/ota-host/tests
+"agent_link_monitor" start time: Oct 28 15:02 �й���׼ʱ��
+Output:
+----------------------------------------------------------
+Agent monitor: single/dual transient loss recovery, third failure, physical loss, snapshots, reconnect and time wrap PASS
+<end of output>
+Test time =   0.25 sec
+----------------------------------------------------------
+Test Passed.
+"agent_link_monitor" end time: Oct 28 15:02 �й���׼ʱ��
+"agent_link_monitor" time elapsed: 00:00:00
+----------------------------------------------------------
+
+48/68 Testing: startup_light
+48/68 Test: startup_light
+Command: "E:/200 project/45 AMR/firmware-ota/build/ota-host/tests/amr_startup_light_tests.exe"
+Directory: E:/200 project/45 AMR/firmware-ota/build/ota-host/tests
+"startup_light" start time: Oct 28 15:02 �й���׼ʱ��
+Output:
+----------------------------------------------------------
+Startup lights: four lamps, all phases, safety precedence, remote expiry/reset and ready fallback PASS
+<end of output>
+Test time =   0.26 sec
+----------------------------------------------------------
+Test Passed.
+"startup_light" end time: Oct 28 15:02 �й���׼ʱ��
+"startup_light" time elapsed: 00:00:00
+----------------------------------------------------------
+
+49/68 Testing: function_demo_config
+49/68 Test: function_demo_config
+Command: "E:/200 project/45 AMR/firmware-ota/build/ota-host/tests/amr_function_demo_config_tests.exe"
+Directory: E:/200 project/45 AMR/firmware-ota/build/ota-host/tests
+"function_demo_config" start time: Oct 28 15:02 �й���׼ʱ��
+Output:
+----------------------------------------------------------
+demo envelope and BOTH calibrated action configurations passed; not a hardware test
+<end of output>
+Test time =   0.23 sec
+----------------------------------------------------------
+Test Passed.
+"function_demo_config" end time: Oct 28 15:02 �й���׼ʱ��
+"function_demo_config" time elapsed: 00:00:00
+----------------------------------------------------------
+
+50/68 Testing: rk_integration_config
+50/68 Test: rk_integration_config
+Command: "E:/200 project/45 AMR/firmware-ota/build/ota-host/tests/amr_rk_integration_config_tests.exe"
+Directory: E:/200 project/45 AMR/firmware-ota/build/ota-host/tests
+"rk_integration_config" start time: Oct 28 15:02 �й���׼ʱ��
+Output:
+----------------------------------------------------------
+RK profile: unchanged validated lift parameters; explicit rotation HOME; bounded combined chassis commands
+<end of output>
+Test time =   0.24 sec
+----------------------------------------------------------
+Test Passed.
+"rk_integration_config" end time: Oct 28 15:02 �й���׼ʱ��
+"rk_integration_config" time elapsed: 00:00:00
+----------------------------------------------------------
+
+51/68 Testing: raised_speed_profile
+51/68 Test: raised_speed_profile
+Command: "E:/200 project/45 AMR/firmware-ota/build/ota-host/tests/amr_raised_speed_profile_tests.exe"
+Directory: E:/200 project/45 AMR/firmware-ota/build/ota-host/tests
+"raised_speed_profile" start time: Oct 28 15:02 �й���׼ʱ��
+Output:
+----------------------------------------------------------
+Raised-only 1m/s profile: chassis conversion is not clipped to 0.1m/s; 1.5m/s bounded
+<end of output>
+Test time =   0.22 sec
+----------------------------------------------------------
+Test Passed.
+"raised_speed_profile" end time: Oct 28 15:02 �й���׼ʱ��
+"raised_speed_profile" time elapsed: 00:00:00
+----------------------------------------------------------
+
+52/68 Testing: rk_speed_limits
+52/68 Test: rk_speed_limits
+Command: "E:/200 project/45 AMR/firmware-ota/build/ota-host/tests/amr_rk_speed_limits_tests.exe"
+Directory: E:/200 project/45 AMR/firmware-ota/build/ota-host/tests
+"rk_speed_limits" start time: Oct 28 15:02 �й���׼ʱ��
+Output:
+----------------------------------------------------------
+RK operating ceilings: +/-2m/s, +/-0.5rad/s, +/-20mm/s, +/-180deg/s; idle stop preserved
+<end of output>
+Test time =   0.26 sec
+----------------------------------------------------------
+Test Passed.
+"rk_speed_limits" end time: Oct 28 15:02 �й���׼ʱ��
+"rk_speed_limits" time elapsed: 00:00:00
+----------------------------------------------------------
+
+53/68 Testing: host_gate_legacy
+53/68 Test: host_gate_legacy
+Command: "E:/200 project/45 AMR/firmware-ota/build/ota-host/tests/amr_host_gate_legacy_tests.exe"
+Directory: E:/200 project/45 AMR/firmware-ota/build/ota-host/tests
+"host_gate_legacy" start time: Oct 28 15:02 �й���׼ʱ��
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   0.28 sec
+----------------------------------------------------------
+Test Passed.
+"host_gate_legacy" end time: Oct 28 15:02 �й���׼ʱ��
+"host_gate_legacy" time elapsed: 00:00:00
+----------------------------------------------------------
+
+54/68 Testing: host_gate_demo
+54/68 Test: host_gate_demo
+Command: "E:/200 project/45 AMR/firmware-ota/build/ota-host/tests/amr_host_gate_demo_tests.exe"
+Directory: E:/200 project/45 AMR/firmware-ota/build/ota-host/tests
+"host_gate_demo" start time: Oct 28 15:02 �й���׼ʱ��
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   0.22 sec
+----------------------------------------------------------
+Test Passed.
+"host_gate_demo" end time: Oct 28 15:02 �й���׼ʱ��
+"host_gate_demo" time elapsed: 00:00:00
+----------------------------------------------------------
+
+55/68 Testing: host_gate_rk
+55/68 Test: host_gate_rk
+Command: "E:/200 project/45 AMR/firmware-ota/build/ota-host/tests/amr_host_gate_rk_tests.exe"
+Directory: E:/200 project/45 AMR/firmware-ota/build/ota-host/tests
+"host_gate_rk" start time: Oct 28 15:02 �й���׼ʱ��
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   0.19 sec
+----------------------------------------------------------
+Test Passed.
+"host_gate_rk" end time: Oct 28 15:02 �й���׼ʱ��
+"host_gate_rk" time elapsed: 00:00:00
+----------------------------------------------------------
+
+56/68 Testing: velocity_test_guard
+56/68 Test: velocity_test_guard
+Command: "D:/python/python.exe" "E:/200 project/45 AMR/firmware-ota/tests/test_amr_velocity_test.py"
+Directory: E:/200 project/45 AMR/firmware-ota/build/ota-host/tests
+"velocity_test_guard" start time: Oct 28 15:02 �й���׼ʱ��
+Output:
+----------------------------------------------------------
+.........
+----------------------------------------------------------------------
+Ran 9 tests in 0.001s
+
+OK
+<end of output>
+Test time =   0.36 sec
+----------------------------------------------------------
+Test Passed.
+"velocity_test_guard" end time: Oct 28 15:02 �й���׼ʱ��
+"velocity_test_guard" time elapsed: 00:00:00
+----------------------------------------------------------
+
+57/68 Testing: debug_monitor_guard
+57/68 Test: debug_monitor_guard
+Command: "D:/python/python.exe" "E:/200 project/45 AMR/firmware-ota/tests/test_amr_debug_monitor.py"
+Directory: E:/200 project/45 AMR/firmware-ota/build/ota-host/tests
+"debug_monitor_guard" start time: Oct 28 15:02 �й���׼ʱ��
+Output:
+----------------------------------------------------------
+...
+----------------------------------------------------------------------
+Ran 3 tests in 0.020s
+
+OK
+<end of output>
+Test time =   0.21 sec
+----------------------------------------------------------
+Test Passed.
+"debug_monitor_guard" end time: Oct 28 15:02 �й���׼ʱ��
+"debug_monitor_guard" time elapsed: 00:00:00
+----------------------------------------------------------
+
+58/68 Testing: function_demo_plan
+58/68 Test: function_demo_plan
+Command: "D:/python/python.exe" "E:/200 project/45 AMR/firmware-ota/tests/test_amr_function_demo.py"
+Directory: E:/200 project/45 AMR/firmware-ota/build/ota-host/tests
+"function_demo_plan" start time: Oct 28 15:02 �й���׼ʱ��
+Output:
+----------------------------------------------------------
+.........................无法确认停车，请立即使用物理急停。
+.....
+----------------------------------------------------------------------
+Ran 30 tests in 0.175s
+
+OK
+仅限空载，车轮落地、路径及机构全周无遮挡、充电器断开，人员可随时急停。
+现有其他控制客户端须停止；本程序不清锁存、不自动复位。
+仅限空载，车轮落地、路径及机构全周无遮挡、充电器断开，人员可随时急停。
+现有其他控制客户端须停止；本程序不清锁存、不自动复位。
+仅限空载，车轮落地、路径及机构全周无遮挡、充电器断开，人员可随时急停。
+现有其他控制客户端须停止；本程序不清锁存、不自动复位。
+仅限空载，车轮落地、路径及机构全周无遮挡、充电器断开，人员可随时急停。
+现有其他控制客户端须停止；本程序不清锁存、不自动复位。
+<end of output>
+Test time =   0.43 sec
+----------------------------------------------------------
+Test Passed.
+"function_demo_plan" end time: Oct 28 15:02 �й���׼ʱ��
+"function_demo_plan" time elapsed: 00:00:00
+----------------------------------------------------------
+
+59/68 Testing: lift_action_guard
+59/68 Test: lift_action_guard
+Command: "D:/python/python.exe" "E:/200 project/45 AMR/firmware-ota/tests/test_lift_action_guard.py"
+Directory: E:/200 project/45 AMR/firmware-ota/build/ota-host/tests
+"lift_action_guard" start time: Oct 28 15:02 �й���׼ʱ��
+Output:
+----------------------------------------------------------
+....
+----------------------------------------------------------------------
+Ran 4 tests in 0.001s
+
+OK
+<end of output>
+Test time =   0.15 sec
+----------------------------------------------------------
+Test Passed.
+"lift_action_guard" end time: Oct 28 15:02 �й���׼ʱ��
+"lift_action_guard" time elapsed: 00:00:00
+----------------------------------------------------------
+
+60/68 Testing: traceability
+60/68 Test: traceability
+Command: "D:/python/python.exe" "E:/200 project/45 AMR/firmware-ota/tests/../tools/traceability_check.py"
+Directory: E:/200 project/45 AMR/firmware-ota/build/ota-host/tests
+"traceability" start time: Oct 28 15:02 �й���׼ʱ��
+Output:
+----------------------------------------------------------
+traceability: PASS; 45 requirements, 307 source files
+<end of output>
+Test time =   0.17 sec
+----------------------------------------------------------
+Test Passed.
+"traceability" end time: Oct 28 15:02 �й���׼ʱ��
+"traceability" time elapsed: 00:00:00
+----------------------------------------------------------
+
+61/68 Testing: traceability_negative
+61/68 Test: traceability_negative
+Command: "D:/python/python.exe" "E:/200 project/45 AMR/firmware-ota/tests/test_traceability_check.py"
+Directory: E:/200 project/45 AMR/firmware-ota/build/ota-host/tests
+"traceability_negative" start time: Oct 28 15:02 �й���׼ʱ��
+Output:
+----------------------------------------------------------
+.............
+----------------------------------------------------------------------
+Ran 13 tests in 0.027s
+
+OK
+<end of output>
+Test time =   0.18 sec
+----------------------------------------------------------
+Test Passed.
+"traceability_negative" end time: Oct 28 15:02 �й���׼ʱ��
+"traceability_negative" time elapsed: 00:00:00
+----------------------------------------------------------
+
+62/68 Testing: raised_stop_settle
+62/68 Test: raised_stop_settle
+Command: "D:/python/python.exe" "E:/200 project/45 AMR/firmware-ota/tests/test_raised_stop_settle.py"
+Directory: E:/200 project/45 AMR/firmware-ota/build/ota-host/tests
+"raised_stop_settle" start time: Oct 28 15:02 �й���׼ʱ��
+Output:
+----------------------------------------------------------
+.........
+----------------------------------------------------------------------
+Ran 9 tests in 0.000s
+
+OK
+<end of output>
+Test time =   0.18 sec
+----------------------------------------------------------
+Test Passed.
+"raised_stop_settle" end time: Oct 28 15:02 �й���׼ʱ��
+"raised_stop_settle" time elapsed: 00:00:00
+----------------------------------------------------------
+
+63/68 Testing: wheel_trace_decode
+63/68 Test: wheel_trace_decode
+Command: "D:/python/python.exe" "E:/200 project/45 AMR/firmware-ota/tests/test_wheel_trace_read.py"
+Directory: E:/200 project/45 AMR/firmware-ota/build/ota-host/tests
+"wheel_trace_decode" start time: Oct 28 15:02 �й���׼ʱ��
+Output:
+----------------------------------------------------------
+PASS: ring ordering, signed velocity, unfrozen/bad-index/bad-size/truncated rejection
+PASS: version 2 encoder/target decode and version 1 compatibility
+PASS: encoder timer dedup, signed position wrap and physical left/right directions
+<end of output>
+Test time =   0.12 sec
+----------------------------------------------------------
+Test Passed.
+"wheel_trace_decode" end time: Oct 28 15:02 �й���׼ʱ��
+"wheel_trace_decode" time elapsed: 00:00:00
+----------------------------------------------------------
+
+64/68 Testing: lift_audit_decode
+64/68 Test: lift_audit_decode
+Command: "D:/python/python.exe" "E:/200 project/45 AMR/firmware-ota/tests/test_lift_drive_audit_read.py"
+Directory: E:/200 project/45 AMR/firmware-ota/build/ota-host/tests
+"lift_audit_decode" start time: Oct 28 15:02 �й���׼ʱ��
+Output:
+----------------------------------------------------------
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+OK
+<end of output>
+Test time =   0.16 sec
+----------------------------------------------------------
+Test Passed.
+"lift_audit_decode" end time: Oct 28 15:02 �й���׼ʱ��
+"lift_audit_decode" time elapsed: 00:00:00
+----------------------------------------------------------
+
+65/68 Testing: rotate_audit_decode
+65/68 Test: rotate_audit_decode
+Command: "D:/python/python.exe" "E:/200 project/45 AMR/firmware-ota/tests/test_rotate_drive_audit_read.py"
+Directory: E:/200 project/45 AMR/firmware-ota/build/ota-host/tests
+"rotate_audit_decode" start time: Oct 28 15:02 �й���׼ʱ��
+Output:
+----------------------------------------------------------
+...
+----------------------------------------------------------------------
+Ran 3 tests in 0.001s
+
+OK
+<end of output>
+Test time =   0.16 sec
+----------------------------------------------------------
+Test Passed.
+"rotate_audit_decode" end time: Oct 28 15:02 �й���׼ʱ��
+"rotate_audit_decode" time elapsed: 00:00:00
+----------------------------------------------------------
+
+66/68 Testing: rotate_startup_guard
+66/68 Test: rotate_startup_guard
+Command: "D:/python/python.exe" "E:/200 project/45 AMR/firmware-ota/tests/test_rotate_startup_guard.py"
+Directory: E:/200 project/45 AMR/firmware-ota/build/ota-host/tests
+"rotate_startup_guard" start time: Oct 28 15:02 �й���׼ʱ��
+Output:
+----------------------------------------------------------
+..............
+----------------------------------------------------------------------
+Ran 14 tests in 0.001s
+
+OK
+<end of output>
+Test time =   0.17 sec
+----------------------------------------------------------
+Test Passed.
+"rotate_startup_guard" end time: Oct 28 15:02 �й���׼ʱ��
+"rotate_startup_guard" time elapsed: 00:00:00
+----------------------------------------------------------
+
+67/68 Testing: lift_jog_controller
+67/68 Test: lift_jog_controller
+Command: "D:/python/python.exe" "E:/200 project/45 AMR/firmware-ota/tests/test_lift_jog_controller.py"
+Directory: E:/200 project/45 AMR/firmware-ota/build/ota-host/tests
+"lift_jog_controller" start time: Oct 28 15:02 �й���׼ʱ��
+Output:
+----------------------------------------------------------
+.......
+----------------------------------------------------------------------
+Ran 7 tests in 0.180s
+
+OK
+<end of output>
+Test time =   0.44 sec
+----------------------------------------------------------
+Test Passed.
+"lift_jog_controller" end time: Oct 28 15:02 �й���׼ʱ��
+"lift_jog_controller" time elapsed: 00:00:00
+----------------------------------------------------------
+
+68/68 Testing: layering
+68/68 Test: layering
+Command: "D:/python/python.exe" "E:/200 project/45 AMR/firmware-ota/tests/layering_check.py"
+Directory: E:/200 project/45 AMR/firmware-ota/build/ota-host/tests
+"layering" start time: Oct 28 15:02 �й���׼ʱ��
+Output:
+----------------------------------------------------------
+layering check: 180 files scanned
+RESULT: PASS  (no upward dependency)
+<end of output>
+Test time =   0.41 sec
+----------------------------------------------------------
+Test Passed.
+"layering" end time: Oct 28 15:02 �й���׼ʱ��
+"layering" time elapsed: 00:00:00
+----------------------------------------------------------
+
+End testing: Oct 28 15:02 �й���׼ʱ��

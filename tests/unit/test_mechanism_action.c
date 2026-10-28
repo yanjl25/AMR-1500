@@ -251,6 +251,24 @@ static void motion_guard_and_exit_clearance(void)
     home(&c); /* Includes a 500-um exit after release; nominal guards pass. */
     assert(c.status.homed);
 }
+static void link_stop_preserves_reference(void)
+{
+    mechanism_action_t c;reset(&c,0);fb.zero_active=fb.lower_active=true;home(&c);
+    const int64_t origin=c.origin;
+    mechanism_action_request_t r=request(MECHANISM_POSITION,2,60000);
+    assert(amr_mechanism_action_submit(&c,&r,&fb,true,now)==AMR_OK);
+    for(unsigned i=0;i<30;i++){tick(&c);}
+    for(unsigned i=0;i<100;i++){
+        fb.velocity=0;fb.stopped_confirmed=true;fb.sampled_at=now+=10000;
+        amr_mechanism_action_link_stop(&c,&fb,now);
+        assert(c.status.velocity_intent==0 && c.status.homed && c.origin==origin);
+    }
+    assert(c.status.phase==MECHANISM_IDLE && c.status.result==MECHANISM_CANCELED);
+    for(unsigned i=0;i<10;i++){tick(&c);assert(c.status.velocity_intent==0);}
+    /* A real interlock still invalidates the reference, even after link pause. */
+    fb.sampled_at=now+=10000;amr_mechanism_action_step(&c,&fb,false,now);
+    assert(!c.status.homed && c.status.reason==MECHANISM_REASON_SAFETY);
+}
 int main(void)
 {
     basic_home_and_position();initial_switch_and_idempotency();cancel_requires_verified_stop();
@@ -260,6 +278,7 @@ int main(void)
     user_accuracy_is_not_an_early_stop_window();
     feedback_loss_does_not_suspend_stop_deadline();
     motion_guard_and_exit_clearance();
+    link_stop_preserves_reference();
     puts("PASS: simulated lift HOME/POSITION/CANCEL/STOP, bounds, freshness, identity and wrap; no hardware acceptance");
     return 0;
 }

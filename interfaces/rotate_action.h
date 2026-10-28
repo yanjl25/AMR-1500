@@ -41,6 +41,8 @@ amr_rc_t amr_rotate_action_submit(rotate_action_t *ctx,
     const mechanism_action_feedback_t *feedback, bool allowed, amr_time_us_t now);
 void amr_rotate_action_step(rotate_action_t *ctx,
     const mechanism_action_feedback_t *feedback, bool allowed, amr_time_us_t now);
+void amr_rotate_action_link_stop(rotate_action_t *ctx,
+    const mechanism_action_feedback_t *feedback,amr_time_us_t now);
 void amr_rotate_velocity_step(rotate_action_t *ctx,
     const mechanism_action_feedback_t *feedback,bool allowed,int64_t velocity,amr_time_us_t now);
 #endif

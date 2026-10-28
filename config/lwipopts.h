@@ -87,7 +87,7 @@
 #endif
 #define MEMP_NUM_TCP_PCB_LISTEN     0
 #define MEMP_NUM_SYS_TIMEOUT        12            /* RTOS 下 sys_timeouts 也走这里 */
-#define MEMP_NUM_NETBUF             2
+#define MEMP_NUM_NETBUF             12 /* UDP mailbox=6; burst + send/receive headroom */
 #define MEMP_NUM_NETCONN            4
 
 #define PBUF_POOL_SIZE              16            /* [AMR-6] 8 -> 16，micro-ROS 收发密集 */

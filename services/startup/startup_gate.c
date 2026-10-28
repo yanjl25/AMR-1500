@@ -48,6 +48,14 @@ uint32_t amr_startup_action_epoch(void)
 {
     uint32_t v; amr_critical_enter(); v=s_gate.action_epoch; amr_critical_exit(); return v;
 }
+bool amr_startup_link_pause_only(amr_time_us_t now)
+{
+    bool ok;amr_critical_enter();
+    ok=!s_gate.enabled || (s_gate.have_sample && !s_gate.readonly &&
+        (uint32_t)(now-s_gate.stamp)<AMR_STARTUP_TTL_US &&
+        !(s_gate.decision.blocks & ~(uint32_t)(SS_B_AGENT|SS_B_STOP_PROOF)));
+    amr_critical_exit();return ok;
+}
 uint32_t amr_startup_recovery_epoch(void)
 {
     uint32_t v; amr_critical_enter(); v=s_gate.recovery_epoch; amr_critical_exit(); return v;

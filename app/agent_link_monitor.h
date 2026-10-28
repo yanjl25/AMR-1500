@@ -20,7 +20,7 @@ typedef struct {
     uint32_t last_probe_ms,reason_counts[AMR_AGENT_EXIT_COUNT];
     int32_t last_probe_code;
     bool online,have_first_disconnect;
-    amr_agent_exit_snapshot_t first_disconnect,last_exit;
+    amr_agent_exit_snapshot_t first_disconnect,last_exit,last_disconnect;
 } amr_agent_monitor_t;
 static inline bool amr_agent_probe_due(const amr_agent_monitor_t *m,uint32_t now)
 {
@@ -50,6 +50,7 @@ static inline void amr_agent_monitor_exit(amr_agent_monitor_t *m,
     m->last_exit=*snapshot;
     if(snapshot->reason<AMR_AGENT_EXIT_COUNT){++m->reason_counts[snapshot->reason];}
     if(m->online){
+        m->last_disconnect=*snapshot;
         ++m->disconnects;
         if(!m->have_first_disconnect){m->first_disconnect=*snapshot;m->have_first_disconnect=true;}
     }else{++m->init_failures;}

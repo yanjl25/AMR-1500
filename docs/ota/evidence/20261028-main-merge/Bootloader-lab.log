@@ -1,0 +1,20 @@
+-- AMR 工具链根目录 : F:/Program Files/13.2 Rel1
+-- AMR 编译器       : arm-none-eabi-gcc.exe (Arm GNU Toolchain 13.2.rel1 (Build arm-13.7)) 13.2.1 20231009
+-- Configuring done (0.1s)
+-- Generating done (0.0s)
+-- Build files have been written to: E:/200 project/45 AMR/firmware-ota/build/ota-bootloader-lab
+ninja: no work to do.
+{
+  "result": "PASS",
+  "mode": "bootloader",
+  "vector_base": "0x8000000",
+  "initial_msp": "0x2001ff80",
+  "reset_handler": "0x8001b4d",
+  "flash_load_bytes": 7528,
+  "flash_capacity": 65536,
+  "system_init_wrapper": false,
+  "migration_readonly": false,
+  "unsigned_lab": true,
+  "ram_busy_bytes": 228,
+  "hardware_executed": false
+}

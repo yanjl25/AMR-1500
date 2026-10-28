@@ -34,6 +34,9 @@ bool amr_startup_command_allowed(uint32_t permit, amr_time_us_t now,
                                  uint32_t source_age_us);
 bool amr_startup_axis_allowed(mechanism_axis_t axis, mechanism_phase_t phase,
                               amr_time_us_t now);
+/** True only when no real safety/manual/driver/charging block is present.
+ * Used for a zero-only communication pause; never grants actuator permission. */
+bool amr_startup_link_pause_only(amr_time_us_t now);
 uint32_t amr_startup_action_epoch(void);
 uint32_t amr_startup_recovery_epoch(void);
 #endif

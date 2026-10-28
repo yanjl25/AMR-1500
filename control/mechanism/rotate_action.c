@@ -258,6 +258,21 @@ void amr_rotate_action_step(rotate_action_t *c,const mechanism_action_feedback_t
         (old-desired>step?old-step:desired);
     c->status.stop_requested=false;
 }
+void amr_rotate_action_link_stop(rotate_action_t *c,
+    const mechanism_action_feedback_t *f,amr_time_us_t n)
+{
+    if(c==NULL){return;}
+    if(!c->status.homed){amr_rotate_action_step(c,f,false,n);return;}
+    if(c->status.phase==MECHANISM_MOVING || c->status.velocity_intent!=0){
+        c->velocity_mode=false;c->homing=false;c->status.result=MECHANISM_ACCEPTED;
+        stop(c,MECHANISM_IDLE,MECHANISM_CANCELED,MECHANISM_REASON_NONE,f,n);
+    }
+    if(c->status.phase==MECHANISM_STOPPING && c->after_stop!=MECHANISM_FAULT){
+        c->after_stop=MECHANISM_IDLE;c->after_result=MECHANISM_CANCELED;c->homing=false;
+    }
+    amr_rotate_action_step(c,f,true,n);
+    c->status.velocity_intent=0;c->status.stop_requested=true;
+}
 void amr_rotate_velocity_step(rotate_action_t *c,const mechanism_action_feedback_t *f,
     bool allowed,int64_t desired,amr_time_us_t n)
 {

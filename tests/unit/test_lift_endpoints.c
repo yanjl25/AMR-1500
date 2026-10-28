@@ -261,9 +261,9 @@ static void runtime_integration(void)
     motor_start();motor_goal(MECHANISM_HOME,0);motor_complete();
     motor_goal(MECHANISM_POSITION,72000);for(unsigned i=0;i<100;i++){motor_tick();}
     amr_lift_runtime_set_online(false);motor_tick();
-    assert(runtime.drive_target==0 && !runtime.action.homed && !runtime.limit_reference.lower_valid);
+    assert(runtime.drive_target==0 && runtime.action.homed && runtime.limit_reference.lower_valid);
     amr_lift_runtime_set_online(true);for(unsigned i=0;i<100;i++){motor_tick();}
-    assert(runtime.drive_target==0 && !runtime.action.homed);
+    assert(runtime.drive_target==0 && runtime.action.homed && runtime.limit_reference.lower_valid);
 }
 int main(void)
 {

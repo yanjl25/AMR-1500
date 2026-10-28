@@ -455,6 +455,23 @@ amr_rc_t amr_mechanism_action_step(mechanism_action_t *c,
 }
 void amr_mechanism_action_read(const mechanism_action_t *c,mechanism_action_status_t *out)
 {if(c!=NULL && out!=NULL){*out=c->status;}}
+void amr_mechanism_action_link_stop(mechanism_action_t *c,
+    const mechanism_action_feedback_t *f,amr_time_us_t now)
+{
+    if(c==NULL){return;}
+    if(!c->status.homed){(void)amr_mechanism_action_step(c,f,false,now);return;}
+    if(c->status.phase==MECHANISM_MOVING || c->status.velocity_intent!=0){
+        c->velocity_mode=false;c->establish_origin=false;c->calibrate_limit=false;
+        c->status.result=MECHANISM_ACCEPTED;
+        stop_for(c,MECHANISM_IDLE,MECHANISM_CANCELED,MECHANISM_REASON_NONE,f,now);
+    }
+    if(c->status.phase==MECHANISM_STOPPING && c->after_stop!=MECHANISM_FAULT){
+        c->after_stop=MECHANISM_IDLE;c->after_result=MECHANISM_CANCELED;
+        c->calibrate_limit=false;c->establish_origin=false;
+    }
+    (void)amr_mechanism_action_step(c,f,true,now);
+    c->status.velocity_intent=0;c->status.stop_requested=true;
+}
 amr_rc_t amr_mechanism_velocity_step(mechanism_action_t *c,
     const mechanism_action_feedback_t *f,bool allowed,int64_t desired,uint32_t generation,amr_time_us_t now)
 {
