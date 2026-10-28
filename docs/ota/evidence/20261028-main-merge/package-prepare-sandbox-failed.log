@@ -1,0 +1,5 @@
+Offline package rejected: [WinError 623] {无效的系统 DLL 重定位}
+
+系统 DLL %hs 在内存中重定位。应用程序将不能正常运行。
+
+由于 DLL %hs 占用了为 Windows 系统 DLL 保存的地址范围而产生了错误。应当与提供该 DLL 的供应商联系以得到新的 DLL。

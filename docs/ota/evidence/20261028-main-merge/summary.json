@@ -28,5 +28,11 @@
     "current-device rescue dual reads and wiring check",
     "hardware reset/SRAM/watchdog/rollback validation",
     "production signing and download transport"
-  ]
+  ],
+  "merge_commit": "af11b6c3a9854bd083022a42edacc5f4c396f89e",
+  "incoming_c_h_files_compared": 1549,
+  "package_verified_files": 2144,
+  "c_seed_check": "PASS",
+  "package_path": "deliverables/OTA研发/2026-10-28/主线989a383合入/迁移草稿",
+  "packaging_first_attempt": "sandbox ARM objdump process launch failed (WinError 623); no package created; normal escalated tool execution then PASS"
 }
