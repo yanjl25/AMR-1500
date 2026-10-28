@@ -1,0 +1,8 @@
+{
+  "normal_app": "REJECTED_NO_OUTPUT",
+  "wrong_boot_policy": "REJECTED_NO_OUTPUT",
+  "digest_corruption": "REJECTED",
+  "seed_even_after_rehash": "REJECTED",
+  "sdk_header_even_after_rehash": "REJECTED_BY_SOURCE_PIN",
+  "restored_bundle": "PASS"
+}

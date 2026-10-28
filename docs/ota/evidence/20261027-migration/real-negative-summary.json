@@ -1,0 +1,9 @@
+{
+  "wrong_normal_app": "REJECTED_NO_OUTPUT",
+  "wrong_boot_policy": "REJECTED_NO_OUTPUT",
+  "bin_mismatch": "REJECTED_NO_OUTPUT",
+  "existing_output": "REJECTED",
+  "digest_corruption": "REJECTED",
+  "seed_even_after_rehash": "REJECTED",
+  "restored_bundle": "PASS"
+}

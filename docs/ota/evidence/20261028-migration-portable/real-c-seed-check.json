@@ -1,0 +1,7 @@
+{
+  "result": "PASS",
+  "seed_bytes": 8192,
+  "image_bytes": 310896,
+  "decoder": "actual C metadata/image decoder",
+  "hardware_executed": false
+}

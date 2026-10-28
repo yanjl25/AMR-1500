@@ -1,0 +1,9 @@
+{
+  "result": "PASS",
+  "binary_bytes": 7528,
+  "original_sha256": "6ee77f5a04332b83e58354d8453fcc82f36ff88fca83d8169a1e0f7e5fd54417",
+  "rebuilt_sha256": "6ee77f5a04332b83e58354d8453fcc82f36ff88fca83d8169a1e0f7e5fd54417",
+  "original_source_config_id": "0169fa80",
+  "rebuilt_source_config_id": "0169fa80",
+  "scope": "fresh source ZIP Boot lab rebuild; no hardware"
+}

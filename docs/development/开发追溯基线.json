@@ -8929,7 +8929,11 @@
       "files": [
         "docs/ota/06-只读迁移基线与救援工具.md"
       ],
-      "status": "verification_pending"
+      "status": "offline_verified_target_pending",
+      "evidence": [
+        "docs/ota/evidence/20261028-migration-portable/summary.json"
+      ],
+      "execution_scope": "本分支只读基线、离线材料与独立重建；不是实板迁移或0x4f89e0e2主线整车验收"
     },
     {
       "id": "OTA-REQ12",
@@ -8950,7 +8954,11 @@
       "files": [
         "docs/ota/06-只读迁移基线与救援工具.md"
       ],
-      "status": "verification_pending"
+      "status": "offline_verified_target_pending",
+      "evidence": [
+        "docs/ota/evidence/20261028-migration-portable/summary.json"
+      ],
+      "execution_scope": "本分支只读基线、离线材料与独立重建；不是实板迁移或0x4f89e0e2主线整车验收"
     }
   ],
   "interfaces": [
@@ -14331,7 +14339,7 @@
       "requirements": [
         "OTA-REQ11"
       ],
-      "status": "not_run",
+      "status": "passed",
       "environment": "主机真实适配器/合成文件模型及真实ARM产物离线组包；不连接设备",
       "files": [
         "docs/ota/06-只读迁移基线与救援工具.md",
@@ -14339,7 +14347,10 @@
         "tests/unit/test_ota_trial.c",
         "tests/unit/test_ota_update.c"
       ],
-      "evidence": []
+      "evidence": [
+        "docs/ota/evidence/20261028-migration-portable/summary.json"
+      ],
+      "execution_scope": "本分支只读基线、离线材料与独立重建；不是实板迁移或0x4f89e0e2主线整车验收"
     },
     {
       "id": "OTA-TC12",
@@ -14347,7 +14358,7 @@
       "requirements": [
         "OTA-REQ12"
       ],
-      "status": "not_run",
+      "status": "passed",
       "environment": "主机真实适配器/合成文件模型及真实ARM产物离线组包；不连接设备",
       "files": [
         "docs/ota/06-只读迁移基线与救援工具.md",
@@ -14355,7 +14366,10 @@
         "tests/unit/test_ota_trial.c",
         "tests/unit/test_ota_update.c"
       ],
-      "evidence": []
+      "evidence": [
+        "docs/ota/evidence/20261028-migration-portable/summary.json"
+      ],
+      "execution_scope": "本分支只读基线、离线材料与独立重建；不是实板迁移或0x4f89e0e2主线整车验收"
     }
   ],
   "packages": [
@@ -15432,8 +15446,21 @@
       "files": [
         "docs/ota/06-只读迁移基线与救援工具.md"
       ],
-      "status": "verification_pending",
-      "completion_definition": "永久只读真实门控测试、五配置编译、C校验种子、真实组包/verify/损坏拒绝；不包含设备双读采集、烧录或救援实车验收"
+      "status": "offline_scope_complete",
+      "completion_definition": "永久只读真实门控测试、五配置编译、C校验种子、真实组包/verify/损坏拒绝；不包含设备双读采集、烧录或救援实车验收",
+      "evidence": [
+        "docs/ota/evidence/20261028-migration-portable/summary.json"
+      ],
+      "execution_scope": "本分支只读基线、离线材料与独立重建；不是实板迁移或0x4f89e0e2主线整车验收",
+      "stage_status": {
+        "design": "complete",
+        "code": "implemented",
+        "host": "68_of_68_passed",
+        "target_build": "5_variants_verified",
+        "portable_rebuild": "Boot and migration baseline BIN bytewise identical",
+        "target_hardware": "not_run",
+        "mainline_sync": "pending source commit"
+      }
     }
   ],
   "planned_files": [

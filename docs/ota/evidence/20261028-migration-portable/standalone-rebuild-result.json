@@ -1,0 +1,9 @@
+{
+  "result": "PASS",
+  "binary_bytes": 310896,
+  "original_sha256": "ff4d819eb3f2599ce15bdf011df6317d28d92030f85f1562941803e8baec4e57",
+  "rebuilt_sha256": "ff4d819eb3f2599ce15bdf011df6317d28d92030f85f1562941803e8baec4e57",
+  "original_source_config_id": "66bb534c",
+  "rebuilt_source_config_id": "66bb534c",
+  "scope": "fresh source ZIP and SDK lock; original baseline absent; ARM rebuild; no hardware"
+}

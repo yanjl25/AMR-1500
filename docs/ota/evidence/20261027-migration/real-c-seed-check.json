@@ -1,0 +1,7 @@
+{
+  "result": "PASS",
+  "checker": "actual C metadata decoder and image CRC/vectors",
+  "metadata_bytes": 8192,
+  "baseline": "actual MigrationBaseline BIN",
+  "hardware_executed": false
+}
