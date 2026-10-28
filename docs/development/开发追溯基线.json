@@ -6711,7 +6711,8 @@
         "tools/build_ota_workspace.ps1",
         "tests/test_ota_migration.py",
         "tests/unit/test_ota_trial.c",
-        "tests/unit/test_ota_update.c"
+        "tests/unit/test_ota_update.c",
+        "tools/prepare_ota_workspace.py"
       ]
     }
   ],

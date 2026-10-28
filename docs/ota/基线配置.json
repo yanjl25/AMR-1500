@@ -18,5 +18,6 @@
   "main_index_sha256_after": "68e086dc3153ae4e5bfda6a5ee1cbae8e00baed2dea0f84457adca08d1b5c9d9",
   "source_snapshot_is_board_identity": false,
   "scope": "local environment only; no board/RK/Agent access",
-  "snapshot_notes": "Git baseline normalizes text to LF; original raw-byte ZIP and hashes retained. OTA message files retain exact SDK input bytes using scoped gitattributes rule."
+  "snapshot_notes": "Git baseline normalizes text to LF; original raw-byte ZIP and hashes retained. OTA message files retain exact SDK input bytes using scoped gitattributes rule.",
+  "sdk_inventory_sha256": "062222396b192a78d2751b4385a0022253d7dfd3747e4cd8ba7cce0b18ba40ec"
 }

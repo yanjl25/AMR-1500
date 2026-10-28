@@ -135,11 +135,14 @@ class MigrationTests(unittest.TestCase):
         info = dict(interface_version=401, package_version='0.4.1', library_sha256=digest(b'SYNTHETIC-LIBRARY'),
             message_files={'msg/Example.msg': digest(message)}, meta_sha256=digest(meta))
         (sdk / 'interfaces_manifest.json').write_text(json.dumps(info), encoding='utf-8')
+        pin=dict(library_sha256=info['library_sha256'],sdk_inventory_sha256=hashlib.sha256(
+            json.dumps(migration.files(sdk),ensure_ascii=False,sort_keys=True,separators=(',',':')).encode('utf-8')).hexdigest())
         source = self.root / 'source.zip'
         with zipfile.ZipFile(source, 'w') as archive:
             archive.writestr('cmake/ota-migration-baseline.cmake', b'SYNTHETIC-CONFIG')
             archive.writestr('ros_msgs/amr_msgs/msg/Example.msg', message)
             archive.writestr('microros/colcon-velocity-topics.meta', meta)
+            archive.writestr('docs/ota/基线配置.json',json.dumps(pin))
         return source, sdk
 
     def test_sdk_and_source_mismatch(self):
@@ -150,6 +153,41 @@ class MigrationTests(unittest.TestCase):
             migration.check_source_sdk(source, sdk)
         for name in ('../outside', '/absolute', 'C:/drive', 'a\\b', 'a//b', 'a/./b'):
             self.assertFalse(migration.safe_name(name))
+
+    def test_restored_sdk_verifies_without_original_baseline_directory(self):
+        source, sdk = self.source_sdk()
+        (sdk/'include/synthetic.h').write_bytes(b'SYNTHETIC-HEADER')
+        bundle=self.root/'portable-baseline'
+        (bundle/'依赖').mkdir(parents=True)
+        import shutil
+        shutil.copytree(sdk,bundle/'依赖/libmicroros')
+        (bundle/'SDK文件摘要.json').write_text(json.dumps(migration.files(sdk)),encoding='utf-8')
+        work=self.root/'fresh-source'
+        for folder in ['tools','docs/ota','ros_msgs/amr_msgs/msg','microros']:(work/folder).mkdir(parents=True,exist_ok=True)
+        shutil.copyfile(ROOT/'tools/prepare_ota_workspace.py',work/'tools/prepare_ota_workspace.py')
+        manifest=json.loads((sdk/'interfaces_manifest.json').read_text(encoding='utf-8'))
+        config=dict(package_relative_to_workspace='unavailable-original-computer',
+            library_sha256=manifest['library_sha256'],interface_version=401,message_package_version='0.4.1')
+        config['sdk_inventory_sha256']=hashlib.sha256(json.dumps(migration.files(sdk),ensure_ascii=False,
+            sort_keys=True,separators=(',',':')).encode('utf-8')).hexdigest()
+        (work/'docs/ota/基线配置.json').write_text(json.dumps(config),encoding='utf-8')
+        with zipfile.ZipFile(source) as archive:
+            for name in ['ros_msgs/amr_msgs/msg/Example.msg','microros/colcon-velocity-topics.meta']:
+                (work/name).write_bytes(archive.read(name))
+        cmd=[sys.executable,str(work/'tools/prepare_ota_workspace.py')]
+        result=subprocess.run(cmd+['--baseline-dir',str(bundle)],capture_output=True)
+        self.assertEqual(result.returncode,0,result.stderr)
+        self.assertTrue((work/'build/ota-sdk-lock.json').is_file())
+        bundle.rename(self.root/'baseline-now-unavailable')
+        result=subprocess.run(cmd+['--verify-only'],capture_output=True)
+        self.assertEqual(result.returncode,0,result.stderr)
+        (work/'build/upper_soc_nc_20261026/libmicroros/include/synthetic.h').write_bytes(b'CORRUPT')
+        self.assertNotEqual(subprocess.run(cmd+['--verify-only'],capture_output=True).returncode,0)
+        lock_path=work/'build/ota-sdk-lock.json'
+        lock=json.loads(lock_path.read_text(encoding='utf-8'))
+        del lock['files']['include/synthetic.h']
+        lock_path.write_text(json.dumps(lock),encoding='utf-8')
+        self.assertNotEqual(subprocess.run(cmd+['--verify-only'],capture_output=True).returncode,0)
 
     def test_prepare_file_lifecycle_with_stubbed_elf_validation(self):
         source, sdk = self.source_sdk()

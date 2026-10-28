@@ -101,6 +101,11 @@ def check_source_sdk(source, sdk):
         if len(names) != len(set(name.casefold() for name in names)) or any(not safe_name(name.rstrip('/')) for name in names):
             raise ValueError('Unsafe/ambiguous source archive paths')
         archive.getinfo('cmake/ota-migration-baseline.cmake')
+        pin = json.loads(archive.read('docs/ota/基线配置.json'))
+        inventory = json.dumps(files(sdk),ensure_ascii=False,sort_keys=True,separators=(',',':')).encode('utf-8')
+        if (pin['library_sha256'] != info['library_sha256'] or
+                pin['sdk_inventory_sha256'] != hashlib.sha256(inventory).hexdigest()):
+            raise ValueError('Source archive and full SDK inventory differ')
         for name, digest in info['message_files'].items():
             if hashlib.sha256(archive.read('ros_msgs/amr_msgs/' + name)).hexdigest() != digest:
                 raise ValueError('Source messages differ from SDK')
