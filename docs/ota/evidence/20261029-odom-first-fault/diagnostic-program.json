@@ -1,0 +1,10 @@
+{
+  "build_id": "0xecbd620f",
+  "status": "PASS_PROGRAM_FULL_READBACK_AND_RUN",
+  "motion_commands": false,
+  "option_writes": false,
+  "full_internal_sha256": "bc950f6e4bfb21bec1c3aafccc76b2d9e86cc66dd1f2bc2e89750d8bb5c7732f",
+  "options_raw": "ffaa0055ffaa0055ffff0000ffff0000",
+  "upper_flash_preserved": true,
+  "running": true
+}

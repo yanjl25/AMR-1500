@@ -48,7 +48,7 @@
   "first_fault_bytes": 352,
   "old_ELF_reader": "rejected offline; no device access",
   "actual_trigger_in_restored_a28": "not yet established; needs first-fault diagnostic firmware replay",
-  "scope": "code, host replay, target builds only; no flashing",
+  "scope": "code/build plus explicitly authorized stationary hardware deployment and cold restart verification",
   "behavior_preserved": [
     "strict100ms position freshness",
     "30ms pairing",
@@ -57,5 +57,24 @@
     "no safety threshold change"
   ],
   "fix": "atomic wheel/parameter snapshot then capture reference time; first-loss immutable evidence",
-  "next": "normal non-OTA diagnostic image stationary hardware verification"
+  "next": "normal non-OTA diagnostic image stationary hardware verification",
+  "hardware_flashed": true,
+  "current_firmware": "0xecbd620f normal non-OTA",
+  "warm_ros": {
+    "count": 1660,
+    "rate_hz": 50.02198825191207,
+    "publishers": 1,
+    "increasing_stamps": true
+  },
+  "cold_ros": {
+    "count": 5825,
+    "rate_hz": 48.98780351892255,
+    "max_gap_s": 0.2105276719998983,
+    "publishers": 1,
+    "increasing_stamps": true
+  },
+  "first_fault_recurrence": "none in observed warm/cold windows",
+  "final_state": "ESTOP held, permits0, no IN03 or motion command",
+  "validation_limit": "Original first-break unique trigger not retrospectively proven; no movement/long endurance qualification; observed receive gap up to 0.211s",
+  "mainline_merge": "not performed; fix code in codex/ota commit23e10b1"
 }
