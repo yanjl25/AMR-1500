@@ -21,9 +21,12 @@
     "readonly_stability": "PASS_10_samples_plus_post_reset_3_samples",
     "trial_confirmation": "NOT_RUN",
     "timeout_rollback": "NOT_RUN",
-    "power_cut": "WAITING_OPERATOR_COLD_BOOT"
+    "power_cut": "NOT_RUN_installation_interruption_and_rollback",
+    "cold_boot": "PASS_user_power_cycle_plus_10_SWD_samples_valid_handoff_epoch_1"
   },
   "boot_fix_commit": "289d9cc",
   "current_image": "Boot实板修复/迁移草稿; permanent readonly baseline",
-  "deployment_ready": false
+  "deployment_ready": false,
+  "cold_boot_timing": "not measured; attached after power-on",
+  "current_state": "permanent readonly migration baseline; ESTOP held; permits=0; no motion commands"
 }

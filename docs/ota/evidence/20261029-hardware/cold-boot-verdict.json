@@ -1,0 +1,42 @@
+{
+  "status": "PASS",
+  "power_cycle": "user reports board powered off then on, no abnormal motion",
+  "safety_samples": 10,
+  "readonly": true,
+  "permits": 0,
+  "estop": true,
+  "mechanisms_stationary": true,
+  "handoff_and_tick": [
+    {
+      "vtor": "0x8010000",
+      "running": true,
+      "tick": 118870,
+      "handoff": "484f46320200000000000000010000000100000060cb0400b13662da010000009101000000000108a10870340100000000000000000000000000000086be3754",
+      "crc_ok": true,
+      "epoch": 1,
+      "kind": 0,
+      "entered": 1
+    },
+    {
+      "vtor": "0x8010000",
+      "running": true,
+      "tick": 119881,
+      "handoff": "484f46320200000000000000010000000100000060cb0400b13662da010000009101000000000108a10870340100000000000000000000000000000086be3754",
+      "crc_ok": true,
+      "epoch": 1,
+      "kind": 0,
+      "entered": 1
+    },
+    {
+      "vtor": "0x8010000",
+      "running": true,
+      "tick": 120892,
+      "handoff": "484f46320200000000000000010000000100000060cb0400b13662da010000009101000000000108a10870340100000000000000000000000000000086be3754",
+      "crc_ok": true,
+      "epoch": 1,
+      "kind": 0,
+      "entered": 1
+    }
+  ],
+  "boot_time": "not measured: attached after user power cycle"
+}
