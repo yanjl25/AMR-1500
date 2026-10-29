@@ -34,5 +34,7 @@
     "power_reconnection": "PASS_user_deenergized_reconnect_and_cold_restart;10_samples_all_drives_valid_healthy_BMS_online_ESTOP_readonly"
   },
   "deployment_ready": false,
-  "current_state": "CONFIRMED version2 generation14; no pending candidate; all drives healthy; permanent readonly, permits0"
+  "current_state": "RESTORED original non-OTA firmware 0xa28be522; readonly=0; ESTOP held, permits=0; drives/BMS/Agent healthy; no motion test",
+  "original_firmware_restore": "PASS_full_1MiB_exact_backup_and_10_startup_samples",
+  "external_ota_metadata": "historical data retained; no longer describes running non-OTA image"
 }

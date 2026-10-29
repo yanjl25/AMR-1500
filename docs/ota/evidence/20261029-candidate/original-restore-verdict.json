@@ -1,0 +1,20 @@
+{
+  "status": "PASS_ORIGINAL_NON_OTA_FIRMWARE_RESTORED",
+  "firmware_build_id": "0xa28be522",
+  "source": "current-device independent dual read before OTA migration",
+  "full_internal_1MiB_sha256": "ba1eb6c63caa5fce2f9aacecde8fb7ea5aac76cc73b078670a98a46a40105d17",
+  "full_internal_matches_original": true,
+  "options_unchanged": true,
+  "upper_flash_unchanged": true,
+  "external_flash": "OTA areas retained; not restored; original non-OTA firmware does not execute OTA Boot",
+  "startup_samples": 10,
+  "readonly": false,
+  "drives_valid_and_healthy": true,
+  "BMS_online": true,
+  "Agent_online": true,
+  "estop": true,
+  "permits": 0,
+  "motion_commands_sent": false,
+  "IN03_pressed": false,
+  "motion_validation": "NOT_RUN"
+}
