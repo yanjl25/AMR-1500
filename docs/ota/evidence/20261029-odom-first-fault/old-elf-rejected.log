@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "E:\200 project\45 AMR\firmware-ota\tools\odom_first_fault_read.py", line 56, in <module>
+    if __name__=='__main__':main()
+                            ~~~~^^
+  File "E:\200 project\45 AMR\firmware-ota\tools\odom_first_fault_read.py", line 35, in main
+    if len(found)!=1:raise ValueError('ELF lacks unique first-fault snapshot; do not use old firmware layout')
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: ELF lacks unique first-fault snapshot; do not use old firmware layout

@@ -47,9 +47,14 @@ static void producer_test(void)
     assert(!amr_drive_odom_valid(&out,340000u));
     amr_drive_odom_capture(&c,&l,&r,&params,340000u,&out);
     assert(!out.continuous && out.fault==6u && out.x==4);
+    assert(c.first_fault.valid && c.first_fault.now==340000u && c.first_fault.fault==6u);
+    assert((c.first_fault.reason_mask&(AMR_ODOM_DIAG_LEFT_INPUT|AMR_ODOM_DIAG_RIGHT_INPUT))==6u);
+    amr_drive_odom_first_fault_t frozen;
+    memcpy(&frozen,&c.first_fault,sizeof frozen);
     l.last_fb=r.last_fb=l.last_alive=r.last_alive=360000u;
     amr_drive_odom_capture(&c,&l,&r,&params,360000u,&out);
     assert(!amr_drive_odom_valid(&out,360000u) && out.x==4);
+    assert(!memcmp(&frozen,&c.first_fault,sizeof frozen));
     /* Frame skew and parameter changes cannot silently resume a pose. */
     c=(amr_drive_odometry_t){0};
     for(unsigned i=0;i<=10u;i++){
@@ -59,6 +64,7 @@ static void producer_test(void)
     amr_chassis_params_t changed=params;changed.track_width=800;
     amr_drive_odom_capture(&c,&l,&r,&changed,700001u,&out);
     assert(!out.continuous && out.fault==7u);
+    assert(c.first_fault.valid && c.first_fault.fault==7u && c.first_fault.requested_params.track_width==800);
     c=(amr_drive_odometry_t){0};l.fb_seen=r.fb_seen=false;
     l.position_sdo_seen=r.position_sdo_seen=true;
     l.position_sdo=-123456;r.position_sdo=654321;
@@ -84,6 +90,31 @@ static void producer_test(void)
     l.last_alive=r.last_alive=1320000u;
     amr_drive_odom_capture(&c,&l,&r,&params,1320000u,&out);
     assert(!out.continuous && out.fault==6u && out.x==4);
+}
+static void snapshot_reference_test(void)
+{
+    /* Replay legitimate samples acquired after a previously captured loop
+     * time. Old reference fails; reference after the snapshot remains valid.
+     * Exercise the same scenario across uint32 microsecond wrap. */
+    const uint32_t bases[]={1000000u,0xffff0000u};
+    for(unsigned k=0;k<2;k++){
+        amr_drive_odometry_t c={0};state_drive_odometry_t out;
+        amr_motor_status_t l={.online=true,.state=AMR_MOTOR_ST_READY,.fb_seen=true},r=l;
+        for(unsigned i=0;i<=11;i++){
+            uint32_t now=bases[k]+i*20000u;
+            l.last_fb=r.last_fb=l.last_alive=r.last_alive=now;
+            amr_drive_odom_capture(&c,&l,&r,&params,now,&out);
+        }
+        assert(out.continuous && !c.first_fault.valid);
+        amr_drive_odometry_t old=c;
+        uint32_t stale=bases[k]+240000u;
+        l.last_fb=r.last_fb=l.last_alive=r.last_alive=stale+10u;
+        amr_drive_odom_capture(&old,&l,&r,&params,stale,&out);
+        assert(!out.continuous && old.first_fault.valid && old.first_fault.now==stale);
+        assert(old.first_fault.wheel[0].last_fb==stale+10u);
+        amr_drive_odom_capture(&c,&l,&r,&params,stale+20u,&out);
+        assert(out.continuous && !c.first_fault.valid);
+    }
 }
 static void turn_then_translate(int direction)
 {
@@ -138,6 +169,7 @@ int main(void)
     amr_chassis_params_t bad=params;bad.gear_den=UINT32_MAX;
     assert(!amr_planar_odom_init(&o,&bad));
     producer_test();
+    snapshot_reference_test();
     puts("PASS: analytic straight/reverse/spin/arcs/full turn, sub-mm accumulation, counter/time wrap, gaps, jumps, producer freshness");
     return 0;
 }
