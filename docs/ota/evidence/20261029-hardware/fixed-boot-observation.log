@@ -1,0 +1,21 @@
+Board ID 48FE is not recognized
+{"running": true, "vtor": "0x0", "tick": 21472, "handoff_crc_ok": false, "rcc_csr": "0x14000003"}
+{"running": true, "vtor": "0x8010000", "tick": 548, "handoff_crc_ok": true, "rcc_csr": "0x3"}
+{"running": true, "vtor": "0x8010000", "tick": 2561, "handoff_crc_ok": true, "rcc_csr": "0x3"}
+{"running": true, "vtor": "0x8010000", "tick": 4574, "handoff_crc_ok": true, "rcc_csr": "0x3"}
+{"running": true, "vtor": "0x8010000", "tick": 6587, "handoff_crc_ok": true, "rcc_csr": "0x3"}
+{"running": true, "vtor": "0x8010000", "tick": 8600, "handoff_crc_ok": true, "rcc_csr": "0x3"}
+{"running": true, "vtor": "0x8010000", "tick": 10613, "handoff_crc_ok": true, "rcc_csr": "0x3"}
+{"running": true, "vtor": "0x8010000", "tick": 12626, "handoff_crc_ok": true, "rcc_csr": "0x3"}
+{"running": true, "vtor": "0x8010000", "tick": 14639, "handoff_crc_ok": true, "rcc_csr": "0x3"}
+{"running": true, "vtor": "0x8010000", "tick": 16653, "handoff_crc_ok": true, "rcc_csr": "0x3"}
+{"running": true, "vtor": "0x8010000", "tick": 18666, "handoff_crc_ok": true, "rcc_csr": "0x3"}
+{"running": true, "vtor": "0x8010000", "tick": 20679, "handoff_crc_ok": true, "rcc_csr": "0x3"}
+{"running": true, "vtor": "0x8010000", "tick": 22692, "handoff_crc_ok": true, "rcc_csr": "0x3"}
+{"running": true, "vtor": "0x8010000", "tick": 24705, "handoff_crc_ok": true, "rcc_csr": "0x3"}
+{"running": true, "vtor": "0x8010000", "tick": 26718, "handoff_crc_ok": true, "rcc_csr": "0x3"}
+{"running": true, "vtor": "0x8010000", "tick": 28730, "handoff_crc_ok": true, "rcc_csr": "0x3"}
+{"running": true, "vtor": "0x8010000", "tick": 30743, "handoff_crc_ok": true, "rcc_csr": "0x3"}
+{"running": true, "vtor": "0x8010000", "tick": 32756, "handoff_crc_ok": true, "rcc_csr": "0x3"}
+{"running": true, "vtor": "0x8010000", "tick": 34769, "handoff_crc_ok": true, "rcc_csr": "0x3"}
+{"running": true, "vtor": "0x8010000", "tick": 36783, "handoff_crc_ok": true, "rcc_csr": "0x3"}

@@ -10,15 +10,20 @@
   "COM_NC": "user confirmed",
   "session_cleanup_charging_recovery": "user reports passed; not independently rerun",
   "host_tests": "69/69",
-  "flash_written": false,
-  "core_halted_or_reset": false,
-  "preflash_read": "permits=0; mechanisms stopped; safety estop=0 in both samples",
-  "blocked": "await actual ESTOP assertion; no programming performed",
+  "flash_written": true,
+  "core_halted_or_reset": true,
+  "preflash_read": "ESTOP rechecked=1, permits=0, zero mechanism targets",
+  "blocked": null,
   "hardware_tests": {
-    "migration_boot": "NOT_RUN",
-    "SRAM_reset": "NOT_RUN",
+    "migration_boot": "PASS_after_IWDG_order_fix",
+    "SRAM_software_reset": "PASS_epoch_increment_CRC_application_claim",
+    "IWDG_no_feed_reboot": "PASS_debug_halt_stimulus",
+    "readonly_stability": "PASS_10_samples_plus_post_reset_3_samples",
     "trial_confirmation": "NOT_RUN",
     "timeout_rollback": "NOT_RUN",
-    "power_cut": "NOT_RUN"
-  }
+    "power_cut": "WAITING_OPERATOR_COLD_BOOT"
+  },
+  "boot_fix_commit": "289d9cc",
+  "current_image": "Boot实板修复/迁移草稿; permanent readonly baseline",
+  "deployment_ready": false
 }

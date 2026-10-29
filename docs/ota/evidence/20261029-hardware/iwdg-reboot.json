@@ -1,0 +1,78 @@
+{
+  "scenario": "debug halt without watchdog freeze; no motion or Flash writes",
+  "samples": [
+    {
+      "elapsed_s": 0.004,
+      "running": false,
+      "vtor": "0x8010000",
+      "epoch": 2,
+      "entered": 1,
+      "crc_ok": true,
+      "rcc_csr": "0x3"
+    },
+    {
+      "elapsed_s": 0.515,
+      "running": false,
+      "vtor": "0x8010000",
+      "epoch": 2,
+      "entered": 1,
+      "crc_ok": true,
+      "rcc_csr": "0x3"
+    },
+    {
+      "elapsed_s": 1.025,
+      "running": false,
+      "vtor": "0x8010000",
+      "epoch": 2,
+      "entered": 1,
+      "crc_ok": true,
+      "rcc_csr": "0x3"
+    },
+    {
+      "elapsed_s": 1.536,
+      "running": false,
+      "vtor": "0x8010000",
+      "epoch": 2,
+      "entered": 1,
+      "crc_ok": true,
+      "rcc_csr": "0x3"
+    },
+    {
+      "elapsed_s": 2.047,
+      "running": true,
+      "vtor": "0x0",
+      "epoch": 2,
+      "entered": 1,
+      "crc_ok": true,
+      "rcc_csr": "0x24000003"
+    },
+    {
+      "elapsed_s": 2.56,
+      "running": true,
+      "vtor": "0x0",
+      "epoch": 2,
+      "entered": 1,
+      "crc_ok": true,
+      "rcc_csr": "0x24000003"
+    },
+    {
+      "elapsed_s": 3.071,
+      "running": true,
+      "vtor": "0x0",
+      "epoch": 2,
+      "entered": 1,
+      "crc_ok": true,
+      "rcc_csr": "0x24000003"
+    },
+    {
+      "elapsed_s": 3.582,
+      "running": true,
+      "vtor": "0x8010000",
+      "epoch": 3,
+      "entered": 1,
+      "crc_ok": true,
+      "rcc_csr": "0x3"
+    }
+  ],
+  "watchdog_reboot_observed": true
+}
