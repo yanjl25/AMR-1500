@@ -6148,6 +6148,61 @@
       "test": "tests/unit/test_motor_device.c",
       "action": "保留；变更随工作包登记",
       "kind": "模块实现/私有声明"
+    },
+    {
+      "path": "interfaces/ota_download.h",
+      "module": "OTA-MOD05",
+      "requirements": [
+        "OTA-REQ13",
+        "OTA-REQ14"
+      ],
+      "interfaces": [
+        "OTA-IF12"
+      ],
+      "dependencies": [
+        "ota_update.h"
+      ],
+      "test": "tests/unit/test_ota_download.c",
+      "action": "新增",
+      "kind": "公共头文件",
+      "responsibility": "帧/状态/错误码/IO契约"
+    },
+    {
+      "path": "services/update/ota_download.c",
+      "module": "OTA-MOD05",
+      "requirements": [
+        "OTA-REQ13",
+        "OTA-REQ14"
+      ],
+      "interfaces": [
+        "OTA-IF12"
+      ],
+      "dependencies": [
+        "ota_update.h"
+      ],
+      "test": "tests/unit/test_ota_download.c",
+      "action": "新增",
+      "kind": "模块实现",
+      "responsibility": "顺序下载与校验、超时、显式登记"
+    },
+    {
+      "path": "tests/unit/test_ota_download.c",
+      "module": "OTA-MOD05",
+      "requirements": [
+        "OTA-REQ13",
+        "OTA-REQ14"
+      ],
+      "interfaces": [
+        "OTA-IF12"
+      ],
+      "dependencies": [
+        "ota_download.h",
+        "ota_boot.h"
+      ],
+      "test": "tests/unit/test_ota_download.c",
+      "action": "新增",
+      "kind": "主机测试",
+      "responsibility": "NOR模型、真实登记桥接及故障注入"
     }
   ],
   "modules": [
@@ -6738,6 +6793,21 @@
         "tests/unit/test_ota_trial.c",
         "tests/unit/test_ota_update.c",
         "tools/prepare_ota_workspace.py"
+      ]
+    },
+    {
+      "id": "OTA-MOD05",
+      "name": "候选下载与独立维护通道",
+      "requirements": [
+        "OTA-REQ13",
+        "OTA-REQ14",
+        "OTA-REQ15"
+      ],
+      "files": [
+        "docs/ota/13-独立下载通道与坏包验证方案.md",
+        "interfaces/ota_download.h",
+        "services/update/ota_download.c",
+        "tests/unit/test_ota_download.c"
       ]
     }
   ],
@@ -8984,6 +9054,72 @@
         "docs/ota/evidence/20261028-migration-portable/summary.json"
       ],
       "execution_scope": "本分支只读基线、离线材料与独立重建；不是实板迁移或0x4f89e0e2主线整车验收"
+    },
+    {
+      "id": "OTA-REQ13",
+      "name": "独立下载及显式登记、重启分离",
+      "priority": "P0",
+      "source": "用户2026-10-29确认独立TCP、不做断点续传",
+      "modules": [
+        "OTA-MOD05"
+      ],
+      "tests": [
+        "OTA-TC13"
+      ],
+      "packages": [
+        "OTA-WP07"
+      ],
+      "files": [
+        "docs/ota/13-独立下载通道与坏包验证方案.md"
+      ],
+      "status": "offline_scope_complete",
+      "evidence": [
+        "docs/ota/evidence/20261029-download-core/summary.json"
+      ],
+      "execution_scope": "主机模型及两种ARM构建；无TCP监听、无RK部署、无实板操作"
+    },
+    {
+      "id": "OTA-REQ14",
+      "name": "错误上传与不确定登记隔离",
+      "priority": "P0",
+      "source": "用户2026-10-29确认独立TCP、不做断点续传",
+      "modules": [
+        "OTA-MOD05"
+      ],
+      "tests": [
+        "OTA-TC14"
+      ],
+      "packages": [
+        "OTA-WP07"
+      ],
+      "files": [
+        "docs/ota/13-独立下载通道与坏包验证方案.md"
+      ],
+      "status": "offline_scope_complete",
+      "evidence": [
+        "docs/ota/evidence/20261029-download-core/summary.json"
+      ],
+      "execution_scope": "主机模型及两种ARM构建；无TCP监听、无RK部署、无实板操作"
+    },
+    {
+      "id": "OTA-REQ15",
+      "name": "专用TCP与独立RK服务维护准入",
+      "priority": "P0",
+      "source": "用户2026-10-29确认独立TCP、不做断点续传",
+      "modules": [
+        "OTA-MOD05"
+      ],
+      "tests": [
+        "OTA-TC15"
+      ],
+      "packages": [
+        "OTA-WP08",
+        "OTA-WP09"
+      ],
+      "files": [
+        "docs/ota/13-独立下载通道与坏包验证方案.md"
+      ],
+      "status": "planned"
     }
   ],
   "interfaces": [
@@ -12249,6 +12385,23 @@
         "tools/ota_migration.py"
       ],
       "status": "development_contract"
+    },
+    {
+      "id": "OTA-IF12",
+      "name": "独立下载帧与候选接收接口",
+      "requirements": [
+        "OTA-REQ13",
+        "OTA-REQ14",
+        "OTA-REQ15"
+      ],
+      "modules": [
+        "OTA-MOD05"
+      ],
+      "files": [
+        "docs/ota/13-独立下载通道与坏包验证方案.md",
+        "interfaces/ota_download.h"
+      ],
+      "status": "core_contract_implemented_transport_adapter_pending"
     }
   ],
   "tests": [
@@ -14395,6 +14548,53 @@
         "docs/ota/evidence/20261028-migration-portable/summary.json"
       ],
       "execution_scope": "本分支只读基线、离线材料与独立重建；不是实板迁移或0x4f89e0e2主线整车验收"
+    },
+    {
+      "id": "OTA-TC13",
+      "name": "顺序接收与真实候选登记",
+      "requirements": [
+        "OTA-REQ13"
+      ],
+      "status": "passed",
+      "environment": "主机NOR模型与真实登记桥接",
+      "files": [
+        "docs/ota/13-独立下载通道与坏包验证方案.md",
+        "tests/unit/test_ota_download.c"
+      ],
+      "evidence": [
+        "docs/ota/evidence/20261029-download-core/summary.json"
+      ],
+      "execution_scope": "主机模型及两种ARM构建；无TCP监听、无RK部署、无实板操作"
+    },
+    {
+      "id": "OTA-TC14",
+      "name": "坏包、超时、重复、IO和登记不确定隔离",
+      "requirements": [
+        "OTA-REQ14"
+      ],
+      "status": "passed",
+      "environment": "主机NOR模型与真实登记桥接",
+      "files": [
+        "docs/ota/13-独立下载通道与坏包验证方案.md",
+        "tests/unit/test_ota_download.c"
+      ],
+      "evidence": [
+        "docs/ota/evidence/20261029-download-core/summary.json"
+      ],
+      "execution_scope": "主机模型及两种ARM构建；无TCP监听、无RK部署、无实板操作"
+    },
+    {
+      "id": "OTA-TC15",
+      "name": "独立TCP及PC-RK-STM32集成",
+      "requirements": [
+        "OTA-REQ15"
+      ],
+      "status": "not_run",
+      "environment": "后续隔离网络及实板",
+      "files": [
+        "docs/ota/13-独立下载通道与坏包验证方案.md"
+      ],
+      "evidence": []
     }
   ],
   "packages": [
@@ -15485,6 +15685,87 @@
         "portable_rebuild": "Boot and migration baseline BIN bytewise identical",
         "target_hardware": "not_run",
         "mainline_sync": "pending source commit"
+      }
+    },
+    {
+      "id": "OTA-WP07",
+      "name": "传输无关候选接收核心",
+      "requirements": [
+        "OTA-REQ13",
+        "OTA-REQ14"
+      ],
+      "tests": [
+        "OTA-TC13",
+        "OTA-TC14"
+      ],
+      "packages": [
+        "OTA-WP03",
+        "OTA-WP05"
+      ],
+      "files": [
+        "docs/ota/13-独立下载通道与坏包验证方案.md"
+      ],
+      "status": "offline_scope_complete",
+      "completion_definition": "新接收核心主机回归、目标编译与追溯通过；不包含网络或实板验收",
+      "stage_status": {
+        "design": "core_complete",
+        "code": "core_implemented_adapter_not_started",
+        "host": "72_of_72_passed",
+        "target_build": "normal_and_offset_passed",
+        "network_interoperability": "not_run",
+        "target_hardware": "not_run"
+      },
+      "evidence": [
+        "docs/ota/evidence/20261029-download-core/summary.json"
+      ],
+      "execution_scope": "主机模型及两种ARM构建；无TCP监听、无RK部署、无实板操作"
+    },
+    {
+      "id": "OTA-WP08",
+      "name": "TCP适配与独立RK升级服务",
+      "requirements": [
+        "OTA-REQ15"
+      ],
+      "tests": [
+        "OTA-TC15"
+      ],
+      "packages": [
+        "OTA-WP07"
+      ],
+      "files": [
+        "docs/ota/13-独立下载通道与坏包验证方案.md"
+      ],
+      "status": "planned",
+      "completion_definition": "维护准入、独立服务、帧流适配、查询/显式重启及模拟互操作通过",
+      "stage_status": {
+        "design": "core_complete_adapter_pending",
+        "code": "not_started",
+        "host": "pending",
+        "target_hardware": "not_run"
+      }
+    },
+    {
+      "id": "OTA-WP09",
+      "name": "坏包及故障实板验证",
+      "requirements": [
+        "OTA-REQ15"
+      ],
+      "tests": [
+        "OTA-TC15"
+      ],
+      "packages": [
+        "OTA-WP08"
+      ],
+      "files": [
+        "docs/ota/13-独立下载通道与坏包验证方案.md"
+      ],
+      "status": "planned",
+      "completion_definition": "维护窗口下按坏包/掉电矩阵留存实板证据，不将主机模型替代硬件",
+      "stage_status": {
+        "design": "core_complete_adapter_pending",
+        "code": "not_started",
+        "host": "pending",
+        "target_hardware": "not_run"
       }
     }
   ],

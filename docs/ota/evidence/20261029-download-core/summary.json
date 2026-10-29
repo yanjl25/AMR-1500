@@ -1,0 +1,72 @@
+{
+  "date": "2026-10-29",
+  "scope": "offline_only",
+  "transport": "independent_TCP_no_resume",
+  "source_parent_commit": "1ae7dd1e7a3d1374d1c393f0fe577e2c6863c47f",
+  "host": {
+    "result": "passed",
+    "ctest_passed": 72,
+    "ctest_failed": 0,
+    "log": "host.log",
+    "coverage": [
+      "sequential_upload_real_boot_stage",
+      "candidate_only_before_stage",
+      "duplicate_order_session",
+      "header_payload_vectors_rejection",
+      "per_page_guard_revocation",
+      "timeout_clock_wrap",
+      "maximum_size_begin_boundary",
+      "each_backend_operation_failure_during_transfer_and_stage",
+      "uncertain_commit_blocks_retry",
+      "wire_crc_exact_length_reserved_opcode"
+    ]
+  },
+  "target_build": {
+    "normal": {
+      "result": "passed",
+      "vector_base": "0x08000000",
+      "flash_load_bytes": 311592,
+      "log": "target.log"
+    },
+    "offset": {
+      "result": "passed",
+      "vector_base": "0x08010000",
+      "flash_load_bytes": 314696,
+      "log": "offsettarget.log"
+    }
+  },
+  "hardware": "not_run",
+  "network_interoperability": "not_run",
+  "rk_modified": false,
+  "car_firmware_modified": false,
+  "not_implemented": [
+    "TCP_stream_adapter",
+    "STM32_maintenance_worker_and_real_guard",
+    "RK_service_PC_CLI",
+    "QUERY_identity_and_REBOOT_handler",
+    "production_authentication_signature_antirollback",
+    "controlled_cancel_of_damaged_STAGED_candidate"
+  ],
+  "source_sha256": {
+    "interfaces/ota_download.h": "8594d26715aa7dbf6d9cb9f7016a13543ce8f1d2fdd470803976af09de5d1df5",
+    "services/update/ota_download.c": "4cbe3d68b8a88242f4e533ea49fc99eb6fd75b77d922dd46e4dcb1c58d45d824",
+    "tests/unit/test_ota_download.c": "2324d9c6f4eb39aaad58f7cb5fa663501e77e3be8da83b2ac5a7ecb378986027"
+  },
+  "artifacts": {
+    "build/ota-target/amr_firmware.bin": {
+      "sha256": "7e903a8df26e45dcb001f0f6de01935c68026cea0facbd24472415206877970c",
+      "bytes": 311592,
+      "deployed": false
+    },
+    "build/ota-offsettarget/amr_firmware.bin": {
+      "sha256": "9bdd75fbc0b84918b0e6b27eaa19aed5be9f0b71b2ddd54664185d3bed328cef",
+      "bytes": 314696,
+      "deployed": false
+    }
+  },
+  "log_sha256": {
+    "host.log": "d752e2df7029ded5e9ed9d9f2e70858e0d11069b1d3de38e6f0d37a81754f623",
+    "offsettarget.log": "df85b309e90c026c313503ae9438e271ecffdd03d31d3ec73aab02184e31ed62",
+    "target.log": "203f7475b35fc1f6fe512be9778ca26843e34d23646c1b144345a3831b224db8"
+  }
+}

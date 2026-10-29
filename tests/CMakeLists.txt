@@ -51,6 +51,12 @@ else()
 endif()
 
 add_test(NAME amr_unit COMMAND amr_tests)
+add_executable(amr_ota_download_tests unit/test_ota_download.c)
+target_link_libraries(amr_ota_download_tests PRIVATE amr_ota_core)
+if(NOT MSVC)
+    target_compile_options(amr_ota_download_tests PRIVATE -Wall -Wextra -Werror -Wpedantic)
+endif()
+add_test(NAME ota_download COMMAND amr_ota_download_tests)
 
 # Compile the real board power/long-press owners with only HAL tick/IO/RTOS
 # seams replaced. No hardware or relay operations occur in this executable.
