@@ -94,5 +94,12 @@
   "hardware_accessed": false,
   "deployment_ready": false,
   "backup": "paused at user request",
-  "extra_test_attempts": "Direct invocation first failed sandbox temp permissions; escalated direct invocation lacked required C checker argument; correct CTest invocation PASS. Full suite also PASS."
+  "extra_test_attempts": "Direct invocation first failed sandbox temp permissions; escalated direct invocation lacked required C checker argument; correct CTest invocation PASS. Full suite also PASS.",
+  "merge_commit": "23318b8",
+  "package_files_verified": 2144,
+  "c_seed_check": "PASS",
+  "generated_header_hard_liveliness": {
+    "enabled": true,
+    "timeout_ms": 10000
+  }
 }
