@@ -17,8 +17,21 @@
     "installed_build_id": "18537b95",
     "installed_bytes": 314208,
     "stage": "PASS generation8 active2 candidate3",
-    "trial": "NOT_STARTED",
-    "blocker": "waiting user confirmation of independent drive power OFF, MCU/BMS stay powered"
+    "trial": "PASS_actual_distinct_binary_v3",
+    "blocker": null,
+    "timeout_rollback": "PASS_driver_health_failure_approximately_60s",
+    "final_metadata": {
+      "slot": 0,
+      "generation": 14,
+      "state": 1,
+      "attempts": 0,
+      "active_version": 2,
+      "active_size": 314208,
+      "active_crc": 3663869617,
+      "candidate_version": 0,
+      "rollback_version": 2
+    },
+    "power_reconnection": "WAIT_USER_SAFE_RECONNECT"
   },
   "deployment_ready": false
 }

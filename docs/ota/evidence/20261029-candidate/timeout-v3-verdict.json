@@ -1,0 +1,36 @@
+{
+  "status": "PASS_60S_HEALTH_FAILURE_AND_DIFFERENT_BINARY_ROLLBACK",
+  "fault": "user disconnected right drive power input; MCU/BMS remained powered",
+  "trial_samples": 112,
+  "drive_health_always_false": true,
+  "confirmation_tracking_always_false": true,
+  "last_observed_app_elapsed_ms": 59766,
+  "next_boot_sample_after_s": 0.534,
+  "reset_flags": "0x14000003",
+  "reset_type": "software, not IWDG",
+  "recovery_handoff": {
+    "valid": true,
+    "kind": 3,
+    "epoch": 5,
+    "generation": 14,
+    "size": 314208,
+    "crc": 3663869617,
+    "version": 2,
+    "entered": 1
+  },
+  "metadata": {
+    "slot": 0,
+    "generation": 14,
+    "state": 1,
+    "attempts": 0,
+    "active_version": 2,
+    "active_size": 314208,
+    "active_crc": 3663869617,
+    "candidate_version": 0,
+    "rollback_version": 2
+  },
+  "full_internal_1MiB_matches_old_image": true,
+  "options_boot_upper512_preserved": true,
+  "timing_limit": "About 0.53s SWD sampling; does not prove millisecond deadline/jitter bound",
+  "power_reconnection": "waiting user to restore with supply deenergized"
+}
