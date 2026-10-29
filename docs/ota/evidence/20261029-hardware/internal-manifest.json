@@ -1,0 +1,36 @@
+{
+  "operation": "internal Flash independent dual read; identity and option reads",
+  "utc": "2026-10-29T03:40:18.999591+00:00",
+  "halt_reset_flash_option_writes_requested": false,
+  "passes": [
+    {
+      "number": 1,
+      "identity": {
+        "uid": "1d003c000b51333236383138",
+        "device_idcode": "0x101f6413",
+        "flash_kib": 1024,
+        "option_raw": "ffaa0055ffaa0055ffff0000ffff0000",
+        "optcr": "0xfffaaed"
+      },
+      "bytes": 1048576,
+      "sha256": "ba1eb6c63caa5fce2f9aacecde8fb7ea5aac76cc73b078670a98a46a40105d17",
+      "running_after": true
+    },
+    {
+      "number": 2,
+      "identity": {
+        "uid": "1d003c000b51333236383138",
+        "device_idcode": "0x101f6413",
+        "flash_kib": 1024,
+        "option_raw": "ffaa0055ffaa0055ffff0000ffff0000",
+        "optcr": "0xfffaaed"
+      },
+      "bytes": 1048576,
+      "sha256": "ba1eb6c63caa5fce2f9aacecde8fb7ea5aac76cc73b078670a98a46a40105d17",
+      "running_after": true
+    }
+  ],
+  "status": "PASS",
+  "bytewise_identical": true,
+  "capacity_note": "Register-reported size captured; OTA remains conservative 512KiB; part marking discrepancy unresolved"
+}

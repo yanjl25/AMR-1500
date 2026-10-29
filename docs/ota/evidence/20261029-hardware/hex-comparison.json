@@ -1,0 +1,92 @@
+[
+  {
+    "file": "E:\\200 project\\45 AMR\\deliverables\\charging-normal-20261029-a28be522\\firmware\\amr_firmware.hex",
+    "different_bytes": 0,
+    "bytes": 311152,
+    "exact": true
+  },
+  {
+    "file": "E:\\200 project\\45 AMR\\deliverables\\OTA研发\\2026-10-27\\引导执行与Flash驱动\\bootloader\\amr_bootloader.hex",
+    "different_bytes": 5834,
+    "bytes": 6136,
+    "exact": false
+  },
+  {
+    "file": "E:\\200 project\\45 AMR\\deliverables\\OTA研发\\2026-10-27\\引导执行与Flash驱动\\bootloader-lab\\amr_bootloader.hex",
+    "different_bytes": 5835,
+    "bytes": 6136,
+    "exact": false
+  },
+  {
+    "file": "E:\\200 project\\45 AMR\\deliverables\\OTA研发\\2026-10-27\\应用试运行确认-ABI2\\bootloader\\amr_bootloader.hex",
+    "different_bytes": 7189,
+    "bytes": 7516,
+    "exact": false
+  },
+  {
+    "file": "E:\\200 project\\45 AMR\\deliverables\\OTA研发\\2026-10-28\\主线989a383合入\\其它构建\\默认拒绝未签名Boot\\amr_bootloader.hex",
+    "different_bytes": 7192,
+    "bytes": 7520,
+    "exact": false
+  },
+  {
+    "file": "E:\\200 project\\45 AMR\\deliverables\\OTA研发\\2026-10-27\\只读迁移与救援准备\\其它构建\\默认拒绝未签名Boot\\amr_bootloader.hex",
+    "different_bytes": 7192,
+    "bytes": 7520,
+    "exact": false
+  },
+  {
+    "file": "E:\\200 project\\45 AMR\\deliverables\\OTA研发\\2026-10-27\\应用试运行确认-ABI2\\bootloader-lab\\amr_bootloader.hex",
+    "different_bytes": 7202,
+    "bytes": 7524,
+    "exact": false
+  },
+  {
+    "file": "E:\\200 project\\45 AMR\\deliverables\\OTA研发\\2026-10-29\\主线f5b87e7合入\\迁移草稿\\boot\\amr_bootloader.hex",
+    "different_bytes": 7204,
+    "bytes": 7528,
+    "exact": false
+  },
+  {
+    "file": "E:\\200 project\\45 AMR\\deliverables\\OTA研发\\2026-10-28\\主线989a383合入\\迁移草稿\\boot\\amr_bootloader.hex",
+    "different_bytes": 7204,
+    "bytes": 7528,
+    "exact": false
+  },
+  {
+    "file": "E:\\200 project\\45 AMR\\deliverables\\OTA研发\\2026-10-27\\只读迁移与救援准备\\迁移草稿-6f59034-已取代\\boot\\amr_bootloader.hex",
+    "different_bytes": 7204,
+    "bytes": 7528,
+    "exact": false
+  },
+  {
+    "file": "E:\\200 project\\45 AMR\\deliverables\\OTA研发\\2026-10-27\\只读迁移与救援准备\\迁移草稿\\boot\\amr_bootloader.hex",
+    "different_bytes": 7204,
+    "bytes": 7528,
+    "exact": false
+  },
+  {
+    "file": "E:\\200 project\\45 AMR\\firmware\\build\\flash-me\\amr_firmware_NEW.hex",
+    "different_bytes": 98247,
+    "bytes": 101568,
+    "exact": false
+  },
+  {
+    "file": "E:\\200 project\\45 AMR\\firmware\\build\\target\\amr_firmware.hex",
+    "different_bytes": 120184,
+    "bytes": 123892,
+    "exact": false
+  },
+  {
+    "file": "E:\\200 project\\45 AMR\\firmware\\build\\lift_autohome_check\\amr_firmware.hex",
+    "different_bytes": 136875,
+    "bytes": 141064,
+    "exact": false
+  },
+  {
+    "file": "E:\\200 project\\45 AMR\\firmware\\build\\target_microros\\amr_firmware.hex",
+    "different_bytes": 171989,
+    "bytes": 176936,
+    "exact": false
+  }
+]

@@ -1,0 +1,93 @@
+"""Maintenance-only: seed two blank OTA journal sectors through idle SPI/SWD.
+
+No erase, protection change, reset or internal programming. Refuse nonblank
+metadata. Requires a verified current rescue bundle and verified migration draft.
+"""
+import argparse
+import hashlib
+import json
+import time
+from pathlib import Path
+from ota_migration import verify
+from spiflash_read_probe import ReadSPI, borrow_spi, CS
+from swd_readonly import readonly_session
+
+
+def plan(seed, previous):
+    if len(seed) != 8192 or previous != b'\xff' * 8192:
+        raise ValueError('Require 8KiB seed and blank current metadata')
+    if any(seed[n+128:n+4096] != b'\xff' * (4096-128) for n in (0,4096)):
+        raise ValueError('Only journal records may be programmed')
+    return [(0x700000+n, seed[n:n+124], seed[n+124:n+128]) for n in (0,4096)]
+
+
+def program(spi, address, data):
+    if not data or len(data) > 256 or address // 256 != (address+len(data)-1)//256:
+        raise ValueError('Page bounds')
+    if not 0x700000 <= address < address+len(data) <= 0x702000:
+        raise ValueError('Metadata bounds')
+    if spi.read(5,1)[0] & 1:
+        raise RuntimeError('Unexpected busy')
+    spi.t.write32(CS,1<<19)
+    try: spi.byte(6); spi.wait(128,0)
+    finally: spi.t.write32(CS,1<<3)
+    if spi.read(5,1)[0] & 3 != 2:
+        raise RuntimeError('Write enable not accepted')
+    spi.audit['transactions'].append(dict(opcode='0x02',address=address,length=len(data)))
+    spi.t.write32(CS,1<<19)
+    try:
+        spi.byte(2)
+        for shift in (16,8,0): spi.byte((address>>shift)&255)
+        for value in data: spi.byte(value)
+        spi.wait(128,0)
+    finally: spi.t.write32(CS,1<<3)
+    deadline=time.monotonic()+2
+    while spi.read(5,1)[0]&1:
+        if time.monotonic()>deadline: raise TimeoutError('Page program timeout')
+    if spi.read(3,len(data),address)!=data:
+        raise RuntimeError('Page readback mismatch')
+
+
+def main():
+    p=argparse.ArgumentParser(description=__doc__)
+    p.add_argument('--draft',type=Path,required=True)
+    p.add_argument('--rescue',type=Path,required=True)
+    p.add_argument('--uid',required=True)
+    p.add_argument('--out',type=Path,required=True)
+    a=p.parse_args()
+    if a.out.exists(): raise ValueError('Refuse overwrite')
+    draft=verify(a.draft);rescue=verify(a.rescue)
+    if draft['kind']!='migration_draft' or rescue['kind']!='rescue_capture':
+        raise ValueError('Wrong bundle kinds')
+    seed=(a.draft/'nor-metadata.bin').read_bytes()
+    previous=(a.rescue/'nor-read-a.bin').read_bytes()[0x700000:0x702000]
+    operations=plan(seed,previous)
+    audit=dict(status='started',transactions=[],scope='two blank metadata sectors only',erase=False)
+    try:
+        with readonly_session() as session:
+            t=session.target
+            if bytes(t.read_memory_block8(0x1fff7a10,12)).hex()!=a.uid:
+                raise RuntimeError('Wrong device')
+            with borrow_spi(t,audit) as spi:
+                if spi.read(0x9f,3)!=bytes.fromhex('ef4018'):
+                    raise RuntimeError('Wrong NOR')
+                if spi.read(5,1)[0]&0xfd or spi.read(0x35,1)[0]&0x41 or spi.read(0x15,1)[0]&4:
+                    raise RuntimeError('Busy/protected; no unprotect')
+                current=b''.join(spi.read(3,256,0x700000+n) for n in range(0,8192,256))
+                if current!=previous: raise RuntimeError('Current NOR differs from rescue')
+                for address,body,commit in operations:
+                    program(spi,address,body)
+                    program(spi,address+124,commit)
+                actual=b''.join(spi.read(3,256,0x700000+n) for n in range(0,8192,256))
+                if actual!=seed: raise RuntimeError('Full seed readback differs')
+                audit['seed_sha256']=hashlib.sha256(actual).hexdigest()
+            audit['core_running']=t.is_running()
+            if not audit['core_running']: raise RuntimeError('Core stopped')
+        audit['status']='PASS'
+    except BaseException as exc:
+        audit.update(status='FAILED',error=str(exc));raise
+    finally:
+        a.out.write_text(json.dumps(audit,indent=2)+'\n',encoding='utf-8')
+
+
+if __name__=='__main__': main()

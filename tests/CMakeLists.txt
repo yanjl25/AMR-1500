@@ -445,6 +445,8 @@ foreach(mode IN ITEMS legacy demo rk)
     add_test(NAME host_gate_${mode} COMMAND amr_host_gate_${mode}_tests)
 endforeach()
 if(Python3_FOUND)
+    add_test(NAME ota_metadata_install COMMAND ${Python3_EXECUTABLE}
+        ${CMAKE_CURRENT_SOURCE_DIR}/test_ota_metadata_install.py)
     add_test(NAME velocity_test_guard COMMAND ${Python3_EXECUTABLE}
         ${CMAKE_CURRENT_SOURCE_DIR}/test_amr_velocity_test.py)
     add_test(NAME debug_monitor_guard COMMAND ${Python3_EXECUTABLE}

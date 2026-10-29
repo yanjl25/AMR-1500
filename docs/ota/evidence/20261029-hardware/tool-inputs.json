@@ -1,0 +1,7 @@
+{
+  "tools/ota_internal_migrate.py": "af2c69e4e27d48890306067b496853b802957ee019843f3318b4431d841ff649",
+  "tools/ota_metadata_install.py": "de90538a0ad449e52ec4c06680b2fde2f4e63042152b99a4597583aaa7a75820",
+  "tools/spiflash_backup.py": "88cb61c7855e8dc3d99abd032209157bfd9fc9ebc0d2e10fce33c9642ab06620",
+  "tools/spiflash_dma_reader.py": "d13c1d811b102116860adece7f6f6a24fd649be0f8e083dc683e20743fbbf1b5",
+  "tools/swd_readonly.py": "f7b0ad7d11653875c2162211ab60e6a1b71768afb60848a1d47a35b5a53be28e"
+}
