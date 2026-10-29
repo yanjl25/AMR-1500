@@ -1,0 +1,4 @@
+Board ID 48FE is not recognized
+Traceback (most recent call last):
+  File "<stdin>", line 14, in <module>
+RuntimeError: Expected reset halt

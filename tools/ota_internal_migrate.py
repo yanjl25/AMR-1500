@@ -21,6 +21,7 @@ def main():
     for name in ['draft','rescue','out']:p.add_argument('--'+name,type=Path,required=True)
     p.add_argument('--uid',required=True)
     p.add_argument('--restore',action='store_true')
+    p.add_argument('--installed-draft',type=Path)
     a=p.parse_args()
     if a.out.exists():raise ValueError('Refuse overwrite')
     if verify(a.draft)['kind']!='migration_draft' or verify(a.rescue)['kind']!='rescue_capture':
@@ -47,11 +48,17 @@ def main():
                     raise RuntimeError('Wrong device')
                 options=bytes(t.read_memory_block8(0x1fffc000,16))
                 current=read_flash(t,len(original))
-                if not a.restore and current!=original:raise RuntimeError('Current image changed since rescue')
+                expected=original
+                if a.installed_draft:
+                    if verify(a.installed_draft)['kind']!='migration_draft':raise ValueError('Wrong installed draft')
+                    expected=(a.installed_draft/'internal-merged.bin').read_bytes()+original[524288:]
+                if not a.restore and current!=expected:raise RuntimeError('Current image differs from explicit expected image')
                 if current[524288:]!=original[524288:]:raise RuntimeError('Upper Flash changed')
                 debug=t.read32(0xe0042008)
                 t.write32(0xe0042008,debug|(1<<12)) # IWDG frozen only while debug-halted.
-                t.halt();report['halted_for_programming']=True
+                t.reset_and_halt(Target.ResetType.SYSRESETREQ)
+                report['explicit_preprogram_reset']='SYSRESETREQ then halt'
+                report['halted_for_programming']=True
                 FileProgrammer(s,chip_erase='sector',smart_flash=False,trust_crc=False).program(str(payload),base_address=0x08000000)
                 actual=read_flash(t,len(original))
                 if actual!=planned+original[524288:]:raise RuntimeError('Full Flash readback mismatch')

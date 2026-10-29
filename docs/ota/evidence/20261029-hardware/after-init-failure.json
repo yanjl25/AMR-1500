@@ -1,0 +1,13 @@
+{
+  "running_before": true,
+  "pc": "0x802e1c2",
+  "xpsr": "0x61000000",
+  "flash_sr": "0x0",
+  "flash_cr": "0x80000000",
+  "rcc_csr": "0x2",
+  "debug_freeze": "0x6e019ff",
+  "internal_unchanged": true,
+  "sha256": "ba1eb6c63caa5fce2f9aacecde8fb7ea5aac76cc73b078670a98a46a40105d17",
+  "options": "ffaa0055ffaa0055ffff0000ffff0000",
+  "left_halted": true
+}

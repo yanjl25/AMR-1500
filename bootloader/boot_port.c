@@ -145,13 +145,16 @@ bool amr_boot_port_init(amr_ota_nor_t *nor, amr_ota_boot_io_t *io)
         if ((uint32_t)(DWT->CYCCNT - start) >= 100u * CYCLES_MS) return false;
         amr_boot_feed(NULL);
     }
+    /* Start first: PVU/RVU cannot complete reliably before the IWDG clock runs.
+     * Same ordering as vendor HAL_IWDG_Init. */
+    IWDG->KR = 0xCCCC;
     IWDG->KR = 0x5555; IWDG->PR = 3; IWDG->RLR = 1999;
     start = DWT->CYCCNT;
     while (IWDG->SR) {
         if ((uint32_t)(DWT->CYCCNT - start) >= 100u * CYCLES_MS) return false;
         amr_boot_feed(NULL);
     }
-    IWDG->KR = 0xCCCC; amr_boot_feed(NULL);
+    amr_boot_feed(NULL);
     GPIOD->BSRR = 1u << 3; gpio(GPIOD, 3, 1, 0);
     gpio(GPIOA, 5, 2, 5); gpio(GPIOB, 4, 2, 5); gpio(GPIOB, 5, 2, 5);
     RCC->APB2ENR |= RCC_APB2ENR_SPI1EN; (void)RCC->APB2ENR;

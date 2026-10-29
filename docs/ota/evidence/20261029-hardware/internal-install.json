@@ -1,0 +1,10 @@
+{
+  "status": "FAILED",
+  "restore": false,
+  "option_writes": false,
+  "internal_range": "0x08000000..0x0807ffff",
+  "chip_erase": false,
+  "planned_sha256": "a485c610da85e373e332b9827b6386267e11273d4e8fa914e3819cd403778bbd",
+  "halted_for_programming": true,
+  "error": "flash init timed out"
+}
