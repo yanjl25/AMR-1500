@@ -1,0 +1,98 @@
+{
+  "date": "2026-10-29",
+  "incoming_commit": "f5b87e70c5bdb0bc918dcba9c3c835b8298d130d",
+  "ota_parent": "d0e1019",
+  "host_passed": 68,
+  "host_failed": 0,
+  "changed_sdk_path_ctest": "2/2 PASS after path test update",
+  "layouts": {
+    "Target": {
+      "result": "PASS",
+      "mode": "normal",
+      "vector_base": "0x8000000",
+      "initial_msp": "0x20020000",
+      "reset_handler": "0x8000ccd",
+      "flash_load_bytes": 311160,
+      "flash_capacity": 524288,
+      "system_init_wrapper": false,
+      "migration_readonly": false,
+      "unsigned_lab": null,
+      "ram_busy_bytes": 0,
+      "hardware_executed": false
+    },
+    "OffsetTarget": {
+      "result": "PASS",
+      "mode": "offset",
+      "vector_base": "0x8010000",
+      "initial_msp": "0x2001ff80",
+      "reset_handler": "0x8010ccd",
+      "flash_load_bytes": 314264,
+      "flash_capacity": 458752,
+      "system_init_wrapper": true,
+      "migration_readonly": false,
+      "unsigned_lab": null,
+      "ram_busy_bytes": 0,
+      "hardware_executed": false
+    },
+    "MigrationBaseline": {
+      "result": "PASS",
+      "mode": "migration",
+      "vector_base": "0x8010000",
+      "initial_msp": "0x2001ff80",
+      "reset_handler": "0x8010ccd",
+      "flash_load_bytes": 314208,
+      "flash_capacity": 458752,
+      "system_init_wrapper": true,
+      "migration_readonly": true,
+      "unsigned_lab": null,
+      "ram_busy_bytes": 0,
+      "hardware_executed": false
+    },
+    "Bootloader": {
+      "result": "PASS",
+      "mode": "bootloader",
+      "vector_base": "0x8000000",
+      "initial_msp": "0x2001ff80",
+      "reset_handler": "0x8001b45",
+      "flash_load_bytes": 7520,
+      "flash_capacity": 65536,
+      "system_init_wrapper": false,
+      "migration_readonly": false,
+      "unsigned_lab": false,
+      "ram_busy_bytes": 228,
+      "hardware_executed": false
+    },
+    "Bootloader-lab": {
+      "result": "PASS",
+      "mode": "bootloader",
+      "vector_base": "0x8000000",
+      "initial_msp": "0x2001ff80",
+      "reset_handler": "0x8001b4d",
+      "flash_load_bytes": 7528,
+      "flash_capacity": 65536,
+      "system_init_wrapper": false,
+      "migration_readonly": false,
+      "unsigned_lab": true,
+      "ram_busy_bytes": 228,
+      "hardware_executed": false
+    }
+  },
+  "build_ids": {
+    "Target": "02af1547",
+    "OffsetTarget": "ab7668eb",
+    "MigrationBaseline": "18537b95",
+    "Bootloader": "48e06f2a",
+    "Bootloader-lab": "0169fa80"
+  },
+  "sdk_library_sha256": "1b379b0498fe015ad30d72d29f1bd7bf9c5b1c6f35ce2edd25e293c99b1d6352",
+  "sdk_files": 2123,
+  "hard_liveliness_check": {
+    "enabled": true,
+    "timeout_ms": 10000
+  },
+  "flashed": false,
+  "hardware_accessed": false,
+  "deployment_ready": false,
+  "backup": "paused at user request",
+  "extra_test_attempts": "Direct invocation first failed sandbox temp permissions; escalated direct invocation lacked required C checker argument; correct CTest invocation PASS. Full suite also PASS."
+}

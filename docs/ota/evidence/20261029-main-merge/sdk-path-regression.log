@@ -1,0 +1,434 @@
+EEEEEEEEEEEEEEEEE
+======================================================================
+ERROR: test_image_limits_and_old_stack (__main__.MigrationTests.test_image_limits_and_old_stack)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\python\Lib\shutil.py", line 631, in _rmtree_unsafe
+    os.rmdir(path)
+    ~~~~~~~~^^^^^^
+PermissionError: [WinError 5] 拒绝访问。: 'C:\\Users\\Yan\\AppData\\Local\\Packages\\sandbox.{82e4d116-415d-47dc-9de9-ce3584702bde}\\AC\\Temp\\tmpsh_1mnjh'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "D:\python\Lib\tempfile.py", line 954, in cleanup
+    self._rmtree(self.name, ignore_errors=self._ignore_cleanup_errors)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\python\Lib\tempfile.py", line 934, in _rmtree
+    _shutil.rmtree(name, onexc=onexc)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "D:\python\Lib\shutil.py", line 790, in rmtree
+    return _rmtree_unsafe(path, onexc)
+  File "D:\python\Lib\shutil.py", line 635, in _rmtree_unsafe
+    onexc(os.rmdir, path, err)
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "D:\python\Lib\tempfile.py", line 906, in onexc
+    _resetperms(path)
+    ~~~~~~~~~~~^^^^^^
+  File "D:\python\Lib\tempfile.py", line 286, in _resetperms
+    _dont_follow_symlinks(_os.chmod, path, 0o700)
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\python\Lib\tempfile.py", line 275, in _dont_follow_symlinks
+    func(path, *args, follow_symlinks=False)
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+PermissionError: [WinError 5] 拒绝访问。: 'C:\\Users\\Yan\\AppData\\Local\\Packages\\sandbox.{82e4d116-415d-47dc-9de9-ce3584702bde}\\AC\\Temp\\tmpsh_1mnjh'
+
+======================================================================
+ERROR: test_manifest_cannot_claim_verified_restore_or_escape_paths (__main__.MigrationTests.test_manifest_cannot_claim_verified_restore_or_escape_paths)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\200 project\45 AMR\firmware-ota\tests\test_ota_migration.py", line 113, in test_manifest_cannot_claim_verified_restore_or_escape_paths
+    args = self.rescue_args()
+  File "E:\200 project\45 AMR\firmware-ota\tests\test_ota_migration.py", line 69, in rescue_args
+    a.write_bytes(b'\x55' * 524288)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "D:\python\Lib\pathlib\_abc.py", line 641, in write_bytes
+    with self.open(mode='wb') as f:
+         ~~~~~~~~~^^^^^^^^^^^
+  File "D:\python\Lib\pathlib\_local.py", line 537, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+PermissionError: [Errno 13] Permission denied: 'C:\\Users\\Yan\\AppData\\Local\\Packages\\sandbox.{82e4d116-415d-47dc-9de9-ce3584702bde}\\AC\\Temp\\tmp7axrzk9i\\a.bin'
+
+======================================================================
+ERROR: test_manifest_cannot_claim_verified_restore_or_escape_paths (__main__.MigrationTests.test_manifest_cannot_claim_verified_restore_or_escape_paths)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\python\Lib\shutil.py", line 631, in _rmtree_unsafe
+    os.rmdir(path)
+    ~~~~~~~~^^^^^^
+PermissionError: [WinError 5] 拒绝访问。: 'C:\\Users\\Yan\\AppData\\Local\\Packages\\sandbox.{82e4d116-415d-47dc-9de9-ce3584702bde}\\AC\\Temp\\tmp7axrzk9i'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "D:\python\Lib\tempfile.py", line 954, in cleanup
+    self._rmtree(self.name, ignore_errors=self._ignore_cleanup_errors)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\python\Lib\tempfile.py", line 934, in _rmtree
+    _shutil.rmtree(name, onexc=onexc)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "D:\python\Lib\shutil.py", line 790, in rmtree
+    return _rmtree_unsafe(path, onexc)
+  File "D:\python\Lib\shutil.py", line 635, in _rmtree_unsafe
+    onexc(os.rmdir, path, err)
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "D:\python\Lib\tempfile.py", line 906, in onexc
+    _resetperms(path)
+    ~~~~~~~~~~~^^^^^^
+  File "D:\python\Lib\tempfile.py", line 286, in _resetperms
+    _dont_follow_symlinks(_os.chmod, path, 0o700)
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\python\Lib\tempfile.py", line 275, in _dont_follow_symlinks
+    func(path, *args, follow_symlinks=False)
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+PermissionError: [WinError 5] 拒绝访问。: 'C:\\Users\\Yan\\AppData\\Local\\Packages\\sandbox.{82e4d116-415d-47dc-9de9-ce3584702bde}\\AC\\Temp\\tmp7axrzk9i'
+
+======================================================================
+ERROR: test_prepare_file_lifecycle_with_stubbed_elf_validation (__main__.MigrationTests.test_prepare_file_lifecycle_with_stubbed_elf_validation)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\200 project\45 AMR\firmware-ota\tests\test_ota_migration.py", line 194, in test_prepare_file_lifecycle_with_stubbed_elf_validation
+    source, sdk = self.source_sdk()
+                  ~~~~~~~~~~~~~~~^^
+  File "E:\200 project\45 AMR\firmware-ota\tests\test_ota_migration.py", line 130, in source_sdk
+    sdk.mkdir()
+    ~~~~~~~~~^^
+  File "D:\python\Lib\pathlib\_local.py", line 722, in mkdir
+    os.mkdir(self, mode)
+    ~~~~~~~~^^^^^^^^^^^^
+PermissionError: [WinError 5] 拒绝访问。: 'C:\\Users\\Yan\\AppData\\Local\\Packages\\sandbox.{82e4d116-415d-47dc-9de9-ce3584702bde}\\AC\\Temp\\tmpng1wrlqd\\sdk'
+
+======================================================================
+ERROR: test_prepare_file_lifecycle_with_stubbed_elf_validation (__main__.MigrationTests.test_prepare_file_lifecycle_with_stubbed_elf_validation)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\python\Lib\shutil.py", line 631, in _rmtree_unsafe
+    os.rmdir(path)
+    ~~~~~~~~^^^^^^
+PermissionError: [WinError 5] 拒绝访问。: 'C:\\Users\\Yan\\AppData\\Local\\Packages\\sandbox.{82e4d116-415d-47dc-9de9-ce3584702bde}\\AC\\Temp\\tmpng1wrlqd'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "D:\python\Lib\tempfile.py", line 954, in cleanup
+    self._rmtree(self.name, ignore_errors=self._ignore_cleanup_errors)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\python\Lib\tempfile.py", line 934, in _rmtree
+    _shutil.rmtree(name, onexc=onexc)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "D:\python\Lib\shutil.py", line 790, in rmtree
+    return _rmtree_unsafe(path, onexc)
+  File "D:\python\Lib\shutil.py", line 635, in _rmtree_unsafe
+    onexc(os.rmdir, path, err)
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "D:\python\Lib\tempfile.py", line 906, in onexc
+    _resetperms(path)
+    ~~~~~~~~~~~^^^^^^
+  File "D:\python\Lib\tempfile.py", line 286, in _resetperms
+    _dont_follow_symlinks(_os.chmod, path, 0o700)
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\python\Lib\tempfile.py", line 275, in _dont_follow_symlinks
+    func(path, *args, follow_symlinks=False)
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+PermissionError: [WinError 5] 拒绝访问。: 'C:\\Users\\Yan\\AppData\\Local\\Packages\\sandbox.{82e4d116-415d-47dc-9de9-ce3584702bde}\\AC\\Temp\\tmpng1wrlqd'
+
+======================================================================
+ERROR: test_rescue_mismatch_alias_capacity_and_missing_nor (__main__.MigrationTests.test_rescue_mismatch_alias_capacity_and_missing_nor)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\200 project\45 AMR\firmware-ota\tests\test_ota_migration.py", line 88, in test_rescue_mismatch_alias_capacity_and_missing_nor
+    args = self.rescue_args()
+  File "E:\200 project\45 AMR\firmware-ota\tests\test_ota_migration.py", line 69, in rescue_args
+    a.write_bytes(b'\x55' * 524288)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "D:\python\Lib\pathlib\_abc.py", line 641, in write_bytes
+    with self.open(mode='wb') as f:
+         ~~~~~~~~~^^^^^^^^^^^
+  File "D:\python\Lib\pathlib\_local.py", line 537, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+PermissionError: [Errno 13] Permission denied: 'C:\\Users\\Yan\\AppData\\Local\\Packages\\sandbox.{82e4d116-415d-47dc-9de9-ce3584702bde}\\AC\\Temp\\tmpoli0l507\\a.bin'
+
+======================================================================
+ERROR: test_rescue_mismatch_alias_capacity_and_missing_nor (__main__.MigrationTests.test_rescue_mismatch_alias_capacity_and_missing_nor)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\python\Lib\shutil.py", line 631, in _rmtree_unsafe
+    os.rmdir(path)
+    ~~~~~~~~^^^^^^
+PermissionError: [WinError 5] 拒绝访问。: 'C:\\Users\\Yan\\AppData\\Local\\Packages\\sandbox.{82e4d116-415d-47dc-9de9-ce3584702bde}\\AC\\Temp\\tmpoli0l507'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "D:\python\Lib\tempfile.py", line 954, in cleanup
+    self._rmtree(self.name, ignore_errors=self._ignore_cleanup_errors)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\python\Lib\tempfile.py", line 934, in _rmtree
+    _shutil.rmtree(name, onexc=onexc)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "D:\python\Lib\shutil.py", line 790, in rmtree
+    return _rmtree_unsafe(path, onexc)
+  File "D:\python\Lib\shutil.py", line 635, in _rmtree_unsafe
+    onexc(os.rmdir, path, err)
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "D:\python\Lib\tempfile.py", line 906, in onexc
+    _resetperms(path)
+    ~~~~~~~~~~~^^^^^^
+  File "D:\python\Lib\tempfile.py", line 286, in _resetperms
+    _dont_follow_symlinks(_os.chmod, path, 0o700)
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\python\Lib\tempfile.py", line 275, in _dont_follow_symlinks
+    func(path, *args, follow_symlinks=False)
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+PermissionError: [WinError 5] 拒绝访问。: 'C:\\Users\\Yan\\AppData\\Local\\Packages\\sandbox.{82e4d116-415d-47dc-9de9-ce3584702bde}\\AC\\Temp\\tmpoli0l507'
+
+======================================================================
+ERROR: test_rescue_pair_scope_and_damage (__main__.MigrationTests.test_rescue_pair_scope_and_damage)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\200 project\45 AMR\firmware-ota\tests\test_ota_migration.py", line 75, in test_rescue_pair_scope_and_damage
+    args = self.rescue_args()
+  File "E:\200 project\45 AMR\firmware-ota\tests\test_ota_migration.py", line 69, in rescue_args
+    a.write_bytes(b'\x55' * 524288)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "D:\python\Lib\pathlib\_abc.py", line 641, in write_bytes
+    with self.open(mode='wb') as f:
+         ~~~~~~~~~^^^^^^^^^^^
+  File "D:\python\Lib\pathlib\_local.py", line 537, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+PermissionError: [Errno 13] Permission denied: 'C:\\Users\\Yan\\AppData\\Local\\Packages\\sandbox.{82e4d116-415d-47dc-9de9-ce3584702bde}\\AC\\Temp\\tmpb8t8b74u\\a.bin'
+
+======================================================================
+ERROR: test_rescue_pair_scope_and_damage (__main__.MigrationTests.test_rescue_pair_scope_and_damage)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\python\Lib\shutil.py", line 631, in _rmtree_unsafe
+    os.rmdir(path)
+    ~~~~~~~~^^^^^^
+PermissionError: [WinError 5] 拒绝访问。: 'C:\\Users\\Yan\\AppData\\Local\\Packages\\sandbox.{82e4d116-415d-47dc-9de9-ce3584702bde}\\AC\\Temp\\tmpb8t8b74u'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "D:\python\Lib\tempfile.py", line 954, in cleanup
+    self._rmtree(self.name, ignore_errors=self._ignore_cleanup_errors)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\python\Lib\tempfile.py", line 934, in _rmtree
+    _shutil.rmtree(name, onexc=onexc)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "D:\python\Lib\shutil.py", line 790, in rmtree
+    return _rmtree_unsafe(path, onexc)
+  File "D:\python\Lib\shutil.py", line 635, in _rmtree_unsafe
+    onexc(os.rmdir, path, err)
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "D:\python\Lib\tempfile.py", line 906, in onexc
+    _resetperms(path)
+    ~~~~~~~~~~~^^^^^^
+  File "D:\python\Lib\tempfile.py", line 286, in _resetperms
+    _dont_follow_symlinks(_os.chmod, path, 0o700)
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\python\Lib\tempfile.py", line 275, in _dont_follow_symlinks
+    func(path, *args, follow_symlinks=False)
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+PermissionError: [WinError 5] 拒绝访问。: 'C:\\Users\\Yan\\AppData\\Local\\Packages\\sandbox.{82e4d116-415d-47dc-9de9-ce3584702bde}\\AC\\Temp\\tmpb8t8b74u'
+
+======================================================================
+ERROR: test_restored_sdk_verifies_without_original_baseline_directory (__main__.MigrationTests.test_restored_sdk_verifies_without_original_baseline_directory)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\200 project\45 AMR\firmware-ota\tests\test_ota_migration.py", line 158, in test_restored_sdk_verifies_without_original_baseline_directory
+    source, sdk = self.source_sdk()
+                  ~~~~~~~~~~~~~~~^^
+  File "E:\200 project\45 AMR\firmware-ota\tests\test_ota_migration.py", line 130, in source_sdk
+    sdk.mkdir()
+    ~~~~~~~~~^^
+  File "D:\python\Lib\pathlib\_local.py", line 722, in mkdir
+    os.mkdir(self, mode)
+    ~~~~~~~~^^^^^^^^^^^^
+PermissionError: [WinError 5] 拒绝访问。: 'C:\\Users\\Yan\\AppData\\Local\\Packages\\sandbox.{82e4d116-415d-47dc-9de9-ce3584702bde}\\AC\\Temp\\tmpteitpriq\\sdk'
+
+======================================================================
+ERROR: test_restored_sdk_verifies_without_original_baseline_directory (__main__.MigrationTests.test_restored_sdk_verifies_without_original_baseline_directory)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\python\Lib\shutil.py", line 631, in _rmtree_unsafe
+    os.rmdir(path)
+    ~~~~~~~~^^^^^^
+PermissionError: [WinError 5] 拒绝访问。: 'C:\\Users\\Yan\\AppData\\Local\\Packages\\sandbox.{82e4d116-415d-47dc-9de9-ce3584702bde}\\AC\\Temp\\tmpteitpriq'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "D:\python\Lib\tempfile.py", line 954, in cleanup
+    self._rmtree(self.name, ignore_errors=self._ignore_cleanup_errors)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\python\Lib\tempfile.py", line 934, in _rmtree
+    _shutil.rmtree(name, onexc=onexc)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "D:\python\Lib\shutil.py", line 790, in rmtree
+    return _rmtree_unsafe(path, onexc)
+  File "D:\python\Lib\shutil.py", line 635, in _rmtree_unsafe
+    onexc(os.rmdir, path, err)
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "D:\python\Lib\tempfile.py", line 906, in onexc
+    _resetperms(path)
+    ~~~~~~~~~~~^^^^^^
+  File "D:\python\Lib\tempfile.py", line 286, in _resetperms
+    _dont_follow_symlinks(_os.chmod, path, 0o700)
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\python\Lib\tempfile.py", line 275, in _dont_follow_symlinks
+    func(path, *args, follow_symlinks=False)
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+PermissionError: [WinError 5] 拒绝访问。: 'C:\\Users\\Yan\\AppData\\Local\\Packages\\sandbox.{82e4d116-415d-47dc-9de9-ce3584702bde}\\AC\\Temp\\tmpteitpriq'
+
+======================================================================
+ERROR: test_sdk_and_source_mismatch (__main__.MigrationTests.test_sdk_and_source_mismatch)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\200 project\45 AMR\firmware-ota\tests\test_ota_migration.py", line 149, in test_sdk_and_source_mismatch
+    source, sdk = self.source_sdk()
+                  ~~~~~~~~~~~~~~~^^
+  File "E:\200 project\45 AMR\firmware-ota\tests\test_ota_migration.py", line 130, in source_sdk
+    sdk.mkdir()
+    ~~~~~~~~~^^
+  File "D:\python\Lib\pathlib\_local.py", line 722, in mkdir
+    os.mkdir(self, mode)
+    ~~~~~~~~^^^^^^^^^^^^
+PermissionError: [WinError 5] 拒绝访问。: 'C:\\Users\\Yan\\AppData\\Local\\Packages\\sandbox.{82e4d116-415d-47dc-9de9-ce3584702bde}\\AC\\Temp\\tmp1u7n2j4x\\sdk'
+
+======================================================================
+ERROR: test_sdk_and_source_mismatch (__main__.MigrationTests.test_sdk_and_source_mismatch)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\python\Lib\shutil.py", line 631, in _rmtree_unsafe
+    os.rmdir(path)
+    ~~~~~~~~^^^^^^
+PermissionError: [WinError 5] 拒绝访问。: 'C:\\Users\\Yan\\AppData\\Local\\Packages\\sandbox.{82e4d116-415d-47dc-9de9-ce3584702bde}\\AC\\Temp\\tmp1u7n2j4x'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "D:\python\Lib\tempfile.py", line 954, in cleanup
+    self._rmtree(self.name, ignore_errors=self._ignore_cleanup_errors)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\python\Lib\tempfile.py", line 934, in _rmtree
+    _shutil.rmtree(name, onexc=onexc)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "D:\python\Lib\shutil.py", line 790, in rmtree
+    return _rmtree_unsafe(path, onexc)
+  File "D:\python\Lib\shutil.py", line 635, in _rmtree_unsafe
+    onexc(os.rmdir, path, err)
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "D:\python\Lib\tempfile.py", line 906, in onexc
+    _resetperms(path)
+    ~~~~~~~~~~~^^^^^^
+  File "D:\python\Lib\tempfile.py", line 286, in _resetperms
+    _dont_follow_symlinks(_os.chmod, path, 0o700)
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\python\Lib\tempfile.py", line 275, in _dont_follow_symlinks
+    func(path, *args, follow_symlinks=False)
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+PermissionError: [WinError 5] 拒绝访问。: 'C:\\Users\\Yan\\AppData\\Local\\Packages\\sandbox.{82e4d116-415d-47dc-9de9-ce3584702bde}\\AC\\Temp\\tmp1u7n2j4x'
+
+======================================================================
+ERROR: test_seeds_cross_check_with_c_decoder (__main__.MigrationTests.test_seeds_cross_check_with_c_decoder)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\200 project\45 AMR\firmware-ota\tests\test_ota_migration.py", line 44, in test_seeds_cross_check_with_c_decoder
+    seed.write_bytes(data['metadata'])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "D:\python\Lib\pathlib\_abc.py", line 641, in write_bytes
+    with self.open(mode='wb') as f:
+         ~~~~~~~~~^^^^^^^^^^^
+  File "D:\python\Lib\pathlib\_local.py", line 537, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+PermissionError: [Errno 13] Permission denied: 'C:\\Users\\Yan\\AppData\\Local\\Packages\\sandbox.{82e4d116-415d-47dc-9de9-ce3584702bde}\\AC\\Temp\\tmpyits80oj\\seed.bin'
+
+======================================================================
+ERROR: test_seeds_cross_check_with_c_decoder (__main__.MigrationTests.test_seeds_cross_check_with_c_decoder)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\python\Lib\shutil.py", line 631, in _rmtree_unsafe
+    os.rmdir(path)
+    ~~~~~~~~^^^^^^
+PermissionError: [WinError 5] 拒绝访问。: 'C:\\Users\\Yan\\AppData\\Local\\Packages\\sandbox.{82e4d116-415d-47dc-9de9-ce3584702bde}\\AC\\Temp\\tmpyits80oj'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "D:\python\Lib\tempfile.py", line 954, in cleanup
+    self._rmtree(self.name, ignore_errors=self._ignore_cleanup_errors)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\python\Lib\tempfile.py", line 934, in _rmtree
+    _shutil.rmtree(name, onexc=onexc)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "D:\python\Lib\shutil.py", line 790, in rmtree
+    return _rmtree_unsafe(path, onexc)
+  File "D:\python\Lib\shutil.py", line 635, in _rmtree_unsafe
+    onexc(os.rmdir, path, err)
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "D:\python\Lib\tempfile.py", line 906, in onexc
+    _resetperms(path)
+    ~~~~~~~~~~~^^^^^^
+  File "D:\python\Lib\tempfile.py", line 286, in _resetperms
+    _dont_follow_symlinks(_os.chmod, path, 0o700)
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\python\Lib\tempfile.py", line 275, in _dont_follow_symlinks
+    func(path, *args, follow_symlinks=False)
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+PermissionError: [WinError 5] 拒绝访问。: 'C:\\Users\\Yan\\AppData\\Local\\Packages\\sandbox.{82e4d116-415d-47dc-9de9-ce3584702bde}\\AC\\Temp\\tmpyits80oj'
+
+======================================================================
+ERROR: test_wrong_policy_and_bin_mismatch_create_no_output (__main__.MigrationTests.test_wrong_policy_and_bin_mismatch_create_no_output)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\200 project\45 AMR\firmware-ota\tests\test_ota_migration.py", line 231, in test_wrong_policy_and_bin_mismatch_create_no_output
+    args.boot_dir.mkdir();args.app_dir.mkdir()
+    ~~~~~~~~~~~~~~~~~~~^^
+  File "D:\python\Lib\pathlib\_local.py", line 722, in mkdir
+    os.mkdir(self, mode)
+    ~~~~~~~~^^^^^^^^^^^^
+PermissionError: [WinError 5] 拒绝访问。: 'C:\\Users\\Yan\\AppData\\Local\\Packages\\sandbox.{82e4d116-415d-47dc-9de9-ce3584702bde}\\AC\\Temp\\tmpz5ejmbvq\\boot'
+
+======================================================================
+ERROR: test_wrong_policy_and_bin_mismatch_create_no_output (__main__.MigrationTests.test_wrong_policy_and_bin_mismatch_create_no_output)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\python\Lib\shutil.py", line 631, in _rmtree_unsafe
+    os.rmdir(path)
+    ~~~~~~~~^^^^^^
+PermissionError: [WinError 5] 拒绝访问。: 'C:\\Users\\Yan\\AppData\\Local\\Packages\\sandbox.{82e4d116-415d-47dc-9de9-ce3584702bde}\\AC\\Temp\\tmpz5ejmbvq'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "D:\python\Lib\tempfile.py", line 954, in cleanup
+    self._rmtree(self.name, ignore_errors=self._ignore_cleanup_errors)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\python\Lib\tempfile.py", line 934, in _rmtree
+    _shutil.rmtree(name, onexc=onexc)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "D:\python\Lib\shutil.py", line 790, in rmtree
+    return _rmtree_unsafe(path, onexc)
+  File "D:\python\Lib\shutil.py", line 635, in _rmtree_unsafe
+    onexc(os.rmdir, path, err)
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "D:\python\Lib\tempfile.py", line 906, in onexc
+    _resetperms(path)
+    ~~~~~~~~~~~^^^^^^
+  File "D:\python\Lib\tempfile.py", line 286, in _resetperms
+    _dont_follow_symlinks(_os.chmod, path, 0o700)
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\python\Lib\tempfile.py", line 275, in _dont_follow_symlinks
+    func(path, *args, follow_symlinks=False)
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+PermissionError: [WinError 5] 拒绝访问。: 'C:\\Users\\Yan\\AppData\\Local\\Packages\\sandbox.{82e4d116-415d-47dc-9de9-ce3584702bde}\\AC\\Temp\\tmpz5ejmbvq'
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.134s
+
+FAILED (errors=17)

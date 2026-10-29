@@ -166,7 +166,8 @@ class MigrationTests(unittest.TestCase):
         for folder in ['tools','docs/ota','ros_msgs/amr_msgs/msg','microros']:(work/folder).mkdir(parents=True,exist_ok=True)
         shutil.copyfile(ROOT/'tools/prepare_ota_workspace.py',work/'tools/prepare_ota_workspace.py')
         manifest=json.loads((sdk/'interfaces_manifest.json').read_text(encoding='utf-8'))
-        config=dict(package_relative_to_workspace='unavailable-original-computer',
+        config=dict(sdk_relative_to_worktree='build/liveliness_20261028/libmicroros',
+            package_relative_to_workspace='unavailable-original-computer',
             library_sha256=manifest['library_sha256'],interface_version=401,message_package_version='0.4.1')
         config['sdk_inventory_sha256']=hashlib.sha256(json.dumps(migration.files(sdk),ensure_ascii=False,
             sort_keys=True,separators=(',',':')).encode('utf-8')).hexdigest()
@@ -181,7 +182,7 @@ class MigrationTests(unittest.TestCase):
         bundle.rename(self.root/'baseline-now-unavailable')
         result=subprocess.run(cmd+['--verify-only'],capture_output=True)
         self.assertEqual(result.returncode,0,result.stderr)
-        (work/'build/upper_soc_nc_20261026/libmicroros/include/synthetic.h').write_bytes(b'CORRUPT')
+        (work/'build/liveliness_20261028/libmicroros/include/synthetic.h').write_bytes(b'CORRUPT')
         self.assertNotEqual(subprocess.run(cmd+['--verify-only'],capture_output=True).returncode,0)
         lock_path=work/'build/ota-sdk-lock.json'
         lock=json.loads(lock_path.read_text(encoding='utf-8'))

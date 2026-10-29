@@ -63,5 +63,16 @@ int main(void)
     amr_mechanism_boot_step(&c,&i,3000);assert(c.waiting_reset && !c.send_lift);
     ++i.recovery_epoch;
     amr_mechanism_boot_step(&c,&i,4000);assert(!c.waiting_reset && c.send_lift);
+    i.link_wait=false;i.charging_wait=true;i.permitted=false;
+    amr_mechanism_boot_step(&c,&i,5000);
+    assert(c.phase==MB_WAITING && c.reason==10 && c.waiting_reset);
+    i.charging_wait=false;i.permitted=true;
+    amr_mechanism_boot_step(&c,&i,6000);assert(c.waiting_reset && !c.send_lift);
+    c.phase=MB_READY;c.waiting_reset=false;i.lift.homed=i.rotate.homed=true;
+    i.lift.position_valid=i.rotate.position_valid=true;
+    i.charging_wait=true;i.permitted=false;
+    amr_mechanism_boot_step(&c,&i,7000);assert(c.phase==MB_READY);
+    i.rotate_feedback_valid=false;
+    amr_mechanism_boot_step(&c,&i,8000);assert(c.phase==MB_FAULT && c.reason==6);
     puts("mechanism_boot: order, stop/hold, once-only, manual recovery and wrap PASS");return 0;
 }

@@ -1,0 +1,9 @@
+Test project E:/200 project/45 AMR/firmware-ota/build/ota-host
+    Start 42: ota_migration_gate
+1/2 Test #42: ota_migration_gate ...............   Passed    0.10 sec
+    Start 46: ota_migration_package
+2/2 Test #46: ota_migration_package ............   Passed    1.39 sec
+
+100% tests passed, 0 tests failed out of 2
+
+Total Test time (real) =   1.50 sec

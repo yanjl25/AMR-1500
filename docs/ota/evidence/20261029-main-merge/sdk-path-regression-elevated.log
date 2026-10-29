@@ -1,0 +1,14 @@
+.......F.
+======================================================================
+FAIL: test_seeds_cross_check_with_c_decoder (__main__.MigrationTests.test_seeds_cross_check_with_c_decoder)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\200 project\45 AMR\firmware-ota\tests\test_ota_migration.py", line 46, in test_seeds_cross_check_with_c_decoder
+    self.assertIsNotNone(C_CHECKER)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+AssertionError: unexpectedly None
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.991s
+
+FAILED (failures=1)

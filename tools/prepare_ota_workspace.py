@@ -31,7 +31,7 @@ def main():
     inventory_bytes=json.dumps(hashes,ensure_ascii=False,sort_keys=True,separators=(',',':')).encode('utf-8')
     if hashlib.sha256(inventory_bytes).hexdigest()!=info['sdk_inventory_sha256']:
         raise RuntimeError('SDK inventory differs from versioned full-file fingerprint')
-    target=root/'build/upper_soc_nc_20261026/libmicroros'
+    target=root/info.get('sdk_relative_to_worktree','build/upper_soc_nc_20261026/libmicroros')
     for name,wanted in hashes.items():
         dst=target/name
         if not dst.resolve().is_relative_to(target.resolve()):

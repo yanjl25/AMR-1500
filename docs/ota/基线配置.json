@@ -7,11 +7,11 @@
   "baseline_tag": "codex/ota-base-20261027",
   "branch": "codex/ota",
   "worktree": "E:\\200 project\\45 AMR\\firmware-ota",
-  "package": "E:\\200 project\\45 AMR\\deliverables\\开发基线\\OTA并行开发-2026-10-27",
-  "package_relative_to_workspace": "deliverables\\开发基线\\OTA并行开发-2026-10-27",
+  "package": "E:\\200 project\\45 AMR\\deliverables\\开发基线\\OTA-SDK更新-2026-10-29",
+  "package_relative_to_workspace": "deliverables/开发基线/OTA-SDK更新-2026-10-29",
   "source_file_count": 2672,
   "source_raw_bytes": 162403975,
-  "library_sha256": "bb3df7acc4cbc3341931d8741606dc888f598e3fd9cafa2a7cd6418001722e34",
+  "library_sha256": "1b379b0498fe015ad30d72d29f1bd7bf9c5b1c6f35ce2edd25e293c99b1d6352",
   "message_package_version": "0.4.1",
   "interface_version": 401,
   "main_head_and_staged_contents_and_working_files_preserved": true,
@@ -19,5 +19,11 @@
   "source_snapshot_is_board_identity": false,
   "scope": "local environment only; no board/RK/Agent access",
   "snapshot_notes": "Git baseline normalizes text to LF; original raw-byte ZIP and hashes retained. OTA message files retain exact SDK input bytes using scoped gitattributes rule.",
-  "sdk_inventory_sha256": "062222396b192a78d2751b4385a0022253d7dfd3747e4cd8ba7cce0b18ba40ec"
+  "sdk_inventory_sha256": "7f58539ed4c08ad5c563e60ef800ce063ceaef26464bf06ae40597eeccf0c33e",
+  "sdk_updated_date": "2026-10-29",
+  "sdk_relative_to_worktree": "build/liveliness_20261028/libmicroros",
+  "hard_liveliness_check": {
+    "enabled": true,
+    "timeout_ms": 10000
+  }
 }

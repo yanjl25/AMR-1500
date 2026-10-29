@@ -28,8 +28,15 @@ void amr_mechanism_boot_step(mechanism_boot_t *c,const mechanism_boot_input_t *i
         return;
     }
     if(!i->permitted || !i->online){
-        if(i->link_wait){
-            if(c->phase!=MB_READY){c->phase=MB_WAITING;c->reason=9;c->waiting_reset=true;}
+        if(i->link_wait || i->charging_wait){
+            /* Charging is a normal pause, but cannot hide lost physical
+             * references or invalid feedback in an already initialized axis. */
+            if(i->charging_wait && c->phase==MB_READY){
+                if(!i->lift_feedback_valid || !i->rotate_feedback_valid){fault(c,6);return;}
+                if(!i->lift.homed || !i->lift.position_valid ||
+                   !i->rotate.homed || !i->rotate.position_valid){fault(c,8);return;}
+            }
+            if(c->phase!=MB_READY){c->phase=MB_WAITING;c->reason=i->charging_wait?10:9;c->waiting_reset=true;}
             return;
         }
         fault(c,4);return;

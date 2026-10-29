@@ -1,0 +1,39 @@
+Start testing: Oct 29 11:36 中国标准时间
+----------------------------------------------------------
+42/68 Testing: ota_migration_gate
+42/68 Test: ota_migration_gate
+Command: "E:/200 project/45 AMR/firmware-ota/build/ota-host/tests/amr_ota_migration_gate_tests.exe"
+Directory: E:/200 project/45 AMR/firmware-ota/build/ota-host/tests
+"ota_migration_gate" start time: Oct 29 11:36 中国标准时间
+Output:
+----------------------------------------------------------
+OTA trial: 1362 checks; migration_readonly=1; adapter and HOME/IN03 chain PASS
+<end of output>
+Test time =   0.10 sec
+----------------------------------------------------------
+Test Passed.
+"ota_migration_gate" end time: Oct 29 11:36 中国标准时间
+"ota_migration_gate" time elapsed: 00:00:00
+----------------------------------------------------------
+
+46/68 Testing: ota_migration_package
+46/68 Test: ota_migration_package
+Command: "D:/python/python.exe" "E:/200 project/45 AMR/firmware-ota/tests/test_ota_migration.py" "E:/200 project/45 AMR/firmware-ota/build/ota-host/tests/amr_ota_update_tests.exe"
+Directory: E:/200 project/45 AMR/firmware-ota/build/ota-host/tests
+"ota_migration_package" start time: Oct 29 11:36 中国标准时间
+Output:
+----------------------------------------------------------
+.........
+----------------------------------------------------------------------
+Ran 9 tests in 1.124s
+
+OK
+<end of output>
+Test time =   1.39 sec
+----------------------------------------------------------
+Test Passed.
+"ota_migration_package" end time: Oct 29 11:36 中国标准时间
+"ota_migration_package" time elapsed: 00:00:01
+----------------------------------------------------------
+
+End testing: Oct 29 11:36 中国标准时间

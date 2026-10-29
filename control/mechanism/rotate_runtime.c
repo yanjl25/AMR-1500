@@ -151,8 +151,14 @@ void amr_rotate_runtime_step(const amr_motor_status_t *m,const state_safety_t *s
     const bool link_pause=safe && battery && !s_recovery_pending && !next.output_fault &&
         amr_startup_link_pause_only(n) && (!online || changed ||
         !amr_startup_axis_allowed(MECHANISM_ROTATE,s_action.status.phase,n));
-    if(link_pause){hm=hc=false;}
-    if(changed && !link_pause){amr_rotate_action_step(&s_action,&next.feedback,false,n);}
+    /* Also cover the tick before the Supervisor sees fresh BMS charging.
+     * The gate must still exclude every real safety/manual/driver block. */
+    const bool charging_pause=(!battery && amr_startup_link_pause_only(n)) ||
+        amr_startup_charging_pause_only(n);
+    const bool normal_pause=link_pause || (safe && !s_recovery_pending &&
+        !next.output_fault && charging_pause);
+    if(normal_pause){hm=hc=false;}
+    if(changed && !normal_pause){amr_rotate_action_step(&s_action,&next.feedback,false,n);}
     if(!hm && !hc && !s_auto_attempted && s_config.auto_home && allowed && !changed &&
        next.feedback.position_valid && next.feedback.stopped_confirmed && next.feedback.holding_verified &&
        next.feedback.faults==0 && s_action.status.result!=MECHANISM_ACCEPTED){
@@ -172,7 +178,7 @@ void amr_rotate_runtime_step(const amr_motor_status_t *m,const state_safety_t *s
         next.submission_rc=amr_rotate_action_submit(&s_action,&control,&next.feedback,allowed && !changed,n);
         if(next.submission_rc==AMR_OK){s_stop_at=n;s_zero=false;next.feedback.stopped_confirmed=next.feedback.holding_verified=false;}
     }
-    if(link_pause){amr_rotate_action_link_stop(&s_action,&next.feedback,n);}
+    if(normal_pause){amr_rotate_action_link_stop(&s_action,&next.feedback,n);}
     else if(s_velocity_enabled){amr_rotate_velocity_step(&s_action,&next.feedback,allowed && !changed,s_velocity_target,n);}
     else{amr_rotate_action_step(&s_action,&next.feedback,allowed && !changed,n);}
     if((s_action.status.velocity_intent>0 && !ccw) || (s_action.status.velocity_intent<0 && !cw)){

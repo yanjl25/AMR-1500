@@ -10,6 +10,9 @@ static inline void amr_startup_light_scene(mechanism_boot_phase_t phase,
     *override_remote=true;
     if(!fresh){amr_dmx_scene_set_all(scene,0,0,255,AMR_DMX_MODE_BLINK,1);}
     else if(phase==MB_FAULT){amr_dmx_scene_set_all(scene,255,0,0,AMR_DMX_MODE_BLINK,1);}
+    else if(blocks & SS_B_CHARGING){
+        amr_dmx_scene_set_all(scene,0,255,255,AMR_DMX_MODE_BREATH,1);
+    }
     else if(blocks & (SS_B_MANUAL|SS_B_LATCH)){
         amr_dmx_scene_set_all(scene,255,255,0,AMR_DMX_MODE_BLINK,1);
     }else if(phase==MB_HOME_LIFT || phase==MB_HOME_ROTATE){

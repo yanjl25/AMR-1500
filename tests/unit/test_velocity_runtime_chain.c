@@ -4,6 +4,7 @@
 #include "safety_supervisor.h"
 #include "state_snapshot.h"
 #include "bms_motion_guard.h"
+#include "bms_status.h"
 #include "cmd_snapshot.h"
 #include "../../config/lift_vehicle_config.h"
 #include "../../config/rotate_config.h"
@@ -49,6 +50,7 @@ static void tick(void)
         .zero_targets=lift.drive_target==0 && rotate.drive_target==0,
         .holding=lift.feedback.holding_verified && rotate.feedback.holding_verified,.hold_stamp_us=now,
         .bms_valid=battery.data_valid,.bms_online=battery.online,.bms_stamp_us=now,.soc_permille=battery.soc_permille,
+        .charging=amr_bms_charging_inhibit(&battery,now),
         .agent_online=lift.online && rotate.online,
         .time_synced=amr_startup_remote_clock_gate(true,clock_synced),.session_id=lift.session_generation,
         .lift_homed=lift.action.homed,.lift_position_valid=lift.action.position_valid,
@@ -90,6 +92,37 @@ static void confirm(void)
     key_pressed=true;for(unsigned i=0;i<10;i++){tick();}
     key_pressed=false;for(unsigned i=0;i<10;i++){tick();}
 }
+static void charge_cycle(unsigned ticks)
+{
+    const uint32_t request=boot.request_id;
+    amr_startup_status_t before,after;amr_startup_read(&before);
+    battery.charging=true;battery.pack_ma=-9000;
+    for(unsigned i=0;i<ticks;i++){
+        tick();
+        assert(boot.phase==MB_READY && lift.action.homed && rotate.action.homed);
+        assert(lift.action.position_valid && rotate.action.position_valid);
+        assert(lift.drive_target==0 && rotate.drive_target==0);
+        const amr_mechanism_input_t blocked={.lift_velocity=.01,.rotate_velocity=.5};
+        const amr_twist_input_t blocked_twist={.linear={.05,0,0}};
+        assert(amr_velocity_topics_mechanism(&blocked,now)==AMR_ERR_NOT_READY);
+        assert(amr_velocity_topics_twist(&blocked_twist,now)==AMR_ERR_NOT_READY);
+    }
+    amr_startup_read(&after);
+    assert(after.decision.state==SS_CHARGING && after.decision.permits==0);
+    assert(after.decision.blocks==SS_B_CHARGING);
+    assert(after.recovery_epoch==before.recovery_epoch);
+    battery.charging=false;battery.pack_ma=700;
+    for(unsigned i=0;i<100;i++){
+        tick();assert(lift.drive_target==0 && rotate.drive_target==0);
+        assert(boot.phase==MB_READY && boot.request_id==request);
+        assert(lift.action.homed && rotate.action.homed);
+    }
+    amr_startup_read(&after);
+    assert(after.decision.state==SS_READY && after.decision.blocks==0);
+    cmd_snapshot_t old;assert(!cmd_snapshot_read_valid(&old,now));
+    amr_mechanism_fault_snapshot_t fault;
+    assert(!amr_mechanism_topics_fault_read(&fault));
+}
 int main(void)
 {
     amr_safety_init();state_snapshot_init();cmd_snapshot_init();amr_velocity_topics_init();
@@ -115,6 +148,17 @@ int main(void)
     for(unsigned i=0;i<100;i++){tick();assert(lift.drive_target==0 && rotate.drive_target==0);}
     assert(boot.phase==MB_WAITING && boot.waiting_reset);
     confirm();
+    /* Charging during unfinished local HOME waits for IN03; unplugging alone
+     * must never restart either axis or turn the normal pause into MB_FAULT. */
+    for(unsigned i=0;i<200 && boot.phase==MB_WAITING;i++){tick();}
+    assert(boot.phase==MB_HOME_LIFT);
+    battery.online=battery.data_valid=true;battery.charging=true;battery.pack_ma=-9000;
+    for(unsigned i=0;i<100;i++){tick();assert(lift.drive_target==0 && rotate.drive_target==0);}
+    assert(boot.phase==MB_WAITING && boot.waiting_reset && boot.reason==10);
+    battery.charging=false;battery.pack_ma=700;battery.online=battery.data_valid=false;
+    for(unsigned i=0;i<100;i++){tick();assert(lift.drive_target==0 && rotate.drive_target==0);}
+    assert(boot.phase==MB_WAITING && boot.waiting_reset);
+    confirm();
     /* External messages during HOME are discarded, never abort local HOME. */
     const amr_mechanism_input_t command={.lift_velocity=.01,.rotate_velocity=.5};
     assert(amr_velocity_topics_mechanism(&command,now)==AMR_ERR_NOT_READY);
@@ -131,6 +175,16 @@ int main(void)
     assert(boot.phase==MB_READY && lift.action.homed && rotate.action.homed);
     clock_synced=true;
     assert(lift.drive_target!=0 && rotate.drive_target!=0);
+    /* Short pause (< command TTL) proves old motion is discarded, not merely
+     * expired; long charging and repeated plugs preserve references too. */
+    charge_cycle(5u);
+    for(unsigned i=0;i<30;i++){
+        if(i%10==0){assert(amr_velocity_topics_mechanism(&command,now)==AMR_OK);}
+        tick();
+    }
+    assert(lift.drive_target!=0 && rotate.drive_target!=0);
+    charge_cycle(1000u);
+    charge_cycle(10u);
     /* A quiet RK means normal stop. Preserve references/readiness and permit
      * a later new command without IN03 or a repeated HOME. */
     const uint32_t homing_request=boot.request_id;
