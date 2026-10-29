@@ -1,0 +1,6 @@
+{
+  "host": "192.168.2.65",
+  "stdout": "amr-navigation\namr-lidar\namr-hmi\nros2_humble_arm64\namr-manage\namr-slam\n",
+  "stderr": "",
+  "rc": 0
+}

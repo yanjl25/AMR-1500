@@ -1,0 +1,5 @@
+{
+  "stdout": "{\"counts\": {\"/wheel/odom\": 0, \"/system_status\": 0, \"/firmware_diagnostics\": 0, \"/safety_state\": 0}, \"types\": {\"/wheel/odom\": [\"nav_msgs/msg/Odometry\"], \"/system_status\": [\"amr_msgs/msg/SystemStatus\"], \"/firmware_diagnostics\": [\"amr_msgs/msg/FirmwareDiagnostics\"], \"/safety_state\": [\"amr_msgs/msg/SafetyState\"]}, \"publishers\": {\"/wheel/odom\": 1, \"/system_status\": 1, \"/firmware_diagnostics\": 1, \"/safety_state\": 1}, \"latest\": {}, \"errors\": {\"/system_status\": \"No module named 'amr_msgs'\", \"/firmware_diagnostics\": \"No module named 'amr_msgs'\", \"/safety_state\": \"No module named 'amr_msgs'\"}}\n",
+  "stderr": "",
+  "rc": 0
+}

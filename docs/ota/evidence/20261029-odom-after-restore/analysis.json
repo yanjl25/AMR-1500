@@ -1,0 +1,14 @@
+{
+  "note": "Derived *_age_us in raw wheel-feedback.json used a reference sampled BEFORE register reads. Values that wrap are readout skew, not proof of future device timestamps; do not use those ages as a device fault. Raw stamps/counters retained.",
+  "position_read_counter_deltas": [
+    213,
+    166
+  ],
+  "position_read_errors": [
+    0,
+    0
+  ],
+  "root_confirmed": "MCU odometry continuous=0 fault6; updates349 and pair stamps frozen around8.23s; publisher suppresses invalid odometry",
+  "initial_trigger": "NOT_CONFIRMED: missing first-break timing/input evidence; do not equate fault6 solely to a measured100ms CAN gap",
+  "actions": "read-only; no Agent restart, flash, reset, motion or latch clearing"
+}

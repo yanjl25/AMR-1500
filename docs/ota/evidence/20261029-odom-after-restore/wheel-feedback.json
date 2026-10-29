@@ -1,0 +1,143 @@
+[
+  {
+    "now": 714625000,
+    "motors": [
+      {
+        "state": 2,
+        "sdo_pending": 0,
+        "walk_inhibit": 0,
+        "poll_obj": 24675,
+        "position_poll_at": 714632000,
+        "last_position_sdo": 714632000,
+        "position_sdo_seen": 1,
+        "position_sdo_reads": 70735,
+        "position_sdo_errors": 0,
+        "stop_req": 0,
+        "fb_seen": 1,
+        "online": 1,
+        "last_alive": 714645000,
+        "last_fb": 29042000,
+        "last_sw": 714540000,
+        "last_alive_age_us": 4294947296,
+        "last_sw_age_us": 85000,
+        "last_fb_age_us": 685583000,
+        "last_position_sdo_age_us": 4294960296
+      },
+      {
+        "state": 2,
+        "sdo_pending": 0,
+        "walk_inhibit": 0,
+        "poll_obj": 24675,
+        "position_poll_at": 714655000,
+        "last_position_sdo": 714655000,
+        "position_sdo_seen": 1,
+        "position_sdo_reads": 55647,
+        "position_sdo_errors": 0,
+        "stop_req": 0,
+        "fb_seen": 1,
+        "online": 1,
+        "last_alive": 714675000,
+        "last_fb": 29127000,
+        "last_sw": 714654000,
+        "last_alive_age_us": 4294917296,
+        "last_sw_age_us": 4294938296,
+        "last_fb_age_us": 685498000,
+        "last_position_sdo_age_us": 4294937296
+      }
+    ]
+  },
+  {
+    "now": 715688000,
+    "motors": [
+      {
+        "state": 2,
+        "sdo_pending": 1,
+        "walk_inhibit": 0,
+        "poll_obj": 24675,
+        "position_poll_at": 715692000,
+        "last_position_sdo": 715692000,
+        "position_sdo_seen": 1,
+        "position_sdo_reads": 70841,
+        "position_sdo_errors": 0,
+        "stop_req": 0,
+        "fb_seen": 1,
+        "online": 1,
+        "last_alive": 715710000,
+        "last_fb": 29042000,
+        "last_sw": 715541000,
+        "last_alive_age_us": 4294945296,
+        "last_sw_age_us": 147000,
+        "last_fb_age_us": 686646000,
+        "last_position_sdo_age_us": 4294963296
+      },
+      {
+        "state": 2,
+        "sdo_pending": 1,
+        "walk_inhibit": 0,
+        "poll_obj": 24675,
+        "position_poll_at": 715725000,
+        "last_position_sdo": 715707000,
+        "position_sdo_seen": 1,
+        "position_sdo_reads": 55730,
+        "position_sdo_errors": 0,
+        "stop_req": 0,
+        "fb_seen": 1,
+        "online": 1,
+        "last_alive": 715741000,
+        "last_fb": 29127000,
+        "last_sw": 715654000,
+        "last_alive_age_us": 4294914296,
+        "last_sw_age_us": 34000,
+        "last_fb_age_us": 686561000,
+        "last_position_sdo_age_us": 4294948296
+      }
+    ]
+  },
+  {
+    "now": 716751000,
+    "motors": [
+      {
+        "state": 2,
+        "sdo_pending": 0,
+        "walk_inhibit": 0,
+        "poll_obj": 24684,
+        "position_poll_at": 716752000,
+        "last_position_sdo": 716752000,
+        "position_sdo_seen": 1,
+        "position_sdo_reads": 70948,
+        "position_sdo_errors": 0,
+        "stop_req": 0,
+        "fb_seen": 1,
+        "online": 1,
+        "last_alive": 716775000,
+        "last_fb": 29042000,
+        "last_sw": 716540000,
+        "last_alive_age_us": 4294943296,
+        "last_sw_age_us": 211000,
+        "last_fb_age_us": 687709000,
+        "last_position_sdo_age_us": 4294966296
+      },
+      {
+        "state": 2,
+        "sdo_pending": 0,
+        "walk_inhibit": 0,
+        "poll_obj": 24675,
+        "position_poll_at": 716786000,
+        "last_position_sdo": 716786000,
+        "position_sdo_seen": 1,
+        "position_sdo_reads": 55813,
+        "position_sdo_errors": 0,
+        "stop_req": 0,
+        "fb_seen": 1,
+        "online": 1,
+        "last_alive": 716805000,
+        "last_fb": 29127000,
+        "last_sw": 716654000,
+        "last_alive_age_us": 4294913296,
+        "last_sw_age_us": 97000,
+        "last_fb_age_us": 687624000,
+        "last_position_sdo_age_us": 4294932296
+      }
+    ]
+  }
+]
