@@ -2,6 +2,11 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#ifdef _WIN32
+#include <io.h>
+#include <fcntl.h>
+#include <sys/stat.h>
+#endif
 
 static unsigned checks;
 #define CHECK(x) do { ++checks; if (!(x)) { \
@@ -301,8 +306,57 @@ static int check_seed(const char *path,const char *image_path)
     free(image);fclose(file);return ok?0:8;
 }
 
+/* Local maintenance planning only: production codec/state machine over a file
+ * snapshot. Does not access hardware. Device writer must recheck the snapshot. */
+static int metadata_file(const char *path, nor_t *nor)
+{
+    FILE *f=fopen(path,"rb"); if(!f)return 2;
+    memset(nor,0,sizeof *nor);nor->budget=-1;
+    bool ok=fread(nor->bytes,1,sizeof nor->bytes,f)==sizeof nor->bytes && fgetc(f)==EOF;
+    fclose(f);return ok?0:3;
+}
+static int stage_file(const char *seed,const char *package,const char *output)
+{
+    nor_t nor; if(metadata_file(seed,&nor))return 2;
+    if(check_package(package))return 3;
+    FILE *f=fopen(package,"rb"); if(!f)return 4;
+    uint8_t h[64];bool ok=fread(h,1,64,f)==64;fclose(f);
+    amr_ota_image_t candidate;amr_ota_metadata_t m,next;unsigned slot;
+    amr_ota_io_t io=io_for(&nor);
+    if(!ok || amr_ota_header_decode(h,true,&candidate)!=AMR_OTA_OK ||
+       amr_ota_metadata_load(&io,&m,&slot)!=AMR_OTA_OK ||
+       candidate.version<=m.active.version ||
+       amr_ota_stage(&m,&candidate,&next)!=AMR_OTA_OK ||
+       amr_ota_metadata_store(&io,&next)!=AMR_OTA_OK)return 5;
+#ifdef _WIN32
+    /* The installed MinGW uses MSVCRT, which lacks fopen's C11 x mode. */
+    int fd=_open(output,_O_CREAT|_O_EXCL|_O_WRONLY|_O_BINARY,_S_IREAD|_S_IWRITE);
+    if(fd<0)return 6;
+    f=_fdopen(fd,"wb");if(!f){_close(fd);return 6;}
+#else
+    f=fopen(output,"wbx");if(!f)return 6;
+#endif
+    ok=fwrite(nor.bytes,1,sizeof nor.bytes,f)==sizeof nor.bytes;
+    if(fclose(f))ok=false;
+    return ok?0:7;
+}
+static int metadata_json(const char *path)
+{
+    nor_t nor;if(metadata_file(path,&nor))return 2;
+    amr_ota_io_t io=io_for(&nor);amr_ota_metadata_t m;unsigned slot;
+    if(amr_ota_metadata_load(&io,&m,&slot)!=AMR_OTA_OK)return 3;
+    printf("{\"slot\":%u,\"generation\":%lu,\"state\":%u,\"attempts\":%lu,"
+           "\"active_version\":%lu,\"active_size\":%lu,\"active_crc\":%lu,"
+           "\"candidate_version\":%lu,\"rollback_version\":%lu}\n",slot,
+           (unsigned long)m.generation,(unsigned)m.state,(unsigned long)m.trial_attempts,
+           (unsigned long)m.active.version,(unsigned long)m.active.size,(unsigned long)m.active.crc32,
+           (unsigned long)m.candidate.version,(unsigned long)m.rollback.version);
+    return 0;
+}
 int main(int argc, char **argv)
 {
+    if(argc==5 && strcmp(argv[1],"--plan-stage")==0)return stage_file(argv[2],argv[3],argv[4]);
+    if(argc==3 && strcmp(argv[1],"--metadata-json")==0)return metadata_json(argv[2]);
     if (argc == 3 && strcmp(argv[1], "--check-package") == 0) return check_package(argv[2]);
     if (argc == 4 && strcmp(argv[1], "--check-seed") == 0) return check_seed(argv[2],argv[3]);
     test_images(); test_journal(); test_states();
