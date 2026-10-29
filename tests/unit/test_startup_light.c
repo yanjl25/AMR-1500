@@ -27,8 +27,12 @@ int main(void)
     local(MB_HOME_LIFT,0,SS_P_LIFT_HOME,true);check(0,0,255,AMR_DMX_MODE_BREATH,1);
     local(MB_HOME_ROTATE,0,SS_P_ROTATE_HOME,true);check(0,0,255,AMR_DMX_MODE_BREATH,1);
     local(MB_FAULT,SS_B_MANUAL,0,true);check(255,0,0,AMR_DMX_MODE_BLINK,1);
+    local(MB_READY,SS_B_CHARGING,0,true);check(0,255,255,AMR_DMX_MODE_BREATH,1);
+    local(MB_WAITING,SS_B_CHARGING|SS_B_MANUAL,0,true);check(0,255,255,AMR_DMX_MODE_BREATH,1);
+    local(MB_FAULT,SS_B_CHARGING,0,true);check(255,0,0,AMR_DMX_MODE_BLINK,1);
     amr_dmx_scene_set_all(&safety,255,0,0,AMR_DMX_MODE_BLINK,2);
     assert(amr_dmx_submit(AMR_DMX_PRIO_SAFETY,&safety)==AMR_OK);
+    local(MB_READY,SS_B_CHARGING,0,true);check(255,0,0,AMR_DMX_MODE_BLINK,2);
     local(MB_WAITING,SS_B_MANUAL,0,true);check(255,0,0,AMR_DMX_MODE_BLINK,2);
     assert(amr_dmx_clear(AMR_DMX_PRIO_SAFETY)==AMR_OK);
     check(255,255,0,AMR_DMX_MODE_BLINK,1);

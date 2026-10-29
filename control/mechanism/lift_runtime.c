@@ -192,13 +192,15 @@ void amr_lift_runtime_step(const amr_motor_status_t *m, const state_safety_t *s,
         if(s_config.recover_output_on_local_reset){next.output_fault=false;}
     }
     if(s_recovery_pending){allowed=false;}
-    /* Communication pause is zero-only, not a lost physical reference. Never
-     * apply this exception to a safety/manual/driver/charging block. */
+    /* Communication/charging pauses are zero-only, not lost references.
+     * Never apply them to safety/manual/driver blocks or bad feedback. */
     const bool link_pause=safety_ok && !s_recovery_pending && !next.output_fault &&
         amr_startup_link_pause_only(now) && (!online || changed ||
         !amr_startup_axis_allowed(MECHANISM_LIFT,s_action.status.phase,now));
-    if(link_pause){have_motion=have_control=false;}
-    if(changed && !link_pause){(void)amr_mechanism_action_step(&s_action,&next.feedback,false,now);}
+    const bool normal_pause=link_pause || (safety_ok && !s_recovery_pending && !next.output_fault &&
+        amr_startup_charging_pause_only(now));
+    if(normal_pause){have_motion=have_control=false;}
+    if(changed && !normal_pause){(void)amr_mechanism_action_step(&s_action,&next.feedback,false,now);}
     if(have_motion){
         next.submission_id=motion.action_id;
         next.submission_rc=amr_mechanism_action_submit(&s_action,&motion,&next.feedback,
@@ -214,7 +216,7 @@ void amr_lift_runtime_step(const amr_motor_status_t *m, const state_safety_t *s,
             next.feedback.stopped_confirmed=next.feedback.holding_verified=false;
         }
     }
-    if(link_pause){amr_mechanism_action_link_stop(&s_action,&next.feedback,now);}
+    if(normal_pause){amr_mechanism_action_link_stop(&s_action,&next.feedback,now);}
     else if(s_velocity_enabled){
         (void)amr_mechanism_velocity_step(&s_action,&next.feedback,allowed && !changed,
             s_velocity_target,s_velocity_generation,now);

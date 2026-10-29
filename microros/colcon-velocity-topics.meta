@@ -30,6 +30,8 @@
     "microxrcedds_client": {
       "cmake-args": [
         "-DUCLIENT_PIC=OFF",
+        "-DUCLIENT_HARD_LIVELINESS_CHECK=ON",
+        "-DUCLIENT_HARD_LIVELINESS_CHECK_TIMEOUT=10000",
         "-DUCLIENT_PROFILE_UDP=OFF",
         "-DUCLIENT_PROFILE_TCP=OFF",
         "-DUCLIENT_PROFILE_DISCOVERY=OFF",

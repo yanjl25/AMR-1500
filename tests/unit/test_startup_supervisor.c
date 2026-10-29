@@ -246,8 +246,23 @@ static void home_failure_without_global_latch(void)
     in.mechanism_recovery_required=true;tick(10000);
     CHECK(!view.decision.permits && (view.decision.blocks&SS_B_MANUAL));
 }
+static void charging_pause_is_not_a_safety_override(void)
+{
+    setup(false,false,true);ready();
+    CHECK(!amr_startup_charging_pause_only(now));
+    in.charging=true;tick(10000);
+    CHECK(view.decision.state==SS_CHARGING && view.decision.permits==0);
+    CHECK(amr_startup_charging_pause_only(now));
+    CHECK(!amr_startup_charging_pause_only(now+AMR_STARTUP_TTL_US));
+    in.agent_online=false;tick(10000);CHECK(amr_startup_charging_pause_only(now));
+    in.drives_healthy=false;tick(10000);CHECK(!amr_startup_charging_pause_only(now));
+    in.drives_healthy=true;tick(10000);CHECK(amr_startup_charging_pause_only(now));
+    active[AMR_SSRC_ESTOP]=true;tick(10000);
+    CHECK(!amr_startup_charging_pause_only(now));
+}
 int main(void)
 {
+    charging_pause_is_not_a_safety_override();
     startup_and_disabled_key();low_soc_is_report_only_and_estop_still_latches();
     interlocks_and_new_fault_race();offline_confirmation_and_command_fence();
     gpio_button_and_invalid_sample();exact_threshold_and_long_uptime();

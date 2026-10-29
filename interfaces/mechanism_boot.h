@@ -3,7 +3,7 @@
 #include "mechanism_action.h"
 typedef enum {MB_INIT,MB_WAITING,MB_HOME_LIFT,MB_HOME_ROTATE,MB_READY,MB_FAULT} mechanism_boot_phase_t;
 typedef struct {
-    bool permitted,online,rearmed,link_wait;
+    bool permitted,online,rearmed,link_wait,charging_wait;
     uint32_t recovery_epoch;
     mechanism_action_status_t lift,rotate;
     bool lift_stopped,lift_holding,rotate_stopped,rotate_holding;
