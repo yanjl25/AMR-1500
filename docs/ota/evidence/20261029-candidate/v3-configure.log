@@ -1,0 +1,16 @@
+loading initial cache file cmake/ota-migration-baseline.cmake
+-- AMR 工具链根目录 : F:/Program Files/13.2 Rel1
+-- AMR 编译器       : arm-none-eabi-gcc.exe (Arm GNU Toolchain 13.2.rel1 (Build arm-13.7)) 13.2.1 20231009
+-- AMR 工具链根目录 : F:/Program Files/13.2 Rel1
+-- AMR 编译器       : arm-none-eabi-gcc.exe (Arm GNU Toolchain 13.2.rel1 (Build arm-13.7)) 13.2.1 20231009
+-- The C compiler identification is GNU 13.2.1
+-- The ASM compiler identification is GNU
+-- Found assembler: F:/Program Files/13.2 Rel1/bin/arm-none-eabi-gcc.exe
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: F:/Program Files/13.2 Rel1/bin/arm-none-eabi-gcc.exe - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Configuring done (3.9s)
+-- Generating done (0.1s)
+-- Build files have been written to: E:/200 project/45 AMR/firmware-ota/build/ota-candidate-size

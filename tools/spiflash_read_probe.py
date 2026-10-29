@@ -56,7 +56,7 @@ class ReadSPI:
 
 
 @contextmanager
-def borrow_spi(t,audit):
+def borrow_spi(t,audit,allow_released_boot=False):
     # Fail before any mutation if an application currently owns the peripheral.
     apb=t.read32(RCC_APB2);ahb=t.read32(RCC_AHB1)
     if apb&(1<<12):raise RuntimeError('SPI1 clock already enabled; will not share it')
@@ -65,7 +65,13 @@ def borrow_spi(t,audit):
     for port,pin in PINS:
         values={off:t.read32(port+off) for off in (0,4,8,12,20,32)}
         mode=(values[0]>>(pin*2))&3;af=(values[32]>>(pin*4))&15
-        if mode not in (0,3) and not (port==0x40020400 and pin==4 and mode==2 and af==0):
+        # OTA Boot disables/resets SPI1 before APP handoff, but deliberately
+        # leaves AF5 and deasserted CS configured. Explicit maintenance callers
+        # must verify the running readonly image/handoff before allowing this.
+        boot_idle=allow_released_boot and (
+            (port!=0x40020c00 and mode==2 and af==5) or
+            (port==0x40020c00 and mode==1 and values[20]&(1<<pin) and not values[4]&(1<<pin)))
+        if mode not in (0,3) and not (port==0x40020400 and pin==4 and mode==2 and af==0) and not boot_idle:
             raise RuntimeError('SPI pin already owned: '+hex(port)+'/'+str(pin))
         saved.append((port,pin,values))
     audit['gpio_before']=[dict(port=hex(p),pin=n,registers={hex(k):hex(v) for k,v in r.items()}) for p,n,r in saved]

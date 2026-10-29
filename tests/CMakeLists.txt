@@ -367,6 +367,8 @@ endif()
 add_test(NAME ota_update_core COMMAND amr_ota_update_tests)
 add_test(NAME ota_candidate_swd COMMAND ${Python3_EXECUTABLE}
     ${CMAKE_CURRENT_SOURCE_DIR}/test_ota_candidate_swd.py $<TARGET_FILE:amr_ota_update_tests>)
+add_test(NAME ota_trial_observe COMMAND ${Python3_EXECUTABLE}
+    ${CMAKE_CURRENT_SOURCE_DIR}/test_ota_trial_observe.py)
 add_executable(amr_ota_trial_tests unit/test_ota_trial.c ../app/ota_trial_board.c host/critical_host.c)
 target_include_directories(amr_ota_trial_tests PRIVATE host/ota_trial ../app ../platform)
 target_link_libraries(amr_ota_trial_tests PRIVATE amr_ota_core amr_core)

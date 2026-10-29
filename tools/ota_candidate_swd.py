@@ -87,11 +87,15 @@ def main():
     p=argparse.ArgumentParser(description=__doc__)
     for name in ['draft','rescue','package','core','out-dir']:p.add_argument('--'+name,type=Path,required=True)
     p.add_argument('--uid',required=True);p.add_argument('--stage',action='store_true',required=True)
+    p.add_argument('--installed-draft',type=Path)
     a=p.parse_args()
     if verify(a.draft)['kind']!='migration_draft' or verify(a.rescue)['kind']!='rescue_capture':raise ValueError('Wrong bundles')
     data=a.package.read_bytes();info=inspect_package(data)
     image=(a.draft/'baseline/amr_firmware.bin').read_bytes()
     if data[64:]!=image:raise ValueError('Only exact verified permanent-readonly baseline allowed')
+    installed=a.installed_draft or a.draft
+    if verify(installed)['kind']!='migration_draft':raise ValueError('Wrong installed draft')
+    active_image=(installed/'baseline/amr_firmware.bin').read_bytes()
     a.out_dir.mkdir(parents=True,exist_ok=False)
     padded=data+b'\xff'*(len(data)%2);audit=dict(status='started',transactions=[],scope='maintenance SWD; candidate+inactive journal only',package=info)
     try:
@@ -102,13 +106,13 @@ def main():
             handoff=bytes(t.read_memory_block8(0x2001ff80,64))
             if handoff[:4]!=b'HOF2' or zlib.crc32(handoff[:60])!=int.from_bytes(handoff[60:64],'little'):
                 raise RuntimeError('Invalid running Boot handoff')
-            actual=b''.join(bytes(t.read_memory_block8(0x08010000+n,min(16384,len(image)-n))) for n in range(0,len(image),16384))
-            if actual!=image:raise RuntimeError('Installed application is not verified readonly baseline')
-            with borrow_spi(t,audit):
+            actual=b''.join(bytes(t.read_memory_block8(0x08010000+n,min(16384,len(active_image)-n))) for n in range(0,len(active_image),16384))
+            if actual!=active_image:raise RuntimeError('Installed application is not verified readonly baseline')
+            with borrow_spi(t,audit,allow_released_boot=True):
                 w=Writer(t,audit);audit['identity']=identity(w)
                 before=w.read_all(0x700000,8192);(a.out_dir/'metadata-before.bin').write_bytes(before)
                 current=metadata(a.core,a.out_dir/'metadata-before.bin')
-                if current['state']!=1 or current['active_size']!=len(image) or current['active_crc']!=zlib.crc32(image):raise RuntimeError('Active mismatch/not confirmed')
+                if current['state']!=1 or current['active_size']!=len(active_image) or current['active_crc']!=zlib.crc32(active_image):raise RuntimeError('Active mismatch/not confirmed')
                 subprocess.run([str(a.core),'--plan-stage',str(a.out_dir/'metadata-before.bin'),str(a.package),str(a.out_dir/'metadata-planned.bin')],check=True)
                 planned=(a.out_dir/'metadata-planned.bin').read_bytes();next_state=metadata(a.core,a.out_dir/'metadata-planned.bin')
                 slot=1-current['slot'];base=slot*4096

@@ -1,0 +1,13 @@
+Board ID 48FE is not recognized
+Traceback (most recent call last):
+  File "E:\200 project\45 AMR\firmware-ota\tools\ota_candidate_swd.py", line 138, in <module>
+    if __name__=='__main__':main()
+                            ~~~~^^
+  File "E:\200 project\45 AMR\firmware-ota\tools\ota_candidate_swd.py", line 107, in main
+    with borrow_spi(t,audit):
+         ~~~~~~~~~~^^^^^^^^^
+  File "D:\python\Lib\contextlib.py", line 141, in __enter__
+    return next(self.gen)
+  File "E:\200 project\45 AMR\firmware-ota\tools\spiflash_read_probe.py", line 69, in borrow_spi
+    raise RuntimeError('SPI pin already owned: '+hex(port)+'/'+str(pin))
+RuntimeError: SPI pin already owned: 0x40020000/5

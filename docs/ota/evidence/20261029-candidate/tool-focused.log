@@ -1,0 +1,9 @@
+Test project E:/200 project/45 AMR/firmware-ota/build/ota-host
+    Start 41: ota_candidate_swd
+1/2 Test #41: ota_candidate_swd ................   Passed    0.47 sec
+    Start 42: ota_trial_observe
+2/2 Test #42: ota_trial_observe ................   Passed    1.00 sec
+
+100% tests passed, 0 tests failed out of 2
+
+Total Test time (real) =   1.48 sec
