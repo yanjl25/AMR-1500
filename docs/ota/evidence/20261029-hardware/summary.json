@@ -1,0 +1,24 @@
+{
+  "date": "2026-10-29",
+  "internal_dual_read": "PASS_1MiB_each",
+  "internal_sha256": "ba1eb6c63caa5fce2f9aacecde8fb7ea5aac76cc73b078670a98a46a40105d17",
+  "external_dual_read": "PASS_16MiB_each",
+  "external_sha256": "9744b018ee4194e04de588f7c52243004e1bb8297a3e2b5b5972698eb75c0d54",
+  "gpio_spi_dma_backup_sram_restoration": "PASS_each_session",
+  "rescue_verify": "PASS",
+  "matched_firmware": "charging-normal-20261029-a28be522",
+  "COM_NC": "user confirmed",
+  "session_cleanup_charging_recovery": "user reports passed; not independently rerun",
+  "host_tests": "69/69",
+  "flash_written": false,
+  "core_halted_or_reset": false,
+  "preflash_read": "permits=0; mechanisms stopped; safety estop=0 in both samples",
+  "blocked": "await actual ESTOP assertion; no programming performed",
+  "hardware_tests": {
+    "migration_boot": "NOT_RUN",
+    "SRAM_reset": "NOT_RUN",
+    "trial_confirmation": "NOT_RUN",
+    "timeout_rollback": "NOT_RUN",
+    "power_cut": "NOT_RUN"
+  }
+}
