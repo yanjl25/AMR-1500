@@ -31,7 +31,8 @@
       "candidate_version": 0,
       "rollback_version": 2
     },
-    "power_reconnection": "WAIT_USER_SAFE_RECONNECT"
+    "power_reconnection": "PASS_user_deenergized_reconnect_and_cold_restart;10_samples_all_drives_valid_healthy_BMS_online_ESTOP_readonly"
   },
-  "deployment_ready": false
+  "deployment_ready": false,
+  "current_state": "CONFIRMED version2 generation14; no pending candidate; all drives healthy; permanent readonly, permits0"
 }

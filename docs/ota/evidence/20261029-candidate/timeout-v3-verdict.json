@@ -32,5 +32,5 @@
   "full_internal_1MiB_matches_old_image": true,
   "options_boot_upper512_preserved": true,
   "timing_limit": "About 0.53s SWD sampling; does not prove millisecond deadline/jitter bound",
-  "power_reconnection": "waiting user to restore with supply deenergized"
+  "power_reconnection": "PASS_10_samples_all_drives_valid_healthy_after_user_reconnect_and_power_cycle"
 }
