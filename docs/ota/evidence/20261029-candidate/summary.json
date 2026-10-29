@@ -1,0 +1,24 @@
+{
+  "date": "2026-10-29",
+  "host_tests": "71/71",
+  "released_boot_pin_tests": "6/6",
+  "maintenance_transport": "SWD only; production PC-RK service not implemented",
+  "v2": {
+    "stage": "PASS generation2",
+    "trial_and_confirmation": "PASS observed TRIAL -> JUST_CONFIRMED",
+    "final_metadata": "CONFIRMED generation7 active2 rollback1",
+    "internal_and_rollback_readback": "PASS same payload; not different-binary restoration",
+    "elapsed_observed_s": 220.011,
+    "readonly_estop": "PASS"
+  },
+  "v3": {
+    "candidate_build_id": "139bec8f",
+    "candidate_bytes": 215152,
+    "installed_build_id": "18537b95",
+    "installed_bytes": 314208,
+    "stage": "PASS generation8 active2 candidate3",
+    "trial": "NOT_STARTED",
+    "blocker": "waiting user confirmation of independent drive power OFF, MCU/BMS stay powered"
+  },
+  "deployment_ready": false
+}

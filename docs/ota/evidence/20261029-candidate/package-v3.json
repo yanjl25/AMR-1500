@@ -1,0 +1,11 @@
+{
+  "format": 1,
+  "board_class": "0xf4070001",
+  "boot_abi": 2,
+  "interface_version": 401,
+  "load_address": "0x8010000",
+  "image_bytes": 215152,
+  "image_crc32": "deb278d8",
+  "release_version": 3,
+  "authentication": "UNSIGNED_LAB_ONLY"
+}

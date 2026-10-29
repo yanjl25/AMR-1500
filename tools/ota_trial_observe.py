@@ -74,6 +74,11 @@ def main():
             if bytes(t.read_memory_block8(0x1fff7a10,12)).hex()!=a.uid:raise RuntimeError('Wrong MCU')
             if not t.read32(0x40021810)&128:raise RuntimeError('ESTOP not asserted')
             report['before']=decode(bytes(t.read_memory_block8(0x2001ff80,64)))
+            if a.reset and (t.read32(0xe000ed08)!=0x08010000 or
+                            not report['before'].get('valid') or
+                            report['before'].get('entered')!=1 or
+                            report['before'].get('kind')==1):
+                raise RuntimeError('Already installing/trial or invalid app; refuse extra reset')
             start=time.monotonic()
             if a.reset:
                 t.reset(Target.ResetType.SYSRESETREQ)
