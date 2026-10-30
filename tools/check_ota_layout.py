@@ -7,7 +7,7 @@ import subprocess
 from pathlib import Path
 
 
-def check(path, offset, objdump, boot=False, migration=False):
+def check(path, offset, objdump, boot=False, migration=False, storage=False):
     data = path.read_bytes()
     if data[:7] != b'\x7fELF\x01\x01\x01':
         raise ValueError('Expected ELF32 little-endian')
@@ -67,8 +67,14 @@ def check(path, offset, objdump, boot=False, migration=False):
         if symbols.get('__amr_handoff_start__') != expected_stack or any(
                 symbols[name] > expected_stack for name in ('_edata','_ebss')):
             raise ValueError('SRAM handoff overlaps initialized application storage')
+    forbidden = ('amr_ota_boot_confirm','amr_ota_boot_run','HAL_FLASH_Program','HAL_FLASHEx_Erase','flash_operation')
+    if not storage:
+        forbidden += ('amr_ota_metadata_store','amr_ota_nor_program')
+    if storage and (not offset or not migration or symbol_word('amr_ota_storage_marker')!=0x53544F52 or
+                    any(name not in symbols for name in ('amr_ota_storage_create','amr_ota_boot_stage','amr_ota_nor_program'))):
+        raise ValueError('Storage adapter requires permanent readonly, explicit marker and retained adapter')
     if offset and ('amr_ota_app_early_init' not in symbols or 'amr_ota_app_observe' not in symbols
-                   or any(name in symbols for name in ('amr_ota_boot_confirm','amr_ota_metadata_store','amr_ota_nor_program'))):
+                   or any(name in symbols for name in forbidden)):
         raise ValueError('Trial application integration missing or runtime Flash-confirm path linked')
     flash_end = base
     for index in range(header[10]):
@@ -117,7 +123,7 @@ def check(path, offset, objdump, boot=False, migration=False):
             if program[0] == 1 and (program[6] & 3) == 3:
                 raise ValueError('Writable executable LOAD segment')
         ram_bytes = end - start
-    return dict(result='PASS', mode='bootloader' if boot else 'migration' if migration else 'offset' if offset else 'normal',
+    return dict(result='PASS', mode='storage' if storage else 'bootloader' if boot else 'migration' if migration else 'offset' if offset else 'normal',
                 vector_base=hex(base), initial_msp=hex(stack), reset_handler=hex(reset),
                 flash_load_bytes=flash_end - base, flash_capacity=limit - base,
                 system_init_wrapper=offset, migration_readonly=migration, unsigned_lab=unsigned_lab,
@@ -127,12 +133,12 @@ def check(path, offset, objdump, boot=False, migration=False):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('elf', type=Path)
-    parser.add_argument('--kind', choices=['normal', 'offset', 'migration', 'bootloader'], required=True)
+    parser.add_argument('--kind', choices=['normal', 'offset', 'migration', 'storage', 'bootloader'], required=True)
     parser.add_argument('--objdump', type=Path, required=True)
     args = parser.parse_args()
     try:
-        result = check(args.elf, args.kind in ('offset','migration'), args.objdump,
-                       args.kind == 'bootloader', args.kind == 'migration')
+        result = check(args.elf, args.kind in ('offset','migration','storage'), args.objdump,
+                       args.kind == 'bootloader', args.kind in ('migration','storage'),args.kind=='storage')
     except (OSError, ValueError, KeyError, IndexError, struct.error, subprocess.CalledProcessError) as error:
         parser.exit(1, f'ELF layout rejected: {error}\n')
     print(json.dumps(result, indent=2))

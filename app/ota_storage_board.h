@@ -1,0 +1,25 @@
+#ifndef AMR_OTA_STORAGE_BOARD_H
+#define AMR_OTA_STORAGE_BOARD_H
+#include "ota_worker.h"
+#include "ota_nor.h"
+#include "FreeRTOS.h"
+#include "semphr.h"
+#include "task.h"
+#include "stm32f4xx_hal.h"
+/* Board-private. Exactly ONE instance for SPI1/PD3, shared by all users.
+ * Construct once before use; constructor does not configure pins or touch NOR.
+ * All subsequent callbacks are task-only. No automatic initialization/retry. */
+typedef struct {
+    StaticSemaphore_t mutex_storage;
+    SemaphoreHandle_t mutex;
+    TaskHandle_t owner;
+    SPI_HandleTypeDef spi;
+    amr_ota_nor_t nor;
+    bool initialized,verified,lab;
+    bool (*safety_gate)(void *);
+    void *gate_context;
+    amr_ota_image_t active;
+} amr_ota_storage_t;
+bool amr_ota_storage_create(amr_ota_storage_t *, bool (*)(void *), void *,
+    bool unsigned_lab,uint32_t idle_ms,uint32_t lease_ms,amr_ota_worker_io_t *);
+#endif

@@ -1,0 +1,70 @@
+{
+  "date": "2026-10-30",
+  "host_passed": 76,
+  "host_failed": 0,
+  "ELF_checks": {
+    "storage_accept": {
+      "result": "PASS",
+      "mode": "storage",
+      "vector_base": "0x8010000",
+      "initial_msp": "0x2001ff80",
+      "reset_handler": "0x8010ccd",
+      "flash_load_bytes": 325680,
+      "flash_capacity": 458752,
+      "system_init_wrapper": true,
+      "migration_readonly": true,
+      "unsigned_lab": null,
+      "ram_busy_bytes": 0,
+      "hardware_executed": false
+    },
+    "resources_accept": {
+      "result": "PASS",
+      "mode": "migration",
+      "vector_base": "0x8010000",
+      "initial_msp": "0x2001ff80",
+      "reset_handler": "0x8010ccd",
+      "flash_load_bytes": 314920,
+      "flash_capacity": 458752,
+      "system_init_wrapper": true,
+      "migration_readonly": true,
+      "unsigned_lab": null,
+      "ram_busy_bytes": 0,
+      "hardware_executed": false
+    },
+    "storage_rejected_as_migration": {
+      "result": "expected_rejection",
+      "reason": "Trial application integration missing or runtime Flash-confirm path linked"
+    },
+    "resources_rejected_as_storage": {
+      "result": "expected_rejection",
+      "reason": "'amr_ota_storage_marker'"
+    }
+  },
+  "source_sha256_LF": {
+    "app/ota_storage_board.c": "d595e78b68fdc3b62de7c232919e3e9d4f8b53e6989f3828633c3637e0395f7a",
+    "app/ota_storage_board.h": "27566d8240583702eebba5ce85bde6aac145a9642bd0f336b3d835099b3c97be",
+    "cmake/ota-storage-adapter.cmake": "78fdc4248c3b927b1913c784c1319cdd16203b360838335289ab42b1197698eb",
+    "cmake/ota-tcp-resources.cmake": "0ddc1f601ca6df857cb8fb1c444f91b4f8d2a8cee46726ccb2fcbf4b51d0935f",
+    "tools/check_ota_layout.py": "99df846ca9fe77d823c4cc17d1e19f7537ff9cf9b210e1499900d4b06560ba54",
+    "tools/build_ota_workspace.ps1": "5a97ed81a8d8a3fc48196e4310a25e53a217df3fef892c949f7e8facb2e1fdaf",
+    "CMakeLists.txt": "840659933edd687f37af1a277556cb0213265d78f25d6c0bba55a5b60969722f"
+  },
+  "logs": {
+    "host.log": "89e1542ad59a1009801635482ecc90ae179d1e705f6f59d136c50e8c55ce1d12",
+    "initial-layout-rejection.log": "8e2bd6815d6b8808d1d0bc062f3a4bcabf25e148d4b75b0310822f091217cb06",
+    "resources.log": "d23f574e2f2475a9e6d60f29204d63110310f9d4a242d8ff838d0883176bfafa",
+    "storage.log": "3c42dcf9f375259ccc43f9e8823c6d3736f8b0c15b5163b8df2b873414dc80b4"
+  },
+  "runtime_storage_state_allocated": false,
+  "target_constructor_called": false,
+  "hardware": "not_run",
+  "HAL_host_stub_test": "not_run",
+  "RK_modified": false,
+  "car_modified": false,
+  "remaining": [
+    "actual_fresh_safety_stationary_gate",
+    "Socket_RTOS_task",
+    "bounded_TX_drain_reset_binding",
+    "SPI_electrical_timing_and_mutex_runtime_validation"
+  ]
+}
