@@ -9383,7 +9383,8 @@
         "OTA-TC15B",
         "OTA-TC15C",
         "OTA-TC15D",
-        "OTA-TC15E"
+        "OTA-TC15E",
+        "OTA-TC15F"
       ],
       "packages": [
         "OTA-WP08",
@@ -15041,6 +15042,20 @@
         "docs/ota/evidence/20261030-query/summary.json"
       ],
       "execution_scope": "主机准入/QUERY白名单与ARM构建；Socket任务未实板运行"
+    },
+    {
+      "id": "OTA-TC15F",
+      "name": "QUERY迁移包标记和策略/SDK/种子校验",
+      "requirements": [
+        "OTA-REQ15"
+      ],
+      "status": "not_run",
+      "files": [
+        "tools/ota_migration.py",
+        "tests/test_ota_migration.py",
+        "docs/ota/13-独立下载通道与坏包验证方案.md"
+      ],
+      "evidence": []
     }
   ],
   "packages": [
@@ -16180,7 +16195,8 @@
         "OTA-TC15B",
         "OTA-TC15C",
         "OTA-TC15D",
-        "OTA-TC15E"
+        "OTA-TC15E",
+        "OTA-TC15F"
       ],
       "packages": [
         "OTA-WP07"

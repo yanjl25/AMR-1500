@@ -8,6 +8,7 @@
 #if !AMR_OTA_MIGRATION_READONLY || !AMR_OTA_TCP_SERVER
 #error "TCP commissioning requires the permanent motion-inhibited profile"
 #endif
+const uint32_t amr_ota_query_policy_marker=UINT32_C(0x51525931);
 static StaticTask_t tcb;
 static StackType_t stack[2048];
 static amr_ota_storage_t storage;

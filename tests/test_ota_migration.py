@@ -228,6 +228,7 @@ class MigrationTests(unittest.TestCase):
         with patch.object(migration.check_ota_layout,'check',return_value={'unsigned_lab':False}):
             with self.assertRaises(ValueError):migration.prepare(args)
         self.assertFalse(args.output.exists())
+
         args.boot_dir.mkdir();args.app_dir.mkdir()
         (args.boot_dir/'amr_bootloader.bin').write_bytes(b'WRONG')
         (args.app_dir/'amr_firmware.bin').write_bytes(self.app)
@@ -235,6 +236,35 @@ class MigrationTests(unittest.TestCase):
              patch.object(migration,'elf_payload',side_effect=[(self.boot,0x4C414232),(self.app,0x4D494752)]):
             with self.assertRaises(ValueError):migration.prepare(args)
         self.assertFalse(args.output.exists())
+
+    def test_query_bundle_requires_marker_and_explicit_policy(self):
+        source,sdk=self.source_sdk()
+        boot_dir,app_dir=self.root/'query-boot',self.root/'query-app'
+        for directory,prefix,payload in [(boot_dir,'amr_bootloader',self.boot),(app_dir,'amr_firmware',self.app)]:
+            directory.mkdir()
+            for suffix in ['.elf','.hex','.map']:(directory/(prefix+suffix)).write_bytes(b'SYNTHETIC')
+            (directory/(prefix+'.bin')).write_bytes(payload)
+            for name in ['CMakeCache.txt','source-config-id.txt','compile_commands.json']:(directory/name).write_text('SYNTHETIC')
+        args=SimpleNamespace(boot_dir=boot_dir,app_dir=app_dir,source_archive=source,sdk_dir=sdk,
+            objdump=Path('not-run'),output=self.root/'query-draft',source_commit='b'*40,
+            version=1,unsigned_lab=True,app_policy='query')
+        marker=[0x51525931]
+        def payload(path,base,end,name):
+            if name=='amr_boot_policy_marker':return self.boot,0x4C414232
+            if name=='amr_ota_query_policy_marker':return self.app,marker[0]
+            return self.app,0x4D494752
+        with patch.object(migration.check_ota_layout,'check',return_value={'unsigned_lab':True}),patch.object(migration,'elf_payload',side_effect=payload):
+            marker[0]=0
+            with self.assertRaises(ValueError):migration.prepare(args)
+            self.assertFalse(args.output.exists())
+            marker[0]=0x51525931
+            self.assertEqual(migration.prepare(args)['result'],'PASS')
+            info=json.loads((args.output/migration.MANIFEST).read_text(encoding='utf-8'))
+            self.assertEqual(info['application_policy'],'query')
+            self.assertFalse(info['deployment_ready'])
+            info['network_reset_allowed']=True
+            (args.output/migration.MANIFEST).write_text(json.dumps(info),encoding='utf-8')
+            with self.assertRaises(ValueError):migration.verify(args.output)
 
 
 if __name__ == '__main__':
