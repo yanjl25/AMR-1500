@@ -51,7 +51,10 @@ void amr_rotate_runtime_set_online(bool online)
     if(s_online!=online){
         s_session++;s_online=online;s_status.online=online;
         s_status.session_generation=s_session;
-        if(!online){s_have_motion=s_have_control=false;}
+        if(!online){
+            if(!s_config.local_home_without_agent || s_motion.op!=MECHANISM_HOME){s_have_motion=false;}
+            s_have_control=false;
+        }
     }
     amr_critical_exit();
 }
@@ -60,7 +63,7 @@ amr_rc_t amr_rotate_runtime_enqueue(const mechanism_action_request_t *r)
     if(r==NULL || (unsigned)r->op>MECHANISM_CANCEL){return AMR_ERR_PARAM;}
     const bool control=r->op==MECHANISM_CANCEL || r->op==MECHANISM_STOP;
     amr_rc_t rc=AMR_OK;amr_critical_enter();
-    if(!s_initialized || !s_online || (!control &&
+    if(!s_initialized || (!s_online && !(s_config.local_home_without_agent && r->op==MECHANISM_HOME)) || (!control &&
        (!s_status.motion_configured || !s_status.motion_permitted))){rc=AMR_ERR_NOT_READY;}
     else if(!control && !amr_startup_command_allowed(
         r->op==MECHANISM_HOME?SS_P_ROTATE_HOME:SS_P_ROTATE_POSITION,r->accepted_at,0u)){
@@ -110,7 +113,8 @@ void amr_rotate_runtime_step(const amr_motor_status_t *m,const state_safety_t *s
     const uint32_t startup_epoch=amr_startup_action_epoch();
     const uint32_t recovery_epoch=amr_startup_recovery_epoch();
     const bool startup_changed=startup_epoch!=s_startup_epoch;
-    const bool changed=session!=s_seen_session || startup_changed;s_seen_session=session;
+    const bool local_home=s_config.local_home_without_agent && !s_action.status.homed;
+    const bool changed=(!local_home && session!=s_seen_session) || startup_changed;s_seen_session=session;
     s_startup_epoch=startup_epoch;
     if(recovery_epoch!=s_recovery_epoch){
         if(s_recovery_epoch!=0u || recovery_epoch>1u){s_recovery_pending=true;}
@@ -120,9 +124,8 @@ void amr_rotate_runtime_step(const amr_motor_status_t *m,const state_safety_t *s
     const bool safe=s!=NULL && s->sampled && s->io_valid && fresh(n,s->stamp,100000) &&
         !s->estop && !s->bumper_front && !s->bumper_rear && !s->low_battery;
     const bool battery=!amr_bms_charging_inhibit(b,n);
-    /* Startup HOME is local, but v1 waits for its initial Agent session. Once
-     * attempted it is never retried by a reconnect or safety-input release. */
-    allowed=allowed && safe && battery && online && next.motion_configured &&
+    /* Only local HOME may run offline; ordinary motion needs an Agent. */
+    allowed=allowed && safe && battery && (online || local_home) && next.motion_configured &&
         amr_startup_axis_allowed(MECHANISM_ROTATE,s_action.status.phase,n);
     next.motion_permitted=allowed && !changed;
     amr_lift_powered_hold_step(&s_hold,m,s_action.status.boot_generation,s_stop_at,n,&next.powered_hold);
@@ -148,7 +151,7 @@ void amr_rotate_runtime_step(const amr_motor_status_t *m,const state_safety_t *s
         if(s_config.recover_output_on_local_reset){next.output_fault=false;}
     }
     if(s_recovery_pending){allowed=false;next.motion_permitted=false;}
-    const bool link_pause=safe && battery && !s_recovery_pending && !next.output_fault &&
+    const bool link_pause=!local_home && safe && battery && !s_recovery_pending && !next.output_fault &&
         amr_startup_link_pause_only(n) && (!online || changed ||
         !amr_startup_axis_allowed(MECHANISM_ROTATE,s_action.status.phase,n));
     /* Also cover the tick before the Supervisor sees fresh BMS charging.
@@ -195,7 +198,7 @@ void amr_rotate_runtime_step(const amr_motor_status_t *m,const state_safety_t *s
     next.center_encoder=s_action.center_encoder;next.auto_home_started=s_auto_attempted;
     next.begin_stop_check=false;
     amr_critical_enter();
-    if(s_session!=session || !s_online){next.drive_target=0;next.motion_permitted=false;}
+    if(!local_home && (s_session!=session || !s_online)){next.drive_target=0;next.motion_permitted=false;}
     if(next.drive_target==0){if(!s_zero){s_stop_at=n;next.begin_stop_check=true;}s_zero=true;}
     else{s_zero=false;}
     if(!s_recovery_pending){next.recovery_epoch=s_recovery_epoch;}

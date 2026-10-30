@@ -21,13 +21,17 @@ int main(void)
         amr_drive_odom_capture(&c,&copy,&right,&params,now,&p);
         amr_odom_gap_bench_observe(&b,&p,now);
         if(b.state==2u && now-b.gap_at>=100000u){assert(!amr_drive_odom_valid(&p,now));}
-        if(b.state==3u || b.state==4u){assert(!p.continuous && p.fault==6u);}
+        if(b.state==3u || b.state==4u){
+            assert(p.fault==6u);
+            if(now-b.resume_at>=220000u){assert(p.continuous);}
+        }
     }
     assert(b.state==4u && b.gap_ticks==500u && b.restored_ticks==1001u);
     assert(b.invalid_at>=b.gap_at && b.invalid_at-b.gap_at<=100000u);
     assert(b.resume_at-b.gap_at==5000000u && b.done_at-b.resume_at==10000000u);
     assert(b.invalid_gap_ticks>0 && b.unexpected_valid_ticks==0u);
     assert(b.before_x==b.after_x && b.before_y==b.after_y && b.before_yaw==b.after_yaw);
+    assert(c.first_fault.valid && c.recoveries==1u);
     /* Fresh production context after reset establishes a new origin normally. */
     c=(amr_drive_odometry_t){0};
     for(uint32_t now=80000000u;now<=80300000u;now+=10000u){
@@ -43,6 +47,6 @@ int main(void)
     amr_odom_gap_bench_input(&b,&left,80300000u,true,&p);assert(b.state==1u);
     amr_odom_gap_bench_input(&b,&left,80300001u,false,&p);assert(b.state==5u);
     amr_odom_gap_bench_input(&b,&left,140300000u,true,&p);assert(b.state==5u && b.gap_ticks==0u);
-    puts("PASS: bounded consumer-copy gap, expiry, sticky invalidity, reset recovery, safety abort");
+    puts("PASS: bounded gap, retained fault evidence, stable rebase, preserved pose, safety abort");
     return 0;
 }

@@ -16309,5 +16309,18 @@
     "latest_target_evidence": "docs/development/evidence/rx-timeout-20261022/summary.json",
     "current_boot": "0d92089c local IN03/HOME READY; references valid; actual wheel SDO velocity valid zero; waiting manual low-speed re-test"
   },
-  "ota_note": "OTA条目仅在codex/ota实施；新增签名与真实引导集成另行验收，不改日常main。"
+  "ota_note": "OTA条目仅在codex/ota实施；新增签名与真实引导集成另行验收，不改日常main。",
+  "merge_5551_delivery": {
+    "incoming": "5551f2a14c5444829d9d7760fffdc8612889ca76",
+    "host": "77_of_77_passed",
+    "target_builds": [
+      "normal",
+      "offset",
+      "query"
+    ],
+    "velocity_timeout_us": 500000,
+    "hardware": "not_run",
+    "previous_query_bundle": "historical_not_current",
+    "evidence": "docs/ota/evidence/20261030-merge-5551/summary.json"
+  }
 }

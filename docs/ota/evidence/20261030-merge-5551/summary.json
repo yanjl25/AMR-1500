@@ -1,0 +1,80 @@
+{
+  "date": "2026-10-30",
+  "incoming": "5551f2a14c5444829d9d7760fffdc8612889ca76",
+  "ota_parent": "85f5548f2a577d984b4c4158c5f21794b00e43f3",
+  "host_passed": 77,
+  "host_failed": 0,
+  "target_builds": {
+    "target": {
+      "layout": {
+        "result": "PASS",
+        "mode": "normal",
+        "vector_base": "0x8000000",
+        "initial_msp": "0x20020000",
+        "reset_handler": "0x8000ccd",
+        "flash_load_bytes": 312584,
+        "flash_capacity": 524288,
+        "system_init_wrapper": false,
+        "migration_readonly": false,
+        "unsigned_lab": null,
+        "ram_busy_bytes": 0,
+        "hardware_executed": false
+      },
+      "build_id": "31286146"
+    },
+    "offsettarget": {
+      "layout": {
+        "result": "PASS",
+        "mode": "offset",
+        "vector_base": "0x8010000",
+        "initial_msp": "0x2001ff80",
+        "reset_handler": "0x8010ccd",
+        "flash_load_bytes": 315696,
+        "flash_capacity": 458752,
+        "system_init_wrapper": true,
+        "migration_readonly": false,
+        "unsigned_lab": null,
+        "ram_busy_bytes": 0,
+        "hardware_executed": false
+      },
+      "build_id": "2af80a88"
+    },
+    "queryserver": {
+      "layout": {
+        "result": "PASS",
+        "mode": "storage",
+        "vector_base": "0x8010000",
+        "initial_msp": "0x2001ff80",
+        "reset_handler": "0x8010ccd",
+        "flash_load_bytes": 337392,
+        "flash_capacity": 458752,
+        "system_init_wrapper": true,
+        "migration_readonly": true,
+        "unsigned_lab": null,
+        "ram_busy_bytes": 0,
+        "hardware_executed": false
+      },
+      "build_id": "0fe23ee1"
+    }
+  },
+  "conflicts": [
+    "app/tasks.c",
+    "interfaces/drive_odometry.h",
+    "services/snapshot/drive_odometry.c",
+    "tests/unit/test_planar_odometry.c"
+  ],
+  "resolution": "combine additive incoming recovery and tests with OTA post-snapshot timestamp and immutable first-fault safeguards",
+  "extra_test": "first-fault full snapshot unchanged after gap recovery",
+  "velocity_timeout_us": 500000,
+  "ROS_SDK_changed": false,
+  "hardware": "not_run",
+  "rk_modified": false,
+  "car_modified": false,
+  "previous_bundle": "57137b9 historical only; not rebuilt for merged tree",
+  "logs": {
+    "host.log": "4b588b7aa5be61b934de0cdf26d24c628d624871841338c126f8b3d5e71fdf7f",
+    "offsettarget.log": "5c4e051862ad440125a4d29cced8e49dcb31771186eabb78af5d5cad480ecc8f",
+    "queryserver.log": "1bcb7fe4a15562df21d245156ac364c442d2f24f3014698369877ea0cf860006",
+    "target.log": "2f9785afea15f63f33627e24031057b13c94223494c6890c375ca2f54995b572"
+  }
+}

@@ -68,7 +68,8 @@ void amr_mechanism_topics_tick(amr_time_us_t now)
     amr_startup_read(&gate);
     mechanism_boot_input_t in={
         .permitted=amr_safety_motion_enabled() && amr_startup_permitted(SS_P_LIFT_HOME|SS_P_ROTATE_HOME,now),
-        .online=lift.online && rotate.online,.recovery_epoch=amr_startup_recovery_epoch(),
+        .online=lift.online && rotate.online,.local_home_enabled=true,
+        .recovery_epoch=amr_startup_recovery_epoch(),
         .link_wait=amr_safety_motion_enabled() && amr_startup_link_pause_only(now),
         .charging_wait=amr_safety_motion_enabled() && amr_startup_charging_pause_only(now),
         .rearmed=lift.recovery_epoch==amr_startup_recovery_epoch() && rotate.recovery_epoch==amr_startup_recovery_epoch(),
@@ -94,7 +95,7 @@ void amr_mechanism_topics_tick(amr_time_us_t now)
         if(rc!=AMR_OK){next.phase=MB_FAULT;next.reason=next.send_lift?2:3;}
     }
     record_fault(previous,&next,&in,&gate,now);
-    const bool ready=next.phase==MB_READY && in.permitted && in.online && !in.charging_wait;
+    const bool ready=next.phase==MB_READY && in.permitted && lift.online && rotate.online && !in.charging_wait;
     const amr_velocity_reject_t reason=next.phase==MB_FAULT?VT_REJECT_RECOVERY:
         next.phase==MB_HOME_LIFT || next.phase==MB_HOME_ROTATE?VT_REJECT_HOME:VT_REJECT_NOT_READY;
     amr_velocity_topics_ready(ready,reason,now);

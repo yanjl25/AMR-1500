@@ -3706,7 +3706,8 @@ static void task_tick(const amr_task_desc_t *d)
                 /* Recheck safety and Agent after preemptible computation. */
                 static lift_runtime_status_t latest;
                 amr_lift_runtime_read(&latest);
-                const bool allowed=amr_safety_motion_enabled() && latest.online &&
+                const bool local_home=AMR_ENABLE_VELOCITY_TOPICS && !latest.action.homed;
+                const bool allowed=amr_safety_motion_enabled() && (latest.online || local_home) &&
 #if defined(AMR_ENABLE_STARTUP_SUPERVISOR) && AMR_ENABLE_STARTUP_SUPERVISOR
                     amr_startup_axis_allowed(MECHANISM_LIFT,runtime.action.phase,nl) &&
 #endif

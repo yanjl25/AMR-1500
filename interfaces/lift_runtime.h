@@ -15,6 +15,7 @@ typedef struct {
     lift_holding_kind_t required_holding_kind;
     lift_powered_hold_config_t powered_hold;
     bool recover_output_on_local_reset;
+    bool local_home_without_agent;
 } lift_runtime_config_t;
 typedef struct {
     bool observed, verified;

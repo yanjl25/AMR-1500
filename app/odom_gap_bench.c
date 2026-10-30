@@ -42,7 +42,8 @@ void amr_odom_gap_bench_observe(amr_odom_gap_bench_t *b,
     const bool valid=amr_drive_odom_valid(p,now);
     if(!valid && b->invalid_at==0u){b->invalid_at=now;}
     if(b->state==2u && !valid){b->invalid_gap_ticks++;}
-    if(b->state>=3u && valid){b->unexpected_valid_ticks++;}
+    if(b->state>=3u && valid && (p->fault==0u ||
+       amr_time_diff(now,b->resume_at)<200000u)){b->unexpected_valid_ticks++;}
     b->after_x=p->x;b->after_y=p->y;b->after_yaw=p->yaw;
     b->last_fault=p->fault;b->last_updates=p->updates;
 }

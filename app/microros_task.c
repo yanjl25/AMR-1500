@@ -173,7 +173,7 @@ static uint32_t source_age(amr_time_us_t now,amr_time_us_t left,amr_time_us_t ri
 static rcl_ret_t publish_wheel_odom(rcl_publisher_t *publisher)
 {
     amr_wheel_odom_message_t msg;
-    if(!s_time_synced || !rmw_uros_epoch_synchronized()){return RCL_RET_OK;}
+    if(!rmw_uros_epoch_synchronized()){return RCL_RET_OK;}
     const amr_time_us_t now=local_now_us();
     const uint64_t epoch=rmw_uros_epoch_nanos();
     if(!amr_wheel_odom_message(&s_odom_pose,&s_odom_velocity,now,
@@ -184,6 +184,14 @@ static rcl_ret_t publish_wheel_odom(rcl_publisher_t *publisher)
     s_wheel_odom.pose.pose.orientation.z=msg.qz;s_wheel_odom.pose.pose.orientation.w=msg.qw;
     s_wheel_odom.twist.twist.linear.x=msg.linear_x;
     s_wheel_odom.twist.twist.angular.z=msg.angular_z;
+    s_wheel_odom.pose.covariance[0]=s_wheel_odom.pose.covariance[7]=
+        msg.pose_degraded?AMR_WHEEL_ODOM_UNOBSERVED_VARIANCE:AMR_WHEEL_ODOM_POSITION_VARIANCE;
+    s_wheel_odom.pose.covariance[35]=msg.pose_degraded?
+        AMR_WHEEL_ODOM_UNOBSERVED_VARIANCE:AMR_WHEEL_ODOM_YAW_VARIANCE;
+    s_wheel_odom.twist.covariance[0]=msg.twist_valid?
+        AMR_WHEEL_ODOM_LINEAR_VARIANCE:AMR_WHEEL_ODOM_UNOBSERVED_VARIANCE;
+    s_wheel_odom.twist.covariance[35]=msg.twist_valid?
+        AMR_WHEEL_ODOM_ANGULAR_VARIANCE:AMR_WHEEL_ODOM_UNOBSERVED_VARIANCE;
     const rcl_ret_t rc=rcl_publish(publisher,&s_wheel_odom,NULL);
     if(rc==RCL_RET_OK){s_last_odom_publication=local_now_us();s_have_odom_publication=true;}
     return rc;
@@ -328,9 +336,8 @@ static void fill_state_topics(void)
     s_system_status.odom_valid=amr_drive_odom_valid(&state.odometry,now);
     s_system_status.odom_age_ms=source_age(now,state.odometry.left_stamp,state.odometry.right_stamp,state.odometry.continuous || state.odometry.updates>0u);
     s_system_status.odom_updates=state.odometry.updates;s_system_status.odom_fault=state.odometry.fault;
-    s_system_status.odom_time_synced=s_time_synced && rmw_uros_epoch_synchronized();
-    s_system_status.odom_publishing=s_have_odom_publication && s_system_status.odom_valid &&
-        s_system_status.velocity_valid && s_system_status.odom_time_synced &&
+    s_system_status.odom_time_synced=rmw_uros_epoch_synchronized();
+    s_system_status.odom_publishing=s_have_odom_publication &&
         amr_time_diff(now,s_last_odom_publication)<150000u;
     cmd_snapshot_read_tracking(&tracking);
     s_system_status.last_rx_seq=tracking.last_rx_seq;s_system_status.last_exec_seq=tracking.last_exec_seq;
@@ -656,8 +663,10 @@ void amr_microros_task(void *argument)
                     if(rcl_publish(&pub_diagnostics,&s_diagnostics,NULL)!=RCL_RET_OK){rcl_reset_error();}
                 }
 #endif
-                if ((now - last_odom_pub) >= pdMS_TO_TICKS(AMR_WHEEL_ODOM_PUBLISH_PERIOD_MS)) {
-                    last_odom_pub = now;
+                uint32_t odom_schedule=(uint32_t)last_odom_pub;
+                if (amr_wheel_odom_due((uint32_t)xTaskGetTickCount(),&odom_schedule,
+                        pdMS_TO_TICKS(AMR_WHEEL_ODOM_PUBLISH_PERIOD_MS))) {
+                    last_odom_pub=(TickType_t)odom_schedule;
                     const rcl_ret_t rc=publish_wheel_odom(&pub_odom);
                     if (rc != RCL_RET_OK) {
                         exit_reason=AMR_AGENT_EXIT_ODOM;exit_code=(int32_t)rc;

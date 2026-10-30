@@ -10,6 +10,7 @@ typedef struct {
     mechanism_action_scale_t scale;
     lift_powered_hold_config_t powered_hold;
     bool recover_output_on_local_reset;
+    bool local_home_without_agent;
 } rotate_runtime_config_t;
 typedef struct {
     mechanism_action_status_t action;

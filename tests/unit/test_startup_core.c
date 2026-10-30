@@ -258,6 +258,27 @@ static void fault_during_reset_and_held_key(void)
     CHECK(f.o.reset_request); ack(&f, true);
     for (n = 0; n < 10; ++n) { feed(&f, 1000000); CHECK(!f.o.reset_request); }
 }
+static void local_home_before_agent(void)
+{
+    fixture_t f; ++cases; setup(&f,false);
+    f.i.local_home_enabled=true;f.i.agent_online=false;f.i.time_synced=false;
+    feed(&f,10000);
+    const uint32_t home=SS_P_LIFT_HOME|SS_P_ROTATE_HOME;
+    CHECK(f.o.permits==home && (f.o.blocks&SS_B_AGENT));
+    f.i.running=true;f.i.stationary=f.i.zero_targets=false;
+    feed(&f,10000);CHECK(f.o.permits==home);
+    f.i.agent_online=f.i.time_synced=true;f.i.session_id++;
+    feed(&f,10000);CHECK(f.o.permits==home);
+    f.i.agent_online=false;feed(&f,10000);CHECK(f.o.permits==home);
+    f.i.charging=true;feed(&f,10000);CHECK(f.o.permits==0);
+    f.i.charging=false;feed(&f,10000);CHECK(f.o.permits==0);
+    f.i.running=false;f.i.stationary=f.i.zero_targets=true;
+    feed(&f,10000);CHECK(f.o.permits==home);
+    f.i.external_latches=1;feed(&f,10000);CHECK(f.o.permits==0);
+    f.i.external_latches=0;feed(&f,10000);CHECK(f.o.permits==0);
+    key(&f);CHECK(f.o.reset_request);ack(&f,true);
+    CHECK(f.o.permits==0);feed(&f,10000);CHECK(f.o.permits==home);
+}
 int main(void)
 {
     {
@@ -269,6 +290,7 @@ int main(void)
         feed(&f,10000);CHECK(!f.o.permits);
         f.i.drives_healthy=true;feed(&f,10000);CHECK(f.o.permits);
     }
+    local_home_before_agent();
     startup_and_origins(); empty_and_invalid(); low_soc_is_report_only();
     bms_validity_still_required(); unknown_boot_and_offline_reset();
     reset_transaction(); reset_prerequisites(); held_boot_bounce_and_sample_loss();

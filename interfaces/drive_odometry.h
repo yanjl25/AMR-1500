@@ -23,6 +23,9 @@ typedef struct {
     bool initialized,warming;
     amr_time_us_t ready_since,first_stamp[2];
     amr_drive_odom_first_fault_t first_fault;
+    bool recovering;
+    amr_time_us_t recovery_since,recovery_stamp[2];
+    uint32_t recoveries;
 } amr_drive_odometry_t;
 void amr_drive_odom_capture(amr_drive_odometry_t *context,const amr_motor_status_t *left,
     const amr_motor_status_t *right,const amr_chassis_params_t *params,amr_time_us_t now,

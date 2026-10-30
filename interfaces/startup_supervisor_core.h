@@ -47,6 +47,7 @@ typedef struct {
     bool bms_valid, bms_online, charging; uint32_t bms_stamp_us;
     uint16_t soc_permille;
     bool agent_online, time_synced; uint32_t session_id;
+    bool local_home_enabled; /* Local HOME only; remote motion still needs Agent. */
     bool lift_homed, lift_position_valid;
     bool rotate_homed, rotate_position_valid;
     bool running;
@@ -79,6 +80,7 @@ typedef struct {
     ss_config_t cfg;
     ss_button_t button;
     bool initialized, manual_required, admitted;
+    bool local_admitted;
     bool pending; uint32_t pending_since_us, pending_generation, token;
     uint32_t epoch, previous_permits, previous_session;
     bool have_session;
