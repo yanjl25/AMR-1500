@@ -1,0 +1,102 @@
+{
+  "date": "2026-10-29",
+  "scope": "offline_loopback_only",
+  "source_parent_commit": "276904d309c51cc4c0301abdc379c19bf735cbaa",
+  "host": {
+    "result": "passed",
+    "ctest_passed": 74,
+    "ctest_failed": 0,
+    "python_loopback_cases": 8,
+    "peer": "real_C_stream_download_and_boot_stage_via_loopback_bridge",
+    "cases": [
+      "explicit_transfer_stage_reboot",
+      "abort_then_new_upload",
+      "stage_reply_lost_after_real_commit",
+      "process_restart_no_verified_resume",
+      "staged_identity_recovery",
+      "wrong_hash_unsigned_corrupt_path_rejection",
+      "single_live_task",
+      "local_control_authentication"
+    ]
+  },
+  "target_build": {
+    "normal": {
+      "result": "passed",
+      "layout": {
+        "result": "PASS",
+        "mode": "normal",
+        "vector_base": "0x8000000",
+        "initial_msp": "0x20020000",
+        "reset_handler": "0x8000ccd",
+        "flash_load_bytes": 311592,
+        "flash_capacity": 524288,
+        "system_init_wrapper": false,
+        "migration_readonly": false,
+        "unsigned_lab": null,
+        "ram_busy_bytes": 0,
+        "hardware_executed": false
+      },
+      "bin_sha256": "08e92fd8efc66f1b16c5e51962ea44249074407c5812751d95ce83fe31664627",
+      "deployed": false
+    },
+    "offset": {
+      "result": "passed",
+      "layout": {
+        "result": "PASS",
+        "mode": "offset",
+        "vector_base": "0x8010000",
+        "initial_msp": "0x2001ff80",
+        "reset_handler": "0x8010ccd",
+        "flash_load_bytes": 314696,
+        "flash_capacity": 458752,
+        "system_init_wrapper": true,
+        "migration_readonly": false,
+        "unsigned_lab": null,
+        "ram_busy_bytes": 0,
+        "hardware_executed": false
+      },
+      "bin_sha256": "dee71e8a0b314fcf6a6f506007284c7e12e127c601566529ad68dc7fab3c72a5",
+      "deployed": false
+    }
+  },
+  "source_sha256": {
+    "interfaces/ota_protocol.h": "50bd036704c2644ed69c07f63a4d30c07834bb852469a648427a2298be1a1622",
+    "services/update/ota_protocol.c": "ccdacd9d20baf1d0fd32f7af2da3d115742145af42de8841a467431c590786bf",
+    "tests/host/ota_protocol_peer.c": "f078f399ab4f933b80ac2f3e7b2ee101eb7ede5d38e8b48eba1b7e5a572ca702",
+    "tools/ota_tcp.py": "d10581ea33af4d804f8074be32be77bd9e48e024d8dfcca4ec4d46f9126fb857",
+    "tools/ota_pc.py": "6cea6dd7899b8a46c1a767313b7dee9e702b3416d243c5a5758d4e58178a205b",
+    "tools/ota_package.py": "1d37b25e4e5c5acf92af539033d11cf3c4b4702dc9382578b8f6a1beb130ef4c",
+    "tools/ota_rk/docker-compose.yml": "2c64c28f0a1e928f589fe984b294498b18ee2f64750b39a64df970e64fc3e55c",
+    "tools/ota_rk/start.sh": "e4328a24fa6870683dc6eb78e18d9d95430b15c7e1ec4075fad8c19abaa925a1",
+    "tests/test_ota_tcp.py": "9d601bb473e6d3055fc510345a20a47e29952a94407db9c8766afc55b7d33427"
+  },
+  "logs": {
+    "host.log": "5c5bddaee516b9d2668157e7b6883d707df147f1b5cbb0365730820b6413d4e9",
+    "interop-details.log": "46e1d607ea11fcceb5e1937b638120b61667c6e6a07926e517bc6ffc437e85ba",
+    "offsettarget.log": "33e76ee8f48c81170f3729e6e5c60ac4e785fd889092ee29b016ef976214c537",
+    "target.log": "2625e8c27fe72ccca4e3ecba7feb8a3e94bd1ad6b99e11e6eaf38046769ba48d"
+  },
+  "tools_archive": {
+    "path": "OTA独立升级工具-离线版.zip",
+    "sha256": "cd7b6bf76a398c296794fd7a0910328c986c210239378898fe09321b996b8331",
+    "verified_against_source": true
+  },
+  "rk_deployment": "not_run",
+  "docker_compose_execution": "not_run_no_local_docker",
+  "linux_daemon_flock": "not_run_on_Windows_host",
+  "hardware": "not_run",
+  "target_listener_enabled": false,
+  "car_modified": false,
+  "rk_modified": false,
+  "remaining": [
+    "board_maintenance_inhibit_and_fresh_stationary_guard",
+    "RTOS_SPI_NOR_exclusive_adapter",
+    "lwIP_listener_and_resource_configuration",
+    "target_TCP_worker_and_bounded_TX_drain",
+    "RK_container_deployment",
+    "controlled_cancel_of_damaged_STAGED",
+    "signature_authentication_antirollback",
+    "hardware_bad_package_power_cut"
+  ],
+  "text_normalization": "Source and textual evidence normalized to LF for Git-portable hashes; no semantic code changes"
+}

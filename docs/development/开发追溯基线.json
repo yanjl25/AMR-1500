@@ -6203,6 +6203,63 @@
       "action": "新增",
       "kind": "主机测试",
       "responsibility": "NOR模型、真实登记桥接及故障注入"
+    },
+    {
+      "path": "interfaces/ota_protocol.h",
+      "module": "OTA-MOD05",
+      "requirements": [
+        "OTA-REQ13",
+        "OTA-REQ14",
+        "OTA-REQ15"
+      ],
+      "interfaces": [
+        "OTA-IF13"
+      ],
+      "dependencies": [
+        "ota_download.h"
+      ],
+      "test": "tests/test_ota_tcp.py",
+      "action": "新增",
+      "kind": "公共头文件",
+      "responsibility": "流协议与查询/显式复位契约"
+    },
+    {
+      "path": "services/update/ota_protocol.c",
+      "module": "OTA-MOD05",
+      "requirements": [
+        "OTA-REQ13",
+        "OTA-REQ14",
+        "OTA-REQ15"
+      ],
+      "interfaces": [
+        "OTA-IF13"
+      ],
+      "dependencies": [
+        "ota_protocol.h"
+      ],
+      "test": "tests/test_ota_tcp.py",
+      "action": "新增",
+      "kind": "模块实现",
+      "responsibility": "固定缓冲流解析、连接会话及应答/复位准入"
+    },
+    {
+      "path": "tests/host/ota_protocol_peer.c",
+      "module": "OTA-MOD05",
+      "requirements": [
+        "OTA-REQ13",
+        "OTA-REQ14",
+        "OTA-REQ15"
+      ],
+      "interfaces": [
+        "OTA-IF13"
+      ],
+      "dependencies": [
+        "ota_protocol.h"
+      ],
+      "test": "tests/test_ota_tcp.py",
+      "action": "新增",
+      "kind": "主机模拟端/协议测试",
+      "responsibility": "真实C协议/接收/Boot登记主机端与自测"
     }
   ],
   "modules": [
@@ -6807,7 +6864,15 @@
         "docs/ota/13-独立下载通道与坏包验证方案.md",
         "interfaces/ota_download.h",
         "services/update/ota_download.c",
-        "tests/unit/test_ota_download.c"
+        "tests/unit/test_ota_download.c",
+        "interfaces/ota_protocol.h",
+        "services/update/ota_protocol.c",
+        "tests/host/ota_protocol_peer.c",
+        "tools/ota_tcp.py",
+        "tools/ota_pc.py",
+        "tools/ota_rk/docker-compose.yml",
+        "tools/ota_rk/start.sh",
+        "tests/test_ota_tcp.py"
       ]
     }
   ],
@@ -9064,17 +9129,20 @@
         "OTA-MOD05"
       ],
       "tests": [
-        "OTA-TC13"
+        "OTA-TC13",
+        "OTA-TC15A"
       ],
       "packages": [
-        "OTA-WP07"
+        "OTA-WP07",
+        "OTA-WP08"
       ],
       "files": [
         "docs/ota/13-独立下载通道与坏包验证方案.md"
       ],
-      "status": "offline_scope_complete",
+      "status": "core_and_protocol_host_verified_target_integration_pending",
       "evidence": [
-        "docs/ota/evidence/20261029-download-core/summary.json"
+        "docs/ota/evidence/20261029-download-core/summary.json",
+        "docs/ota/evidence/20261029-tcp-tools/summary.json"
       ],
       "execution_scope": "主机模型及两种ARM构建；无TCP监听、无RK部署、无实板操作"
     },
@@ -9087,17 +9155,20 @@
         "OTA-MOD05"
       ],
       "tests": [
-        "OTA-TC14"
+        "OTA-TC14",
+        "OTA-TC15A"
       ],
       "packages": [
-        "OTA-WP07"
+        "OTA-WP07",
+        "OTA-WP08"
       ],
       "files": [
         "docs/ota/13-独立下载通道与坏包验证方案.md"
       ],
-      "status": "offline_scope_complete",
+      "status": "core_and_protocol_host_verified_target_integration_pending",
       "evidence": [
-        "docs/ota/evidence/20261029-download-core/summary.json"
+        "docs/ota/evidence/20261029-download-core/summary.json",
+        "docs/ota/evidence/20261029-tcp-tools/summary.json"
       ],
       "execution_scope": "主机模型及两种ARM构建；无TCP监听、无RK部署、无实板操作"
     },
@@ -9110,7 +9181,8 @@
         "OTA-MOD05"
       ],
       "tests": [
-        "OTA-TC15"
+        "OTA-TC15",
+        "OTA-TC15A"
       ],
       "packages": [
         "OTA-WP08",
@@ -9119,7 +9191,10 @@
       "files": [
         "docs/ota/13-独立下载通道与坏包验证方案.md"
       ],
-      "status": "planned"
+      "status": "core_and_protocol_host_verified_target_integration_pending",
+      "evidence": [
+        "docs/ota/evidence/20261029-tcp-tools/summary.json"
+      ]
     }
   ],
   "interfaces": [
@@ -12402,6 +12477,30 @@
         "interfaces/ota_download.h"
       ],
       "status": "core_contract_implemented_transport_adapter_pending"
+    },
+    {
+      "id": "OTA-IF13",
+      "name": "TCP流协议分派、查询和独立升级服务控制",
+      "requirements": [
+        "OTA-REQ13",
+        "OTA-REQ14",
+        "OTA-REQ15"
+      ],
+      "modules": [
+        "OTA-MOD05"
+      ],
+      "files": [
+        "docs/ota/13-独立下载通道与坏包验证方案.md",
+        "interfaces/ota_protocol.h",
+        "services/update/ota_protocol.c",
+        "tests/host/ota_protocol_peer.c",
+        "tools/ota_tcp.py",
+        "tools/ota_pc.py",
+        "tools/ota_rk/docker-compose.yml",
+        "tools/ota_rk/start.sh",
+        "tests/test_ota_tcp.py"
+      ],
+      "status": "host_implementation_target_disabled"
     }
   ],
   "tests": [
@@ -14595,6 +14694,25 @@
         "docs/ota/13-独立下载通道与坏包验证方案.md"
       ],
       "evidence": []
+    },
+    {
+      "id": "OTA-TC15A",
+      "name": "真实C协议与Python服务回环互操作",
+      "requirements": [
+        "OTA-REQ13",
+        "OTA-REQ14",
+        "OTA-REQ15"
+      ],
+      "status": "passed",
+      "environment": "127.0.0.1 TCP桥接真实C主机端，无RK/实板；控制服务本机令牌",
+      "files": [
+        "docs/ota/13-独立下载通道与坏包验证方案.md",
+        "tests/host/ota_protocol_peer.c",
+        "tests/test_ota_tcp.py"
+      ],
+      "evidence": [
+        "docs/ota/evidence/20261029-tcp-tools/summary.json"
+      ]
     }
   ],
   "packages": [
@@ -15724,25 +15842,42 @@
       "id": "OTA-WP08",
       "name": "TCP适配与独立RK升级服务",
       "requirements": [
+        "OTA-REQ13",
+        "OTA-REQ14",
         "OTA-REQ15"
       ],
       "tests": [
-        "OTA-TC15"
+        "OTA-TC15",
+        "OTA-TC15A"
       ],
       "packages": [
         "OTA-WP07"
       ],
       "files": [
-        "docs/ota/13-独立下载通道与坏包验证方案.md"
+        "docs/ota/13-独立下载通道与坏包验证方案.md",
+        "interfaces/ota_protocol.h",
+        "services/update/ota_protocol.c",
+        "tests/host/ota_protocol_peer.c",
+        "tools/ota_tcp.py",
+        "tools/ota_pc.py",
+        "tools/ota_rk/docker-compose.yml",
+        "tools/ota_rk/start.sh",
+        "tests/test_ota_tcp.py"
       ],
-      "status": "planned",
+      "status": "host_transport_complete_board_adapter_pending",
       "completion_definition": "维护准入、独立服务、帧流适配、查询/显式重启及模拟互操作通过",
       "stage_status": {
-        "design": "core_complete_adapter_pending",
-        "code": "not_started",
-        "host": "pending",
-        "target_hardware": "not_run"
-      }
+        "design": "protocol_and_tools_complete_board_gate_pending",
+        "code": "protocol_RK_service_PC_CLI_implemented_no_target_listener",
+        "host": "74_of_74_passed",
+        "target_hardware": "not_run",
+        "rk_deployment": "not_run",
+        "target_build": "normal_and_offset_passed",
+        "network_interoperability": "loopback_real_C_peer_passed"
+      },
+      "evidence": [
+        "docs/ota/evidence/20261029-tcp-tools/summary.json"
+      ]
     },
     {
       "id": "OTA-WP09",

@@ -1,0 +1,19 @@
+42/74 Testing: ota_tcp_interop
+42/74 Test: ota_tcp_interop
+Command: "D:/python/python.exe" "E:/200 project/45 AMR/firmware-ota/tests/test_ota_tcp.py" "E:/200 project/45 AMR/firmware-ota/build/ota-host/tests/amr_ota_protocol_peer.exe"
+Directory: E:/200 project/45 AMR/firmware-ota/build/ota-host/tests
+"ota_tcp_interop" start time: Oct 29 17:31 �й���׼ʱ��
+Output:
+----------------------------------------------------------
+........
+----------------------------------------------------------------------
+Ran 8 tests in 0.953s
+
+OK
+<end of output>
+Test time =   1.15 sec
+----------------------------------------------------------
+Test Passed.
+"ota_tcp_interop" end time: Oct 29 17:31 �й���׼ʱ��
+"ota_tcp_interop" time elapsed: 00:00:01
+----------------------------------------------------------

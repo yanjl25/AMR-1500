@@ -1,0 +1,225 @@
+"""Loopback TCP -> real C stream parser/download/Boot-stage, never hardware."""
+import base64
+import hashlib
+import json
+from pathlib import Path
+import socket
+import socketserver
+import struct
+import subprocess
+import sys
+import tempfile
+import threading
+import unittest
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'tools'))
+import ota_package
+import ota_tcp as ota
+
+PEER = sys.argv.pop(1)
+
+
+def pipe_exact(pipe, size):
+    out = bytearray()
+    while len(out) < size:
+        data = pipe.read(size-len(out))
+        if not data:
+            raise ConnectionError('C peer exited')
+        out.extend(data)
+    return bytes(out)
+
+
+class Peer:
+    def __init__(self):
+        self.process = subprocess.Popen([PEER], stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+        self.server = socket.socket()
+        self.server.bind(('127.0.0.1', 0))
+        self.server.listen(2)
+        self.server.settimeout(.1)
+        self.port = self.server.getsockname()[1]
+        self.stop = threading.Event()
+        self.drop_stage = False
+        self.errors = []
+        self.thread = threading.Thread(target=self.run, daemon=True)
+        self.thread.start()
+
+    def feed(self, data):
+        # Exercise C incremental parsing independently of Python's TCP reader.
+        for offset in range(0, len(data), 7):
+            chunk = data[offset:offset+7]
+            self.process.stdin.write(struct.pack('<I', len(chunk)) + chunk)
+        self.process.stdin.flush()
+
+    def run(self):
+        while not self.stop.is_set():
+            try:
+                conn, _ = self.server.accept()
+            except socket.timeout:
+                continue
+            except OSError:
+                return
+            self.process.stdin.write(struct.pack('<I', 0xffffffff))
+            self.process.stdin.flush()
+            with conn:
+                conn.settimeout(2)
+                try:
+                    while not self.stop.is_set():
+                        head = ota.exact(conn, 32)
+                        size = struct.unpack_from('<H', head, 20)[0]
+                        body = ota.exact(conn, size)
+                        self.feed(head+body)
+                        reply = pipe_exact(self.process.stdout, 32)
+                        reply += pipe_exact(self.process.stdout, struct.unpack_from('<H', reply, 20)[0])
+                        if self.drop_stage and head[5] == ota.STAGE:
+                            self.drop_stage = False
+                            break  # committed in real C, reply deliberately lost
+                        # Split responses too: client must receive exact lengths.
+                        conn.sendall(reply[:11])
+                        conn.sendall(reply[11:])
+                except (ConnectionError, socket.timeout, ConnectionResetError, BrokenPipeError):
+                    pass
+                except Exception as error:
+                    self.errors.append(str(error))
+            try:
+                self.process.stdin.write(struct.pack('<I', 0))
+                self.process.stdin.flush()
+            except BrokenPipeError:
+                return
+
+    def close(self):
+        self.stop.set()
+        self.server.close()
+        self.thread.join(3)
+        self.process.stdin.close()
+        try:
+            self.process.wait(3)
+        except subprocess.TimeoutExpired:
+            self.process.kill()
+            self.process.wait()
+        if self.process.returncode:
+            raise AssertionError(self.process.stderr.read().decode(errors='replace'))
+        if self.errors:
+            raise AssertionError(self.errors)
+        self.process.stdout.close()
+        self.process.stderr.close()
+
+
+class Interop(unittest.TestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.peer = Peer()
+        self.service = ota.UpgradeService(self.temp.name, '127.0.0.1', self.peer.port, True, 2)
+        image = bytearray(8192)
+        struct.pack_into('<II', image, 0, ota_package.HANDOFF_BASE, ota_package.APP_BASE+257)
+        self.package = ota_package.build(bytes(image), 7)
+        self.sha = hashlib.sha256(self.package).hexdigest()
+
+    def tearDown(self):
+        self.service.close()
+        self.peer.close()
+        self.temp.cleanup()
+
+    def transfer(self):
+        return self.service.execute(dict(command='transfer', package_b64=base64.b64encode(self.package).decode(),
+                                         sha256=self.sha, unsigned_lab=True))
+
+    def mutate(self, command, job):
+        return self.service.execute(dict(command=command, task=job['task'], sha256=job['sha256']))
+
+    def test_complete_explicit_flow(self):
+        job = self.transfer()
+        self.assertEqual(job['state'], 'verified')
+        q = self.service.execute(dict(command='query'))
+        self.assertEqual((q['upload_state'], q['persistent_state'], q['received']), (2, 1, 8192))
+        self.assertEqual(self.mutate('stage', job)['state'], 'staged')
+        self.assertEqual(self.service.execute(dict(command='query'))['persistent_state'], 2)
+        self.assertEqual(self.mutate('reboot', job)['state'], 'reboot_acknowledged_not_installation_verified')
+
+    def test_abort_and_fresh_upload(self):
+        job = self.transfer()
+        self.assertEqual(self.mutate('abort', job)['state'], 'aborted')
+        next_job = self.transfer()
+        self.assertNotEqual(next_job['task'], job['task'])
+        with self.assertRaises(ValueError):
+            self.mutate('reboot', next_job)
+
+    def test_lost_stage_reply_reconciles_without_reupload(self):
+        job = self.transfer()
+        self.peer.drop_stage = True
+        with self.assertRaises(ValueError):
+            self.mutate('stage', job)
+        self.assertEqual(self.service.load(job['task'])['state'], 'stage_uncertain')
+        q = self.service.execute(dict(command='query'))
+        self.assertEqual(q['persistent_state'], 2)
+        with self.assertRaises(ValueError):
+            self.mutate('stage', job)
+        with self.assertRaises(ValueError):
+            self.transfer()
+        self.assertEqual(self.mutate('reboot', job)['state'], 'reboot_acknowledged_not_installation_verified')
+
+    def test_service_restart_does_not_resume_verified_session(self):
+        job = self.transfer()
+        self.service.close()
+        self.service = ota.UpgradeService(self.temp.name, '127.0.0.1', self.peer.port, True, 2)
+        state = self.service.execute(dict(command='status', task=job['task']))
+        self.assertFalse(state['live_session'])
+        with self.assertRaises(ValueError):
+            self.mutate('stage', job)
+        fresh = self.transfer()
+        self.assertEqual(fresh['state'], 'verified')
+
+    def test_staged_recovery_after_service_restart(self):
+        job = self.transfer()
+        self.mutate('stage', job)
+        self.service.close()
+        self.service = ota.UpgradeService(self.temp.name, '127.0.0.1', self.peer.port, True, 2)
+        self.assertEqual(self.service.execute(dict(command='query'))['persistent_state'], 2)
+        self.assertEqual(self.mutate('reboot', job)['state'], 'reboot_acknowledged_not_installation_verified')
+
+    def test_wrong_hash_unsigned_corrupt_and_path_rejected(self):
+        bad = dict(command='transfer', package_b64=base64.b64encode(self.package).decode(), sha256='0'*64, unsigned_lab=True)
+        with self.assertRaises(ValueError):
+            self.service.execute(bad)
+        bad['sha256'] = self.sha
+        bad['unsigned_lab'] = False
+        with self.assertRaises(ValueError):
+            self.service.execute(bad)
+        bad['unsigned_lab'] = True
+        corrupt = self.package[:-1] + bytes([self.package[-1] ^ 1])
+        bad.update(package_b64=base64.b64encode(corrupt).decode(), sha256=hashlib.sha256(corrupt).hexdigest())
+        with self.assertRaises(ValueError):
+            self.service.execute(bad)
+        with self.assertRaises(ValueError):
+            self.service.execute(dict(command='status', task='../outside'))
+        self.assertEqual(list(Path(self.temp.name).glob('*.pkg')), [])
+
+    def test_one_live_task_and_wrong_activation_hash(self):
+        job = self.transfer()
+        with self.assertRaises(ValueError):
+            self.transfer()
+        with self.assertRaises(ValueError):
+            self.service.execute(dict(command='stage', task=job['task'], sha256='0'*64))
+        self.assertEqual(self.service.execute(dict(command='query'))['persistent_state'], 1)
+
+    def test_control_endpoint_authentication(self):
+        with socketserver.TCPServer(('127.0.0.1', 0), ota.ControlHandler) as server:
+            server.service, server.token = self.service, 'local-test-token'
+            thread = threading.Thread(target=server.serve_forever, daemon=True)
+            thread.start()
+            port = server.server_address[1]
+            try:
+                with self.assertRaises(ValueError):
+                    ota.control_call(port, 'wrong-token', dict(command='query'), 2)
+                q = ota.control_call(port, server.token, dict(command='query'), 2)
+                self.assertEqual(q['persistent_state'], 1)
+                request = dict(command='transfer', package_b64=base64.b64encode(self.package).decode(),
+                               sha256=self.sha, unsigned_lab=True)
+                job = ota.control_call(port, server.token, request, 5)
+                self.assertEqual(job['state'], 'verified')
+            finally:
+                server.shutdown()
+                thread.join(2)
+
+
+if __name__ == '__main__':
+    unittest.main()

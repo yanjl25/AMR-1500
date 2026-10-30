@@ -1,0 +1,53 @@
+"""PC OTA CLI through SSH and the independent amr_ota container. No passwords."""
+import argparse
+from pathlib import Path
+import re
+import shlex
+import subprocess
+
+import ota_package
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--rk', required=True, help='SSH target, e.g. neardi@192.168.58.2')
+    parser.add_argument('--container', default='amr_ota')
+    parser.add_argument('command', choices=['query', 'status', 'transfer', 'stage', 'abort', 'reboot'])
+    parser.add_argument('--package', type=Path)
+    parser.add_argument('--task')
+    parser.add_argument('--sha256')
+    parser.add_argument('--unsigned-lab', action='store_true')
+    args = parser.parse_args()
+    if not re.fullmatch(r'[a-zA-Z0-9_][a-zA-Z0-9_.@:-]*', args.rk):
+        parser.error('Invalid SSH target')
+    if not re.fullmatch(r'[a-zA-Z0-9][a-zA-Z0-9_.-]*', args.container):
+        parser.error('Invalid container name')
+    command = ['docker', 'exec', '-i', '--user', '1000:1000', args.container,
+               'python3', '/opt/amr_ota/ota_tcp.py', 'call', args.command]
+    data = None
+    if args.command == 'transfer':
+        if not args.package or not args.unsigned_lab:
+            parser.error('transfer requires --package --unsigned-lab')
+        if args.package.stat().st_size > ota_package.APP_SIZE + 64:
+            parser.error('Package too large')
+        with args.package.open('rb') as stream:
+            data = stream.read(ota_package.APP_SIZE + 65)
+        ota_package.inspect(data)
+        command.extend(['--stdin', '--unsigned-lab'])
+    elif args.command != 'query':
+        if not args.task:
+            parser.error('Task ID required')
+        command.extend(['--task', args.task])
+        if args.command != 'status':
+            if not args.sha256:
+                parser.error('Explicit package SHA256 required')
+            command.extend(['--sha256', args.sha256])
+    # SSH uses a remote shell: quote each remote argument, never interpolate raw
+    # task IDs/filenames/container names into a shell command.
+    result = subprocess.run(['ssh', '-o', 'BatchMode=yes', '--', args.rk,
+                             shlex.join(command)], input=data, timeout=180)
+    raise SystemExit(result.returncode)
+
+
+if __name__ == '__main__':
+    main()

@@ -1,0 +1,20 @@
+services:
+  amr-ota:
+    image: ${AMR_OTA_IMAGE:-my-ros2-humble-arm64:latest}
+    container_name: amr_ota
+    network_mode: host
+    user: "1000:1000"
+    restart: "no"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    environment:
+      PYTHONDONTWRITEBYTECODE: "1"
+      PYTHONUNBUFFERED: "1"
+    volumes:
+      - ../ota_tcp.py:/opt/amr_ota/ota_tcp.py:ro
+      - ../ota_package.py:/opt/amr_ota/ota_package.py:ro
+      - ${AMR_OTA_DATA:-./data}:/var/lib/amr_ota:rw
+    working_dir: /opt/amr_ota
+    entrypoint: [python3, /opt/amr_ota/ota_tcp.py]
+    command: [serve, --device, "${AMR_STM32_IP:?set the verified STM32 IP}", --device-port, "8890", --unsigned-lab]

@@ -57,6 +57,12 @@ if(NOT MSVC)
     target_compile_options(amr_ota_download_tests PRIVATE -Wall -Wextra -Werror -Wpedantic)
 endif()
 add_test(NAME ota_download COMMAND amr_ota_download_tests)
+add_executable(amr_ota_protocol_peer host/ota_protocol_peer.c)
+target_link_libraries(amr_ota_protocol_peer PRIVATE amr_ota_core)
+if(NOT MSVC)
+    target_compile_options(amr_ota_protocol_peer PRIVATE -Wall -Wextra -Werror -Wpedantic)
+endif()
+add_test(NAME ota_protocol COMMAND amr_ota_protocol_peer --self-test)
 
 # Compile the real board power/long-press owners with only HAL tick/IO/RTOS
 # seams replaced. No hardware or relay operations occur in this executable.
@@ -365,6 +371,8 @@ endforeach()
 # Host verification includes architecture and traceability gates. A missing
 # interpreter must fail configuration rather than silently omit these checks.
 find_package(Python3 COMPONENTS Interpreter REQUIRED)
+add_test(NAME ota_tcp_interop COMMAND ${Python3_EXECUTABLE}
+    ${CMAKE_CURRENT_SOURCE_DIR}/test_ota_tcp.py $<TARGET_FILE:amr_ota_protocol_peer>)
 add_executable(amr_ota_update_tests unit/test_ota_update.c)
 target_link_libraries(amr_ota_update_tests PRIVATE amr_ota_core)
 if(NOT MSVC)
