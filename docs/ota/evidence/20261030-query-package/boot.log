@@ -1,0 +1,34 @@
+-- AMR 工具链根目录 : F:/Program Files/13.2 Rel1
+-- AMR 编译器       : arm-none-eabi-gcc.exe (Arm GNU Toolchain 13.2.rel1 (Build arm-13.7)) 13.2.1 20231009
+-- Configuring done (0.1s)
+-- Generating done (0.1s)
+-- Build files have been written to: E:/200 project/45 AMR/firmware-ota/build/ota-bootloader-lab
+[1/10] Building C object CMakeFiles/amr_bootloader.dir/E_/200_project/45_AMR/firmware-ota/platform/ota_handoff.c.obj
+[2/10] Building C object CMakeFiles/amr_bootloader.dir/boot_main.c.obj
+[3/10] Building C object CMakeFiles/amr_bootloader.dir/E_/200_project/45_AMR/firmware-ota/services/update/ota_trial.c.obj
+[4/10] Building C object CMakeFiles/amr_bootloader.dir/boot_port.c.obj
+[5/10] Building C object CMakeFiles/amr_bootloader.dir/E_/200_project/45_AMR/firmware-ota/services/update/ota_boot.c.obj
+[6/10] Building C object CMakeFiles/amr_bootloader.dir/E_/200_project/45_AMR/firmware-ota/services/update/ota_update.c.obj
+[7/10] Building ASM object CMakeFiles/amr_bootloader.dir/E_/200_project/45_AMR/firmware-ota/vendor/CMSIS/Device/ST/STM32F4xx/Source/Templates/gcc/startup_stm32f407xx.s.obj
+[8/10] Building C object CMakeFiles/amr_bootloader.dir/E_/200_project/45_AMR/firmware-ota/vendor/CMSIS/Device/ST/STM32F4xx/Source/Templates/system_stm32f4xx.c.obj
+[9/10] Building C object CMakeFiles/amr_bootloader.dir/E_/200_project/45_AMR/firmware-ota/drivers/storage/ota_nor.c.obj
+[10/10] Linking C executable amr_bootloader.elf
+Memory region         Used Size  Region Size  %age Used
+           FLASH:        7528 B        64 KB     11.49%
+             RAM:        2304 B     130944 B      1.76%
+   text	   data	    bss	    dec	    hex	filename
+   7528	      0	   2076	   9604	   2584	E:/200 project/45 AMR/firmware-ota/build/ota-bootloader-lab/amr_bootloader.elf
+{
+  "result": "PASS",
+  "mode": "bootloader",
+  "vector_base": "0x8000000",
+  "initial_msp": "0x2001ff80",
+  "reset_handler": "0x8001b4d",
+  "flash_load_bytes": 7528,
+  "flash_capacity": 65536,
+  "system_init_wrapper": false,
+  "migration_readonly": false,
+  "unsigned_lab": true,
+  "ram_busy_bytes": 228,
+  "hardware_executed": false
+}

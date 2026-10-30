@@ -15049,13 +15049,16 @@
       "requirements": [
         "OTA-REQ15"
       ],
-      "status": "not_run",
+      "status": "passed",
       "files": [
         "tools/ota_migration.py",
         "tests/test_ota_migration.py",
         "docs/ota/13-独立下载通道与坏包验证方案.md"
       ],
-      "evidence": []
+      "evidence": [
+        "docs/ota/evidence/20261030-query-package/summary.json"
+      ],
+      "execution_scope": "合成策略拒绝+真实ARM/SDK组包+新目录重建BIN逐字节相等；无实板"
     }
   ],
   "packages": [
@@ -16241,14 +16244,16 @@
         "tcp_resources": "readonly_profile_build_passed_no_worker_or_listener",
         "maintenance_worker": "RTOS_storage_and_QUERY_socket_binding_compiled_hardware_pending",
         "storage_adapter": "real_FreeRTOS_HAL_compiled_retained_not_invoked_or_hardware_verified",
-        "target_query_server": "explicit_permanent_readonly_profile_compiled_not_deployed"
+        "target_query_server": "explicit_permanent_readonly_profile_compiled_not_deployed",
+        "query_migration_bundle": "sealed_portable_rebuild_Boot_and_app_byte_equal_current_rescue_pending"
       },
       "evidence": [
         "docs/ota/evidence/20261029-tcp-tools/summary.json",
         "docs/ota/evidence/20261030-tcp-resources/summary.json",
         "docs/ota/evidence/20261030-worker/summary.json",
         "docs/ota/evidence/20261030-storage/summary.json",
-        "docs/ota/evidence/20261030-query/summary.json"
+        "docs/ota/evidence/20261030-query/summary.json",
+        "docs/ota/evidence/20261030-query-package/summary.json"
       ]
     },
     {

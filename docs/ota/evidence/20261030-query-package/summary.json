@@ -1,0 +1,43 @@
+{
+  "date": "2026-10-30",
+  "source_commit": "57137b9aa396c77ba0c077c00f8fc3cd3660566f",
+  "bundle": "E:\\200 project\\45 AMR\\deliverables\\OTA-QUERY接机准备-2026-10-30-57137b9",
+  "bundle_seal_sha256": "6b329e82c1ec402111f3d8c0b03b1ef1d070f4268d5b1b0cea32b7d66e61bf41",
+  "migration_verify": {
+    "result": "PASS",
+    "kind": "migration_draft",
+    "files_verified": 2144,
+    "deployment_ready": false
+  },
+  "C_seed_check": "passed",
+  "host_passed": 77,
+  "host_failed": 0,
+  "portable_rebuild": {
+    "query": {
+      "byte_equal": true,
+      "sha256": "b362b89e63d28393a7df68c4e7e91586d5ddf6b4aa90d3d130de3fcd4066e6b0",
+      "bytes": 336408
+    },
+    "boot": {
+      "byte_equal": true,
+      "sha256": "5ac57799c12cd227fcff271108a0f84a2a518aae4ebeb1db0f26c534944b3db5",
+      "bytes": 7528
+    }
+  },
+  "SDK_files": 2123,
+  "SDK_original_path_not_required_in_fresh_directory": true,
+  "deployment_ready": false,
+  "current_vehicle_rescue_attached": false,
+  "historical_backup_index_only": true,
+  "hardware": "not_run",
+  "rk_modified": false,
+  "car_modified": false,
+  "logs": {
+    "boot.log": "5c6382a4dfcac642e9d4d2bb78e8486b2c09842a8c6f4d20c7dcaecb72aad265",
+    "host.log": "b35496e833e1b502487eb61214e12629eef9bead138eb4fddbf07ca707d402fd",
+    "portable-boot.log": "bf09b4f020be8635febbfb559265c6b69065ae00d5681d6e4b850c12b0676b91",
+    "portable-query.log": "d9cdb70ec0717d57d9ec3c4f47defb50cb857d523c0415dcf6d0a40fab33d3e8",
+    "query.log": "17d45f9ec4b584ab85841d89ab7f1312e80b584854bebaa5bc12c73f3b6cf028",
+    "seal.log": "5a6d3914159f614397c541592299c797f19357bb615c3ec970b5b103e1c7009f"
+  }
+}
