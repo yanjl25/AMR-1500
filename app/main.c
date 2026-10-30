@@ -28,6 +28,9 @@
 #include "status_led.h"
 #include "tasks.h"
 #include "watchdog.h"
+#if AMR_OTA_TCP_SERVER
+#include "ota_tcp_board.h"
+#endif
 #include "watchdog_if.h"
 #if AMR_OTA_APP
 #include "ota_trial_board.h"
@@ -304,6 +307,9 @@ int main(void)
     if (amr_tasks_start() != AMR_OK) {
         Error_Handler();
     }
+#if AMR_OTA_TCP_SERVER
+    if (!amr_ota_tcp_start()) { Error_Handler(); }
+#endif
     amr_watchdog_hw_feed();
     AMR_BOOT_MARK(AMR_BOOT_TASKS);
 

@@ -12,6 +12,7 @@ typedef struct {
     bool (*reboot_allowed)(void *, const amr_ota_image_t *);
     void (*reset)(void *);
     uint32_t frame_timeout_ms; /* 1..INT32_MAX, absolute partial-frame deadline */
+    bool query_only; /* explicit commissioning whitelist, independent of package format */
 } amr_ota_protocol_io_t;
 typedef struct {
     amr_ota_download_t *download;

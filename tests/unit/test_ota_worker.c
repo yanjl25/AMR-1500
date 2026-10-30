@@ -24,7 +24,7 @@ int main(void)
     amr_ota_worker_io_t io={0};io.context=&e;io.try_lock=lock;io.unlock=unlock;io.owner_id=owner;
     io.readonly_allowed=gate;io.prepare=prepare;io.idle_timeout_ms=30000;io.lease_timeout_ms=60000;
     io.download=(amr_ota_download_io_t){{&e,read_nor,erase,write_nor},&e,gate,millis,stage};
-    io.protocol=(amr_ota_protocol_io_t){&e,snapshot,NULL,NULL,5000};
+    io.protocol=(amr_ota_protocol_io_t){&e,snapshot,NULL,NULL,5000,false};
     amr_ota_worker_t w,other;CHECK(amr_ota_worker_init(&w,&io));CHECK(e.takes==0&&e.prepares==0);
     CHECK(!amr_ota_worker_open(&w)&&e.takes==0);
     e.gate=true;e.prepared=false;CHECK(!amr_ota_worker_open(&w)&&!e.locked&&e.gives==1);

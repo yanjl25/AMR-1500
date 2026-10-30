@@ -55,7 +55,7 @@ static bool reboot_allowed(void *c,const amr_ota_image_t *image)
 static void reset(void *c){(void)c;resets++;}
 static void connection(void)
 {
-    amr_ota_protocol_io_t io={NULL,snapshot,reboot_allowed,reset,5000};
+    amr_ota_protocol_io_t io={NULL,snapshot,reboot_allowed,reset,5000,false};
     CHECK(amr_ota_protocol_init(&protocol,&download,&io));
 }
 static void initialize(void)
@@ -93,6 +93,13 @@ static void self_test(void)
     CHECK(!amr_ota_protocol_feed(&protocol,b,size,reject_emit,NULL)&&protocol.closed);connection();
     frame.flags=1;CHECK(amr_ota_frame_encode(&frame,b,sizeof b,&size));
     CHECK(amr_ota_protocol_feed(&protocol,b,size,capture,NULL)&&get32(last_response+32)==AMR_UP_ARGUMENT);
+    protocol.io.query_only=true;
+    request(AMR_UP_QUERY,99,0,NULL,0,0);CHECK(get32(last_response+92)==1u);
+    for(uint8_t op=1;op<=7;op++){
+        if(op==AMR_UP_QUERY)continue;
+        request(op,99,0,NULL,0,0);CHECK(get32(last_response+32)==AMR_UP_GUARD&&download.state==AMR_UP_IDLE);
+    }
+    protocol.io.query_only=false;
     /* Explicit pending reset still cannot execute if state changed before TX drain. */
     protocol.reset_pending=true;
     CHECK(!amr_ota_protocol_response_sent(&protocol)&&resets==0);

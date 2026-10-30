@@ -46,6 +46,7 @@ static amr_ota_upload_rc_t dispatch(amr_ota_protocol_t *p, const amr_ota_frame_t
 {
     amr_ota_download_t *d=p->download;
     if (f->flags || !f->session) return AMR_UP_ARGUMENT;
+    if (p->io.query_only && f->opcode!=AMR_UP_QUERY) return AMR_UP_GUARD;
     if (f->opcode==AMR_UP_QUERY)
         return (!f->length && !f->offset && !f->sequence) ? AMR_UP_OK : AMR_UP_ARGUMENT;
     if (f->opcode==AMR_UP_BEGIN) {
@@ -113,7 +114,7 @@ static bool reply(amr_ota_protocol_t *p, const amr_ota_frame_t *request,
             put32(data+40,m.candidate.size); put32(data+44,AMR_OTA_INTERFACE);
             put32(data+48,AMR_OTA_APP_BASE); put32(data+52,AMR_OTA_BOOT_ABI);
             put32(data+56,AMR_OTA_BOARD_CLASS);
-            put32(data+60,3u | (p->io.reset && p->io.reboot_allowed ? 4u : 0u) |
+            put32(data+60,p->io.query_only ? 1u : 3u | (p->io.reset && p->io.reboot_allowed ? 4u : 0u) |
                                   (d->unsigned_lab ? 8u : 0u));
         }
     }

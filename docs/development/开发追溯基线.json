@@ -6346,6 +6346,101 @@
       "test": "tools/check_ota_layout.py",
       "action": "新增",
       "kind": "平台私有声明/实现"
+    },
+    {
+      "path": "interfaces/ota_stationary.h",
+      "module": "OTA-MOD05",
+      "requirements": [
+        "OTA-REQ15"
+      ],
+      "interfaces": [
+        "OTA-IF16"
+      ],
+      "dependencies": [
+        "startup_supervisor",
+        "safety_status",
+        "motor_device",
+        "ota_worker"
+      ],
+      "test": "tests/unit/test_ota_stationary.c",
+      "action": "新增",
+      "kind": "准入逻辑/平台适配/测试"
+    },
+    {
+      "path": "services/update/ota_stationary.c",
+      "module": "OTA-MOD05",
+      "requirements": [
+        "OTA-REQ15"
+      ],
+      "interfaces": [
+        "OTA-IF16"
+      ],
+      "dependencies": [
+        "startup_supervisor",
+        "safety_status",
+        "motor_device",
+        "ota_worker"
+      ],
+      "test": "tests/unit/test_ota_stationary.c",
+      "action": "新增",
+      "kind": "准入逻辑/平台适配/测试"
+    },
+    {
+      "path": "app/ota_tcp_board.h",
+      "module": "OTA-MOD05",
+      "requirements": [
+        "OTA-REQ15"
+      ],
+      "interfaces": [
+        "OTA-IF16"
+      ],
+      "dependencies": [
+        "startup_supervisor",
+        "safety_status",
+        "motor_device",
+        "ota_worker"
+      ],
+      "test": "tests/unit/test_ota_stationary.c",
+      "action": "新增",
+      "kind": "准入逻辑/平台适配/测试"
+    },
+    {
+      "path": "app/ota_tcp_board.c",
+      "module": "OTA-MOD05",
+      "requirements": [
+        "OTA-REQ15"
+      ],
+      "interfaces": [
+        "OTA-IF16"
+      ],
+      "dependencies": [
+        "startup_supervisor",
+        "safety_status",
+        "motor_device",
+        "ota_worker"
+      ],
+      "test": "tests/unit/test_ota_stationary.c",
+      "action": "新增",
+      "kind": "准入逻辑/平台适配/测试"
+    },
+    {
+      "path": "tests/unit/test_ota_stationary.c",
+      "module": "OTA-MOD05",
+      "requirements": [
+        "OTA-REQ15"
+      ],
+      "interfaces": [
+        "OTA-IF16"
+      ],
+      "dependencies": [
+        "startup_supervisor",
+        "safety_status",
+        "motor_device",
+        "ota_worker"
+      ],
+      "test": "tests/unit/test_ota_stationary.c",
+      "action": "新增",
+      "kind": "准入逻辑/平台适配/测试"
     }
   ],
   "modules": [
@@ -6968,7 +7063,13 @@
         "tests/unit/test_ota_worker.c",
         "app/ota_storage_board.h",
         "app/ota_storage_board.c",
-        "cmake/ota-storage-adapter.cmake"
+        "cmake/ota-storage-adapter.cmake",
+        "interfaces/ota_stationary.h",
+        "services/update/ota_stationary.c",
+        "app/ota_tcp_board.h",
+        "app/ota_tcp_board.c",
+        "tests/unit/test_ota_stationary.c",
+        "cmake/ota-query-server.cmake"
       ]
     }
   ],
@@ -9281,7 +9382,8 @@
         "OTA-TC15A",
         "OTA-TC15B",
         "OTA-TC15C",
-        "OTA-TC15D"
+        "OTA-TC15D",
+        "OTA-TC15E"
       ],
       "packages": [
         "OTA-WP08",
@@ -12632,6 +12734,25 @@
         "cmake/ota-storage-adapter.cmake",
         "docs/ota/13-独立下载通道与坏包验证方案.md"
       ]
+    },
+    {
+      "id": "OTA-IF16",
+      "name": "严格静止准入与QUERY专用Socket接机",
+      "requirements": [
+        "OTA-REQ15"
+      ],
+      "modules": [
+        "OTA-MOD05"
+      ],
+      "files": [
+        "interfaces/ota_stationary.h",
+        "services/update/ota_stationary.c",
+        "app/ota_tcp_board.h",
+        "app/ota_tcp_board.c",
+        "tests/unit/test_ota_stationary.c",
+        "cmake/ota-query-server.cmake",
+        "docs/ota/13-独立下载通道与坏包验证方案.md"
+      ]
     }
   ],
   "tests": [
@@ -14899,6 +15020,27 @@
         "docs/ota/evidence/20261030-storage/summary.json"
       ],
       "execution_scope": "真实ARM构建与ELF正反检查；无目标运行，无HAL主机桩"
+    },
+    {
+      "id": "OTA-TC15E",
+      "name": "严格四轴静止准入及QUERY白名单",
+      "requirements": [
+        "OTA-REQ15"
+      ],
+      "status": "passed",
+      "files": [
+        "interfaces/ota_stationary.h",
+        "services/update/ota_stationary.c",
+        "app/ota_tcp_board.h",
+        "app/ota_tcp_board.c",
+        "tests/unit/test_ota_stationary.c",
+        "cmake/ota-query-server.cmake",
+        "tests/host/ota_protocol_peer.c"
+      ],
+      "evidence": [
+        "docs/ota/evidence/20261030-query/summary.json"
+      ],
+      "execution_scope": "主机准入/QUERY白名单与ARM构建；Socket任务未实板运行"
     }
   ],
   "packages": [
@@ -16037,7 +16179,8 @@
         "OTA-TC15A",
         "OTA-TC15B",
         "OTA-TC15C",
-        "OTA-TC15D"
+        "OTA-TC15D",
+        "OTA-TC15E"
       ],
       "packages": [
         "OTA-WP07"
@@ -16061,27 +16204,35 @@
         "tests/unit/test_ota_worker.c",
         "app/ota_storage_board.h",
         "app/ota_storage_board.c",
-        "cmake/ota-storage-adapter.cmake"
+        "cmake/ota-storage-adapter.cmake",
+        "interfaces/ota_stationary.h",
+        "services/update/ota_stationary.c",
+        "app/ota_tcp_board.h",
+        "app/ota_tcp_board.c",
+        "tests/unit/test_ota_stationary.c",
+        "cmake/ota-query-server.cmake"
       ],
       "status": "host_transport_complete_board_adapter_pending",
       "completion_definition": "维护准入、独立服务、帧流适配、查询/显式重启及模拟互操作通过",
       "stage_status": {
         "design": "protocol_and_tools_complete_board_gate_pending",
         "code": "protocol_RK_service_PC_CLI_implemented_no_target_listener",
-        "host": "76_of_76_passed",
+        "host": "77_of_77_passed",
         "target_hardware": "not_run",
         "rk_deployment": "not_run",
         "target_build": "normal_and_offset_passed",
         "network_interoperability": "loopback_real_C_peer_passed",
         "tcp_resources": "readonly_profile_build_passed_no_worker_or_listener",
-        "maintenance_worker": "portable_lifecycle_implemented_RTOS_SPI_binding_pending",
-        "storage_adapter": "real_FreeRTOS_HAL_compiled_retained_not_invoked_or_hardware_verified"
+        "maintenance_worker": "RTOS_storage_and_QUERY_socket_binding_compiled_hardware_pending",
+        "storage_adapter": "real_FreeRTOS_HAL_compiled_retained_not_invoked_or_hardware_verified",
+        "target_query_server": "explicit_permanent_readonly_profile_compiled_not_deployed"
       },
       "evidence": [
         "docs/ota/evidence/20261029-tcp-tools/summary.json",
         "docs/ota/evidence/20261030-tcp-resources/summary.json",
         "docs/ota/evidence/20261030-worker/summary.json",
-        "docs/ota/evidence/20261030-storage/summary.json"
+        "docs/ota/evidence/20261030-storage/summary.json",
+        "docs/ota/evidence/20261030-query/summary.json"
       ]
     },
     {

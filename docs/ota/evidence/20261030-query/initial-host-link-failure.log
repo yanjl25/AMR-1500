@@ -1,0 +1,59 @@
+-- Configuring done (0.5s)
+-- Generating done (0.2s)
+-- Build files have been written to: E:/200 project/45 AMR/firmware-ota/build/ota-host
+[1/16] Building C object CMakeFiles/amr_ota_core.dir/services/update/ota_worker.c.obj
+[2/16] Building C object tests/CMakeFiles/amr_ota_stationary_tests.dir/__/services/update/ota_stationary.c.obj
+[3/16] Building C object CMakeFiles/amr_ota_core.dir/services/update/ota_protocol.c.obj
+[4/16] Building C object tests/CMakeFiles/amr_ota_stationary_tests.dir/unit/test_ota_stationary.c.obj
+[5/16] Building C object tests/CMakeFiles/amr_ota_worker_tests.dir/unit/test_ota_worker.c.obj
+[6/16] Building C object tests/CMakeFiles/amr_ota_protocol_peer.dir/host/ota_protocol_peer.c.obj
+[7/16] Linking C static library libamr_ota_core.a
+[8/16] Linking C executable tests\amr_ota_stationary_tests.exe
+FAILED: [code=1] tests/amr_ota_stationary_tests.exe
+C:\WINDOWS\system32\cmd.exe /C "cd . && C:\PROGRA~1\mingw64\bin\gcc.exe   tests/CMakeFiles/amr_ota_stationary_tests.dir/unit/test_ota_stationary.c.obj tests/CMakeFiles/amr_ota_stationary_tests.dir/__/services/update/ota_stationary.c.obj -o tests\amr_ota_stationary_tests.exe -Wl,--out-implib,tests\libamr_ota_stationary_tests.dll.a -Wl,--major-image-version,0,--minor-image-version,0  libamr_core.a  -lm  -lkernel32 -luser32 -lgdi32 -lwinspool -lshell32 -lole32 -loleaut32 -luuid -lcomdlg32 -ladvapi32 && cd ."
+libamr_core.a(safety_supervisor.c.obj): In function `amr_safety_init':
+.\build\ota-host/./services/safety/safety_supervisor.c:81: undefined reference to `amr_critical_enter'
+.\build\ota-host/./services/safety/safety_supervisor.c:93: undefined reference to `amr_critical_exit'
+libamr_core.a(safety_supervisor.c.obj): In function `amr_safety_require_bms':
+.\build\ota-host/./services/safety/safety_supervisor.c:98: undefined reference to `amr_critical_enter'
+.\build\ota-host/./services/safety/safety_supervisor.c:101: undefined reference to `amr_critical_exit'
+libamr_core.a(safety_supervisor.c.obj): In function `amr_safety_update_bms_online':
+.\build\ota-host/./services/safety/safety_supervisor.c:106: undefined reference to `amr_critical_enter'
+.\build\ota-host/./services/safety/safety_supervisor.c:111: undefined reference to `amr_critical_exit'
+libamr_core.a(safety_supervisor.c.obj): In function `amr_safety_fault_generation':
+.\build\ota-host/./services/safety/safety_supervisor.c:117: undefined reference to `amr_critical_enter'
+.\build\ota-host/./services/safety/safety_supervisor.c:117: undefined reference to `amr_critical_exit'
+libamr_core.a(safety_supervisor.c.obj): In function `amr_safety_bms_online':
+.\build\ota-host/./services/safety/safety_supervisor.c:126: undefined reference to `amr_critical_enter'
+.\build\ota-host/./services/safety/safety_supervisor.c:126: undefined reference to `amr_critical_exit'
+libamr_core.a(safety_supervisor.c.obj): In function `amr_safety_update':
+.\build\ota-host/./services/safety/safety_supervisor.c:140: undefined reference to `amr_critical_enter'
+.\build\ota-host/./services/safety/safety_supervisor.c:170: undefined reference to `amr_critical_exit'
+libamr_core.a(safety_supervisor.c.obj): In function `amr_safety_motion_enabled':
+.\build\ota-host/./services/safety/safety_supervisor.c:183: undefined reference to `amr_critical_enter'
+.\build\ota-host/./services/safety/safety_supervisor.c:188: undefined reference to `amr_critical_exit'
+libamr_core.a(safety_supervisor.c.obj): In function `amr_safety_dir_allowed':
+.\build\ota-host/./services/safety/safety_supervisor.c:201: undefined reference to `amr_critical_enter'
+.\build\ota-host/./services/safety/safety_supervisor.c:207: undefined reference to `amr_critical_exit'
+libamr_core.a(safety_supervisor.c.obj): In function `amr_safety_faults':
+.\build\ota-host/./services/safety/safety_supervisor.c:216: undefined reference to `amr_critical_enter'
+.\build\ota-host/./services/safety/safety_supervisor.c:218: undefined reference to `amr_critical_exit'
+libamr_core.a(safety_supervisor.c.obj): In function `amr_safety_src_active':
+.\build\ota-host/./services/safety/safety_supervisor.c:231: undefined reference to `amr_critical_enter'
+.\build\ota-host/./services/safety/safety_supervisor.c:233: undefined reference to `amr_critical_exit'
+libamr_core.a(safety_supervisor.c.obj): In function `amr_safety_clear':
+.\build\ota-host/./services/safety/safety_supervisor.c:264: undefined reference to `amr_critical_enter'
+.\build\ota-host/./services/safety/safety_supervisor.c:288: undefined reference to `amr_critical_exit'
+collect2.exe: error: ld returned 1 exit status
+[9/16] Linking C executable tests\amr_ota_download_tests.exe
+[10/16] Linking C executable tests\amr_ota_worker_tests.exe
+[11/16] Linking C executable tests\amr_ota_protocol_peer.exe
+[12/16] Linking C executable tests\amr_ota_update_tests.exe
+[13/16] Linking C executable tests\amr_ota_trial_tests.exe
+ninja: build stopped: subcommand failed.
+Build failed
+At E:\200 project\45 AMR\firmware-ota\tools\build_ota_workspace.ps1:39 char:28
++ if ($LASTEXITCODE -ne 0) { throw 'Build failed' }
++                            ~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (Build failed:String) [], RuntimeException
+    + FullyQualifiedErrorId : Build failed

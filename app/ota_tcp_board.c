@@ -1,0 +1,98 @@
+#include "ota_tcp_board.h"
+#include "ota_storage_board.h"
+#include "ota_stationary.h"
+#include "critical.h"
+#include "lwip/sockets.h"
+#include "lwip/errno.h"
+#include <string.h>
+#if !AMR_OTA_MIGRATION_READONLY || !AMR_OTA_TCP_SERVER
+#error "TCP commissioning requires the permanent motion-inhibited profile"
+#endif
+static StaticTask_t tcb;
+static StackType_t stack[2048];
+static amr_ota_storage_t storage;
+static amr_ota_worker_t worker;
+static state_snapshot_t state;
+static amr_startup_status_t startup;
+static amr_motor_status_t motors[4];
+static bool started,tracking,cached,have_cache;
+static uint32_t cache_ms,previous_ms,healthy_ms;
+/* Read-only SWD observability; not part of the existing task-table minimum. */
+volatile uint32_t amr_ota_tcp_stack_free_bytes;
+static bool safety_gate(void *context)
+{
+    (void)context;
+    uint32_t ms=(uint32_t)xTaskGetTickCount();
+    if(have_cache && ms==cache_ms)return cached;
+    have_cache=true;cache_ms=ms;
+    amr_startup_read(&startup);state_snapshot_read(&state);
+    amr_critical_enter();
+    for(unsigned i=0;i<4;i++)amr_motor_read_status((amr_motor_role_t)i,&motors[i]);
+    amr_critical_exit();
+    amr_time_us_t now=(uint32_t)xTaskGetTickCount()*1000u;
+    if(!amr_ota_stationary(&startup,&state.safety,motors,now)){
+        tracking=false;cached=false;return false;
+    }
+    if(!tracking || (uint32_t)(ms-previous_ms)>100u){tracking=true;healthy_ms=ms;}
+    previous_ms=ms;cached=(uint32_t)(ms-healthy_ms)>=1000u;
+    return cached;
+}
+static bool emit(void *context,const uint8_t *p,size_t size)
+{
+    int fd=*(int *)context;uint32_t began=HAL_GetTick();
+    while(size){
+        if(!safety_gate(NULL)||(uint32_t)(HAL_GetTick()-began)>=200u)return false;
+        int sent=lwip_send(fd,p,size,0);
+        if(sent<=0)return false;
+        p+=sent;size-=(size_t)sent;
+    }
+    return true;
+}
+static void task(void *unused)
+{
+    (void)unused;amr_ota_worker_io_t io;
+    /* No unsigned-lab enable and no reset callback: read-only commissioning. */
+    if(!amr_ota_storage_create(&storage,safety_gate,NULL,false,30000,120000,&io))goto stopped;
+    io.protocol.query_only=true;
+    if(!amr_ota_worker_init(&worker,&io))goto stopped;
+    int listener=lwip_socket(AF_INET,SOCK_STREAM,0);
+    if(listener<0)goto stopped;
+    struct sockaddr_in address={0};address.sin_family=AF_INET;
+    address.sin_addr.s_addr=PP_HTONL(INADDR_ANY);address.sin_port=htons(8890);
+    struct timeval timeout={0,20000};
+    if(lwip_setsockopt(listener,SOL_SOCKET,SO_RCVTIMEO,&timeout,sizeof timeout)<0||
+       lwip_bind(listener,(struct sockaddr *)&address,sizeof address)<0||lwip_listen(listener,1)<0){
+        lwip_close(listener);goto stopped;
+    }
+    for(;;){
+        amr_ota_tcp_stack_free_bytes=(uint32_t)uxTaskGetStackHighWaterMark(NULL)*sizeof(StackType_t);
+        (void)safety_gate(NULL);
+        int fd=lwip_accept(listener,NULL,NULL);
+        if(fd<0){vTaskDelay(10);continue;}
+        struct timeval send_timeout={0,100000};
+        struct linger no_linger={1,0};
+        if(lwip_setsockopt(fd,SOL_SOCKET,SO_RCVTIMEO,&timeout,sizeof timeout)<0||
+           lwip_setsockopt(fd,SOL_SOCKET,SO_SNDTIMEO,&send_timeout,sizeof send_timeout)<0||
+           lwip_setsockopt(fd,SOL_SOCKET,SO_LINGER,&no_linger,sizeof no_linger)<0||
+           !amr_ota_worker_open(&worker)){lwip_close(fd);continue;}
+        uint8_t bytes[288];
+        for(;;){
+            if(!amr_ota_worker_poll(&worker))break;
+            int n=lwip_recv(fd,bytes,sizeof bytes,0);
+            if(n==0)break;
+            if(n<0){if(errno==EWOULDBLOCK||errno==EAGAIN)continue;break;}
+            if(!amr_ota_worker_feed(&worker,bytes,(size_t)n,emit,&fd))break;
+        }
+        if(worker.active)(void)amr_ota_worker_close(&worker);
+        lwip_close(fd);
+    }
+stopped:
+    /* No blind network/GPIO retry, no watchdog feed or reset. */
+    vTaskSuspend(NULL);for(;;){}
+}
+bool amr_ota_tcp_start(void)
+{
+    if(started)return false;
+    started=true;
+    return xTaskCreateStatic(task,"ota-query",2048,NULL,1,stack,&tcb)!=NULL;
+}

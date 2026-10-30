@@ -135,6 +135,6 @@ bool amr_ota_storage_create(amr_ota_storage_t *s,bool (*gate)(void *),void *ctx,
     out->owner_id=owner_id;out->readonly_allowed=readonly_gate;out->prepare=prepare;
     out->download=(amr_ota_download_io_t){{s,read_nor,erase_nor,write_nor},s,permitted,millis,stage};
     /* Explicit reset remains unbound until bounded TCP TX completion is designed. */
-    out->protocol=(amr_ota_protocol_io_t){s,snapshot,NULL,NULL,5000};
+    out->protocol=(amr_ota_protocol_io_t){s,snapshot,NULL,NULL,5000,false};
     out->idle_timeout_ms=idle;out->lease_timeout_ms=lease;out->unsigned_lab=lab;return true;
 }
