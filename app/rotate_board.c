@@ -25,7 +25,8 @@ void amr_rotate_board_step(amr_time_us_t now)
     taskENTER_CRITICAL();
     if(runtime.begin_stop_check){amr_motor_stop_verified(1u<<AMR_MOTOR_ROTATE,now);}
     amr_rotate_runtime_read(&latest);
-    const bool allowed=amr_safety_motion_enabled() && latest.online && latest.motion_permitted &&
+    const bool local_home=AMR_ENABLE_VELOCITY_TOPICS && !latest.action.homed;
+    const bool allowed=amr_safety_motion_enabled() && (latest.online || local_home) && latest.motion_permitted &&
         amr_startup_axis_allowed(MECHANISM_ROTATE,runtime.action.phase,now) &&
         latest.session_generation==runtime.session_generation &&
         (runtime.drive_target==0 || amr_safety_dir_allowed(

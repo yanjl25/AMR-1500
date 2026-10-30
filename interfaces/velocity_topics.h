@@ -3,10 +3,11 @@
 #include "amr_types.h"
 
 /* ROS SI boundary only. No source clock, sequence or synthetic TTL fields. */
-/* 10Hz refresh while controlling. Silence for 300ms normally zeros that channel;
+/* 10Hz refresh while controlling. Silence for 500ms zeros that channel;
  * it is not a fault, does not invalidate HOME and requires no manual reset.
  * Agent liveness is checked independently. */
-#define AMR_VELOCITY_RX_TIMEOUT_US 300000u
+#define AMR_VELOCITY_RX_TIMEOUT_US 500000u
+#define AMR_TWIST_RX_TIMEOUT_US 500000u
 typedef struct { double linear[3], angular[3]; } amr_twist_input_t;
 typedef struct { double lift_velocity, rotate_velocity; } amr_mechanism_input_t;
 typedef struct { int64_t lift_um_s, rotate_udeg_s; } amr_mechanism_velocity_t;

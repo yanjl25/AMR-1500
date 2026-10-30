@@ -34,6 +34,7 @@ static const lift_runtime_config_t amr_lift_config = {
     .holding_contract_validated=true,.required_holding_kind=LIFT_HOLD_POWERED_POSITION,
 #if AMR_ENABLE_VELOCITY_TOPICS
     .recover_output_on_local_reset=true,
+    .local_home_without_agent=true,
 #endif
     .powered_hold={.feedback_ttl_us=100000,.status_ttl_us=1500000,
         .settle_us=500000,.max_position_span_counts=1223}

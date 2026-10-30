@@ -27,6 +27,7 @@ static const rotate_runtime_config_t amr_rotate_config={
     .counts_per_turn=2312536,
 #if AMR_ENABLE_VELOCITY_TOPICS
     .recover_output_on_local_reset=true,
+    .local_home_without_agent=true,
 #endif
     /* Shared motor conversion uses millidegrees (kernel uses microdegrees).
      * Position uses the exact measured tray count ratio in rotate_runtime. */

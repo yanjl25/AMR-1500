@@ -1829,9 +1829,12 @@ static void canopen_tick(void)
             static amr_motor_status_t left,right;
             static amr_chassis_params_t params;
             static state_drive_odometry_t pose;
+            taskENTER_CRITICAL();
             amr_motor_read_status(AMR_MOTOR_WALK_LEFT,&left);
             amr_motor_read_status(AMR_MOTOR_WALK_RIGHT,&right);
             amr_chassis_get_params(&params);
+            const amr_time_us_t odom_now=now_us();
+            taskEXIT_CRITICAL();
 #if AMR_ENABLE_ODOM_GAP_BENCH
             const bool gap_safe=amr_safety_src_active(AMR_SSRC_ESTOP) &&
                 !amr_safety_motion_enabled() && left.online && right.online &&
@@ -1840,7 +1843,7 @@ static void canopen_tick(void)
                 left.target_cmd==0 && right.target_cmd==0;
             amr_odom_gap_bench_input(&g_odom_gap_bench,&left,us,gap_safe,&pose);
 #endif
-            amr_drive_odom_capture(&odom,&left,&right,&params,us,&pose);
+            amr_drive_odom_capture(&odom,&left,&right,&params,odom_now,&pose);
 #if AMR_ENABLE_ODOM_GAP_BENCH
             amr_odom_gap_bench_observe(&g_odom_gap_bench,&pose,us);
 #endif
@@ -3697,7 +3700,8 @@ static void task_tick(const amr_task_desc_t *d)
                 /* Recheck safety and Agent after preemptible computation. */
                 static lift_runtime_status_t latest;
                 amr_lift_runtime_read(&latest);
-                const bool allowed=amr_safety_motion_enabled() && latest.online &&
+                const bool local_home=AMR_ENABLE_VELOCITY_TOPICS && !latest.action.homed;
+                const bool allowed=amr_safety_motion_enabled() && (latest.online || local_home) &&
 #if defined(AMR_ENABLE_STARTUP_SUPERVISOR) && AMR_ENABLE_STARTUP_SUPERVISOR
                     amr_startup_axis_allowed(MECHANISM_LIFT,runtime.action.phase,nl) &&
 #endif

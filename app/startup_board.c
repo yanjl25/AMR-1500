@@ -108,6 +108,7 @@ void amr_startup_board_tick(amr_time_us_t now, bool system_healthy)
         s_rotate.action.result == MECHANISM_ACCEPTED;
 #if AMR_ENABLE_VELOCITY_TOPICS
     {
+        in->local_home_enabled=true;
         mechanism_boot_t boot;amr_mechanism_topics_read(&boot);
         in->mechanism_recovery_required=boot.phase==MB_FAULT || boot.waiting_reset || s_lift.output_fault || s_rotate.output_fault;
         in->mechanism_recovery_generation=boot.request_id;

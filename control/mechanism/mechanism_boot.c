@@ -13,6 +13,7 @@ static void start(mechanism_boot_t *c,bool rotate,amr_time_us_t now)
 void amr_mechanism_boot_step(mechanism_boot_t *c,const mechanism_boot_input_t *i,amr_time_us_t now)
 {
     if(c==NULL || i==NULL){return;}
+    const bool connected=i->online || i->local_home_enabled;
     c->send_lift=c->send_rotate=false;
     if(!c->have_epoch){c->have_epoch=true;c->recovery_epoch=i->recovery_epoch;}
     else if(i->recovery_epoch!=c->recovery_epoch){
@@ -22,12 +23,12 @@ void amr_mechanism_boot_step(mechanism_boot_t *c,const mechanism_boot_input_t *i
     if(c->waiting_reset){return;}
     if(c->phase==MB_WAITING){
         c->reason=1;
-        if(i->permitted && i->online && i->rearmed && i->lift.phase==MECHANISM_UNHOMED &&
+        if(i->permitted && connected && i->rearmed && i->lift.phase==MECHANISM_UNHOMED &&
            i->rotate.phase==MECHANISM_UNHOMED && i->lift_feedback_valid && i->rotate_feedback_valid &&
            i->lift_stopped && i->lift_holding && i->rotate_stopped && i->rotate_holding){start(c,false,now);}
         return;
     }
-    if(!i->permitted || !i->online){
+    if(!i->permitted || !connected){
         if(i->link_wait || i->charging_wait){
             /* Charging is a normal pause, but cannot hide lost physical
              * references or invalid feedback in an already initialized axis. */

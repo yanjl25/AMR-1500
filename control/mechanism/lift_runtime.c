@@ -106,7 +106,10 @@ void amr_lift_runtime_set_online(bool online)
         s_session++;s_online=online;
         s_status.online=online;s_status.session_generation=s_session;
         /* Retain disconnect event even if reconnect occurs before next tick. */
-        if(!online){s_have_motion=s_have_control=false;}
+        if(!online){
+            if(!s_config.local_home_without_agent || s_motion.op!=MECHANISM_HOME){s_have_motion=false;}
+            s_have_control=false;
+        }
     }
     amr_critical_exit();
 }
@@ -116,7 +119,7 @@ amr_rc_t amr_lift_runtime_enqueue(const mechanism_action_request_t *r)
     amr_rc_t rc=AMR_OK;
     const bool control=r->op==MECHANISM_STOP || r->op==MECHANISM_CANCEL;
     amr_critical_enter();
-    if(!s_initialized || !s_online){rc=AMR_ERR_NOT_READY;}
+    if(!s_initialized || (!s_online && !(s_config.local_home_without_agent && r->op==MECHANISM_HOME))){rc=AMR_ERR_NOT_READY;}
     else if(!control && !amr_startup_command_allowed(
         r->op==MECHANISM_HOME?SS_P_LIFT_HOME:SS_P_LIFT_POSITION,r->accepted_at,0u)){
         rc=AMR_ERR_NOT_READY;
@@ -152,7 +155,8 @@ void amr_lift_runtime_step(const amr_motor_status_t *m, const state_safety_t *s,
     const uint32_t startup_epoch=amr_startup_action_epoch();
     const uint32_t recovery_epoch=amr_startup_recovery_epoch();
     const bool startup_changed=startup_epoch!=s_startup_epoch;
-    const bool changed=session!=s_seen_session || startup_changed;
+    const bool local_home=s_config.local_home_without_agent && !s_action.status.homed;
+    const bool changed=(!local_home && session!=s_seen_session) || startup_changed;
     s_startup_epoch=startup_epoch;
     if(recovery_epoch!=s_recovery_epoch){
         if(s_recovery_epoch!=0u || recovery_epoch>1u){s_recovery_pending=true;}
@@ -163,7 +167,7 @@ void amr_lift_runtime_step(const amr_motor_status_t *m, const state_safety_t *s,
     const bool safety_ok=s!=NULL && s->sampled && s->io_valid &&
         fresh(now,s->stamp,FEEDBACK_TTL_US) && !s->estop && !s->bumper_front &&
         !s->bumper_rear && !s->low_battery;
-    allowed=allowed && safety_ok && online && next.motion_configured &&
+    allowed=allowed && safety_ok && (online || local_home) && next.motion_configured &&
         amr_startup_axis_allowed(MECHANISM_LIFT,s_action.status.phase,now);
     if(changed || (!allowed && !s_zero_interval)){
         s_stop_at=now;s_zero_interval=false;
@@ -194,7 +198,7 @@ void amr_lift_runtime_step(const amr_motor_status_t *m, const state_safety_t *s,
     if(s_recovery_pending){allowed=false;}
     /* Communication/charging pauses are zero-only, not lost references.
      * Never apply them to safety/manual/driver blocks or bad feedback. */
-    const bool link_pause=safety_ok && !s_recovery_pending && !next.output_fault &&
+    const bool link_pause=!local_home && safety_ok && !s_recovery_pending && !next.output_fault &&
         amr_startup_link_pause_only(now) && (!online || changed ||
         !amr_startup_axis_allowed(MECHANISM_LIFT,s_action.status.phase,now));
     const bool normal_pause=link_pause || (safety_ok && !s_recovery_pending && !next.output_fault &&
@@ -246,7 +250,7 @@ void amr_lift_runtime_step(const amr_motor_status_t *m, const state_safety_t *s,
     next.begin_stop_check=false;
     amr_critical_enter();
     /* A disconnect during computation must not publish an old nonzero output. */
-    if(s_session!=session || !s_online){next.drive_target=0;}
+    if(!local_home && (s_session!=session || !s_online)){next.drive_target=0;}
     if(next.drive_target==0){
         if(!s_zero_interval){s_stop_at=now;next.begin_stop_check=true;}
         s_zero_interval=true;

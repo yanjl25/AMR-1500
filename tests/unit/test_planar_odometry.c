@@ -50,6 +50,28 @@ static void producer_test(void)
     l.last_fb=r.last_fb=l.last_alive=r.last_alive=360000u;
     amr_drive_odom_capture(&c,&l,&r,&params,360000u,&out);
     assert(!amr_drive_odom_valid(&out,360000u) && out.x==4);
+    for(uint32_t n=370000u;n<=600000u;n+=10000u){
+        l.last_fb=r.last_fb=l.last_alive=r.last_alive=n;
+        amr_drive_odom_capture(&c,&l,&r,&params,n,&out);
+    }
+    assert(amr_drive_odom_valid(&out,600000u) && out.x==4 && out.fault==6u);
+    assert(c.first_fault.valid && c.recoveries==1u);
+    l.state=r.state=AMR_MOTOR_ST_PROBING;
+    l.position_inc-=1000;r.position_inc+=1000;
+    l.last_fb=r.last_fb=l.last_alive=r.last_alive=610000u;
+    amr_drive_odom_capture(&c,&l,&r,&params,610000u,&out);
+    assert(amr_drive_odom_valid(&out,610000u) && out.x==8);
+    const uint32_t first_gap=c.first_fault.now;
+    /* A second true gap remains visible and cannot overwrite first evidence. */
+    amr_drive_odom_capture(&c,&l,&r,&params,720000u,&out);
+    assert(!out.continuous && c.first_fault.now==first_gap);
+    l.position_inc-=100000;r.position_inc+=100000;
+    for(uint32_t n=730000u;n<=960000u;n+=10000u){
+        l.last_fb=r.last_fb=l.last_alive=r.last_alive=n;
+        amr_drive_odom_capture(&c,&l,&r,&params,n,&out);
+    }
+    assert(out.continuous && out.x==8 && c.recoveries==2u && out.fault==6u);
+    l.state=r.state=AMR_MOTOR_ST_READY;
     /* Frame skew and parameter changes cannot silently resume a pose. */
     c=(amr_drive_odometry_t){0};
     for(unsigned i=0;i<=10u;i++){

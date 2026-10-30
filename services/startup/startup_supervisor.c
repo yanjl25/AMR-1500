@@ -55,6 +55,7 @@ amr_rc_t amr_startup_update(const ss_input_t *input)
         /* Consumers have already revoked this stale gate. A resumed owner must
          * require real stop proof and discard old commands before readmission. */
         s_core.admitted = false;
+        s_core.local_admitted = false;
         s_previous_permits = 0u;
         advance(&s_status.action_epoch);
         cmd_snapshot_invalidate();

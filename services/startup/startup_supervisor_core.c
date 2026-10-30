@@ -171,6 +171,13 @@ amr_rc_t ss_step(ss_supervisor_t *s, const ss_input_t *in,
         if (in->rotate_homed && in->rotate_position_valid)
             o.permits |= SS_P_ROTATE_POSITION;
     }
+    /* Independent local admission survives ROS session changes, but never
+     * safety/manual/charging blocks. Initial grant still requires stop proof. */
+    if (!in->local_home_enabled || common || s->manual_required || s->pending ||
+        in->external_latches || in->walk_release_inhibited ||
+        o.reset_result == SS_RESET_ACCEPTED) s->local_admitted = false;
+    else if (stopped) s->local_admitted = true;
+    if (s->local_admitted) o.permits |= SS_P_LIFT_HOME | SS_P_ROTATE_HOME;
     if ((s->previous_permits & ~o.permits) || session_changed)
         o.invalidate_commands = true;
     if (o.invalidate_commands && ++s->epoch == 0) ++s->epoch;

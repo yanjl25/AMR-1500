@@ -24,7 +24,7 @@ int main(void)
         assert(snapshot.chassis.linear==expected[i]);
     }
     cmd_snapshot_t expired;
-    assert(!cmd_snapshot_read_valid(&expired,301000));
+    assert(!cmd_snapshot_read_valid(&expired,501000));
     amr_chassis_init();
     const amr_chassis_params_t p = {.wheel_radius=100, .track_width=785,
         .gear_num=227, .gear_den=100, .measured=true};

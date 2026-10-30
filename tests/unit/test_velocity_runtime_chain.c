@@ -52,6 +52,7 @@ static void tick(void)
         .bms_valid=battery.data_valid,.bms_online=battery.online,.bms_stamp_us=now,.soc_permille=battery.soc_permille,
         .charging=amr_bms_charging_inhibit(&battery,now),
         .agent_online=lift.online && rotate.online,
+        .local_home_enabled=true,
         .time_synced=amr_startup_remote_clock_gate(true,clock_synced),.session_id=lift.session_generation,
         .lift_homed=lift.action.homed,.lift_position_valid=lift.action.position_valid,
         .rotate_homed=rotate.action.homed,.rotate_position_valid=rotate.action.position_valid,
@@ -95,6 +96,8 @@ static void confirm(void)
 static void charge_cycle(unsigned ticks)
 {
     const uint32_t request=boot.request_id;
+    amr_mechanism_fault_snapshot_t fault_before;
+    const bool had_fault=amr_mechanism_topics_fault_read(&fault_before);
     amr_startup_status_t before,after;amr_startup_read(&before);
     battery.charging=true;battery.pack_ma=-9000;
     for(unsigned i=0;i<ticks;i++){
@@ -121,7 +124,8 @@ static void charge_cycle(unsigned ticks)
     assert(after.decision.state==SS_READY && after.decision.blocks==0);
     cmd_snapshot_t old;assert(!cmd_snapshot_read_valid(&old,now));
     amr_mechanism_fault_snapshot_t fault;
-    assert(!amr_mechanism_topics_fault_read(&fault));
+    assert(amr_mechanism_topics_fault_read(&fault)==had_fault);
+    if(had_fault){assert(fault.events==fault_before.events && fault.stamp_us==fault_before.stamp_us);}
 }
 int main(void)
 {
@@ -138,15 +142,24 @@ int main(void)
     motors[0].position_inc=-150000;
     battery=(state_bms_t){.online=false,.data_valid=false,.have_sample=true,.have_monitor=true,
         .have_temperature=true,.temperature_valid=true,.sample_ttl=3000000,.temperature_ttl=10000000,.soc_permille=0};
-    amr_velocity_topics_set_online(true);amr_lift_runtime_set_online(true);amr_rotate_runtime_set_online(true);
+    /* Local HOME starts before the very first Agent connection. */
     for(unsigned i=0;i<100;i++){tick();}
     assert(boot.phase==MB_HOME_LIFT);
+    assert(!lift.online && !rotate.online && lift.drive_target!=0);
+    amr_velocity_topics_set_online(true);amr_lift_runtime_set_online(true);amr_rotate_runtime_set_online(true);
+    for(unsigned i=0;i<100;i++){tick();assert(boot.phase==MB_HOME_LIFT);}
     amr_velocity_topics_set_online(false);amr_lift_runtime_set_online(false);amr_rotate_runtime_set_online(false);
     for(unsigned i=0;i<100;i++){tick();}
-    assert(boot.phase==MB_WAITING && boot.waiting_reset && boot.reason==9);
+    assert(boot.phase==MB_HOME_LIFT && !boot.waiting_reset && lift.drive_target!=0);
+    until_ready();
+    amr_startup_status_t offline;amr_startup_read(&offline);
+    assert((offline.decision.permits & (SS_P_CHASSIS|SS_P_LIFT_POSITION|SS_P_ROTATE_POSITION))==0);
     amr_velocity_topics_set_online(true);amr_lift_runtime_set_online(true);amr_rotate_runtime_set_online(true);
     for(unsigned i=0;i<100;i++){tick();assert(lift.drive_target==0 && rotate.drive_target==0);}
-    assert(boot.phase==MB_WAITING && boot.waiting_reset);
+    assert(boot.phase==MB_READY && !boot.waiting_reset);
+    /* A local fault/reset still requires fresh rehoming. */
+    amr_lift_runtime_report_output(123,AMR_ERR_IO);tick();tick();
+    assert(boot.phase==MB_FAULT);
     confirm();
     /* Charging during unfinished local HOME waits for IN03; unplugging alone
      * must never restart either axis or turn the normal pause into MB_FAULT. */
@@ -267,10 +280,10 @@ int main(void)
     assert(boot.phase==MB_READY);
     amr_mechanism_fault_snapshot_t first,again;
     assert(amr_mechanism_topics_fault_read(&first));
-    assert(first.events==1 && first.init_reason==7);
+    assert(first.events==2 && first.init_reason==7);
     amr_lift_runtime_report_output(123,AMR_ERR_IO);tick();tick();
     assert(amr_mechanism_topics_fault_read(&again));
-    assert(again.events==2 && again.stamp_us==first.stamp_us &&
+    assert(again.events==3 && again.stamp_us==first.stamp_us &&
         again.startup_blocks==first.startup_blocks && again.init_reason==first.init_reason);
     puts("velocity_runtime_chain: actual runtimes + coordinator + startup + independent receive timeouts + IN03 recovery PASS");
     return 0;

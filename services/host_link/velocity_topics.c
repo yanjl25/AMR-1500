@@ -92,13 +92,9 @@ amr_rc_t amr_velocity_topics_twist(const amr_twist_input_t *m,amr_time_us_t now)
 {
     amr_critical_enter();
     if(m==NULL){amr_rc_t rc=rejected(0,VT_REJECT_REPRESENTATION);amr_critical_exit();return rc;}
-    for(unsigned i=0;i<3;i++){
-        if(!isfinite(m->linear[i]) || !isfinite(m->angular[i])){
-            amr_rc_t rc=rejected(0,VT_REJECT_NONFINITE);amr_critical_exit();return rc;
-        }
-    }
-    if(m->linear[1]!=0 || m->linear[2]!=0 || m->angular[0]!=0 || m->angular[1]!=0){
-        amr_rc_t rc=rejected(0,VT_REJECT_COMPONENT);amr_critical_exit();return rc;
+    /* Differential drive consumes only linear.x/angular.z. Ignore other axes. */
+    if(!isfinite(m->linear[0]) || !isfinite(m->angular[2])){
+        amr_rc_t rc=rejected(0,VT_REJECT_NONFINITE);amr_critical_exit();return rc;
     }
     int64_t linear,angular;bool clamped=false;
     if(!convert(m->linear[0],1000,AMR_VT_CHASSIS_MM_S,&linear,&clamped) ||
@@ -110,7 +106,7 @@ amr_rc_t amr_velocity_topics_twist(const amr_twist_input_t *m,amr_time_us_t now)
     const cmd_chassis_t cmd={.linear=(int32_t)linear,.angular=(int32_t)angular,
         .mode=CMD_MODE_VELOCITY,.enable=true};
     if(++s_sequence==0){++s_sequence;}
-    const amr_rc_t rc=cmd_snapshot_write_received_chassis(&cmd,s_sequence,now,AMR_VELOCITY_RX_TIMEOUT_US);
+    const amr_rc_t rc=cmd_snapshot_write_received_chassis(&cmd,s_sequence,now,AMR_TWIST_RX_TIMEOUT_US);
     if(rc==AMR_OK){accept(0,now,clamped);}else{(void)rejected(0,VT_REJECT_SAFETY);}
     amr_critical_exit();return rc;
 }
@@ -135,14 +131,13 @@ static void expire(amr_time_us_t now)
     for(unsigned i=0;i<2;i++){
         channel_t *c=&s_channels[i];
         c->status.age_ms=c->have_sample?amr_time_diff(now,c->received_at)/1000:UINT32_MAX;
-#if AMR_VELOCITY_RX_TIMEOUT_US != 0u
-        if(c->live && amr_time_diff(now,c->received_at)>=AMR_VELOCITY_RX_TIMEOUT_US){
+        const uint32_t timeout=i==0?AMR_TWIST_RX_TIMEOUT_US:AMR_VELOCITY_RX_TIMEOUT_US;
+        if(timeout!=0u && c->live && amr_time_diff(now,c->received_at)>=timeout){
             /* Normal end of a velocity stream. Only clear its speed, never
              * revoke readiness/references, increment rejects or latch a fault. */
             c->live=false;c->status.timed_out=false;
             if(i==0){cmd_snapshot_invalidate();}else{s_target=(amr_mechanism_velocity_t){0};}
         }
-#endif
     }
 }
 bool amr_velocity_topics_read(amr_time_us_t now,amr_mechanism_velocity_t *out)
