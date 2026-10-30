@@ -85,10 +85,22 @@
 #define MEMP_NUM_TCP_PCB            0
 #define MEMP_NUM_TCP_SEG            0
 #endif
+#if defined(AMR_OTA_TCP_RESOURCES) && AMR_OTA_TCP_RESOURCES
+/* Isolated readonly bringup budget: one listener, one accepted connection,
+ * and reconnect headroom. This does NOT create a listener or task. */
+#undef MEMP_NUM_TCP_PCB
+#define MEMP_NUM_TCP_PCB            6
+#define MEMP_NUM_TCP_PCB_LISTEN     1
+#else
 #define MEMP_NUM_TCP_PCB_LISTEN     0
+#endif
 #define MEMP_NUM_SYS_TIMEOUT        12            /* RTOS 下 sys_timeouts 也走这里 */
 #define MEMP_NUM_NETBUF             12 /* UDP mailbox=6; burst + send/receive headroom */
+#if defined(AMR_OTA_TCP_RESOURCES) && AMR_OTA_TCP_RESOURCES
+#define MEMP_NUM_NETCONN            8
+#else
 #define MEMP_NUM_NETCONN            4
+#endif
 
 #define PBUF_POOL_SIZE              16            /* [AMR-6] 8 -> 16，micro-ROS 收发密集 */
 #define PBUF_POOL_BUFSIZE           512           /* 分链pbuf；UDP报文可跨多个pbuf */
@@ -173,7 +185,11 @@
  *
  *   我们既不需要它（UDP 无发送窗口，micro-ROS 只依赖接收超时），
  *   所以关掉即可，无需为此把 TCP 重新打开。 */
+#if defined(AMR_OTA_TCP_RESOURCES) && AMR_OTA_TCP_RESOURCES
+#define LWIP_SO_SNDTIMEO            1
+#else
 #define LWIP_SO_SNDTIMEO            0
+#endif
 #if LWIP_TCP
 #define LWIP_SO_LINGER              1 /* BMS socket使用linger=0，关闭不等待待发数据 */
 #else

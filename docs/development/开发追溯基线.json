@@ -6872,7 +6872,11 @@
         "tools/ota_pc.py",
         "tools/ota_rk/docker-compose.yml",
         "tools/ota_rk/start.sh",
-        "tests/test_ota_tcp.py"
+        "tests/test_ota_tcp.py",
+        "cmake/ota-tcp-resources.cmake",
+        "tests/test_ota_tcp_resources.py",
+        "config/lwipopts.h",
+        "tools/build_ota_workspace.ps1"
       ]
     }
   ],
@@ -9182,7 +9186,8 @@
       ],
       "tests": [
         "OTA-TC15",
-        "OTA-TC15A"
+        "OTA-TC15A",
+        "OTA-TC15B"
       ],
       "packages": [
         "OTA-WP08",
@@ -14713,6 +14718,25 @@
       "evidence": [
         "docs/ota/evidence/20261029-tcp-tools/summary.json"
       ]
+    },
+    {
+      "id": "OTA-TC15B",
+      "name": "只读OTA网络资源隔离与构建",
+      "requirements": [
+        "OTA-REQ15"
+      ],
+      "status": "passed",
+      "files": [
+        "cmake/ota-tcp-resources.cmake",
+        "tests/test_ota_tcp_resources.py",
+        "config/lwipopts.h",
+        "tools/build_ota_workspace.ps1",
+        "docs/ota/13-独立下载通道与坏包验证方案.md"
+      ],
+      "evidence": [
+        "docs/ota/evidence/20261030-tcp-resources/summary.json"
+      ],
+      "execution_scope": "主机宏/错误配置检查与永久只读目标构建，未实板运行"
     }
   ],
   "packages": [
@@ -15848,7 +15872,8 @@
       ],
       "tests": [
         "OTA-TC15",
-        "OTA-TC15A"
+        "OTA-TC15A",
+        "OTA-TC15B"
       ],
       "packages": [
         "OTA-WP07"
@@ -15862,21 +15887,27 @@
         "tools/ota_pc.py",
         "tools/ota_rk/docker-compose.yml",
         "tools/ota_rk/start.sh",
-        "tests/test_ota_tcp.py"
+        "tests/test_ota_tcp.py",
+        "cmake/ota-tcp-resources.cmake",
+        "tests/test_ota_tcp_resources.py",
+        "config/lwipopts.h",
+        "tools/build_ota_workspace.ps1"
       ],
       "status": "host_transport_complete_board_adapter_pending",
       "completion_definition": "维护准入、独立服务、帧流适配、查询/显式重启及模拟互操作通过",
       "stage_status": {
         "design": "protocol_and_tools_complete_board_gate_pending",
         "code": "protocol_RK_service_PC_CLI_implemented_no_target_listener",
-        "host": "74_of_74_passed",
+        "host": "75_of_75_passed",
         "target_hardware": "not_run",
         "rk_deployment": "not_run",
         "target_build": "normal_and_offset_passed",
-        "network_interoperability": "loopback_real_C_peer_passed"
+        "network_interoperability": "loopback_real_C_peer_passed",
+        "tcp_resources": "readonly_profile_build_passed_no_worker_or_listener"
       },
       "evidence": [
-        "docs/ota/evidence/20261029-tcp-tools/summary.json"
+        "docs/ota/evidence/20261029-tcp-tools/summary.json",
+        "docs/ota/evidence/20261030-tcp-resources/summary.json"
       ]
     },
     {

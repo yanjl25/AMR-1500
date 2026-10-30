@@ -371,6 +371,10 @@ endforeach()
 # Host verification includes architecture and traceability gates. A missing
 # interpreter must fail configuration rather than silently omit these checks.
 find_package(Python3 COMPONENTS Interpreter REQUIRED)
+if(NOT MSVC)
+    add_test(NAME ota_tcp_resources COMMAND ${Python3_EXECUTABLE}
+        ${CMAKE_CURRENT_SOURCE_DIR}/test_ota_tcp_resources.py ${CMAKE_C_COMPILER})
+endif()
 add_test(NAME ota_tcp_interop COMMAND ${Python3_EXECUTABLE}
     ${CMAKE_CURRENT_SOURCE_DIR}/test_ota_tcp.py $<TARGET_FILE:amr_ota_protocol_peer>)
 add_executable(amr_ota_update_tests unit/test_ota_update.c)

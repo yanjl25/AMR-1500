@@ -1,0 +1,38 @@
+{
+  "date": "2026-10-30",
+  "host_passed": 75,
+  "host_failed": 0,
+  "target_layout": {
+    "result": "PASS",
+    "mode": "migration",
+    "vector_base": "0x8010000",
+    "initial_msp": "0x2001ff80",
+    "reset_handler": "0x8010ccd",
+    "flash_load_bytes": 314920,
+    "flash_capacity": 458752,
+    "system_init_wrapper": true,
+    "migration_readonly": true,
+    "unsigned_lab": null,
+    "ram_busy_bytes": 0,
+    "hardware_executed": false
+  },
+  "static_ram_bytes": 104608,
+  "static_ccm_bytes": 47636,
+  "target_listener_created": false,
+  "target_worker_created": false,
+  "hardware": "not_run",
+  "rk_deployment": "not_run",
+  "car_firmware_modified": false,
+  "text_hash_normalization": "LF",
+  "source_sha256": {
+    "CMakeLists.txt": "8d62b97cf177e8f62bf3ba226e6c12104b634b04628ab3932974aa56f5bc1ba4",
+    "config/lwipopts.h": "c43470efba5a04b8a8b96b7a02b9a2f96550c13baa707b8d8d8a45dc32e933dc",
+    "cmake/ota-tcp-resources.cmake": "effcb3bf8044798d2a2757c8ffa5edbfab2a664cf8a913b032230570ebcac8bb",
+    "tests/test_ota_tcp_resources.py": "679e35e6b8d1e8474bd19ac1df51675a5bf88b7bb4501c1564962c7a2430466b",
+    "tools/build_ota_workspace.ps1": "54726a9caf9a93f79f29cceb675c839e1c83c5a504229ab9c3738ae5ac5dc30f"
+  },
+  "logs": {
+    "host.log": "f61038ad599d0186edc7c579093ef8ffaf87b38bb645e9b3e439f1f688c25f0a",
+    "target.log": "71037f18b72ce2285c5eeedefaf53fa0bc4b6e98db30a876d119bd4a41515501"
+  }
+}

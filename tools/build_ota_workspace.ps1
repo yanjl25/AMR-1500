@@ -1,5 +1,5 @@
 param(
-    [ValidateSet('Host','Target','OffsetTarget','MigrationBaseline','Bootloader')][string]$Mode = 'Host',
+    [ValidateSet('Host','Target','OffsetTarget','MigrationBaseline','TcpResources','Bootloader')][string]$Mode = 'Host',
     [switch]$RunTests,
     [switch]$UnsignedLab,
     [string]$HostCompiler = 'C:/Program Files/mingw64/bin/gcc.exe',
@@ -23,6 +23,7 @@ if ($Mode -eq 'Host') {
     $otaProfile = 'cmake/rk-velocity-topics.cmake'
     if ($Mode -eq 'OffsetTarget') { $otaProfile = 'cmake/ota-application.cmake' }
     if ($Mode -eq 'MigrationBaseline') { $otaProfile = 'cmake/ota-migration-baseline.cmake' }
+    if ($Mode -eq 'TcpResources') { $otaProfile = 'cmake/ota-tcp-resources.cmake' }
     & python (Join-Path $otaRoot 'tools/prepare_ota_workspace.py') --verify-only
     if ($LASTEXITCODE -ne 0) { throw 'Pinned SDK verification failed' }
     & cmake -S $otaRoot -B $otaBuild -G Ninja `
@@ -39,6 +40,7 @@ if ($Mode -ne 'Host') {
     $otaElf = 'amr_firmware.elf'
     if ($Mode -eq 'OffsetTarget') { $otaKind = 'offset' }
     if ($Mode -eq 'MigrationBaseline') { $otaKind = 'migration' }
+    if ($Mode -eq 'TcpResources') { $otaKind = 'migration' }
     if ($Mode -eq 'Bootloader') { $otaKind = 'bootloader'; $otaElf = 'amr_bootloader.elf' }
     & python (Join-Path $otaRoot 'tools/check_ota_layout.py') `
         (Join-Path $otaBuild $otaElf) --kind $otaKind `
