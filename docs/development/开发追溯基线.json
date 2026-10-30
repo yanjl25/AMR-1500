@@ -6260,6 +6260,54 @@
       "action": "新增",
       "kind": "主机模拟端/协议测试",
       "responsibility": "真实C协议/接收/Boot登记主机端与自测"
+    },
+    {
+      "path": "interfaces/ota_worker.h",
+      "module": "OTA-MOD05",
+      "requirements": [
+        "OTA-REQ15"
+      ],
+      "interfaces": [
+        "OTA-IF14"
+      ],
+      "dependencies": [
+        "ota_protocol.h"
+      ],
+      "test": "tests/unit/test_ota_worker.c",
+      "action": "新增",
+      "kind": "公共接口"
+    },
+    {
+      "path": "services/update/ota_worker.c",
+      "module": "OTA-MOD05",
+      "requirements": [
+        "OTA-REQ15"
+      ],
+      "interfaces": [
+        "OTA-IF14"
+      ],
+      "dependencies": [
+        "ota_protocol.h"
+      ],
+      "test": "tests/unit/test_ota_worker.c",
+      "action": "新增",
+      "kind": "模块实现"
+    },
+    {
+      "path": "tests/unit/test_ota_worker.c",
+      "module": "OTA-MOD05",
+      "requirements": [
+        "OTA-REQ15"
+      ],
+      "interfaces": [
+        "OTA-IF14"
+      ],
+      "dependencies": [
+        "ota_protocol.h"
+      ],
+      "test": "tests/unit/test_ota_worker.c",
+      "action": "新增",
+      "kind": "主机测试"
     }
   ],
   "modules": [
@@ -6876,7 +6924,10 @@
         "cmake/ota-tcp-resources.cmake",
         "tests/test_ota_tcp_resources.py",
         "config/lwipopts.h",
-        "tools/build_ota_workspace.ps1"
+        "tools/build_ota_workspace.ps1",
+        "interfaces/ota_worker.h",
+        "services/update/ota_worker.c",
+        "tests/unit/test_ota_worker.c"
       ]
     }
   ],
@@ -9187,7 +9238,8 @@
       "tests": [
         "OTA-TC15",
         "OTA-TC15A",
-        "OTA-TC15B"
+        "OTA-TC15B",
+        "OTA-TC15C"
       ],
       "packages": [
         "OTA-WP08",
@@ -12506,6 +12558,22 @@
         "tests/test_ota_tcp.py"
       ],
       "status": "host_implementation_target_disabled"
+    },
+    {
+      "id": "OTA-IF14",
+      "name": "单拥有者维护工作者与Flash独占租约",
+      "requirements": [
+        "OTA-REQ15"
+      ],
+      "modules": [
+        "OTA-MOD05"
+      ],
+      "files": [
+        "interfaces/ota_worker.h",
+        "services/update/ota_worker.c",
+        "tests/unit/test_ota_worker.c",
+        "docs/ota/13-独立下载通道与坏包验证方案.md"
+      ]
     }
   ],
   "tests": [
@@ -14737,6 +14805,24 @@
         "docs/ota/evidence/20261030-tcp-resources/summary.json"
       ],
       "execution_scope": "主机宏/错误配置检查与永久只读目标构建，未实板运行"
+    },
+    {
+      "id": "OTA-TC15C",
+      "name": "维护工作者锁/任务/会话生命周期",
+      "requirements": [
+        "OTA-REQ15"
+      ],
+      "status": "passed",
+      "files": [
+        "interfaces/ota_worker.h",
+        "services/update/ota_worker.c",
+        "tests/unit/test_ota_worker.c",
+        "docs/ota/13-独立下载通道与坏包验证方案.md"
+      ],
+      "evidence": [
+        "docs/ota/evidence/20261030-worker/summary.json"
+      ],
+      "environment": "主机回调模型；非实际FreeRTOS并发或SPI实板"
     }
   ],
   "packages": [
@@ -15873,7 +15959,8 @@
       "tests": [
         "OTA-TC15",
         "OTA-TC15A",
-        "OTA-TC15B"
+        "OTA-TC15B",
+        "OTA-TC15C"
       ],
       "packages": [
         "OTA-WP07"
@@ -15891,23 +15978,28 @@
         "cmake/ota-tcp-resources.cmake",
         "tests/test_ota_tcp_resources.py",
         "config/lwipopts.h",
-        "tools/build_ota_workspace.ps1"
+        "tools/build_ota_workspace.ps1",
+        "interfaces/ota_worker.h",
+        "services/update/ota_worker.c",
+        "tests/unit/test_ota_worker.c"
       ],
       "status": "host_transport_complete_board_adapter_pending",
       "completion_definition": "维护准入、独立服务、帧流适配、查询/显式重启及模拟互操作通过",
       "stage_status": {
         "design": "protocol_and_tools_complete_board_gate_pending",
         "code": "protocol_RK_service_PC_CLI_implemented_no_target_listener",
-        "host": "75_of_75_passed",
+        "host": "76_of_76_passed",
         "target_hardware": "not_run",
         "rk_deployment": "not_run",
         "target_build": "normal_and_offset_passed",
         "network_interoperability": "loopback_real_C_peer_passed",
-        "tcp_resources": "readonly_profile_build_passed_no_worker_or_listener"
+        "tcp_resources": "readonly_profile_build_passed_no_worker_or_listener",
+        "maintenance_worker": "portable_lifecycle_implemented_RTOS_SPI_binding_pending"
       },
       "evidence": [
         "docs/ota/evidence/20261029-tcp-tools/summary.json",
-        "docs/ota/evidence/20261030-tcp-resources/summary.json"
+        "docs/ota/evidence/20261030-tcp-resources/summary.json",
+        "docs/ota/evidence/20261030-worker/summary.json"
       ]
     },
     {

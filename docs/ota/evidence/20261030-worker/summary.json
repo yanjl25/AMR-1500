@@ -1,0 +1,37 @@
+{
+  "date": "2026-10-30",
+  "host_passed": 76,
+  "host_failed": 0,
+  "target_layout": {
+    "result": "PASS",
+    "mode": "migration",
+    "vector_base": "0x8010000",
+    "initial_msp": "0x2001ff80",
+    "reset_handler": "0x8010ccd",
+    "flash_load_bytes": 314920,
+    "flash_capacity": 458752,
+    "system_init_wrapper": true,
+    "migration_readonly": true,
+    "unsigned_lab": null,
+    "ram_busy_bytes": 0,
+    "hardware_executed": false
+  },
+  "scope": "worker_core_callback_model_and_ARM_compile",
+  "source_sha256": {
+    "interfaces/ota_worker.h": "d52e9b96ad3551fc4ff3c1cb718733af8556c8053ea6547adf745a465b322a54",
+    "services/update/ota_worker.c": "ee1f090c6b5a0bb33134cf1501a188cbe1192aab2dec7c0ed2b6193720fa6716",
+    "tests/unit/test_ota_worker.c": "915304bff49014fbaefe07b87aa7e5e54434807c4fc613f0c271d1e543e403dd"
+  },
+  "logs": {
+    "host.log": "9f5d5300ea2b129e35434e46cd8ca5022922d95bea10912530325d0b63646b19",
+    "initial-host.log": "0146b081722076dc64a0599a208f1a40830c0ffe0a7b9b2c31bdbee8a9e73629",
+    "target.log": "c0764e1dffe9e62bc26b75cbd405a691305becfe08b18cb218d6072473bb74c8"
+  },
+  "initial_failure": "traceability inventory not registered yet; fixed before final full regression",
+  "target_RTOS_binding": "not_implemented",
+  "SPI_GPIO_binding": "not_implemented",
+  "socket_worker": "not_implemented",
+  "hardware": "not_run",
+  "rk_modified": false,
+  "car_modified": false
+}
