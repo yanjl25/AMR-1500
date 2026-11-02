@@ -44,7 +44,11 @@
     "query-gate-read.json": "50e60ab43b30d2a1695cabbedb8d00d48c3f3b934c1ba7257ba8afe94fdaf956",
     "query-sdo-host-20261102.log": "1441398e407ea4a5dd4827979f5e3db1ca8f7cf03657186aff0d4c7d163f7eee",
     "query-sdo-maintenance-tests.log": "9a6edf8ef37706071598674e7255ea7542fa59703e7d9d8e750067baebe400c4",
+    "query-sdo-package-20261102.log": "703092621ad8ecaf2149d0475e23c255d60eb0c7c742cf59ac489479fe8427d9",
     "query-sdo-target-20261102.log": "55a20c81323521f341c28c555d5b0bea3e60a1a5c25d7d342ee3a51eb5803a14",
-    "released-boot-precheck.json": "9959233a6b50db34419d07b896065d4037b49a23b50d3a0ac599971e9a65099e"
-  }
+    "released-boot-precheck.json": "9959233a6b50db34419d07b896065d4037b49a23b50d3a0ac599971e9a65099e",
+    "下一候选写入计划.json": "d3c7dc79e2d18c234cddb01f5b0b4db1a27410a8cac1412bcb6acc29d0c89553"
+  },
+  "candidate_bundle": "E:\\200 project\\45 AMR\\deliverables\\OTA联调QUERY速度准入修复-2026-11-02-c64560ea",
+  "candidate_package_verified_files": 2144
 }

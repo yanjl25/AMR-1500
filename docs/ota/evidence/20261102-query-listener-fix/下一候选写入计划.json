@@ -1,0 +1,54 @@
+{
+  "status": "awaiting_new_version_authorization; not flashed",
+  "from_firmware": "0xb15f7388",
+  "to_firmware": "0xc64560ea",
+  "source_commit": "664df16e10bb06cc8541e845266fe3cde2a790f2",
+  "uid": "1d003c000b51333236383138",
+  "draft": "E:\\200 project\\45 AMR\\deliverables\\OTA联调QUERY速度准入修复-2026-11-02-c64560ea\\迁移草稿",
+  "installed_draft": "E:\\200 project\\45 AMR\\deliverables\\OTA联调QUERY监听修复-2026-11-02-b15f7388\\迁移草稿",
+  "original_rescue": "E:\\200 project\\45 AMR\\backups\\OTA迁移前\\2026-11-02-013029Z\\救援封存包",
+  "internal": {
+    "start": "0x08000000",
+    "end": "0x0807ffff",
+    "bytes": 524288,
+    "sha256": "bf775afc5fc466f3d590369b342cbf532d6a77ffab766368d1638a3bdb4ca73e"
+  },
+  "metadata": {
+    "start": "0x700000",
+    "end": "0x701fff",
+    "bytes": 8192,
+    "expected_current_sha256": "8648d4cae93bf6648cf2781c3de9d802c8cc5be8e1ca03e2e11413eb0114bea5",
+    "new_sha256": "03ba41bc9c36f1ea6c9fb28d8756ee274d0bf7091c4efe43bb076506f4756929"
+  },
+  "application_sha256": "d33607f974fd944b2d05e7f429f41767ffbeaf631a493c3e3243c133f5b3175a",
+  "boot_unchanged": true,
+  "preserve": [
+    "internal upper 512KiB",
+    "all other NOR",
+    "option bytes"
+  ],
+  "preflight": [
+    "verify original rescue and both sealed drafts",
+    "read UID/current full internal and match installed lower + rescue upper; save before image",
+    "read options and compare rescue",
+    "fresh normal-motion ESTOP/latch/permits=0/four measured-zero/holding check",
+    "NOR live 8KiB must exactly match explicit installed draft; do not bypass mismatch"
+  ],
+  "writes": [
+    "metadata tool --installed-draft CURRENT --replace-from-rescue --halt-for-metadata; freeze IWDG only while explicitly halted, exact current image/HOF/ESTOP + SPI disabled + released CS required; two sectors only; resume/debug restore on success; leave halted for rescue on failure",
+    "internal migrate --installed-draft OLD; sector erase low512KiB only"
+  ],
+  "postflight": [
+    "readback full internal/options and metadata",
+    "observe normal held startup and continuous Boot epoch/tick",
+    "QUERY only at 192.168.58.100:8890; verify new active identity/caps1",
+    "no IN03/motion/download/reboot command"
+  ],
+  "maintenance_tool_sha256": "22093a9ec1d07e0e9ea792988b4cd272c13a239cf4f3ba55ffd90c93ce2db44d",
+  "limits": [
+    "no STAGE/BEGIN/REBOOT or motion commands",
+    "no IN03, no ESTOP release",
+    "new pause path host tested only; actual target untested",
+    "QUERY success still unverified until this candidate is installed"
+  ]
+}
