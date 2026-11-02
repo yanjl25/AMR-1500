@@ -11,6 +11,7 @@ import sys
 import tempfile
 import threading
 import unittest
+from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'tools'))
 import ota_package
@@ -125,6 +126,32 @@ class Interop(unittest.TestCase):
 
     def mutate(self, command, job):
         return self.service.execute(dict(command=command, task=job['task'], sha256=job['sha256']))
+
+    def test_query_only_rejects_changes_before_any_io(self):
+        self.service.close()
+        self.service = ota.UpgradeService(self.temp.name, '127.0.0.1', self.peer.port,
+                                          timeout=2, query_only=True)
+        before = sorted(Path(self.temp.name).iterdir())
+        with patch.object(self.service, 'connect') as connect, patch.object(self.service, 'load') as load, patch.object(self.service, 'save') as save:
+            for command in ('transfer', 'stage', 'abort', 'reboot', 'unknown'):
+                with self.assertRaisesRegex(ValueError, 'QUERY-only'):
+                    self.service.execute(dict(command=command, unsigned_lab=True,
+                        package_b64=base64.b64encode(self.package).decode(), sha256=self.sha))
+            connect.assert_not_called();load.assert_not_called();save.assert_not_called()
+        self.assertEqual(sorted(Path(self.temp.name).iterdir()), before)
+        with self.assertRaises(ValueError):
+            ota.UpgradeService(self.temp.name, '127.0.0.1', self.peer.port, True, query_only=True)
+
+    def test_query_only_closes_each_connection_and_reports_same_persistent_state(self):
+        self.service.close()
+        self.service = ota.UpgradeService(self.temp.name, '127.0.0.1', self.peer.port,
+                                          timeout=2, query_only=True)
+        for unused in range(3):
+            q=self.service.execute(dict(command='query'))
+            self.assertEqual(q['persistent_state'],1)
+            self.assertIsNone(self.service.device)
+            self.assertIsNone(self.service.live_task)
+        self.assertFalse(list(Path(self.temp.name).iterdir()))
 
     def test_complete_explicit_flow(self):
         job = self.transfer()

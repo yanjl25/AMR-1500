@@ -1,0 +1,7 @@
+Test project E:/200 project/45 AMR/firmware-ota/build/ota-host
+    Start 45: ota_tcp_interop
+1/1 Test #45: ota_tcp_interop ..................   Passed    1.41 sec
+
+100% tests passed, 0 tests failed out of 1
+
+Total Test time (real) =   1.44 sec

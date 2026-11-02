@@ -1,0 +1,22 @@
+{
+  "date": "2026-11-02",
+  "firmware": "0xc64560ea",
+  "rk": "192.168.58.2",
+  "agent": "ros2_humble_arm64; PID1151853 confirmed by cgroup",
+  "network_probe": "PC->SSH->RK host Python->STM32 one QUERY passed; not yet service container",
+  "rk_service": "not deployed at this checkpoint",
+  "offline": "77/77 host passed; 10 Python/C loopback interop cases include QUERY-only rejection and per-query connection close",
+  "profile": "query/status only, unsigned-lab mutually exclusive, changes rejected before socket/package/job IO",
+  "image": "sha256:9a5c538db53279251220f7ec3767285b9eac4d75f11d5756a6071956da536566",
+  "target_root": "/home/neardi/amr_ota",
+  "port": "127.0.0.1:8891",
+  "deployment_plan": "new independent amr_ota only; fixed existing image; release files read-only; no Agent/dev/amr_ws; preserve six business IDs and Agent PID",
+  "ssh": "existing user/password session; host key first registered, later strictly checked; ota_pc key-only CLI not yet verified",
+  "files": {
+    "rk-container-inspect-20261102.json": "fd6438bd2b46ace3bf3cc0beb120f81f036940f935ead5f69b3c8bf319010a7b",
+    "rk-direct-query-20261102.json": "bf4beeb5194802ff246a7db4d56f53c6be14664f8a01ae8eaa1b57f589caf3f9",
+    "rk-ota-preflight-20261102.json": "a6a2abbf755ec5f6e27e9a96bc6c0be2486fb459896f1c0e5f2c62c797f1bc8b",
+    "rk-query-only-host-20261102.log": "cc19b315a72794ab4a8db361cbd25298a16308ac07333cad4d8d66456f59ca4d",
+    "rk-query-only-tests-20261102.log": "efeb4c83d80b4ad353d0d120a6a0d68561f2673544030a8633b8f7a3e46bf864"
+  }
+}

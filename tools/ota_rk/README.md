@@ -1,0 +1,32 @@
+# RK独立OTA服务：首轮只读部署
+
+当前默认配置只允许 `query` 和本地任务 `status`，拒绝上传、登记、取消及重启。禁止与 `--unsigned-lab` 同时启用。每次查询成功或失败都关闭设备连接，不占用两次查询之间的维护租约，不自动重试。STM32当前0xc64560ea也仅允许QUERY，尚未启用网络升级写入。
+
+此服务与 `amr_debug`、`ros2_humble_arm64` 分离，不启动Agent，不加载ROS环境，不挂载 `/dev` 或业务工作区。容器UID/GID为1000:1000、根文件系统只读、无额外能力；只有独立数据目录可写。8891仅绑定RK的127.0.0.1，PC经SSH调用；STM32端口为192.168.58.100:8890。不能根据连接成功推断车辆允许维护：STM32仍检查实际急停、零许可、新鲜四轴零速等条件。
+
+部署文件布局须保留 `tools/ota_tcp.py`、`tools/ota_package.py` 和 `tools/ota_rk/` 的相对位置。确认维护窗口后，先核对唯一Agent/业务容器、8891空闲、已有镜像和UID/GID。不要修改业务compose，不复用或覆盖已有未知的 `amr_ota`。
+
+在RK的已封存发布目录中执行（镜像ID须以现场核实结果替换）：
+
+```bash
+export AMR_STM32_IP=192.168.58.100
+export AMR_OTA_IMAGE=sha256:已核实的完整镜像ID
+export AMR_OTA_DATA=/home/neardi/amr_ota/data
+bash tools/ota_rk/start.sh
+docker logs --tail 5 amr_ota
+docker exec --user 1000:1000 amr_ota python3 /opt/amr_ota/ota_tcp.py call query
+```
+
+启动脚本禁止自动拉取镜像。启动日志应为 `query_only=true`、`unsigned_lab=false`，不得包含访问令牌。令牌在独立数据目录内由服务生成，权限600，不放入源码、发布包或交付日志。
+
+PC手动只读查询（使用已有SSH登录方式，密码由终端交互输入）：
+
+```powershell
+ssh neardi@192.168.58.2 'docker exec --user 1000:1000 amr_ota python3 /opt/amr_ota/ota_tcp.py call query'
+```
+
+已有免密SSH时，也可用PC工具：`python tools/ota_pc.py --rk neardi@192.168.58.2 query`。该工具使用BatchMode，不读取或保存密码；未配置免密时不要声称此入口已验证。
+
+验收：核对固件身份/CRC、CONFIRMED、接口401/Boot ABI2/capabilities1；重复查询后仍可新建连接，数据目录无上传包/任务；既有Agent PID和业务容器ID不变。保存只读结果和容器检查字段，不保存令牌。首次验证不测试上传/复位/运动。全量升级、坏包、掉电仍需独立设计与验证。
+
+撤销本服务只停止和删除 `amr_ota` 及其项目，不操作业务容器或Agent；先保留数据/部署记录。镜像和发布目录不自动删除。后续开启写入需单独配置审查，不能仅在此默认配置追加 `--unsigned-lab`。

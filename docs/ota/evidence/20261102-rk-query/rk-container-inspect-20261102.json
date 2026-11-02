@@ -1,0 +1,5 @@
+{
+  "out": "/usr/bin/docker\ndocker is /usr/bin/docker\ndocker is /bin/docker\nbeae4aafc1c1cc06dfc7e866b2feaff6b289bb482cfccaed0834f175dbdacbe3 /ros2_humble_arm64 running pid=1151043 image=sha256:9a5c538db53279251220f7ec3767285b9eac4d75f11d5756a6071956da536566\nbeae4aafc1c1cc06dfc7e866b2feaff6b289bb482cfccaed0834f175dbdacbe3 /ros2_humble_arm64 running pid=1151043\namr-navigation 53157f6f2e8e Up 6 minutes\nros2_humble_arm64 beae4aafc1c1 Up 6 minutes\namr-manage bc04a432134e Up 6 minutes\namr-hmi 9b8bf41d6a75 Up 6 minutes\namr-lidar 1f53ff09bf69 Up 6 minutes\namr-slam 64717c984eea Up 6 minutes\namr_debug 2ef0fea765af Exited (255) 4 days ago\n",
+  "err": "",
+  "exit": 0
+}

@@ -95,12 +95,15 @@ class Device:
 
 
 class UpgradeService:
-    def __init__(self, spool, host, port, unsigned_lab=False, timeout=60):
+    def __init__(self, spool, host, port, unsigned_lab=False, timeout=60, query_only=False):
+        if query_only and unsigned_lab:
+            raise ValueError('query-only and unsigned-lab are mutually exclusive')
         self.spool = Path(spool)
         if self.spool.is_symlink():
             raise ValueError('Spool must not be a symlink')
         self.spool.mkdir(parents=True, exist_ok=True)
         self.host, self.port, self.lab, self.timeout = host, port, unsigned_lab, timeout
+        self.query_only = query_only
         self.device = None
         self.live_task = None
         self.lock = threading.Lock()
@@ -162,6 +165,9 @@ class UpgradeService:
 
     def _execute(self, request):
         command = request.get('command')
+        if self.query_only and command not in ('query', 'status'):
+            # Reject before reading packages, writing jobs or opening a socket.
+            raise ValueError('QUERY-only service rejects mutating commands')
         if command == 'status':
             job = self.load(request.get('task'))
             return dict(job=job, live_session=(self.live_task == job['task'] and self.device is not None))
@@ -171,6 +177,10 @@ class UpgradeService:
             except Exception:
                 self.close()
                 raise
+            finally:
+                # Do not keep the STM32 maintenance lease between diagnostics.
+                if self.query_only:
+                    self.close()
         if command == 'transfer':
             if not self.lab or request.get('unsigned_lab') is not True:
                 raise ValueError('Explicit unsigned-lab enable required at both ends')
@@ -302,7 +312,9 @@ def main():
     serve.add_argument('--device-port', type=int, default=8890)
     serve.add_argument('--control-port', type=int, default=8891)
     serve.add_argument('--spool', type=Path, default=Path('/var/lib/amr_ota'))
-    serve.add_argument('--unsigned-lab', action='store_true')
+    policy = serve.add_mutually_exclusive_group()
+    policy.add_argument('--unsigned-lab', action='store_true')
+    policy.add_argument('--query-only', action='store_true', help='Only query/local status; reject all changes before device IO')
     call = sub.add_parser('call')
     call.add_argument('--control-port', type=int, default=8891)
     call.add_argument('--token-file', type=Path, default=Path('/var/lib/amr_ota/control.token'))
@@ -315,7 +327,8 @@ def main():
     if args.mode == 'serve':
         import fcntl  # RK Linux service; PC uses only the call/SSH CLI.
         os.umask(0o077)
-        service = UpgradeService(args.spool, args.device, args.device_port, args.unsigned_lab)
+        service = UpgradeService(args.spool, args.device, args.device_port, args.unsigned_lab,
+                                 query_only=args.query_only)
         lock_fd = os.open(args.spool / 'service.lock', os.O_CREAT | os.O_RDWR | os.O_NOFOLLOW, 0o600)
         try:
             fcntl.flock(lock_fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
@@ -332,7 +345,8 @@ def main():
                 os.chmod(token_file, 0o600)
                 server.token, server.service = token, service
                 print(json.dumps(dict(event='ota_service_started', control='127.0.0.1',
-                                      port=args.control_port, unsigned_lab=args.unsigned_lab)), flush=True)
+                                      port=args.control_port, unsigned_lab=args.unsigned_lab,
+                                      query_only=args.query_only)), flush=True)
                 server.serve_forever()
         finally:
             service.close()

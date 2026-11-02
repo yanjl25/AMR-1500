@@ -17,4 +17,5 @@ services:
       - ${AMR_OTA_DATA:-./data}:/var/lib/amr_ota:rw
     working_dir: /opt/amr_ota
     entrypoint: [python3, /opt/amr_ota/ota_tcp.py]
-    command: [serve, --device, "${AMR_STM32_IP:?set the verified STM32 IP}", --device-port, "8890", --unsigned-lab]
+    # First target deployment is read-only at both RK and STM32.
+    command: [serve, --device, "${AMR_STM32_IP:?set the verified STM32 IP}", --device-port, "8890", --query-only]
