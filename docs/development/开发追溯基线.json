@@ -15068,14 +15068,17 @@
       "requirements": [
         "OTA-REQ15"
       ],
-      "status": "not_run",
+      "status": "passed",
       "files": [
         "docs/ota/13-独立下载通道与坏包验证方案.md",
         "tests/unit/test_ota_stationary.c",
         "tests/test_ota_migration.py",
         "tools/check_ota_layout.py"
       ],
-      "evidence": []
+      "evidence": [
+        "docs/ota/evidence/20261102-integration-query/summary.json"
+      ],
+      "execution_scope": "主机准入/包策略、真实ELF无写入/运动配置及包独立重建；未实板"
     }
   ],
   "packages": [
@@ -16264,7 +16267,8 @@
         "maintenance_worker": "RTOS_storage_and_QUERY_socket_binding_compiled_hardware_pending",
         "storage_adapter": "real_FreeRTOS_HAL_compiled_retained_not_invoked_or_hardware_verified",
         "target_query_server": "explicit_permanent_readonly_profile_compiled_not_deployed",
-        "query_migration_bundle": "sealed_portable_rebuild_Boot_and_app_byte_equal_current_rescue_pending"
+        "query_migration_bundle": "sealed_portable_rebuild_Boot_and_app_byte_equal_current_rescue_pending",
+        "integration_query": "normal_motion_policy_sealed_portable_bin_equal_not_hardware_verified"
       },
       "evidence": [
         "docs/ota/evidence/20261029-tcp-tools/summary.json",
@@ -16272,7 +16276,8 @@
         "docs/ota/evidence/20261030-worker/summary.json",
         "docs/ota/evidence/20261030-storage/summary.json",
         "docs/ota/evidence/20261030-query/summary.json",
-        "docs/ota/evidence/20261030-query-package/summary.json"
+        "docs/ota/evidence/20261030-query-package/summary.json",
+        "docs/ota/evidence/20261102-integration-query/summary.json"
       ]
     },
     {
@@ -16341,5 +16346,6 @@
     "hardware": "not_run",
     "previous_query_bundle": "historical_not_current",
     "evidence": "docs/ota/evidence/20261030-merge-5551/summary.json"
-  }
+  },
+  "current_ota_delivery_policy": "normal supervised motion + QUERY only; old permanent-readonly bundle historical; maintenance window and fresh rescue capture required"
 }

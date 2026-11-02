@@ -1,0 +1,2 @@
+Pinned SDK verified: 2123 files, interface_version=401
+{"root": "E:\\200 project\\45 AMR\\deliverables\\OTA联调QUERY接机准备-2026-11-02-b9ea80f", "source_commit": "b9ea80ffb7ba07fbd145f902e4a5af203d456b9a", "version": "0x63ac925f", "migration": {"result": "PASS", "kind": "migration_draft", "files_verified": 2144, "deployment_ready": false}, "C_seed": "passed", "fresh": "E:\\200 project\\45 AMR\\firmware-ota\\build\\normal-query-portable-b9ea80f"}

@@ -1,0 +1,94 @@
+{
+  "date": "2026-11-02",
+  "source_commit": "b9ea80ffb7ba07fbd145f902e4a5af203d456b9a",
+  "firmware_id": "0x63ac925f",
+  "bundle": "E:\\200 project\\45 AMR\\deliverables\\OTA联调QUERY接机准备-2026-11-02-b9ea80f",
+  "seal_sha256": "c500ff8a8a9e871baf8c0ed0a64c3b815067728a1350cce9d9659c06fba7dc8b",
+  "host_passed": 77,
+  "host_failed": 0,
+  "elf_checks": {
+    "normal": {
+      "result": "PASS",
+      "mode": "integration_query",
+      "vector_base": "0x8010000",
+      "initial_msp": "0x2001ff80",
+      "reset_handler": "0x8010ccd",
+      "flash_load_bytes": 334032,
+      "flash_capacity": 458752,
+      "system_init_wrapper": true,
+      "migration_readonly": false,
+      "unsigned_lab": null,
+      "ram_busy_bytes": 0,
+      "hardware_executed": false
+    },
+    "inhibited": {
+      "result": "PASS",
+      "mode": "storage",
+      "vector_base": "0x8010000",
+      "initial_msp": "0x2001ff80",
+      "reset_handler": "0x8010ccd",
+      "flash_load_bytes": 337448,
+      "flash_capacity": 458752,
+      "system_init_wrapper": true,
+      "migration_readonly": true,
+      "unsigned_lab": null,
+      "ram_busy_bytes": 0,
+      "hardware_executed": false
+    },
+    "normal_not_inhibited": {
+      "result": "expected_rejection",
+      "reason": "Wrong motion policy: migration and normal application are not interchangeable"
+    },
+    "inhibited_not_normal": {
+      "result": "expected_rejection",
+      "reason": "Wrong motion policy: migration and normal application are not interchangeable"
+    }
+  },
+  "portable_rebuild": {
+    "application": {
+      "byte_equal": true,
+      "bytes": 334032,
+      "sha256": "f389927cd30d2a7798c59f1023a876e2e903820e2fb71e0ed5418c186ba3da5e"
+    },
+    "boot": {
+      "byte_equal": true,
+      "bytes": 7528,
+      "sha256": "a49842bfff8867d6e1c532523d0dd074fa5086948db3be0a255fb5878d95ab60"
+    }
+  },
+  "motion_config_diff": {
+    "AMR_OTA_TCP_SERVER": [
+      "OFF",
+      "ON"
+    ],
+    "AMR_OTA_STORAGE_ADAPTER": [
+      "OFF",
+      "ON"
+    ],
+    "AMR_OTA_QUERY_INTEGRATION": [
+      "OFF",
+      "ON"
+    ],
+    "AMR_OTA_TCP_RESOURCES": [
+      "OFF",
+      "ON"
+    ]
+  },
+  "SDK_changed": false,
+  "normal_motion_policy": true,
+  "physical_motion_test": "not_run",
+  "hardware": "not_run",
+  "rk_modified": false,
+  "car_modified": false,
+  "current_vehicle_rescue_attached": false,
+  "deployment_ready": false,
+  "logs": {
+    "boot.log": "0d77d0374eac176007b642aa527c86fcd7e36b85b5a41502fce84b1d71a0f79d",
+    "host.log": "f3eebc09f96070343f780b1d550ea54fc1c9c80f1d9b61dcacef6bdfdd3fcd6b",
+    "inhibited-regression.log": "07eac64fe40b706c2df3950aabaad19510239a92723319fa1e4ab18e5a6c8af8",
+    "integration.log": "c03961511fe10dc99b7b3bf340bd90fa9123c908d409a123060008366902810f",
+    "portable-boot.log": "27e1ed969c400d9d9f607fbc07ec0a3348e05aa433e87b6caf1afa06494e5b18",
+    "portable-integration.log": "beabd25772404c2d2bdf0c7fb59e1a62decca5869e278fa002d172640dd0b788",
+    "seal.log": "f9bff14da162281936cda87f5ee90304e3687a377504a39bc7ebe9d5e4124365"
+  }
+}
