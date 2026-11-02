@@ -27,6 +27,14 @@ ssh neardi@192.168.58.2 'docker exec --user 1000:1000 amr_ota python3 /opt/amr_o
 
 已有免密SSH时，也可用PC工具：`python tools/ota_pc.py --rk neardi@192.168.58.2 query`。该工具使用BatchMode，不读取或保存密码；未配置免密时不要声称此入口已验证。
 
+有限次数取证可用仓库的 `tools/ota_query_check.py`。PC交互终端示例：
+
+```powershell
+python tools/ota_query_check.py --rk neardi@192.168.58.2 --interactive-auth --expect-build 0xc64560ea --expect-crc 1816097664 --count 20 --interval 1 --output query-check.jsonl
+```
+
+在RK运行该文件时省略 `--rk` 和 `--interactive-auth`。每条证据写入后立即flush/fsync；输出文件必须不存在。第一处命令退出、超时、非法响应或身份不匹配即停止，不重试。`PASSED_bounded_query_only`仅表示本轮指定次数通过，不代表长时、准入撤销或升级验收。交互认证应在真实终端使用；工具不接收或保存密码。
+
 验收：核对固件身份/CRC、CONFIRMED、接口401/Boot ABI2/capabilities1；重复查询后仍可新建连接，数据目录无上传包/任务；既有Agent PID和业务容器ID不变。保存只读结果和容器检查字段，不保存令牌。首次验证不测试上传/复位/运动。全量升级、坏包、掉电仍需独立设计与验证。
 
 撤销本服务只停止和删除 `amr_ota` 及其项目，不操作业务容器或Agent；先保留数据/部署记录。镜像和发布目录不自动删除。后续开启写入需单独配置审查，不能仅在此默认配置追加 `--unsigned-lab`。

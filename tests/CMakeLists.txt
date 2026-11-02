@@ -389,6 +389,8 @@ if(NOT MSVC)
 endif()
 add_test(NAME ota_tcp_interop COMMAND ${Python3_EXECUTABLE}
     ${CMAKE_CURRENT_SOURCE_DIR}/test_ota_tcp.py $<TARGET_FILE:amr_ota_protocol_peer>)
+add_test(NAME ota_query_check COMMAND ${Python3_EXECUTABLE}
+    ${CMAKE_CURRENT_SOURCE_DIR}/test_ota_query_check.py)
 add_executable(amr_ota_update_tests unit/test_ota_update.c)
 target_link_libraries(amr_ota_update_tests PRIVATE amr_ota_core)
 if(NOT MSVC)
