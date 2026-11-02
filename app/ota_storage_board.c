@@ -3,8 +3,8 @@
 #include "ota_trial_board.h"
 #include "ota_handoff.h"
 #include <string.h>
-#if !AMR_OTA_APP || !AMR_OTA_MIGRATION_READONLY || !AMR_OTA_TCP_RESOURCES
-#error "Storage bringup is restricted to permanent readonly OTA resources"
+#if !AMR_OTA_APP || (!AMR_OTA_MIGRATION_READONLY && !AMR_OTA_QUERY_INTEGRATION) || !AMR_OTA_TCP_RESOURCES
+#error "Storage requires explicit inhibited maintenance or normal QUERY profile"
 #endif
 const uint32_t amr_ota_storage_marker=UINT32_C(0x53544F52);
 
@@ -15,7 +15,7 @@ static bool owns(amr_ota_storage_t *s)
 static bool readonly_gate(void *context)
 {
     amr_ota_storage_t *s=context;
-    return !__get_IPSR() && amr_ota_app_readonly() &&
+    return !__get_IPSR() && (AMR_OTA_QUERY_INTEGRATION || amr_ota_app_readonly()) &&
         amr_ota_app_phase==AMR_TRIAL_CONFIRMED && s->safety_gate(s->gate_context);
 }
 static bool take(void *context)
@@ -53,9 +53,21 @@ static bool spi_byte(void *context,uint8_t tx,uint8_t *rx)
 static bool read_nor(void *c,uint32_t a,uint8_t *p,size_t n)
 {amr_ota_storage_t *s=c;return owns(s)&&readonly_gate(s)&&amr_ota_nor_read(&s->nor,a,p,n);}
 static bool erase_nor(void *c,uint32_t a)
-{amr_ota_storage_t *s=c;return owns(s)&&readonly_gate(s)&&s->verified&&amr_ota_nor_erase(&s->nor,a);}
+{
+#if AMR_OTA_QUERY_INTEGRATION
+    (void)c;(void)a;return false;
+#else
+    amr_ota_storage_t *s=c;return owns(s)&&readonly_gate(s)&&s->verified&&amr_ota_nor_erase(&s->nor,a);
+#endif
+}
 static bool write_nor(void *c,uint32_t a,const uint8_t *p,size_t n)
-{amr_ota_storage_t *s=c;return owns(s)&&readonly_gate(s)&&s->verified&&amr_ota_nor_program(&s->nor,a,p,n);}
+{
+#if AMR_OTA_QUERY_INTEGRATION
+    (void)c;(void)a;(void)p;(void)n;return false;
+#else
+    amr_ota_storage_t *s=c;return owns(s)&&readonly_gate(s)&&s->verified&&amr_ota_nor_program(&s->nor,a,p,n);
+#endif
+}
 static bool snapshot(void *c,amr_ota_metadata_t *m)
 {
     amr_ota_storage_t *s=c;unsigned slot;
@@ -77,15 +89,21 @@ static bool read_app(void *c,uint32_t a,uint8_t *p,size_t n)
     if(!owns(s)||!p||!n||n>256||!amr_ota_range_contains(AMR_OTA_APP_BASE,AMR_OTA_APP_SIZE,a,(uint32_t)n))return false;
     memcpy(p,(const void *)(uintptr_t)a,n);return true;
 }
+#if !AMR_OTA_QUERY_INTEGRATION
 static bool no_erase(void *c){(void)c;return false;}
 static bool no_program(void *c,uint32_t a,const uint8_t *p,size_t n)
 {(void)c;(void)a;(void)p;(void)n;return false;}
+#endif
 static amr_ota_rc_t stage(void *c)
 {
+#if AMR_OTA_QUERY_INTEGRATION
+    (void)c;return AMR_OTA_INVALID;
+#else
     amr_ota_storage_t *s=c;
     if(!permitted(s))return AMR_OTA_INVALID;
     amr_ota_boot_io_t io={{s,read_nor,erase_nor,write_nor},s,read_app,no_erase,no_program,cooperate};
     return amr_ota_boot_stage(&io,s->lab);
+#endif
 }
 static bool prepare(void *c)
 {
@@ -129,12 +147,12 @@ bool amr_ota_storage_create(amr_ota_storage_t *s,bool (*gate)(void *),void *ctx,
     bool lab,uint32_t idle,uint32_t lease,amr_ota_worker_io_t *out)
 {
     if(!s||!gate||!out||__get_IPSR()||!idle||idle>=0x80000000u||!lease||lease>=0x80000000u)return false;
-    memset(s,0,sizeof *s);s->safety_gate=gate;s->gate_context=ctx;s->lab=lab;
+    memset(s,0,sizeof *s);s->safety_gate=gate;s->gate_context=ctx;s->lab=lab && !AMR_OTA_QUERY_INTEGRATION;
     s->mutex=xSemaphoreCreateMutexStatic(&s->mutex_storage);if(!s->mutex)return false;
     memset(out,0,sizeof *out);out->context=s;out->try_lock=take;out->unlock=release;
     out->owner_id=owner_id;out->readonly_allowed=readonly_gate;out->prepare=prepare;
     out->download=(amr_ota_download_io_t){{s,read_nor,erase_nor,write_nor},s,permitted,millis,stage};
     /* Explicit reset remains unbound until bounded TCP TX completion is designed. */
-    out->protocol=(amr_ota_protocol_io_t){s,snapshot,NULL,NULL,5000,false};
-    out->idle_timeout_ms=idle;out->lease_timeout_ms=lease;out->unsigned_lab=lab;return true;
+    out->protocol=(amr_ota_protocol_io_t){s,snapshot,NULL,NULL,5000,AMR_OTA_QUERY_INTEGRATION!=0};
+    out->idle_timeout_ms=idle;out->lease_timeout_ms=lease;out->unsigned_lab=s->lab;return true;
 }

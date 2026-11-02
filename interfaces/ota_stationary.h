@@ -8,4 +8,8 @@
  * on all four axes; stale/default zero is never accepted. */
 bool amr_ota_stationary(const amr_startup_status_t *,const state_safety_t *,
                         const amr_motor_status_t motors[4],amr_time_us_t now);
+/* QUERY-only normal-motion build: still requires ESTOP latch, zero permits,
+ * fresh actual zero and observed zero targets. Never authorizes Flash writes. */
+bool amr_ota_query_stationary(const amr_startup_status_t *,const state_safety_t *,
+                        const amr_motor_status_t motors[4],amr_time_us_t now);
 #endif

@@ -5,10 +5,13 @@
 #include "lwip/sockets.h"
 #include "lwip/errno.h"
 #include <string.h>
-#if !AMR_OTA_MIGRATION_READONLY || !AMR_OTA_TCP_SERVER
-#error "TCP commissioning requires the permanent motion-inhibited profile"
+#if (!AMR_OTA_MIGRATION_READONLY && !AMR_OTA_QUERY_INTEGRATION) || !AMR_OTA_TCP_SERVER
+#error "QUERY server requires an explicit commissioning or integration profile"
 #endif
 const uint32_t amr_ota_query_policy_marker=UINT32_C(0x51525931);
+#if AMR_OTA_QUERY_INTEGRATION
+const uint32_t amr_ota_integration_query_marker=UINT32_C(0x51494E54);
+#endif
 static StaticTask_t tcb;
 static StackType_t stack[2048];
 static amr_ota_storage_t storage;
@@ -31,7 +34,13 @@ static bool safety_gate(void *context)
     for(unsigned i=0;i<4;i++)amr_motor_read_status((amr_motor_role_t)i,&motors[i]);
     amr_critical_exit();
     amr_time_us_t now=(uint32_t)xTaskGetTickCount()*1000u;
-    if(!amr_ota_stationary(&startup,&state.safety,motors,now)){
+    const bool safe=
+#if AMR_OTA_QUERY_INTEGRATION
+        amr_ota_query_stationary(&startup,&state.safety,motors,now);
+#else
+        amr_ota_stationary(&startup,&state.safety,motors,now);
+#endif
+    if(!safe){
         tracking=false;cached=false;return false;
     }
     if(!tracking || (uint32_t)(ms-previous_ms)>100u){tracking=true;healthy_ms=ms;}

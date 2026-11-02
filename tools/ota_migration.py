@@ -139,18 +139,21 @@ def prepare(args):
         raise ValueError('Explicit lab policy and declared 40-character Git commit required')
     boot_dir, app_dir = args.boot_dir, args.app_dir
     app_policy = getattr(args, 'app_policy', 'migration')
-    if app_policy not in ('migration','query'):
+    if app_policy not in ('migration','query','integration-query'):
         raise ValueError('Unknown application policy')
     boot_elf, app_elf = boot_dir / 'amr_bootloader.elf', app_dir / 'amr_firmware.elf'
     boot_layout = check_ota_layout.check(boot_elf, False, args.objdump, boot=True)
-    app_layout = check_ota_layout.check(app_elf, True, args.objdump, migration=True, **({'storage':True} if app_policy=='query' else {}))
-    if app_policy=='query' and elf_payload(app_elf,0x08010000,0x08080000,'amr_ota_query_policy_marker')[1]!=0x51525931:
+    normal_query=app_policy=='integration-query'
+    app_layout = check_ota_layout.check(app_elf, True, args.objdump, migration=not normal_query, **({'storage':True} if app_policy=='query' else {'integration':True} if normal_query else {}))
+    if app_policy in ('query','integration-query') and elf_payload(app_elf,0x08010000,0x08080000,'amr_ota_query_policy_marker')[1]!=0x51525931:
         raise ValueError('QUERY-only application marker required')
+    if normal_query and elf_payload(app_elf,0x08010000,0x08080000,'amr_ota_integration_query_marker')[1]!=0x51494E54:
+        raise ValueError('Normal integration policy marker required')
     if not boot_layout['unsigned_lab']:
         raise ValueError('This development workflow requires explicit lab Boot, not the unsigned-deny variant')
     boot, policy = elf_payload(boot_elf, 0x08000000, 0x08010000, 'amr_boot_policy_marker')
     image, readonly = elf_payload(app_elf, 0x08010000, 0x08080000, 'amr_ota_migration_readonly_marker')
-    if policy != 0x4C414232 or readonly != 0x4D494752:
+    if policy != 0x4C414232 or readonly != (0 if normal_query else 0x4D494752):
         raise ValueError('Wrong Boot/migration policy markers')
     if boot != (boot_dir / 'amr_bootloader.bin').read_bytes() or image != (app_dir / 'amr_firmware.bin').read_bytes():
         raise ValueError('BIN does not match ELF load bytes')
@@ -184,16 +187,17 @@ def prepare(args):
     (out / 'SDK文件摘要.json').write_text(json.dumps(files(out / '依赖/libmicroros'),indent=2)+'\n',encoding='utf-8')
     (out / '说明.md').write_text(
         '# 离线迁移草稿\n\n仅包含本地材料，没有烧录入口。内部镜像地址0x08000000、长度512KiB；'
-        'NOR种子地址0x700000、长度8KiB。基线永久禁动，IN03不解除。\n\n'
+        'NOR种子地址0x700000、长度8KiB。'
+        + ('应用为正常联调，满足本地确认/回零/安全条件后可运动；网络仅QUERY，无升级写入/复位。\n\n' if normal_query else '基线永久禁动，IN03不解除。\n\n') +
         '维护窗口需另取当时独立双读、身份及选项字节记录，完成实板验收后才能迁移。'
         '本包不是生产认证升级包，也不是当前车辆救援件。\n', encoding='utf-8')
     seal(out, dict(kind='migration_draft', boot_abi=2, ros_interface=401,
         source_commit_declared=args.source_commit, provenance='caller-supplied archive/commit; no rebuild attestation',
         baseline_version=args.version, baseline_size=len(image), baseline_crc32=zlib.crc32(image),
-        unsigned_lab=True, migration_readonly=True, sdk_library_sha256=sdk['library_sha256'],
+        unsigned_lab=True, migration_readonly=not normal_query, sdk_library_sha256=sdk['library_sha256'],
         boot_layout=boot_layout, baseline_layout=app_layout, hardware_verified=False,
         current_vehicle_rescue_attached=False,application_policy=app_policy,
-        network_query_only=app_policy=='query',network_reset_allowed=False))
+        network_query_only=app_policy in ('query','integration-query'),network_reset_allowed=False))
     return verify(out)
 
 
@@ -247,16 +251,19 @@ def verify(root):
         raise ValueError('Bundle file inventory/digest mismatch')
     if info['kind'] == 'migration_draft':
         app_policy=info.get('application_policy','migration')
-        if app_policy not in ('migration','query'):
+        if app_policy not in ('migration','query','integration-query'):
             raise ValueError('Unknown application policy')
-        if app_policy=='query':
+        normal_query=app_policy=='integration-query'
+        if app_policy in ('query','integration-query'):
             _,marker=elf_payload(root/'baseline/amr_firmware.elf',0x08010000,0x08080000,'amr_ota_query_policy_marker')
             if marker!=0x51525931 or info.get('network_query_only') is not True or info.get('network_reset_allowed') is not False:
                 raise ValueError('QUERY-only policy mismatch')
+        if normal_query and elf_payload(root/'baseline/amr_firmware.elf',0x08010000,0x08080000,'amr_ota_integration_query_marker')[1]!=0x51494E54:
+            raise ValueError('Integration policy marker mismatch')
         boot, policy = elf_payload(root / 'boot/amr_bootloader.elf', 0x08000000, 0x08010000, 'amr_boot_policy_marker')
         image, readonly = elf_payload(root / 'baseline/amr_firmware.elf', 0x08010000, 0x08080000, 'amr_ota_migration_readonly_marker')
-        if (policy != 0x4C414232 or readonly != 0x4D494752 or info.get('boot_abi') != 2 or
-                info.get('unsigned_lab') is not True or info.get('migration_readonly') is not True or
+        if (policy != 0x4C414232 or readonly != (0 if normal_query else 0x4D494752) or info.get('boot_abi') != 2 or
+                info.get('unsigned_lab') is not True or info.get('migration_readonly') is not (not normal_query) or
                 info.get('hardware_verified') is not False):
             raise ValueError('Wrong migration/unsigned/ABI policy')
         if boot != (root / 'boot/amr_bootloader.bin').read_bytes() or image != (root / 'baseline/amr_firmware.bin').read_bytes():
@@ -294,7 +301,7 @@ def main():
     make.add_argument('--source-commit', required=True)
     make.add_argument('--version', type=lambda value: int(value, 0), required=True)
     make.add_argument('--unsigned-lab', action='store_true', required=True)
-    make.add_argument('--app-policy',choices=['migration','query'],default='migration')
+    make.add_argument('--app-policy',choices=['migration','query','integration-query'],default='migration')
     recover = commands.add_parser('rescue')
     for name in ['first','second','output']:
         recover.add_argument('--' + name, type=Path, required=True)

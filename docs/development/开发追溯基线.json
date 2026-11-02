@@ -7069,7 +7069,8 @@
         "app/ota_tcp_board.h",
         "app/ota_tcp_board.c",
         "tests/unit/test_ota_stationary.c",
-        "cmake/ota-query-server.cmake"
+        "cmake/ota-query-server.cmake",
+        "cmake/ota-integration-query.cmake"
       ]
     }
   ],
@@ -9384,7 +9385,8 @@
         "OTA-TC15C",
         "OTA-TC15D",
         "OTA-TC15E",
-        "OTA-TC15F"
+        "OTA-TC15F",
+        "OTA-TC15G"
       ],
       "packages": [
         "OTA-WP08",
@@ -15059,6 +15061,21 @@
         "docs/ota/evidence/20261030-query-package/summary.json"
       ],
       "execution_scope": "合成策略拒绝+真实ARM/SDK组包+新目录重建BIN逐字节相等；无实板"
+    },
+    {
+      "id": "OTA-TC15G",
+      "name": "正常联调QUERY的无写入隔离及迁移策略",
+      "requirements": [
+        "OTA-REQ15"
+      ],
+      "status": "not_run",
+      "files": [
+        "docs/ota/13-独立下载通道与坏包验证方案.md",
+        "tests/unit/test_ota_stationary.c",
+        "tests/test_ota_migration.py",
+        "tools/check_ota_layout.py"
+      ],
+      "evidence": []
     }
   ],
   "packages": [
@@ -16199,7 +16216,8 @@
         "OTA-TC15C",
         "OTA-TC15D",
         "OTA-TC15E",
-        "OTA-TC15F"
+        "OTA-TC15F",
+        "OTA-TC15G"
       ],
       "packages": [
         "OTA-WP07"
@@ -16229,7 +16247,8 @@
         "app/ota_tcp_board.h",
         "app/ota_tcp_board.c",
         "tests/unit/test_ota_stationary.c",
-        "cmake/ota-query-server.cmake"
+        "cmake/ota-query-server.cmake",
+        "cmake/ota-integration-query.cmake"
       ],
       "status": "host_transport_complete_board_adapter_pending",
       "completion_definition": "维护准入、独立服务、帧流适配、查询/显式重启及模拟互操作通过",

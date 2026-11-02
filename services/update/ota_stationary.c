@@ -1,10 +1,10 @@
 #include "ota_stationary.h"
 #include "firmware_diagnostics.h"
 #include "safety_status.h"
-bool amr_ota_stationary(const amr_startup_status_t *s,const state_safety_t *io,
-                        const amr_motor_status_t motors[4],amr_time_us_t now)
+static bool stationary(const amr_startup_status_t *s,const state_safety_t *io,
+                        const amr_motor_status_t motors[4],amr_time_us_t now,bool require_readonly)
 {
-    if(!s||!io||!motors||!s->enabled||!s->readonly||!s->have_sample||s->decision.permits||
+    if(!s||!io||!motors||!s->enabled||(require_readonly&&!s->readonly)||!s->have_sample||s->decision.permits||
        !amr_time_reached(now,s->stamp)||amr_time_diff(now,s->stamp)>=AMR_STARTUP_TTL_US||
        !amr_safety_status_valid(io,now)||!io->estop)return false;
     for(unsigned i=0;i<4;i++){
@@ -15,3 +15,7 @@ bool amr_ota_stationary(const amr_startup_status_t *s,const state_safety_t *io,
     }
     return true;
 }
+bool amr_ota_stationary(const amr_startup_status_t *s,const state_safety_t *io,
+    const amr_motor_status_t motors[4],amr_time_us_t now){return stationary(s,io,motors,now,true);}
+bool amr_ota_query_stationary(const amr_startup_status_t *s,const state_safety_t *io,
+    const amr_motor_status_t motors[4],amr_time_us_t now){return stationary(s,io,motors,now,false);}

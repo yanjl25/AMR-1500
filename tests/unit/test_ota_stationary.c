@@ -31,6 +31,10 @@ int main(void)
         initialize(now);motors[i].status_word=8;CHECK(!amr_ota_stationary(&s,&io,motors,now));
     }
     initialize(now);s.readonly=false;CHECK(!amr_ota_stationary(&s,&io,motors,now));
+    CHECK(amr_ota_query_stationary(&s,&io,motors,now));
+    s.decision.permits=1;CHECK(!amr_ota_query_stationary(&s,&io,motors,now));s.decision.permits=0;
+    io.estop=false;CHECK(!amr_ota_query_stationary(&s,&io,motors,now));io.estop=true;
+    motors[3].fb_seen=false;CHECK(!amr_ota_query_stationary(&s,&io,motors,now));
     initialize(now);s.decision.permits=1;CHECK(!amr_ota_stationary(&s,&io,motors,now));
     initialize(now);s.stamp=now-30000;CHECK(!amr_ota_stationary(&s,&io,motors,now));
     initialize(now);io.io_valid=false;CHECK(!amr_ota_stationary(&s,&io,motors,now));

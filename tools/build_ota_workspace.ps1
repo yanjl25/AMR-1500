@@ -1,5 +1,5 @@
 param(
-    [ValidateSet('Host','Target','OffsetTarget','MigrationBaseline','TcpResources','StorageAdapter','QueryServer','Bootloader')][string]$Mode = 'Host',
+    [ValidateSet('Host','Target','OffsetTarget','MigrationBaseline','TcpResources','StorageAdapter','QueryServer','IntegrationQuery','Bootloader')][string]$Mode = 'Host',
     [switch]$RunTests,
     [switch]$UnsignedLab,
     [string]$HostCompiler = 'C:/Program Files/mingw64/bin/gcc.exe',
@@ -26,6 +26,7 @@ if ($Mode -eq 'Host') {
     if ($Mode -eq 'TcpResources') { $otaProfile = 'cmake/ota-tcp-resources.cmake' }
     if ($Mode -eq 'StorageAdapter') { $otaProfile = 'cmake/ota-storage-adapter.cmake' }
     if ($Mode -eq 'QueryServer') { $otaProfile = 'cmake/ota-query-server.cmake' }
+    if ($Mode -eq 'IntegrationQuery') { $otaProfile = 'cmake/ota-integration-query.cmake' }
     & python (Join-Path $otaRoot 'tools/prepare_ota_workspace.py') --verify-only
     if ($LASTEXITCODE -ne 0) { throw 'Pinned SDK verification failed' }
     & cmake -S $otaRoot -B $otaBuild -G Ninja `
@@ -45,6 +46,7 @@ if ($Mode -ne 'Host') {
     if ($Mode -eq 'TcpResources') { $otaKind = 'migration' }
     if ($Mode -eq 'StorageAdapter') { $otaKind = 'storage' }
     if ($Mode -eq 'QueryServer') { $otaKind = 'storage' }
+    if ($Mode -eq 'IntegrationQuery') { $otaKind = 'integration' }
     if ($Mode -eq 'Bootloader') { $otaKind = 'bootloader'; $otaElf = 'amr_bootloader.elf' }
     & python (Join-Path $otaRoot 'tools/check_ota_layout.py') `
         (Join-Path $otaBuild $otaElf) --kind $otaKind `

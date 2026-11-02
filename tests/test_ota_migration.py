@@ -252,7 +252,8 @@ class MigrationTests(unittest.TestCase):
         def payload(path,base,end,name):
             if name=='amr_boot_policy_marker':return self.boot,0x4C414232
             if name=='amr_ota_query_policy_marker':return self.app,marker[0]
-            return self.app,0x4D494752
+            if name=='amr_ota_integration_query_marker':return self.app,0x51494E54
+            return self.app,0 if args.app_policy=='integration-query' else 0x4D494752
         with patch.object(migration.check_ota_layout,'check',return_value={'unsigned_lab':True}),patch.object(migration,'elf_payload',side_effect=payload):
             marker[0]=0
             with self.assertRaises(ValueError):migration.prepare(args)
@@ -263,6 +264,15 @@ class MigrationTests(unittest.TestCase):
             self.assertEqual(info['application_policy'],'query')
             self.assertFalse(info['deployment_ready'])
             info['network_reset_allowed']=True
+            (args.output/migration.MANIFEST).write_text(json.dumps(info),encoding='utf-8')
+            with self.assertRaises(ValueError):migration.verify(args.output)
+
+            args.app_policy='integration-query';args.output=self.root/'integration-draft'
+            self.assertEqual(migration.prepare(args)['result'],'PASS')
+            info=json.loads((args.output/migration.MANIFEST).read_text(encoding='utf-8'))
+            self.assertFalse(info['migration_readonly'])
+            self.assertTrue(info['network_query_only'])
+            info['application_policy']='query'
             (args.output/migration.MANIFEST).write_text(json.dumps(info),encoding='utf-8')
             with self.assertRaises(ValueError):migration.verify(args.output)
 
