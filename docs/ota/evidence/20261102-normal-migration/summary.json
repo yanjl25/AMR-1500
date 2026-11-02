@@ -27,8 +27,15 @@
     "new-boot-observation.json": "87e55c06ffedd5506ab21ec4737a3a5573f404afa3454c68ee48d37537ff5ef6",
     "new-startup.json": "ab4369492504142045e00f150d7ec93ad8e69f6dd2eca806fbc47b0f1de0325f",
     "query-listener-host-20261102.log": "5362bee4692c0d72aed1d5b3b2d86c99c80518e79c79cdcf8d46d2d6312ee2a8",
+    "query-listener-maintenance-20261102.log": "0027d35b45398a7ba9c68b451bc8527aca33ffb26ebe324bb5ebae44c6342cff",
+    "query-listener-package-20261102.log": "703092621ad8ecaf2149d0475e23c255d60eb0c7c742cf59ac489479fe8427d9",
     "query-listener-target-20261102.log": "a37e3236f170cb4452c20e1029064bd7e245e4e80c85de8e9e2502ff6c309900",
+    "query-listener-verify-20261102.log": "703092621ad8ecaf2149d0475e23c255d60eb0c7c742cf59ac489479fe8427d9",
     "query-live-20261102.log": "32706575b3e0ea676d4b59d09a1f61af5e49819909549c1cc9579291bfa5b9dc",
-    "query-task-read.json": "852fcc838e90dfb61c3fab1dba58262b974767186a724b6d8e03b26a2855b1ce"
-  }
+    "query-task-read.json": "852fcc838e90dfb61c3fab1dba58262b974767186a724b6d8e03b26a2855b1ce",
+    "修复候选写入计划.json": "d8bc237f33fd0dae394c4bd23888ac337a5b79a99bb7d0d307e6e6adc0dfb2a5"
+  },
+  "fixed_bundle": "E:\\200 project\\45 AMR\\deliverables\\OTA联调QUERY监听修复-2026-11-02-b15f7388",
+  "fixed_bundle_verified_files": 2144,
+  "maintenance_tests": "7/7 passed; explicit installed-draft expected metadata, still exact live match required"
 }

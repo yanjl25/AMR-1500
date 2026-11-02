@@ -1,8 +1,9 @@
 """No hardware: maintenance seed bounds, commit order and command failures."""
-import sys,unittest
+import sys,unittest,tempfile
+from unittest.mock import patch
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'tools'))
-from ota_metadata_install import plan,program,erase_sector
+from ota_metadata_install import plan,program,erase_sector,expected_metadata
 
 class SPI:
     def __init__(self):
@@ -34,6 +35,21 @@ class SPI:
         return b'\x00'*n if self.corrupt else data
 
 class Tests(unittest.TestCase):
+    def test_installed_seed_requires_verified_bundle_and_exact_size(self):
+        with tempfile.TemporaryDirectory() as folder:
+            p=Path(folder); rescue=p/'rescue';installed=p/'installed'
+            rescue.mkdir();installed.mkdir()
+            seed=b'X'*8192;(installed/'nor-metadata.bin').write_bytes(seed)
+            def verified(path):return {'kind':'rescue_capture' if path==rescue else 'migration_draft'}
+            with patch('ota_metadata_install.verify',side_effect=verified):
+                self.assertEqual(expected_metadata(rescue,installed),seed)
+                (installed/'nor-metadata.bin').write_bytes(b'X'*8191)
+                with self.assertRaises(ValueError):expected_metadata(rescue,installed)
+            with patch('ota_metadata_install.verify',return_value={'kind':'rescue_capture'}):
+                with self.assertRaises(ValueError):expected_metadata(rescue,installed)
+            with patch('ota_metadata_install.verify',side_effect=ValueError('digest mismatch')):
+                with self.assertRaises(ValueError):expected_metadata(rescue,installed)
+
     def test_bounds_no_transactions(self):
         for a,b in [(0x6fffff,b'x'),(0x702000,b'x'),(0x7000ff,b'xx'),(0x700000,b'')]:
             s=SPI()

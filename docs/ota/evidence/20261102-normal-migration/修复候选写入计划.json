@@ -1,0 +1,47 @@
+{
+  "status": "awaiting_new_firmware_authorization; no device writes performed for fix",
+  "from_firmware": "0x63ac925f",
+  "to_firmware": "0xb15f7388",
+  "source_commit": "304b3537d1b0980ed900b28780742bee609b38bb",
+  "uid": "1d003c000b51333236383138",
+  "draft": "E:\\200 project\\45 AMR\\deliverables\\OTA联调QUERY监听修复-2026-11-02-b15f7388\\迁移草稿",
+  "installed_draft": "E:\\200 project\\45 AMR\\deliverables\\OTA联调QUERY接机准备-2026-11-02-b9ea80f\\迁移草稿",
+  "original_rescue": "E:\\200 project\\45 AMR\\backups\\OTA迁移前\\2026-11-02-013029Z\\救援封存包",
+  "internal": {
+    "start": "0x08000000",
+    "end": "0x0807ffff",
+    "bytes": 524288,
+    "sha256": "889290d0183d8e780e606ca13bdcd55a2ab1b6a24987b75547bad163533c13c2"
+  },
+  "metadata": {
+    "start": "0x700000",
+    "end": "0x701fff",
+    "bytes": 8192,
+    "expected_current_sha256": "470eda7213b7bf8153fa1ecd75caeaf0c2ef333369baf3f77fe9a0ddba2471e0",
+    "new_sha256": "8648d4cae93bf6648cf2781c3de9d802c8cc5be8e1ca03e2e11413eb0114bea5"
+  },
+  "application_sha256": "192b47d3a91debea6e0a073e7c0d639d67c9237f02ceea9c6c961c149660ec8d",
+  "boot_unchanged": true,
+  "preserve": [
+    "internal upper 512KiB",
+    "all other NOR",
+    "option bytes"
+  ],
+  "preflight": [
+    "verify original rescue and both sealed drafts",
+    "read UID/current full internal and match installed lower + rescue upper; save before image",
+    "read options and compare rescue",
+    "fresh normal-motion ESTOP/latch/permits=0/four measured-zero/holding check",
+    "NOR live 8KiB must exactly match explicit installed draft; do not bypass mismatch"
+  ],
+  "writes": [
+    "metadata tool --installed-draft OLD --replace-from-rescue; two fixed sectors only",
+    "internal migrate --installed-draft OLD; sector erase low512KiB only"
+  ],
+  "postflight": [
+    "readback full internal/options and metadata",
+    "observe normal held startup and continuous Boot epoch/tick",
+    "QUERY only at 192.168.58.100:8890; verify new active identity/caps1",
+    "no IN03/motion/download/reboot command"
+  ]
+}
