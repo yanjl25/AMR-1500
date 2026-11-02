@@ -1,0 +1,28 @@
+{
+  "date": "2026-11-02",
+  "test": "OTA-TC15K",
+  "tool_source": "1e11082091846cb206d5c72df23a543271823d91",
+  "tool_sha256": "6d1578db6f4b834410850a89ab10171af1421b869c40b2a2628bcc00f3a9f7ec",
+  "host_tests": "78/78 passed",
+  "planned_queries": 20,
+  "executed_queries": 1,
+  "passed_queries": 0,
+  "retries": 0,
+  "wire_result": "FAILED: [Errno 104] Connection reset by peer",
+  "elapsed_s": 0.368895396,
+  "case_status": "precondition not established; bounded positive stability not passed",
+  "after_failure_observation": "four c64560ea-layout snapshots: estop0, permits31, cached/tracking0, storage not initialized",
+  "identity_caveat": "post-failure symbol reader used sealed c64560ea ELF; on-chip matching/HEX and reset-cause recheck not performed this turn, pending coordinated window",
+  "causality": "observations consistent with maintenance admission rejection; not proof of exact gate cause at request time; historical initial failure still unknown",
+  "context": "business and Agent IDs/PIDs unchanged during this run; Agent PID1336760 at run start differs from earlier window1151853",
+  "hardware_actions": "no halt/reset/flash/SPI/IN03/motion; only QUERY and post-failure read-only SWD snapshots",
+  "blocked": "await user confirmation of current vehicle ownership and fresh maintenance/ESTOP window before further target queries",
+  "offline_next": "preserve first-error evidence and reproducible checker; document explicit admission-denied response improvement for review",
+  "files": {
+    "post-failure-gate-read.json": "35d42d209ab61673a95fd11c90ea0a08d0669598ff5fc0d8d201631627cc03ba",
+    "query-evidence-host-20261102.log": "8cc65908dcef7bd2275a9b10cc24ba1dfccacdda65096e2c9a0c05dea5ecc58d",
+    "query-stability-gate-20261102.log": "ae786c241fa4f76af820935b4de4cc0149547277554b723d4d1a96ee74175e79",
+    "rk-query-bounded-20261102.json": "bb71dc49b5ac188b1ecee834fa04b254fa1b053fcc983461ef7fdc71d66b88a1",
+    "rk-query-bounded-20261102.jsonl": "a42511db83295588d2d10e007bdba4ab0340497ca580b1790d544ff917918ba9"
+  }
+}
