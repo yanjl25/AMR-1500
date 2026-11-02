@@ -37,6 +37,28 @@ int main(void)
     motors[3].fb_seen=false;CHECK(!amr_ota_query_stationary(&s,&io,motors,now));
     initialize(now);s.decision.permits=1;CHECK(!amr_ota_stationary(&s,&io,motors,now));
     initialize(now);s.stamp=now-30000;CHECK(!amr_ota_stationary(&s,&io,motors,now));
+    /* Standstill walk TPDO expires while real SDO polling continues. */
+    for(unsigned i=0;i<4;i++){
+        initialize(now);motors[i].last_fb=now-100000;
+        motors[i].velocity_sdo_seen=true;motors[i].last_velocity_sdo=now-50000;
+        CHECK(amr_ota_stationary(&s,&io,motors,now)==(i<2));
+        CHECK(amr_ota_query_stationary(&s,&io,motors,now)==(i<2));
+        motors[i].velocity_sdo=1;CHECK(!amr_ota_stationary(&s,&io,motors,now));
+        motors[i].velocity_sdo=-1;CHECK(!amr_ota_stationary(&s,&io,motors,now));
+        motors[i].velocity_sdo=0;motors[i].last_velocity_sdo=now-100000;
+        CHECK(!amr_ota_stationary(&s,&io,motors,now));
+        motors[i].last_velocity_sdo=now+1;CHECK(!amr_ota_stationary(&s,&io,motors,now));
+        initialize(now);motors[i].velocity_sdo_seen=true;motors[i].last_velocity_sdo=now;
+        motors[i].velocity=1;CHECK(!amr_ota_stationary(&s,&io,motors,now));
+        motors[i].velocity=0;motors[i].velocity_sdo=-1;
+        CHECK(amr_ota_stationary(&s,&io,motors,now)==(i>=2));
+    }
+    initialize(now);motors[0].last_fb=now-100000;motors[0].velocity_sdo_seen=true;
+    motors[0].last_velocity_sdo=now;motors[0].online=false;
+    CHECK(!amr_ota_stationary(&s,&io,motors,now));
+    initialize(50000);motors[0].last_fb=50000-100000u;
+    motors[0].velocity_sdo_seen=true;motors[0].last_velocity_sdo=UINT32_MAX-100;
+    CHECK(amr_ota_stationary(&s,&io,motors,50000));
     initialize(now);io.io_valid=false;CHECK(!amr_ota_stationary(&s,&io,motors,now));
     initialize(now);io.estop=false;CHECK(!amr_ota_stationary(&s,&io,motors,now));
     initialize(now);io.stamp=now-100000;CHECK(!amr_ota_stationary(&s,&io,motors,now));

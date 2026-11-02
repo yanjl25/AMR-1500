@@ -1,0 +1,552 @@
+{
+  "status": "60s_window_stable_confirmed_baseline",
+  "samples": [
+    {
+      "elapsed_s": 0,
+      "running": true,
+      "vtor": "0x8010000",
+      "handoff": {
+        "valid": true,
+        "kind": 0,
+        "epoch": 1,
+        "generation": 1,
+        "size": 334032,
+        "crc": 4016453564,
+        "version": 2975822728,
+        "entered": 1
+      },
+      "tick": 222706,
+      "phase": 1,
+      "stack_free": 6964
+    },
+    {
+      "elapsed_s": 2,
+      "running": true,
+      "vtor": "0x8010000",
+      "handoff": {
+        "valid": true,
+        "kind": 0,
+        "epoch": 1,
+        "generation": 1,
+        "size": 334032,
+        "crc": 4016453564,
+        "version": 2975822728,
+        "entered": 1
+      },
+      "tick": 224721,
+      "phase": 1,
+      "stack_free": 6964
+    },
+    {
+      "elapsed_s": 4,
+      "running": true,
+      "vtor": "0x8010000",
+      "handoff": {
+        "valid": true,
+        "kind": 0,
+        "epoch": 1,
+        "generation": 1,
+        "size": 334032,
+        "crc": 4016453564,
+        "version": 2975822728,
+        "entered": 1
+      },
+      "tick": 226736,
+      "phase": 1,
+      "stack_free": 6964
+    },
+    {
+      "elapsed_s": 6,
+      "running": true,
+      "vtor": "0x8010000",
+      "handoff": {
+        "valid": true,
+        "kind": 0,
+        "epoch": 1,
+        "generation": 1,
+        "size": 334032,
+        "crc": 4016453564,
+        "version": 2975822728,
+        "entered": 1
+      },
+      "tick": 228751,
+      "phase": 1,
+      "stack_free": 6964
+    },
+    {
+      "elapsed_s": 8,
+      "running": true,
+      "vtor": "0x8010000",
+      "handoff": {
+        "valid": true,
+        "kind": 0,
+        "epoch": 1,
+        "generation": 1,
+        "size": 334032,
+        "crc": 4016453564,
+        "version": 2975822728,
+        "entered": 1
+      },
+      "tick": 230766,
+      "phase": 1,
+      "stack_free": 6964
+    },
+    {
+      "elapsed_s": 10,
+      "running": true,
+      "vtor": "0x8010000",
+      "handoff": {
+        "valid": true,
+        "kind": 0,
+        "epoch": 1,
+        "generation": 1,
+        "size": 334032,
+        "crc": 4016453564,
+        "version": 2975822728,
+        "entered": 1
+      },
+      "tick": 232781,
+      "phase": 1,
+      "stack_free": 6964
+    },
+    {
+      "elapsed_s": 12,
+      "running": true,
+      "vtor": "0x8010000",
+      "handoff": {
+        "valid": true,
+        "kind": 0,
+        "epoch": 1,
+        "generation": 1,
+        "size": 334032,
+        "crc": 4016453564,
+        "version": 2975822728,
+        "entered": 1
+      },
+      "tick": 234796,
+      "phase": 1,
+      "stack_free": 6964
+    },
+    {
+      "elapsed_s": 14,
+      "running": true,
+      "vtor": "0x8010000",
+      "handoff": {
+        "valid": true,
+        "kind": 0,
+        "epoch": 1,
+        "generation": 1,
+        "size": 334032,
+        "crc": 4016453564,
+        "version": 2975822728,
+        "entered": 1
+      },
+      "tick": 236812,
+      "phase": 1,
+      "stack_free": 6964
+    },
+    {
+      "elapsed_s": 16,
+      "running": true,
+      "vtor": "0x8010000",
+      "handoff": {
+        "valid": true,
+        "kind": 0,
+        "epoch": 1,
+        "generation": 1,
+        "size": 334032,
+        "crc": 4016453564,
+        "version": 2975822728,
+        "entered": 1
+      },
+      "tick": 238827,
+      "phase": 1,
+      "stack_free": 6964
+    },
+    {
+      "elapsed_s": 18,
+      "running": true,
+      "vtor": "0x8010000",
+      "handoff": {
+        "valid": true,
+        "kind": 0,
+        "epoch": 1,
+        "generation": 1,
+        "size": 334032,
+        "crc": 4016453564,
+        "version": 2975822728,
+        "entered": 1
+      },
+      "tick": 240842,
+      "phase": 1,
+      "stack_free": 6964
+    },
+    {
+      "elapsed_s": 20,
+      "running": true,
+      "vtor": "0x8010000",
+      "handoff": {
+        "valid": true,
+        "kind": 0,
+        "epoch": 1,
+        "generation": 1,
+        "size": 334032,
+        "crc": 4016453564,
+        "version": 2975822728,
+        "entered": 1
+      },
+      "tick": 242857,
+      "phase": 1,
+      "stack_free": 6964
+    },
+    {
+      "elapsed_s": 22,
+      "running": true,
+      "vtor": "0x8010000",
+      "handoff": {
+        "valid": true,
+        "kind": 0,
+        "epoch": 1,
+        "generation": 1,
+        "size": 334032,
+        "crc": 4016453564,
+        "version": 2975822728,
+        "entered": 1
+      },
+      "tick": 244872,
+      "phase": 1,
+      "stack_free": 6964
+    },
+    {
+      "elapsed_s": 24,
+      "running": true,
+      "vtor": "0x8010000",
+      "handoff": {
+        "valid": true,
+        "kind": 0,
+        "epoch": 1,
+        "generation": 1,
+        "size": 334032,
+        "crc": 4016453564,
+        "version": 2975822728,
+        "entered": 1
+      },
+      "tick": 246887,
+      "phase": 1,
+      "stack_free": 6964
+    },
+    {
+      "elapsed_s": 26,
+      "running": true,
+      "vtor": "0x8010000",
+      "handoff": {
+        "valid": true,
+        "kind": 0,
+        "epoch": 1,
+        "generation": 1,
+        "size": 334032,
+        "crc": 4016453564,
+        "version": 2975822728,
+        "entered": 1
+      },
+      "tick": 248902,
+      "phase": 1,
+      "stack_free": 6964
+    },
+    {
+      "elapsed_s": 28,
+      "running": true,
+      "vtor": "0x8010000",
+      "handoff": {
+        "valid": true,
+        "kind": 0,
+        "epoch": 1,
+        "generation": 1,
+        "size": 334032,
+        "crc": 4016453564,
+        "version": 2975822728,
+        "entered": 1
+      },
+      "tick": 250916,
+      "phase": 1,
+      "stack_free": 6964
+    },
+    {
+      "elapsed_s": 30,
+      "running": true,
+      "vtor": "0x8010000",
+      "handoff": {
+        "valid": true,
+        "kind": 0,
+        "epoch": 1,
+        "generation": 1,
+        "size": 334032,
+        "crc": 4016453564,
+        "version": 2975822728,
+        "entered": 1
+      },
+      "tick": 252931,
+      "phase": 1,
+      "stack_free": 6964
+    },
+    {
+      "elapsed_s": 32,
+      "running": true,
+      "vtor": "0x8010000",
+      "handoff": {
+        "valid": true,
+        "kind": 0,
+        "epoch": 1,
+        "generation": 1,
+        "size": 334032,
+        "crc": 4016453564,
+        "version": 2975822728,
+        "entered": 1
+      },
+      "tick": 254945,
+      "phase": 1,
+      "stack_free": 6964
+    },
+    {
+      "elapsed_s": 34,
+      "running": true,
+      "vtor": "0x8010000",
+      "handoff": {
+        "valid": true,
+        "kind": 0,
+        "epoch": 1,
+        "generation": 1,
+        "size": 334032,
+        "crc": 4016453564,
+        "version": 2975822728,
+        "entered": 1
+      },
+      "tick": 256960,
+      "phase": 1,
+      "stack_free": 6964
+    },
+    {
+      "elapsed_s": 36,
+      "running": true,
+      "vtor": "0x8010000",
+      "handoff": {
+        "valid": true,
+        "kind": 0,
+        "epoch": 1,
+        "generation": 1,
+        "size": 334032,
+        "crc": 4016453564,
+        "version": 2975822728,
+        "entered": 1
+      },
+      "tick": 258976,
+      "phase": 1,
+      "stack_free": 6964
+    },
+    {
+      "elapsed_s": 38,
+      "running": true,
+      "vtor": "0x8010000",
+      "handoff": {
+        "valid": true,
+        "kind": 0,
+        "epoch": 1,
+        "generation": 1,
+        "size": 334032,
+        "crc": 4016453564,
+        "version": 2975822728,
+        "entered": 1
+      },
+      "tick": 260991,
+      "phase": 1,
+      "stack_free": 6964
+    },
+    {
+      "elapsed_s": 40,
+      "running": true,
+      "vtor": "0x8010000",
+      "handoff": {
+        "valid": true,
+        "kind": 0,
+        "epoch": 1,
+        "generation": 1,
+        "size": 334032,
+        "crc": 4016453564,
+        "version": 2975822728,
+        "entered": 1
+      },
+      "tick": 263005,
+      "phase": 1,
+      "stack_free": 6964
+    },
+    {
+      "elapsed_s": 42,
+      "running": true,
+      "vtor": "0x8010000",
+      "handoff": {
+        "valid": true,
+        "kind": 0,
+        "epoch": 1,
+        "generation": 1,
+        "size": 334032,
+        "crc": 4016453564,
+        "version": 2975822728,
+        "entered": 1
+      },
+      "tick": 265019,
+      "phase": 1,
+      "stack_free": 6964
+    },
+    {
+      "elapsed_s": 44,
+      "running": true,
+      "vtor": "0x8010000",
+      "handoff": {
+        "valid": true,
+        "kind": 0,
+        "epoch": 1,
+        "generation": 1,
+        "size": 334032,
+        "crc": 4016453564,
+        "version": 2975822728,
+        "entered": 1
+      },
+      "tick": 267034,
+      "phase": 1,
+      "stack_free": 6964
+    },
+    {
+      "elapsed_s": 46,
+      "running": true,
+      "vtor": "0x8010000",
+      "handoff": {
+        "valid": true,
+        "kind": 0,
+        "epoch": 1,
+        "generation": 1,
+        "size": 334032,
+        "crc": 4016453564,
+        "version": 2975822728,
+        "entered": 1
+      },
+      "tick": 269049,
+      "phase": 1,
+      "stack_free": 6964
+    },
+    {
+      "elapsed_s": 48,
+      "running": true,
+      "vtor": "0x8010000",
+      "handoff": {
+        "valid": true,
+        "kind": 0,
+        "epoch": 1,
+        "generation": 1,
+        "size": 334032,
+        "crc": 4016453564,
+        "version": 2975822728,
+        "entered": 1
+      },
+      "tick": 271063,
+      "phase": 1,
+      "stack_free": 6964
+    },
+    {
+      "elapsed_s": 50,
+      "running": true,
+      "vtor": "0x8010000",
+      "handoff": {
+        "valid": true,
+        "kind": 0,
+        "epoch": 1,
+        "generation": 1,
+        "size": 334032,
+        "crc": 4016453564,
+        "version": 2975822728,
+        "entered": 1
+      },
+      "tick": 273078,
+      "phase": 1,
+      "stack_free": 6964
+    },
+    {
+      "elapsed_s": 52,
+      "running": true,
+      "vtor": "0x8010000",
+      "handoff": {
+        "valid": true,
+        "kind": 0,
+        "epoch": 1,
+        "generation": 1,
+        "size": 334032,
+        "crc": 4016453564,
+        "version": 2975822728,
+        "entered": 1
+      },
+      "tick": 275093,
+      "phase": 1,
+      "stack_free": 6964
+    },
+    {
+      "elapsed_s": 54,
+      "running": true,
+      "vtor": "0x8010000",
+      "handoff": {
+        "valid": true,
+        "kind": 0,
+        "epoch": 1,
+        "generation": 1,
+        "size": 334032,
+        "crc": 4016453564,
+        "version": 2975822728,
+        "entered": 1
+      },
+      "tick": 277108,
+      "phase": 1,
+      "stack_free": 6964
+    },
+    {
+      "elapsed_s": 56,
+      "running": true,
+      "vtor": "0x8010000",
+      "handoff": {
+        "valid": true,
+        "kind": 0,
+        "epoch": 1,
+        "generation": 1,
+        "size": 334032,
+        "crc": 4016453564,
+        "version": 2975822728,
+        "entered": 1
+      },
+      "tick": 279124,
+      "phase": 1,
+      "stack_free": 6964
+    },
+    {
+      "elapsed_s": 58,
+      "running": true,
+      "vtor": "0x8010000",
+      "handoff": {
+        "valid": true,
+        "kind": 0,
+        "epoch": 1,
+        "generation": 1,
+        "size": 334032,
+        "crc": 4016453564,
+        "version": 2975822728,
+        "entered": 1
+      },
+      "tick": 281139,
+      "phase": 1,
+      "stack_free": 6964
+    }
+  ],
+  "reset_requested": false,
+  "resume_requested": false,
+  "debug_freeze_current": 115350015,
+  "reset_causes": [
+    10,
+    10
+  ]
+}

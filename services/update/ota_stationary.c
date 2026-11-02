@@ -9,7 +9,16 @@ static bool stationary(const amr_startup_status_t *s,const state_safety_t *io,
        !amr_safety_status_valid(io,now)||!io->estop)return false;
     for(unsigned i=0;i<4;i++){
         amr_diagnostic_motor_t v;amr_diagnostics_motor(&motors[i],now,&v);
-        if(!v.status_valid||!v.feedback_valid||v.velocity_raw|| (v.status_word&8u) ||
+        /* Walk drives can stop emitting TPDO at standstill; the existing
+         * polled SDO speed is also an actual measurement (request timestamp).
+         * Keep raw diagnostic TPDO semantics unchanged. Require at least one
+         * fresh source and reject ANY fresh nonzero source, even if another
+         * fresh source says zero. Mechanisms still require their TPDO. */
+        const bool sdo=i<2 && motors[i].velocity_sdo_seen &&
+            amr_time_reached(now,motors[i].last_velocity_sdo) &&
+            amr_time_diff(now,motors[i].last_velocity_sdo)<100000u;
+        if(!v.status_valid||(!v.feedback_valid&&!sdo)||
+           (v.feedback_valid&&v.velocity_raw)||(sdo&&motors[i].velocity_sdo)|| (v.status_word&8u) ||
            !motors[i].target_cmd_seen||motors[i].target_cmd||
            !amr_time_reached(now,motors[i].last_target_cmd))return false;
     }

@@ -1,0 +1,13 @@
+Traceback (most recent call last):
+  File "E:\200 project\45 AMR\firmware-ota\build\query_fix_live_20261102.py", line 10, in <module>
+    q=device.query();rows.append(q)
+  File "E:\200 project\45 AMR\firmware-ota\tools\ota_tcp.py", line 94, in query
+    return self.request(QUERY, sequence=0)
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "E:\200 project\45 AMR\firmware-ota\tools\ota_tcp.py", line 73, in request
+    frame = receive(self.socket)
+  File "E:\200 project\45 AMR\firmware-ota\tools\ota_tcp.py", line 48, in receive
+    head = exact(stream, 32)
+  File "E:\200 project\45 AMR\firmware-ota\tools\ota_tcp.py", line 42, in exact
+    raise ConnectionError('Connection closed; outcome may be uncertain')
+ConnectionError: Connection closed; outcome may be uncertain

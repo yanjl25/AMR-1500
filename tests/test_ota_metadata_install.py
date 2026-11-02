@@ -1,9 +1,9 @@
 """No hardware: maintenance seed bounds, commit order and command failures."""
 import sys,unittest,tempfile
-from unittest.mock import patch
+from unittest.mock import patch,Mock
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'tools'))
-from ota_metadata_install import plan,program,erase_sector,expected_metadata
+from ota_metadata_install import plan,program,erase_sector,expected_metadata,verify_released_boot,metadata_pause
 
 class SPI:
     def __init__(self):
@@ -35,6 +35,45 @@ class SPI:
         return b'\x00'*n if self.corrupt else data
 
 class Tests(unittest.TestCase):
+    def test_explicit_pause_restores_only_on_success_and_leaves_failure_halted(self):
+        class Target:
+            running=True
+            debug=7
+            resumes=0
+            def is_running(self):return self.running
+            def read32(self,a):return self.debug
+            def write32(self,a,v):self.debug=v
+            def halt(self):self.running=False
+            def resume(self):self.running=True;self.resumes+=1
+        t=Target();audit={}
+        with metadata_pause(t,audit,True):
+            self.assertFalse(t.running);self.assertTrue(t.debug&4096)
+        self.assertTrue(t.running);self.assertEqual(t.debug,7);self.assertEqual(t.resumes,1)
+        self.assertTrue(audit['resumed_debug_restored'])
+        t=Target();audit={}
+        with self.assertRaises(RuntimeError):
+            with metadata_pause(t,audit,True):raise RuntimeError('write/readback failure')
+        self.assertFalse(t.running);self.assertEqual(t.resumes,0);self.assertTrue(audit['left_halted_on_error'])
+        self.assertTrue(t.debug&4096)
+        t=Mock()
+        with metadata_pause(t,{},False):pass
+        t.halt.assert_not_called();t.resume.assert_not_called();t.write32.assert_not_called()
+
+    def test_boot_pin_borrow_rejects_bad_handoff_or_changed_image_before_writes(self):
+        with tempfile.TemporaryDirectory() as folder:
+            p=Path(folder)
+            (p/'交付清单.json').write_text('{"baseline_version":1,"baseline_crc32":2}',encoding='utf-8')
+            (p/'internal-merged.bin').write_bytes(b'X'*524288)
+            t=Mock();t.read_memory_block8.return_value=b'\0'*64
+            with self.assertRaises(RuntimeError):verify_released_boot(t,p)
+            t.write32.assert_not_called()
+            good=dict(valid=True,entered=1,kind=0,version=1,crc=2)
+            t.read32.side_effect=[0x08010000,128]
+            t.read_memory_block8.side_effect=lambda address,n:b'\0'*n
+            with patch('ota_trial_observe.decode',return_value=good):
+                with self.assertRaisesRegex(RuntimeError,'image changed'):verify_released_boot(t,p)
+            t.write32.assert_not_called()
+
     def test_installed_seed_requires_verified_bundle_and_exact_size(self):
         with tempfile.TemporaryDirectory() as folder:
             p=Path(folder); rescue=p/'rescue';installed=p/'installed'

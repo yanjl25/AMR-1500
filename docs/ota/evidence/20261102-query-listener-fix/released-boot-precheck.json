@@ -1,0 +1,14 @@
+{
+  "handoff": {
+    "valid": true,
+    "kind": 0,
+    "epoch": 1,
+    "generation": 1,
+    "size": 334032,
+    "crc": 595302003,
+    "version": 1672254047,
+    "entered": 1
+  },
+  "query_task_suspended": true,
+  "installed_image_matches": true
+}

@@ -1,0 +1,11 @@
+{
+  "status": "FAILED",
+  "transactions": [],
+  "scope": "two fixed OTA metadata sectors only",
+  "erase_allowed": true,
+  "erase": false,
+  "previous_sha256": "470eda7213b7bf8153fa1ecd75caeaf0c2ef333369baf3f77fe9a0ddba2471e0",
+  "tool_sha256": "a5ab7c0a0df7ca935222fc0cbfe8964ac2ff8fe0bc1b44a7c74f8f43d8485c10",
+  "expected_source": "..\\deliverables\\OTA\u8054\u8c03QUERY\u63a5\u673a\u51c6\u5907-2026-11-02-b9ea80f\\\u8fc1\u79fb\u8349\u7a3f",
+  "error": "SPI pin already owned: 0x40020000/5"
+}
