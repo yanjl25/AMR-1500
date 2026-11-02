@@ -1,0 +1,552 @@
+{
+  "status": "60s_window_stable_confirmed_baseline",
+  "samples": [
+    {
+      "elapsed_s": 0,
+      "running": true,
+      "vtor": "0x8010000",
+      "handoff": {
+        "valid": true,
+        "kind": 0,
+        "epoch": 1,
+        "generation": 1,
+        "size": 334192,
+        "crc": 1816097664,
+        "version": 3326435562,
+        "entered": 1
+      },
+      "tick": 113673,
+      "phase": 1,
+      "stack_free": 6312
+    },
+    {
+      "elapsed_s": 2,
+      "running": true,
+      "vtor": "0x8010000",
+      "handoff": {
+        "valid": true,
+        "kind": 0,
+        "epoch": 1,
+        "generation": 1,
+        "size": 334192,
+        "crc": 1816097664,
+        "version": 3326435562,
+        "entered": 1
+      },
+      "tick": 115689,
+      "phase": 1,
+      "stack_free": 6312
+    },
+    {
+      "elapsed_s": 4,
+      "running": true,
+      "vtor": "0x8010000",
+      "handoff": {
+        "valid": true,
+        "kind": 0,
+        "epoch": 1,
+        "generation": 1,
+        "size": 334192,
+        "crc": 1816097664,
+        "version": 3326435562,
+        "entered": 1
+      },
+      "tick": 117703,
+      "phase": 1,
+      "stack_free": 6312
+    },
+    {
+      "elapsed_s": 6,
+      "running": true,
+      "vtor": "0x8010000",
+      "handoff": {
+        "valid": true,
+        "kind": 0,
+        "epoch": 1,
+        "generation": 1,
+        "size": 334192,
+        "crc": 1816097664,
+        "version": 3326435562,
+        "entered": 1
+      },
+      "tick": 119718,
+      "phase": 1,
+      "stack_free": 6312
+    },
+    {
+      "elapsed_s": 8,
+      "running": true,
+      "vtor": "0x8010000",
+      "handoff": {
+        "valid": true,
+        "kind": 0,
+        "epoch": 1,
+        "generation": 1,
+        "size": 334192,
+        "crc": 1816097664,
+        "version": 3326435562,
+        "entered": 1
+      },
+      "tick": 121733,
+      "phase": 1,
+      "stack_free": 6312
+    },
+    {
+      "elapsed_s": 10,
+      "running": true,
+      "vtor": "0x8010000",
+      "handoff": {
+        "valid": true,
+        "kind": 0,
+        "epoch": 1,
+        "generation": 1,
+        "size": 334192,
+        "crc": 1816097664,
+        "version": 3326435562,
+        "entered": 1
+      },
+      "tick": 123748,
+      "phase": 1,
+      "stack_free": 6312
+    },
+    {
+      "elapsed_s": 12,
+      "running": true,
+      "vtor": "0x8010000",
+      "handoff": {
+        "valid": true,
+        "kind": 0,
+        "epoch": 1,
+        "generation": 1,
+        "size": 334192,
+        "crc": 1816097664,
+        "version": 3326435562,
+        "entered": 1
+      },
+      "tick": 125763,
+      "phase": 1,
+      "stack_free": 6312
+    },
+    {
+      "elapsed_s": 14,
+      "running": true,
+      "vtor": "0x8010000",
+      "handoff": {
+        "valid": true,
+        "kind": 0,
+        "epoch": 1,
+        "generation": 1,
+        "size": 334192,
+        "crc": 1816097664,
+        "version": 3326435562,
+        "entered": 1
+      },
+      "tick": 127780,
+      "phase": 1,
+      "stack_free": 6312
+    },
+    {
+      "elapsed_s": 16,
+      "running": true,
+      "vtor": "0x8010000",
+      "handoff": {
+        "valid": true,
+        "kind": 0,
+        "epoch": 1,
+        "generation": 1,
+        "size": 334192,
+        "crc": 1816097664,
+        "version": 3326435562,
+        "entered": 1
+      },
+      "tick": 129797,
+      "phase": 1,
+      "stack_free": 6312
+    },
+    {
+      "elapsed_s": 18,
+      "running": true,
+      "vtor": "0x8010000",
+      "handoff": {
+        "valid": true,
+        "kind": 0,
+        "epoch": 1,
+        "generation": 1,
+        "size": 334192,
+        "crc": 1816097664,
+        "version": 3326435562,
+        "entered": 1
+      },
+      "tick": 131813,
+      "phase": 1,
+      "stack_free": 6312
+    },
+    {
+      "elapsed_s": 20,
+      "running": true,
+      "vtor": "0x8010000",
+      "handoff": {
+        "valid": true,
+        "kind": 0,
+        "epoch": 1,
+        "generation": 1,
+        "size": 334192,
+        "crc": 1816097664,
+        "version": 3326435562,
+        "entered": 1
+      },
+      "tick": 133829,
+      "phase": 1,
+      "stack_free": 6312
+    },
+    {
+      "elapsed_s": 22,
+      "running": true,
+      "vtor": "0x8010000",
+      "handoff": {
+        "valid": true,
+        "kind": 0,
+        "epoch": 1,
+        "generation": 1,
+        "size": 334192,
+        "crc": 1816097664,
+        "version": 3326435562,
+        "entered": 1
+      },
+      "tick": 135843,
+      "phase": 1,
+      "stack_free": 6312
+    },
+    {
+      "elapsed_s": 24,
+      "running": true,
+      "vtor": "0x8010000",
+      "handoff": {
+        "valid": true,
+        "kind": 0,
+        "epoch": 1,
+        "generation": 1,
+        "size": 334192,
+        "crc": 1816097664,
+        "version": 3326435562,
+        "entered": 1
+      },
+      "tick": 137861,
+      "phase": 1,
+      "stack_free": 6312
+    },
+    {
+      "elapsed_s": 26,
+      "running": true,
+      "vtor": "0x8010000",
+      "handoff": {
+        "valid": true,
+        "kind": 0,
+        "epoch": 1,
+        "generation": 1,
+        "size": 334192,
+        "crc": 1816097664,
+        "version": 3326435562,
+        "entered": 1
+      },
+      "tick": 139876,
+      "phase": 1,
+      "stack_free": 6312
+    },
+    {
+      "elapsed_s": 28,
+      "running": true,
+      "vtor": "0x8010000",
+      "handoff": {
+        "valid": true,
+        "kind": 0,
+        "epoch": 1,
+        "generation": 1,
+        "size": 334192,
+        "crc": 1816097664,
+        "version": 3326435562,
+        "entered": 1
+      },
+      "tick": 141891,
+      "phase": 1,
+      "stack_free": 6312
+    },
+    {
+      "elapsed_s": 30,
+      "running": true,
+      "vtor": "0x8010000",
+      "handoff": {
+        "valid": true,
+        "kind": 0,
+        "epoch": 1,
+        "generation": 1,
+        "size": 334192,
+        "crc": 1816097664,
+        "version": 3326435562,
+        "entered": 1
+      },
+      "tick": 143907,
+      "phase": 1,
+      "stack_free": 6312
+    },
+    {
+      "elapsed_s": 32,
+      "running": true,
+      "vtor": "0x8010000",
+      "handoff": {
+        "valid": true,
+        "kind": 0,
+        "epoch": 1,
+        "generation": 1,
+        "size": 334192,
+        "crc": 1816097664,
+        "version": 3326435562,
+        "entered": 1
+      },
+      "tick": 145923,
+      "phase": 1,
+      "stack_free": 6312
+    },
+    {
+      "elapsed_s": 34,
+      "running": true,
+      "vtor": "0x8010000",
+      "handoff": {
+        "valid": true,
+        "kind": 0,
+        "epoch": 1,
+        "generation": 1,
+        "size": 334192,
+        "crc": 1816097664,
+        "version": 3326435562,
+        "entered": 1
+      },
+      "tick": 147938,
+      "phase": 1,
+      "stack_free": 6312
+    },
+    {
+      "elapsed_s": 36,
+      "running": true,
+      "vtor": "0x8010000",
+      "handoff": {
+        "valid": true,
+        "kind": 0,
+        "epoch": 1,
+        "generation": 1,
+        "size": 334192,
+        "crc": 1816097664,
+        "version": 3326435562,
+        "entered": 1
+      },
+      "tick": 149953,
+      "phase": 1,
+      "stack_free": 6312
+    },
+    {
+      "elapsed_s": 38,
+      "running": true,
+      "vtor": "0x8010000",
+      "handoff": {
+        "valid": true,
+        "kind": 0,
+        "epoch": 1,
+        "generation": 1,
+        "size": 334192,
+        "crc": 1816097664,
+        "version": 3326435562,
+        "entered": 1
+      },
+      "tick": 151969,
+      "phase": 1,
+      "stack_free": 6312
+    },
+    {
+      "elapsed_s": 40,
+      "running": true,
+      "vtor": "0x8010000",
+      "handoff": {
+        "valid": true,
+        "kind": 0,
+        "epoch": 1,
+        "generation": 1,
+        "size": 334192,
+        "crc": 1816097664,
+        "version": 3326435562,
+        "entered": 1
+      },
+      "tick": 153983,
+      "phase": 1,
+      "stack_free": 6312
+    },
+    {
+      "elapsed_s": 42,
+      "running": true,
+      "vtor": "0x8010000",
+      "handoff": {
+        "valid": true,
+        "kind": 0,
+        "epoch": 1,
+        "generation": 1,
+        "size": 334192,
+        "crc": 1816097664,
+        "version": 3326435562,
+        "entered": 1
+      },
+      "tick": 155998,
+      "phase": 1,
+      "stack_free": 6312
+    },
+    {
+      "elapsed_s": 44,
+      "running": true,
+      "vtor": "0x8010000",
+      "handoff": {
+        "valid": true,
+        "kind": 0,
+        "epoch": 1,
+        "generation": 1,
+        "size": 334192,
+        "crc": 1816097664,
+        "version": 3326435562,
+        "entered": 1
+      },
+      "tick": 158016,
+      "phase": 1,
+      "stack_free": 6312
+    },
+    {
+      "elapsed_s": 46,
+      "running": true,
+      "vtor": "0x8010000",
+      "handoff": {
+        "valid": true,
+        "kind": 0,
+        "epoch": 1,
+        "generation": 1,
+        "size": 334192,
+        "crc": 1816097664,
+        "version": 3326435562,
+        "entered": 1
+      },
+      "tick": 160032,
+      "phase": 1,
+      "stack_free": 6312
+    },
+    {
+      "elapsed_s": 48,
+      "running": true,
+      "vtor": "0x8010000",
+      "handoff": {
+        "valid": true,
+        "kind": 0,
+        "epoch": 1,
+        "generation": 1,
+        "size": 334192,
+        "crc": 1816097664,
+        "version": 3326435562,
+        "entered": 1
+      },
+      "tick": 162047,
+      "phase": 1,
+      "stack_free": 6312
+    },
+    {
+      "elapsed_s": 50,
+      "running": true,
+      "vtor": "0x8010000",
+      "handoff": {
+        "valid": true,
+        "kind": 0,
+        "epoch": 1,
+        "generation": 1,
+        "size": 334192,
+        "crc": 1816097664,
+        "version": 3326435562,
+        "entered": 1
+      },
+      "tick": 164062,
+      "phase": 1,
+      "stack_free": 6312
+    },
+    {
+      "elapsed_s": 52,
+      "running": true,
+      "vtor": "0x8010000",
+      "handoff": {
+        "valid": true,
+        "kind": 0,
+        "epoch": 1,
+        "generation": 1,
+        "size": 334192,
+        "crc": 1816097664,
+        "version": 3326435562,
+        "entered": 1
+      },
+      "tick": 166077,
+      "phase": 1,
+      "stack_free": 6312
+    },
+    {
+      "elapsed_s": 54,
+      "running": true,
+      "vtor": "0x8010000",
+      "handoff": {
+        "valid": true,
+        "kind": 0,
+        "epoch": 1,
+        "generation": 1,
+        "size": 334192,
+        "crc": 1816097664,
+        "version": 3326435562,
+        "entered": 1
+      },
+      "tick": 168093,
+      "phase": 1,
+      "stack_free": 6312
+    },
+    {
+      "elapsed_s": 56,
+      "running": true,
+      "vtor": "0x8010000",
+      "handoff": {
+        "valid": true,
+        "kind": 0,
+        "epoch": 1,
+        "generation": 1,
+        "size": 334192,
+        "crc": 1816097664,
+        "version": 3326435562,
+        "entered": 1
+      },
+      "tick": 170108,
+      "phase": 1,
+      "stack_free": 6312
+    },
+    {
+      "elapsed_s": 58,
+      "running": true,
+      "vtor": "0x8010000",
+      "handoff": {
+        "valid": true,
+        "kind": 0,
+        "epoch": 1,
+        "generation": 1,
+        "size": 334192,
+        "crc": 1816097664,
+        "version": 3326435562,
+        "entered": 1
+      },
+      "tick": 172123,
+      "phase": 1,
+      "stack_free": 6312
+    }
+  ],
+  "reset_requested": false,
+  "resume_requested": false,
+  "debug_freeze_current": 115350015,
+  "reset_causes": [
+    10,
+    10
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "date": "2026-11-02",
+  "user_confirmation": "允许继续，现场条件和急停保持不变",
+  "from_firmware": "0xb15f7388",
+  "to_firmware": "0xc64560ea",
+  "internal_scope": "0x08000000..0x0807ffff",
+  "nor_scope": "0x700000..0x701fff",
+  "metadata_explicit_pause_allowed": true,
+  "IN03": false,
+  "motion_requested": false
+}
