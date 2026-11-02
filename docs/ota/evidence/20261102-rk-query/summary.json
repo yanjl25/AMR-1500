@@ -3,8 +3,8 @@
   "firmware": "0xc64560ea",
   "rk": "192.168.58.2",
   "agent": "ros2_humble_arm64; PID1151853 confirmed by cgroup",
-  "network_probe": "PC->SSH->RK host Python->STM32 one QUERY passed; not yet service container",
-  "rk_service": "not deployed at this checkpoint",
+  "network_probe": "PC->SSH->RK host Python->STM32 passed; separate deployed service route now positively passed",
+  "rk_service": "deployed query_only, amr_ota, source b308cd5",
   "offline": "77/77 host passed; 10 Python/C loopback interop cases include QUERY-only rejection and per-query connection close",
   "profile": "query/status only, unsigned-lab mutually exclusive, changes rejected before socket/package/job IO",
   "image": "sha256:9a5c538db53279251220f7ec3767285b9eac4d75f11d5756a6071956da536566",
@@ -13,10 +13,42 @@
   "deployment_plan": "new independent amr_ota only; fixed existing image; release files read-only; no Agent/dev/amr_ws; preserve six business IDs and Agent PID",
   "ssh": "existing user/password session; host key first registered, later strictly checked; ota_pc key-only CLI not yet verified",
   "files": {
+    "initial-query-failure.json": "47d061393d31150aeb85ad292b59b9071b00c62a95fc7bee65a9148dff92ada9",
     "rk-container-inspect-20261102.json": "fd6438bd2b46ace3bf3cc0beb120f81f036940f935ead5f69b3c8bf319010a7b",
     "rk-direct-query-20261102.json": "bf4beeb5194802ff246a7db4d56f53c6be14664f8a01ae8eaa1b57f589caf3f9",
+    "rk-ota-deploy-20261102.json": "9e26dddb116e00847bb20a5622259025dad31ec9dbc3ef07c86aeed75578a71c",
+    "rk-ota-final-inspect-20261102.json": "e9824903f22ab549918d2d18bba4d50ef85db71a55b6444d8ae6db7db8c4e15f",
+    "rk-ota-first-query-inspect.json": "8f4e31b24f13a97f2e5894e1b278c2880f4bb52a8bff51ee4194fc370b898c8b",
+    "rk-ota-live-20261102.json": "978dfcdc8ef9fb5cd8bd202dbd5e11d2045ac3365e145d86532ca35e32f9f4f3",
     "rk-ota-preflight-20261102.json": "a6a2abbf755ec5f6e27e9a96bc6c0be2486fb459896f1c0e5f2c62c797f1bc8b",
+    "rk-ota-query-error-20261102.json": "2669c11c1c89f9569fec39d875346667a45c164112177b581d9d5cf40fabf05b",
     "rk-query-only-host-20261102.log": "cc19b315a72794ab4a8db361cbd25298a16308ac07333cad4d8d66456f59ca4d",
     "rk-query-only-tests-20261102.log": "efeb4c83d80b4ad353d0d120a6a0d68561f2673544030a8633b8f7a3e46bf864"
-  }
+  },
+  "service_route": "PC->SSH->docker exec call->RK 127.0.0.1:8891->STM32 three consecutive QUERY passed",
+  "deployment_root": "/home/neardi/amr_ota",
+  "service_container": "bac3b37a6635c82fd5cfb41ad73670d0f291c36524c27f86e07c2aa7c2d97e54",
+  "business_ids_and_pids": "unchanged for six services",
+  "agent_pid": 1151853,
+  "agent_count": 1,
+  "firmware_modified": false,
+  "query_policy": "query_only=true unsigned_lab=false; no changes/Agent",
+  "failed_initial_check": {
+    "status": "failed_in_initial_3_query_check",
+    "source": "tool execution output",
+    "command": "docker exec --user 1000:1000 amr_ota python3 /opt/amr_ota/ota_tcp.py call query",
+    "exit": 1,
+    "error_class": "subprocess.CalledProcessError",
+    "query_index": "not captured",
+    "backend_error": "child stdout/stderr not captured by initial harness",
+    "cause": "unknown; not inferred as startup timing",
+    "followup": "service/log/permission inspected; one explicit diagnostic QUERY and separate three-query test passed; no automatic service retries"
+  },
+  "stability_acceptance": "incomplete; first failure unresolved and long-run/negative tests not executed",
+  "test_id": "OTA-TC15J positive route only",
+  "manual_ssh": "password-interactive command documented; key-only ota_pc not tested",
+  "data_files": [
+    "control.token",
+    "service.lock"
+  ]
 }

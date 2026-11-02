@@ -1,0 +1,5 @@
+{
+  "stdout": "{\"event\": \"ota_service_started\", \"control\": \"127.0.0.1\", \"port\": 8891, \"unsigned_lab\": false, \"query_only\": true}\nrunning 0 [\"serve\",\"--device\",\"192.168.58.100\",\"--device-port\",\"8890\",\"--query-only\"]\nLISTEN 0      0          127.0.0.1:8891       0.0.0.0:*          \n700 1000 1000 /home/neardi/amr_ota/data\n600 1000 1000 /home/neardi/amr_ota/data/control.token\n",
+  "error": "",
+  "exit": 0
+}

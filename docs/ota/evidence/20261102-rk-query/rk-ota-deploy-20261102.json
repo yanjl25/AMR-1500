@@ -1,0 +1,21 @@
+{
+  "status": "deployed_readonly_service_pending_query",
+  "source_commit": "b308cd509ef46dbc14b5722d612a4860cd7420b5",
+  "root": "/home/neardi/amr_ota",
+  "release": "/home/neardi/amr_ota/releases/b308cd509ef4",
+  "image": "sha256:9a5c538db53279251220f7ec3767285b9eac4d75f11d5756a6071956da536566",
+  "archive_sha256": "8aba7669e3861138117dacbb9eb5930d115a3855c9fefcde39517b4601ac5c88",
+  "no_agent_or_business_changes": true,
+  "start_stdout": "只启动独立amr_ota只读服务（query/status）；拒绝上传、登记、取消和重启，不启动Agent。\n",
+  "start_stderr": " Container amr_ota Creating \n Container amr_ota Created \n Container amr_ota Starting \n Container amr_ota Started \n",
+  "start_exit": 0,
+  "files": {
+    "/home/neardi/amr_ota/releases/b308cd509ef4/tools/ota_package.py": "1d37b25e4e5c5acf92af539033d11cf3c4b4702dc9382578b8f6a1beb130ef4c",
+    "/home/neardi/amr_ota/releases/b308cd509ef4/tools/ota_rk/README.md": "f450be921cf5822b7f2572b291edc2bffe65916e4ec6a8c5527b98541b12b5a0",
+    "/home/neardi/amr_ota/releases/b308cd509ef4/tools/ota_rk/docker-compose.yml": "ed19b44c2dbd9b27026c4f48e537a4f72ae7c688905d2f95433cdeb311ed7c3d",
+    "/home/neardi/amr_ota/releases/b308cd509ef4/tools/ota_rk/start.sh": "99d64f36739269f317fc5c58dd92b2b30a55464594b0aa9410524e775a69a09a",
+    "/home/neardi/amr_ota/releases/b308cd509ef4/tools/ota_tcp.py": "a085f3490799ba977fae4c1549d7fa68aa7d57dc03ea9f78db4b224916f93ff2",
+    "/home/neardi/amr_ota/deployment.env": "9ac6a2c7aa6a26026f55eea7f0b96afe248db24b30cbff5d00730f17d2cad136",
+    "/home/neardi/amr_ota/start-readonly.sh": "843a82e0f73447f5240c4dbac388125d235147c3ecb50cd0064af5c69a9386ae"
+  }
+}

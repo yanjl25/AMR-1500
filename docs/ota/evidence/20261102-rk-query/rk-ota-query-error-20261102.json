@@ -1,0 +1,6 @@
+{
+  "command": "query via deployed service",
+  "stdout": "{\n  \"upload_state\": 0,\n  \"received\": 0,\n  \"next_sequence\": 0,\n  \"persistent_state\": 1,\n  \"generation\": 1,\n  \"active_version\": 3326435562,\n  \"active_crc32\": 1816097664,\n  \"candidate_version\": 0,\n  \"candidate_crc32\": 0,\n  \"candidate_bytes\": 0,\n  \"interface\": 401,\n  \"app_base\": 134283264,\n  \"boot_abi\": 2,\n  \"board_class\": 4094099457,\n  \"capabilities\": 1\n}\n",
+  "error": "",
+  "exit": 0
+}

@@ -1,0 +1,11 @@
+{
+  "status": "failed_in_initial_3_query_check",
+  "source": "tool execution output",
+  "command": "docker exec --user 1000:1000 amr_ota python3 /opt/amr_ota/ota_tcp.py call query",
+  "exit": 1,
+  "error_class": "subprocess.CalledProcessError",
+  "query_index": "not captured",
+  "backend_error": "child stdout/stderr not captured by initial harness",
+  "cause": "unknown; not inferred as startup timing",
+  "followup": "service/log/permission inspected; one explicit diagnostic QUERY and separate three-query test passed; no automatic service retries"
+}
