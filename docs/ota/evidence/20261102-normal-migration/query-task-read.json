@@ -1,0 +1,37 @@
+{
+  "symbols": {
+    "xSuspendedTaskList": [
+      536914032
+    ],
+    "xDelayedTaskList1": [
+      536913940
+    ],
+    "xDelayedTaskList2": [
+      536913960
+    ],
+    "pxReadyTasksLists": [
+      536913780
+    ]
+  },
+  "worker": {
+    "active": "00",
+    "owner": "00000000"
+  },
+  "storage": {
+    "mutex": "203d0120",
+    "owner": "00000000",
+    "initialized": "00",
+    "verified": "00"
+  },
+  "s_netif": {
+    "flags": "0f",
+    "ip_addr": "c0a83a64"
+  },
+  "tcb": {
+    "pxTopOfStack": "cc3a0120",
+    "uxPriority": "01000000",
+    "pcTaskName": "6f74612d717565727900000000000000",
+    "xStateListItem": "70a80020"
+  },
+  "running": true
+}

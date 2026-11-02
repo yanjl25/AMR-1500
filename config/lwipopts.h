@@ -157,7 +157,13 @@
 #else
 #define DEFAULT_TCP_RECVMBOX_SIZE   0
 #endif
+#if defined(AMR_OTA_TCP_RESOURCES) && AMR_OTA_TCP_RESOURCES
+/* lwip_listen allocates this mailbox; sys_mbox_new rejects size <= 0.
+ * One pending connection matches the single-client QUERY service. */
+#define DEFAULT_ACCEPTMBOX_SIZE     1
+#else
 #define DEFAULT_ACCEPTMBOX_SIZE     0
+#endif
 #define DEFAULT_THREAD_STACKSIZE    512
 #define DEFAULT_THREAD_PRIO         2
 
