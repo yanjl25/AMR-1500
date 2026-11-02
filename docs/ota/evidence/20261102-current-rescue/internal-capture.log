@@ -1,0 +1,4 @@
+Board ID 48FE is not recognized
+{"pass_number": 1, "bytes": 1048576, "sha256": "64aa8973166f696a1dd4ca93e39ebdf257bed4bb06c2645b403d31f58f46f888"}
+{"pass_number": 2, "bytes": 1048576, "sha256": "64aa8973166f696a1dd4ca93e39ebdf257bed4bb06c2645b403d31f58f46f888"}
+{"status": "internal_pair_passed", "probe": "48FE52963630", "halt": false, "reset": false, "flash_writes": false, "application_RAM_writes": false, "options_writes": false, "output": "E:\\200 project\\45 AMR\\backups\\OTA\u8fc1\u79fb\u524d\\2026-11-02-013029Z", "device_id": "0x101f6413", "uid": "1d003c000b51333236383138", "flash_kib_reported": 1024, "options_before": "ffaa0055ffaa0055ffff0000ffff0000", "running_before": true, "pair_equal": true, "options_after": "ffaa0055ffaa0055ffff0000ffff0000", "running_after": true, "sha256": "64aa8973166f696a1dd4ca93e39ebdf257bed4bb06c2645b403d31f58f46f888"}

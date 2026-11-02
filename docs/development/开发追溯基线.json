@@ -7070,7 +7070,9 @@
         "app/ota_tcp_board.c",
         "tests/unit/test_ota_stationary.c",
         "cmake/ota-query-server.cmake",
-        "cmake/ota-integration-query.cmake"
+        "cmake/ota-integration-query.cmake",
+        "tools/ota_metadata_install.py",
+        "tests/test_ota_metadata_install.py"
       ]
     }
   ],
@@ -9386,7 +9388,8 @@
         "OTA-TC15D",
         "OTA-TC15E",
         "OTA-TC15F",
-        "OTA-TC15G"
+        "OTA-TC15G",
+        "OTA-TC15H"
       ],
       "packages": [
         "OTA-WP08",
@@ -15079,6 +15082,23 @@
         "docs/ota/evidence/20261102-integration-query/summary.json"
       ],
       "execution_scope": "主机准入/包策略、真实ELF无写入/运动配置及包独立重建；未实板"
+    },
+    {
+      "id": "OTA-TC15H",
+      "name": "独立SWD维护元数据替换的边界与失败拒绝",
+      "requirements": [
+        "OTA-REQ15"
+      ],
+      "status": "passed",
+      "files": [
+        "tools/ota_metadata_install.py",
+        "tests/test_ota_metadata_install.py",
+        "docs/ota/13-独立下载通道与坏包验证方案.md"
+      ],
+      "evidence": [
+        "docs/ota/evidence/20261102-current-rescue/summary.json"
+      ],
+      "execution_scope": "主机假SPI，实际写入未执行"
     }
   ],
   "packages": [
@@ -16220,7 +16240,8 @@
         "OTA-TC15D",
         "OTA-TC15E",
         "OTA-TC15F",
-        "OTA-TC15G"
+        "OTA-TC15G",
+        "OTA-TC15H"
       ],
       "packages": [
         "OTA-WP07"
@@ -16268,7 +16289,8 @@
         "storage_adapter": "real_FreeRTOS_HAL_compiled_retained_not_invoked_or_hardware_verified",
         "target_query_server": "explicit_permanent_readonly_profile_compiled_not_deployed",
         "query_migration_bundle": "sealed_portable_rebuild_Boot_and_app_byte_equal_current_rescue_pending",
-        "integration_query": "normal_motion_policy_sealed_portable_bin_equal_not_hardware_verified"
+        "integration_query": "normal_motion_policy_sealed_portable_bin_equal_not_hardware_verified",
+        "current_vehicle_rescue": "actual1MiB_internal_and16MiB_NOR_double_reads_sealed_post_checks_passed_no_restore_test"
       },
       "evidence": [
         "docs/ota/evidence/20261029-tcp-tools/summary.json",
@@ -16277,7 +16299,8 @@
         "docs/ota/evidence/20261030-storage/summary.json",
         "docs/ota/evidence/20261030-query/summary.json",
         "docs/ota/evidence/20261030-query-package/summary.json",
-        "docs/ota/evidence/20261102-integration-query/summary.json"
+        "docs/ota/evidence/20261102-integration-query/summary.json",
+        "docs/ota/evidence/20261102-current-rescue/summary.json"
       ]
     },
     {

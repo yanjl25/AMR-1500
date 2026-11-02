@@ -1,7 +1,8 @@
-"""Maintenance-only: seed two blank OTA journal sectors through idle SPI/SWD.
+"""Maintenance-only: seed OTA journals, or explicitly replace from fresh rescue.
 
-No erase, protection change, reset or internal programming. Refuse nonblank
-metadata. Requires a verified current rescue bundle and verified migration draft.
+Default refuses nonblank metadata. Explicit --replace-from-rescue permits only
+two fixed 4KiB OTA journal sectors. Never unprotect/reset/program internal Flash.
+Requires verified current rescue and draft; entire old 8KiB must match rescue.
 """
 import argparse
 import hashlib
@@ -13,12 +14,34 @@ from spiflash_read_probe import ReadSPI, borrow_spi, CS
 from swd_readonly import readonly_session
 
 
-def plan(seed, previous):
-    if len(seed) != 8192 or previous != b'\xff' * 8192:
-        raise ValueError('Require 8KiB seed and blank current metadata')
+def plan(seed, previous, replace_existing=False):
+    if len(seed) != 8192 or len(previous)!=8192 or (not replace_existing and previous != b'\xff' * 8192):
+        raise ValueError('Require 8KiB seed and blank metadata or explicit rescue replacement')
     if any(seed[n+128:n+4096] != b'\xff' * (4096-128) for n in (0,4096)):
         raise ValueError('Only journal records may be programmed')
     return [(0x700000+n, seed[n:n+124], seed[n+124:n+128]) for n in (0,4096)]
+
+
+def erase_sector(spi,address):
+    if address not in (0x700000,0x701000):
+        raise ValueError('Only the two fixed OTA journal sectors may be erased')
+    if spi.read(5,1)[0]&1:raise RuntimeError('Unexpected busy before erase')
+    spi.t.write32(CS,1<<19)
+    try:spi.byte(6);spi.wait(128,0)
+    finally:spi.t.write32(CS,1<<3)
+    if spi.read(5,1)[0]&3!=2:raise RuntimeError('Erase write enable not accepted')
+    spi.audit['transactions'].append(dict(opcode='0x20',address=address,length=4096))
+    spi.t.write32(CS,1<<19)
+    try:
+        spi.byte(0x20)
+        for shift in (16,8,0):spi.byte((address>>shift)&255)
+        spi.wait(128,0)
+    finally:spi.t.write32(CS,1<<3)
+    deadline=time.monotonic()+3
+    while spi.read(5,1)[0]&1:
+        if time.monotonic()>deadline:raise TimeoutError('Journal sector erase timeout')
+    for offset in range(0,4096,256):
+        if spi.read(3,256,address+offset)!=b'\xff'*256:raise RuntimeError('Journal sector erase readback mismatch')
 
 
 def program(spi, address, data):
@@ -54,6 +77,7 @@ def main():
     p.add_argument('--rescue',type=Path,required=True)
     p.add_argument('--uid',required=True)
     p.add_argument('--out',type=Path,required=True)
+    p.add_argument('--replace-from-rescue',action='store_true',help='Explicitly allow erase of nonblank 0x700000/0x701000 sectors matching fresh rescue')
     a=p.parse_args()
     if a.out.exists(): raise ValueError('Refuse overwrite')
     draft=verify(a.draft);rescue=verify(a.rescue)
@@ -61,8 +85,10 @@ def main():
         raise ValueError('Wrong bundle kinds')
     seed=(a.draft/'nor-metadata.bin').read_bytes()
     previous=(a.rescue/'nor-read-a.bin').read_bytes()[0x700000:0x702000]
-    operations=plan(seed,previous)
-    audit=dict(status='started',transactions=[],scope='two blank metadata sectors only',erase=False)
+    operations=plan(seed,previous,a.replace_from_rescue)
+    audit=dict(status='started',transactions=[],scope='two fixed OTA metadata sectors only',
+        erase_allowed=a.replace_from_rescue,erase=False,previous_sha256=hashlib.sha256(previous).hexdigest(),
+        tool_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest())
     try:
         with readonly_session() as session:
             t=session.target
@@ -76,6 +102,9 @@ def main():
                 current=b''.join(spi.read(3,256,0x700000+n) for n in range(0,8192,256))
                 if current!=previous: raise RuntimeError('Current NOR differs from rescue')
                 for address,body,commit in operations:
+                    base=address-0x700000
+                    if previous[base:base+4096]!=b'\xff'*4096:
+                        erase_sector(spi,address);audit['erase']=True
                     program(spi,address,body)
                     program(spi,address+124,commit)
                 actual=b''.join(spi.read(3,256,0x700000+n) for n in range(0,8192,256))

@@ -2,17 +2,24 @@
 import sys,unittest
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'tools'))
-from ota_metadata_install import plan,program
+from ota_metadata_install import plan,program,erase_sector
 
 class SPI:
     def __init__(self):
         self.t=self;self.audit={'transactions':[]};self.frames=[];self.frame=[]
         self.memory=bytearray(b'\xff'*8192);self.wel=False;self.deny=False;self.corrupt=False
+        self.ignore_erase=False
     def write32(self,a,v):
         if v==1<<19:self.frame=[]
         else:
             self.frames.append(self.frame)
             if self.frame==[6]:self.wel=not self.deny
+            elif self.frame and self.frame[0]==0x20:
+                assert self.wel
+                address=int.from_bytes(bytes(self.frame[1:4]),'big')
+                assert address in (0x700000,0x701000)
+                if not self.ignore_erase:self.memory[address-0x700000:address-0x700000+4096]=b'\xff'*4096
+                self.wel=False
             elif self.frame and self.frame[0]==2:
                 assert self.wel
                 pos=int.from_bytes(bytes(self.frame[1:4]),'big')-0x700000
@@ -50,5 +57,28 @@ class Tests(unittest.TestCase):
         self.assertEqual(s.frames,[[6]])
         s=SPI();s.corrupt=True
         with self.assertRaises(RuntimeError):program(s,0x700000,b'x')
+
+    def test_explicit_replacement_is_bounded_and_commits_last(self):
+        seed=bytearray(b'\xff'*8192)
+        for n in (0,4096):seed[n:n+128]=b'B'*124+b'CMIT'
+        old=b'\0'*8192
+        with self.assertRaises(ValueError):plan(seed,old)
+        s=SPI();s.memory[:]=old
+        for address,body,commit in plan(seed,old,True):
+            erase_sector(s,address);program(s,address,body);program(s,address+124,commit)
+        self.assertEqual(s.memory,seed)
+        self.assertEqual([f[0] for f in s.frames],[6,32,6,2,6,2]*2)
+        for address in (0x6ff000,0x700001,0x702000,0x800000):
+            bad=SPI()
+            with self.assertRaises(ValueError):erase_sector(bad,address)
+            self.assertFalse(bad.frames)
+
+    def test_erase_failure_does_not_program(self):
+        s=SPI();s.deny=True
+        with self.assertRaises(RuntimeError):erase_sector(s,0x700000)
+        self.assertEqual(s.frames,[[6]])
+        s=SPI();s.memory[:]=b'\0'*8192;s.ignore_erase=True
+        with self.assertRaises(RuntimeError):erase_sector(s,0x700000)
+        self.assertNotIn(2,[f[0] for f in s.frames])
 
 if __name__=='__main__':unittest.main()

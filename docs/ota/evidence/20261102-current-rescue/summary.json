@@ -1,0 +1,61 @@
+{
+  "date": "2026-11-02",
+  "capture_root": "E:\\200 project\\45 AMR\\backups\\OTA迁移前\\2026-11-02-013029Z",
+  "rescue": "E:\\200 project\\45 AMR\\backups\\OTA迁移前\\2026-11-02-013029Z\\救援封存包",
+  "rescue_verify": {
+    "result": "PASS",
+    "kind": "rescue_capture",
+    "files_verified": 18,
+    "deployment_ready": false
+  },
+  "uid": "1d003c000b51333236383138",
+  "probe": "48FE52963630",
+  "actual_firmware": "f70bc8f4",
+  "internal": {
+    "bytes_per_pass": 1048576,
+    "pair_equal": true,
+    "sha256": "64aa8973166f696a1dd4ca93e39ebdf257bed4bb06c2645b403d31f58f46f888"
+  },
+  "NOR": {
+    "bytes_per_pass": 16777216,
+    "pair_equal": true,
+    "sha256": "fe7f52322e771b244b9bd50e59cc99a7551adf598c7f67e5c293b541d9c06957"
+  },
+  "borrow_restoration": "SPI/GPIO/DMA clocks and backup SRAM verified",
+  "options_unchanged": true,
+  "internal_post_capture_unchanged": true,
+  "post_held_and_stationary": true,
+  "tick_wall_continuity": {
+    "tick_elapsed_s": 1552.536,
+    "wall_elapsed_s": 1552.452713
+  },
+  "actual_flash_writes": false,
+  "halt_requested": false,
+  "reset_requested": false,
+  "hardware_restore_test": "not_run",
+  "current_metadata": {
+    "slot": 0,
+    "generation": 14,
+    "state": 1,
+    "attempts": 0,
+    "active_version": 2,
+    "active_size": 314208,
+    "active_crc": 3663869617,
+    "candidate_version": 0,
+    "rollback_version": 2
+  },
+  "write_plan": "E:\\200 project\\45 AMR\\backups\\OTA迁移前\\2026-11-02-013029Z\\待批准迁移计划.json",
+  "write_plan_executed": false,
+  "offline_maintenance_tests": {
+    "host_passed": 77,
+    "host_failed": 0,
+    "metadata_SPI_model_cases": 6
+  },
+  "hardware_metadata_replacement": "not_executed",
+  "RK_modified": false,
+  "logs": {
+    "host.log": "19badfe94cfdf749af244be494939d07e5182ba1087f69e0411a48f2e3f903d1",
+    "internal-capture.log": "55a9e1e1971ecda9b86aee75107778d6ed8b00224fb9615077d08065e085ac31",
+    "post-check.log": "e816541933109b588ea2a23165f130cc7c29c6febb51d47ae6d7f754e66cdb83"
+  }
+}
