@@ -71,6 +71,33 @@ def save(path, value):
     path.write_text(json.dumps(value, ensure_ascii=False, indent=2)+'\n', encoding='utf-8')
 
 
+def assert_estop(t):
+    """Reset GPIO clocks may be off; never interpret an unclocked IDR as DI.
+
+    Running firmware owns RCC: wait for its initialization. A halted reset core
+    permits only a saved/restored GPIOG clock enable; PG7 must remain input.
+    No pin mode/pull/output, reset or resume changes occur here.
+    """
+    clock = 0x40023830; bit = 1 << 6
+    end = time.monotonic()+10
+    while t.is_running() and not t.read32(clock) & bit:
+        require(time.monotonic() < end, 'Running firmware did not initialize GPIOG')
+        time.sleep(.05)
+    saved = t.read32(clock); borrowed = not saved & bit
+    if borrowed:
+        require(not t.is_running(), 'GPIO clock ownership changed')
+        t.write32(clock, saved | bit); t.read32(clock)
+    try:
+        require((t.read32(0x40021800) >> 14) & 3 == 0, 'PG7 not configured as input')
+        for _ in range(3):
+            require(t.read32(0x40021810) & 128, 'Physical ESTOP not asserted')
+            time.sleep(.01)
+    finally:
+        if borrowed:
+            t.write32(clock, saved)
+            require(t.read32(clock) == saved, 'GPIOG clock restore failed')
+
+
 def command(tool, args, out):
     with out.open('x', encoding='utf-8') as log:
         subprocess.run([sys.executable, str(Path(__file__).parent/tool), *map(str, args)],
@@ -126,10 +153,11 @@ def resume(draft, report, options, out):
         with s:
             t = s.target
             require(bytes(t.read_memory_block8(0x1fff7a10, 12)).hex() == UID, 'Wrong MCU')
-            require(t.read32(0x40021810) & 128, 'ESTOP not asserted before startup')
             require(bytes(t.read_memory_block8(0x1fffc000, 16)) == options, 'Options changed')
-            require(read_flash(t, 524288) == (draft/'internal-merged.bin').read_bytes(),
+            require(read_flash(t, 1048576) == (draft/'internal-merged.bin').read_bytes()+
+                    (out/'internal-read-1.bin').read_bytes()[524288:],
                     'New image mismatch before startup')
+            assert_estop(t)
             state = dict(already_running=t.is_running(), explicit_resume=False, samples=[])
             if not state['already_running']:
                 t.resume(); state['explicit_resume'] = True
@@ -151,10 +179,37 @@ def main():
     for name in ('draft', 'installed-draft', 'rescue', 'out'):
         p.add_argument('--'+name, type=Path, required=True)
     p.add_argument('--execute', action='store_true', help='Explicit flash/reset authorization; otherwise offline only')
+    p.add_argument('--complete-startup', action='store_true',
+                   help='No Flash writes: complete an explicitly recorded internal_written startup failure')
     a = p.parse_args()
-    if a.out.exists():
+    if a.execute and a.complete_startup:
+        p.error('Choose execute or complete-startup')
+    if a.out.exists() and not a.complete_startup:
         p.error('Output directory already exists; no overwrite/retry')
     plan = offline(a.draft, a.installed_draft, a.rescue)
+    if a.complete_startup:
+        old = json.loads((a.out/'result.json').read_text(encoding='utf-8'))
+        require(old.get('failed_after') == 'internal_written' and old['plan'] == plan,
+                'Not a matching recorded post-write startup failure')
+        report = json.loads((a.out/'internal-install.json').read_text(encoding='utf-8'))
+        require(report['status'] == 'PASS_programmed_verified_left_halted', 'Missing verified write')
+        result_path = a.out/'startup-completion-result.json'
+        require(not result_path.exists() and not (a.out/'after.json').exists(), 'Completion already attempted')
+        result = dict(status='STARTED_no_flash_writes', original_failure_retained=True)
+        save(result_path, result)
+        try:
+            from startup_read import capture
+            options = bytes.fromhex(json.loads((a.out/'backup.json').read_text())['options_raw'])
+            resume(a.draft, report, options, a.out)
+            snap = capture(a.draft/'baseline/amr_firmware.elf', a.draft/'baseline/amr_firmware.hex', 60, 1, None)
+            save(a.out/'after.json', snap); held(snap)
+            result['status'] = 'PASS_verified_image_startup_and_60_samples_held_no_flash_writes'
+        except BaseException as exc:
+            result.update(status='FAILED_no_retry', error=str(exc)); raise
+        finally:
+            save(result_path, result)
+        print(result['status'], flush=True)
+        return
     a.out.mkdir(parents=True)
     state = dict(plan=plan, execute=a.execute, status='offline_plan_only')
     save(a.out/'result.json', state)

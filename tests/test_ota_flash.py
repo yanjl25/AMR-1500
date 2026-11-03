@@ -22,6 +22,20 @@ def sample():
 
 
 class Tests(unittest.TestCase):
+    def test_reset_clock_sample_restores_clock_and_never_drives_pins(self):
+        class Target:
+            clock=0
+            high=True
+            writes=[]
+            def is_running(self):return False
+            def read32(self,a):return self.clock if a==0x40023830 else (128 if self.high and a==0x40021810 else 0)
+            def write32(self,a,v):self.writes.append((a,v));self.clock=v
+        t=Target();t.writes=[];f.assert_estop(t)
+        self.assertEqual(t.writes,[(0x40023830,64),(0x40023830,0)]);self.assertEqual(t.clock,0)
+        t=Target();t.writes=[];t.high=False
+        with self.assertRaises(RuntimeError):f.assert_estop(t)
+        self.assertEqual(t.clock,0);self.assertTrue(all(a==0x40023830 for a,v in t.writes))
+
     def test_fresh_held_and_reject_permission_estop_speed_reference_staleness(self):
         f.held(sample())
         bad = sample(); bad['firmware_matches'] = False
@@ -73,6 +87,21 @@ class Tests(unittest.TestCase):
                 f.main(); backup.assert_not_called(); command.assert_not_called()
             self.assertEqual(json.loads((out/'result.json').read_text())['status'], 'offline_plan_only')
             with patch.object(sys, 'argv', args), self.assertRaises(SystemExit): f.main()
+
+    def test_explicit_startup_completion_never_reflashes_or_overwrites_failure(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            out=Path(tmp)
+            failure={'failed_after':'internal_written','plan':{}}
+            (out/'result.json').write_text(json.dumps(failure))
+            (out/'internal-install.json').write_text(json.dumps({'status':'PASS_programmed_verified_left_halted'}))
+            (out/'backup.json').write_text('{"options_raw":"00"}')
+            args=['ota_flash.py','--draft','a','--installed-draft','b','--rescue','c','--out',str(out),'--complete-startup']
+            with patch.object(sys,'argv',args),patch.object(f,'offline',return_value={}), \
+                 patch.object(f,'resume') as resume,patch.object(f,'backup') as backup, \
+                 patch.object(f,'command') as command,patch('startup_read.capture',return_value=sample()):
+                f.main();resume.assert_called_once();backup.assert_not_called();command.assert_not_called()
+            self.assertEqual(json.loads((out/'result.json').read_text()),failure)
+            self.assertTrue(json.loads((out/'startup-completion-result.json').read_text())['status'].startswith('PASS'))
 
 
 if __name__ == '__main__': unittest.main()
