@@ -1,0 +1,26 @@
+{
+  "date": "2026-11-03",
+  "branch": "codex/ota",
+  "source_commit": "552898e023b4dc8d1074340880779a0bdca7c9f9",
+  "merge_commit": "618c8e256dd94b5ddb557d2f96825d4242740e9e",
+  "conflicts": false,
+  "host_tests": {
+    "passed": 78,
+    "failed": 0
+  },
+  "hardware_executed": false,
+  "targets": {
+    "normal": {
+      "source_config_id": "1e5d60be\n1e5d60bee795585e021b0955ab3af7324a04103454a908f23657f07253766413",
+      "bin_sha256": "3d6e43e608e1bd19393237f3f256ccb567a7424a409d4ca03ea19376177811dc",
+      "layout": "PASS",
+      "flash_load_bytes": 312800
+    },
+    "integration_query": {
+      "source_config_id": "001adf5c\n001adf5ca0e8528df1d8e6b973488a9275b7bd85e680e934ef0996dc820b140c",
+      "bin_sha256": "a9fd2c7f27a8cd19d584dbac25db28d3af03df8a28fdcff4775e01c9ef3c33ff",
+      "layout": "PASS",
+      "flash_load_bytes": 334408
+    }
+  }
+}
