@@ -1,0 +1,21 @@
+{
+  "date": "2026-11-03",
+  "source_commit": "1a5ed314656c10f66cc2d8f190b48dacdfa6dc78",
+  "merge_commit": "c005c4e75213427e071d35ddf0821bd328d88b63",
+  "host_tests": {
+    "passed": 80,
+    "failed": 0
+  },
+  "sealed_files_verified": 2144,
+  "C_seed_check": "PASS",
+  "application_version": "0xcf93f4bc",
+  "application_crc32": 2226787391,
+  "application_bytes": 340916,
+  "app_bin_sha256": "9d4794883cc247917eccb57a688b39a790c89b9e44bd828b5acc967f67edc396",
+  "twist_timeout_ms": 800,
+  "mechanism_timeout_ms": 500,
+  "hardware_executed": false,
+  "status": "offline_ready_waiting_current_maintenance_confirmation",
+  "rk_transport": "WiFi 192.168.2.65; not connected in this batch yet",
+  "merge_conflict": "Traceability JSON merged by file path/module id, all OTA and new Service entries retained"
+}
