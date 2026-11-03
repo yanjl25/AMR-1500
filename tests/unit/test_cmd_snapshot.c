@@ -93,4 +93,34 @@ void test_cmd_snapshot(void)
     cmd_snapshot_init();
     TEST_EQ(cmd_snapshot_write_chassis(&c, 12u, 400000u, 100000u), AMR_OK);
     TEST_CHECK(cmd_snapshot_read_valid(&out, 400000u));
+
+    TEST_BEGIN("Zero local completion survives TTL; duplicates never extend deadline");
+    cmd_snapshot_init();
+    amr_time_us_t t=3000000;
+    c=(cmd_chassis_t){.mode=CMD_MODE_VELOCITY,.enable=true};
+    const amr_time_us_t stop_at=t;
+    TEST_EQ(cmd_snapshot_write_received_chassis(&c,1,t,500000),AMR_OK);
+    for(unsigned i=1;i<=375;i++){
+        t+=5000;TEST_CHECK(cmd_snapshot_read_valid(&out,t));
+        TEST_EQ(out.chassis.linear,0);TEST_EQ(out.chassis.angular,0);
+    }
+    TEST_EQ(t-stop_at,1875000u);
+    TEST_EQ(cmd_snapshot_write_received_chassis(&c,2,stop_at+2999999,500000),AMR_OK);
+    TEST_CHECK(cmd_snapshot_read_valid(&out,stop_at+2999999));
+    TEST_CHECK(!cmd_snapshot_read_valid(&out,stop_at+3000000));
+
+    TEST_BEGIN("Zero completion is fenced by invalidation/ESTOP/new nonzero and handles wrap");
+    const amr_time_us_t start=UINT32_MAX-100000;
+    cmd_snapshot_init();
+    TEST_EQ(cmd_snapshot_write_received_chassis(&c,1,start,500000),AMR_OK);
+    TEST_CHECK(cmd_snapshot_read_valid(&out,start+2000000u));
+    cmd_snapshot_invalidate();TEST_CHECK(!cmd_snapshot_read_valid(&out,start+2000001u));
+    TEST_EQ(cmd_snapshot_write_received_chassis(&c,2,start,500000),AMR_OK);
+    c.angular=100; /* linear zero alone must not protect a rotating command */
+    TEST_EQ(cmd_snapshot_write_received_chassis(&c,3,start+1000u,500000),AMR_OK);
+    TEST_CHECK(!cmd_snapshot_read_valid(&out,start+501000u));
+    c.angular=0;
+    TEST_EQ(cmd_snapshot_write_received_chassis(&c,4,1000,500000),AMR_OK);
+    cmd_snapshot_force_estop();TEST_CHECK(!cmd_snapshot_read_valid(&out,600000));
+    cmd_snapshot_init(); /* Leave no latch for subsequent suites. */
 }

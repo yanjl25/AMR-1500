@@ -136,7 +136,9 @@ static void expire(amr_time_us_t now)
             /* Normal end of a velocity stream. Only clear its speed, never
              * revoke readiness/references, increment rejects or latch a fault. */
             c->live=false;c->status.timed_out=false;
-            if(i==0){cmd_snapshot_invalidate();}else{s_target=(amr_mechanism_velocity_t){0};}
+            /* Native chassis snapshots enforce their own expiry, including
+             * bounded completion of an explicit zero ramp. Do not revoke it. */
+            if(i==1){s_target=(amr_mechanism_velocity_t){0};}
         }
     }
 }

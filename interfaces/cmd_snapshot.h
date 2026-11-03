@@ -23,6 +23,9 @@
  * 硬性压在 1 秒以内，超出的写入一律拒绝。
  */
 #define AMR_CMD_TTL_MAX_US  (1000000u)
+/* Native explicit all-zero velocity: bounded local ramp completion, not a
+ * renewed receive lease. 2m/s / 0.8m/s2 = 2.5s, plus 0.5s scheduling margin. */
+#define AMR_CMD_ZERO_STOP_MAX_US (3000000u)
 
 /* ------------------------------------------------------------------ */
 /* 命令内容                                                            */
@@ -82,7 +85,10 @@ amr_rc_t cmd_snapshot_write_chassis(const cmd_chassis_t *c, uint32_t seq,
                                     amr_time_us_t now, amr_time_us_t ttl);
 /** Native Topic receive path: local seq/TTL, and atomically discard an expired
  * snapshot on the first control read. Does not clear a concurrently newer
- * snapshot or an ESTOP latch. Legacy source-clock tracking keeps its old API. */
+ * snapshot or an ESTOP latch. An enabled all-zero velocity command owns local
+ * ramp completion for at most AMR_CMD_ZERO_STOP_MAX_US from the first zero;
+ * repeated zeros do not extend it. Invalidation/ESTOP/nonzero cancel it.
+ * Legacy source-clock tracking keeps its old API. */
 amr_rc_t cmd_snapshot_write_received_chassis(const cmd_chassis_t *c,uint32_t local_seq,
     amr_time_us_t now,amr_time_us_t ttl);
 
@@ -97,7 +103,7 @@ void cmd_snapshot_read(cmd_snapshot_t *out);
  *
  * 以下任一情况返回 false（此时 out 内容未定义）：
  *   - 从未写入过（seq == 0）；
- *   - 命令已过期（valid_until 已到达）；
+ *   - 命令已过期（本地零速减速完成窗口内可超过接收 TTL）；
  *   - **ESTOP 已锁存** —— 这是锁存状态而不是命令，绝不能被控制环当成
  *     运动指令执行。
  *

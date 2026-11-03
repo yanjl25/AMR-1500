@@ -15,6 +15,7 @@
 #include "amr_test.h"
 
 #include "cmd_arbiter.h"
+#include "cmd_snapshot.h"
 
 /** 控制环周期（µs）。 */
 #define TICK          5000u
@@ -194,5 +195,22 @@ void test_cmd_arbiter(void)
         }
         TEST_EQ(w, 2000);                    /* 400 拍（2 s）精确到 2000 */
         TEST_EQ(v, 0);
+    }
+    TEST_BEGIN("Single native zero completes 1.5m/s ramp in 1.875s without a 500ms step");
+    {
+        cmd_snapshot_t cmd;
+        cmd_chassis_t zero={.mode=CMD_MODE_VELOCITY,.enable=true};
+        cmd_snapshot_init();amr_arbiter_init();t=0;
+        for(unsigned i=0;i<600;i++){
+            t+=TICK;v=1500;w=0;amr_arbiter_apply(t,&v,&w);
+        }
+        TEST_EQ(v,1500);
+        TEST_EQ(cmd_snapshot_write_received_chassis(&zero,1,t,500000),AMR_OK);
+        for(unsigned i=1;i<=375;i++){
+            t+=TICK;TEST_CHECK(cmd_snapshot_read_valid(&cmd,t));
+            v=cmd.chassis.linear;w=cmd.chassis.angular;amr_arbiter_apply(t,&v,&w);
+            if(i==100){TEST_EQ(v,1100);}
+        }
+        TEST_EQ(v,0);
     }
 }
