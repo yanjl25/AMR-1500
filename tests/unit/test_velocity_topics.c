@@ -92,6 +92,14 @@ int main(void)
         assert(cmd_snapshot_read_valid(&chassis,30003+i));
         assert(chassis.chassis.linear==expected_linear[i] && chassis.chassis.angular==200);
     }
+    /* The axis reader also expires receive-channel bookkeeping. It must not
+     * cancel chassis local zero completion at the 500ms boundary. */
+    twist=(amr_twist_input_t){0};ready(1000000);
+    assert(amr_velocity_topics_twist(&twist,1000000)==AMR_OK);
+    ready(1500000);assert(!amr_velocity_topics_read(1500000,&mechanism));
+    assert(cmd_snapshot_read_valid(&chassis,1500000));
+    assert(chassis.chassis.linear==0 && chassis.chassis.angular==0);
+    assert(!cmd_snapshot_read_valid(&chassis,4000000));
     cmd_snapshot_force_estop();ready(30003);
     assert(amr_velocity_topics_twist(&twist,30003)!=AMR_OK);
     assert(!cmd_snapshot_read_valid(&chassis,30003));

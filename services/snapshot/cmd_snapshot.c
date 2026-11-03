@@ -13,9 +13,20 @@
 /* 唯一实例。禁止外部直接访问，只能经本文件的接口读写。 */
 static cmd_snapshot_t s_cmd;
 static cmd_tracking_t s_tracking;
+static bool s_zero_stop;
+static amr_time_us_t s_zero_stop_at;
+
+static bool executable(amr_time_us_t now)
+{
+    if(s_cmd.validity.seq==0u || s_cmd.chassis.mode==CMD_MODE_ESTOP){return false;}
+    if(s_zero_stop){return amr_time_diff(now,s_zero_stop_at)<AMR_CMD_ZERO_STOP_MAX_US;}
+    return amr_validity_ok(&s_cmd.validity,now) &&
+        (s_cmd.ttl_us==0u || amr_time_diff(now,s_cmd.validity.stamp)<s_cmd.ttl_us);
+}
 
 static void new_session(void)
 {
+    s_zero_stop=false;
     if (++s_cmd.session == 0u) { s_cmd.session = 1u; }
     s_cmd.rx_seq = 0u;
     s_tracking.last_rx_seq = 0u;
@@ -90,6 +101,7 @@ amr_rc_t cmd_snapshot_write_chassis(const cmd_chassis_t *c, uint32_t seq,
         return AMR_ERR_FAULT;
     }
 
+    s_zero_stop=false; /* Legacy writes never acquire local ramp ownership. */
     s_cmd.chassis = *c;
     s_cmd.rx_seq  = seq;
     s_tracking.last_rx_seq = seq;
@@ -117,14 +129,21 @@ amr_rc_t cmd_snapshot_write_received_chassis(const cmd_chassis_t *c,uint32_t seq
 {
     if(ttl==0){return AMR_ERR_PARAM;}
     amr_critical_enter();
+    const bool previous_zero=s_zero_stop;
+    const amr_time_us_t previous_at=s_zero_stop_at;
     const amr_rc_t rc=cmd_snapshot_write_chassis(c,seq,now,ttl);
-    if(rc==AMR_OK){s_cmd.discard_on_expiry=true;}
+    if(rc==AMR_OK){
+        s_cmd.discard_on_expiry=true;
+        s_zero_stop=c->mode==CMD_MODE_VELOCITY && c->enable && c->linear==0 && c->angular==0;
+        if(s_zero_stop){s_zero_stop_at=previous_zero?previous_at:now;}
+    }
     amr_critical_exit();return rc;
 }
 
 void cmd_snapshot_force_estop(void)
 {
     amr_critical_enter();
+    s_zero_stop=false;
 
     s_cmd.chassis.mode   = CMD_MODE_ESTOP;
     s_cmd.chassis.enable = false;
@@ -163,7 +182,10 @@ bool cmd_snapshot_read_valid(cmd_snapshot_t *out, amr_time_us_t now)
         return false;
     }
 
-    cmd_snapshot_read(&tmp);
+    amr_critical_enter();
+    tmp=s_cmd;
+    const bool valid=executable(now);
+    amr_critical_exit();
 
     /* ESTOP 是**锁存状态**，不是一条可执行命令：即使时间戳仍然新鲜，
        也绝不能让控制环把它当成有效运动指令读走。 */
@@ -171,8 +193,7 @@ bool cmd_snapshot_read_valid(cmd_snapshot_t *out, amr_time_us_t now)
         return false;
     }
 
-    if (!amr_validity_ok(&tmp.validity, now) ||
-        (tmp.ttl_us != 0u && amr_time_diff(now,tmp.validity.stamp) >= tmp.ttl_us)) {
+    if (!valid) {
         if(tmp.discard_on_expiry){
             amr_critical_enter();
             if(s_cmd.session==tmp.session && s_cmd.validity.seq==tmp.validity.seq &&
@@ -205,8 +226,7 @@ void cmd_snapshot_mark_executed(const cmd_snapshot_t *cmd, amr_time_us_t now)
         (cmd->validity.seq == s_cmd.validity.seq) &&
         (cmd->rx_seq == s_cmd.rx_seq) && (cmd->rx_seq != 0u) &&
         (s_cmd.chassis.mode != CMD_MODE_ESTOP) &&
-        amr_validity_ok(&s_cmd.validity, now) &&
-        (s_cmd.ttl_us == 0u || amr_time_diff(now,s_cmd.validity.stamp) < s_cmd.ttl_us)) {
+        executable(now)) {
         s_tracking.last_exec_seq = cmd->rx_seq;
     }
     amr_critical_exit();
