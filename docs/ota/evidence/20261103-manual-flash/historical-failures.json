@@ -1,0 +1,15 @@
+{
+  "hardware_written_during_failures": false,
+  "items": [
+    {
+      "stage": "unit-test",
+      "cause": "test timestamp 0xffff0000 was still within 150ms across wrap; replaced with genuinely stale 0xfff00000",
+      "result": "corrected test, regression passed"
+    },
+    {
+      "stage": "offline-plan",
+      "cause": "verify returns validation summary, not complete manifest; policy fields absent",
+      "result": "load complete manifest only after verify; new regression; fixed tools commit226b455; original app/source archive unchanged"
+    }
+  ]
+}

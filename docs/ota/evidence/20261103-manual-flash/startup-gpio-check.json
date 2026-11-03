@@ -1,0 +1,26 @@
+[
+  {
+    "running": true,
+    "rcc_ahb1": "0xe1000ff",
+    "gpio_g_mode": "0x28800000",
+    "gpio_g_idr": "0x95b9",
+    "vtor": "0x8010000",
+    "tick": "0x10007"
+  },
+  {
+    "running": true,
+    "rcc_ahb1": "0xe1000ff",
+    "gpio_g_mode": "0x28800000",
+    "gpio_g_idr": "0x95b9",
+    "vtor": "0x8010000",
+    "tick": "0x10007"
+  },
+  {
+    "running": true,
+    "rcc_ahb1": "0xe1000ff",
+    "gpio_g_mode": "0x28800000",
+    "gpio_g_idr": "0x95b9",
+    "vtor": "0x8010000",
+    "tick": "0x10007"
+  }
+]

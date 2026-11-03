@@ -1,0 +1,16 @@
+{
+  "plan": {
+    "new_version": "0x6159fe8f",
+    "old_version": "0xc64560ea",
+    "internal_range": "0x08000000..0x0807ffff",
+    "nor_range": "0x700000..0x701fff",
+    "upper_internal_preserved": true,
+    "other_nor_written": false,
+    "options_written": false,
+    "fresh_backup_scope": "full internal 1MiB + overwritten NOR 8KiB only"
+  },
+  "execute": true,
+  "status": "FAILED_no_automatic_retry_or_rollback",
+  "failed_after": "internal_written",
+  "error": "ESTOP not asserted before startup"
+}

@@ -1,0 +1,9 @@
+{"plan": {}, "execute": false, "status": "offline_plan_only"}
+..usage: ota_flash.py [-h] --draft DRAFT --installed-draft INSTALLED_DRAFT
+                    --rescue RESCUE --out OUT [--execute]
+ota_flash.py: error: Output directory already exists; no overwrite/retry
+...
+----------------------------------------------------------------------
+Ran 5 tests in 0.026s
+
+OK

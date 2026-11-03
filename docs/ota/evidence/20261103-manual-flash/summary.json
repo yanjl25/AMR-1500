@@ -1,0 +1,186 @@
+{
+  "date": "2026-11-03",
+  "application_version": "0x6159fe8f",
+  "application_source": "0f1321bc7d61459c97d660eed0ffd1686256f940",
+  "tool_source": "6bf9786",
+  "source_merge": "4c36f889fed80a2d2090e286fb911b2917f796c0",
+  "host_tests_passed": 79,
+  "result": "PASS_SWD_flash_readback_and_held_startup_QUERY_NOT_PASSED",
+  "fresh_backups_scope": "Full internal 1MiB twice; overwritten NOR 8KiB twice; other NOR not freshly backed up",
+  "backup_files": {
+    "internal-read-1.bin": "656fd4eb7ec2aece78bf70d7253acfce0f96c34e6ad7bb573eb7ccfdcfdc406c",
+    "internal-read-2.bin": "656fd4eb7ec2aece78bf70d7253acfce0f96c34e6ad7bb573eb7ccfdcfdc406c",
+    "nor-metadata-read-1.bin": "03ba41bc9c36f1ea6c9fb28d8756ee274d0bf7091c4efe43bb076506f4756929",
+    "nor-metadata-read-2.bin": "03ba41bc9c36f1ea6c9fb28d8756ee274d0bf7091c4efe43bb076506f4756929"
+  },
+  "metadata_status": "PASS",
+  "internal_status": "PASS_programmed_verified_left_halted",
+  "options_preserved": true,
+  "upper_internal_preserved": true,
+  "other_nor_written": false,
+  "option_writes": false,
+  "original_startup_failure": {
+    "plan": {
+      "new_version": "0x6159fe8f",
+      "old_version": "0xc64560ea",
+      "internal_range": "0x08000000..0x0807ffff",
+      "nor_range": "0x700000..0x701fff",
+      "upper_internal_preserved": true,
+      "other_nor_written": false,
+      "options_written": false,
+      "fresh_backup_scope": "full internal 1MiB + overwritten NOR 8KiB only"
+    },
+    "execute": true,
+    "status": "FAILED_no_automatic_retry_or_rollback",
+    "failed_after": "internal_written",
+    "error": "ESTOP not asserted before startup"
+  },
+  "startup_completion": {
+    "status": "PASS_verified_image_startup_and_60_samples_held_no_flash_writes",
+    "original_failure_retained": true
+  },
+  "already_running": true,
+  "explicit_resume": false,
+  "handoffs": [
+    {
+      "valid": true,
+      "kind": 0,
+      "epoch": 1,
+      "generation": 1,
+      "size": 340456,
+      "crc": 4003098097,
+      "version": 1633287823,
+      "entered": 1
+    },
+    {
+      "valid": true,
+      "kind": 0,
+      "epoch": 1,
+      "generation": 1,
+      "size": 340456,
+      "crc": 4003098097,
+      "version": 1633287823,
+      "entered": 1
+    },
+    {
+      "valid": true,
+      "kind": 0,
+      "epoch": 1,
+      "generation": 1,
+      "size": 340456,
+      "crc": 4003098097,
+      "version": 1633287823,
+      "entered": 1
+    },
+    {
+      "valid": true,
+      "kind": 0,
+      "epoch": 1,
+      "generation": 1,
+      "size": 340456,
+      "crc": 4003098097,
+      "version": 1633287823,
+      "entered": 1
+    },
+    {
+      "valid": true,
+      "kind": 0,
+      "epoch": 1,
+      "generation": 1,
+      "size": 340456,
+      "crc": 4003098097,
+      "version": 1633287823,
+      "entered": 1
+    },
+    {
+      "valid": true,
+      "kind": 0,
+      "epoch": 1,
+      "generation": 1,
+      "size": 340456,
+      "crc": 4003098097,
+      "version": 1633287823,
+      "entered": 1
+    },
+    {
+      "valid": true,
+      "kind": 0,
+      "epoch": 1,
+      "generation": 1,
+      "size": 340456,
+      "crc": 4003098097,
+      "version": 1633287823,
+      "entered": 1
+    },
+    {
+      "valid": true,
+      "kind": 0,
+      "epoch": 1,
+      "generation": 1,
+      "size": 340456,
+      "crc": 4003098097,
+      "version": 1633287823,
+      "entered": 1
+    },
+    {
+      "valid": true,
+      "kind": 0,
+      "epoch": 1,
+      "generation": 1,
+      "size": 340456,
+      "crc": 4003098097,
+      "version": 1633287823,
+      "entered": 1
+    },
+    {
+      "valid": true,
+      "kind": 0,
+      "epoch": 1,
+      "generation": 1,
+      "size": 340456,
+      "crc": 4003098097,
+      "version": 1633287823,
+      "entered": 1
+    },
+    {
+      "valid": true,
+      "kind": 0,
+      "epoch": 1,
+      "generation": 1,
+      "size": 340456,
+      "crc": 4003098097,
+      "version": 1633287823,
+      "entered": 1
+    },
+    {
+      "valid": true,
+      "kind": 0,
+      "epoch": 1,
+      "generation": 1,
+      "size": 340456,
+      "crc": 4003098097,
+      "version": 1633287823,
+      "entered": 1
+    }
+  ],
+  "firmware_matches": true,
+  "held_samples": 60,
+  "query": {
+    "automatic_retries": 0,
+    "operation": "QUERY_only",
+    "status": "FAILED_no_retry",
+    "error": "timed out"
+  },
+  "motion_tested": false,
+  "new_services_tested_on_board": false,
+  "agent_or_business_restarted": false,
+  "run_relative": "记录/20261103-134013-081",
+  "pc_network_observation": {
+    "ipv4_observed": [
+      "192.168.2.18"
+    ],
+    "expected_192_168_58_101_observed": false,
+    "interfaces_reported_media_disconnected": true,
+    "network_changed": false
+  }
+}
