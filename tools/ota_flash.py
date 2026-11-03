@@ -47,8 +47,13 @@ def held(snapshot):
                     key + ' not freshly stopped/holding')
 
 
+def bundle_info(path):
+    verify(path)
+    return json.loads((path/'交付清单.json').read_text(encoding='utf-8'))
+
+
 def offline(draft, installed, rescue):
-    new, old, recovery = verify(draft), verify(installed), verify(rescue)
+    new, old, recovery = bundle_info(draft), bundle_info(installed), bundle_info(rescue)
     require(new['kind'] == old['kind'] == 'migration_draft' and
             recovery['kind'] == 'rescue_capture', 'Wrong bundle types')
     require(new.get('application_policy') == old.get('application_policy') == 'integration-query',

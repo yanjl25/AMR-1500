@@ -43,8 +43,16 @@ class Tests(unittest.TestCase):
         for key, value in [('application_policy', 'migration'), ('network_reset_allowed', True),
                            ('boot_abi', 1), ('kind', 'rescue_capture')]:
             bad = copy.copy(good); bad[key] = value
-            with patch.object(f, 'verify', side_effect=[bad, good, dict(kind='rescue_capture')]):
+            with patch.object(f, 'bundle_info', side_effect=[bad, good, dict(kind='rescue_capture')]):
                 with self.assertRaises(RuntimeError): f.offline(Path('a'), Path('b'), Path('c'))
+
+    def test_bundle_info_uses_manifest_only_after_verification(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            p=Path(tmp); (p/'交付清单.json').write_text('{"application_policy":"integration-query"}',encoding='utf-8')
+            with patch.object(f,'verify',return_value=dict(result='PASS',kind='migration_draft')) as verify:
+                self.assertEqual(f.bundle_info(p)['application_policy'],'integration-query');verify.assert_called_once_with(p)
+            with patch.object(f,'verify',side_effect=ValueError('bad digest')):
+                with self.assertRaises(ValueError):f.bundle_info(p)
 
     def test_command_is_failure_first_and_preserves_log(self):
         with tempfile.TemporaryDirectory() as tmp:
