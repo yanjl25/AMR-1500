@@ -1,0 +1,39 @@
+{
+  "date": "2026-11-03",
+  "source_commit": "74052db6f34aba43e56a51c17796d579b2ec97d5",
+  "merge_commit": "4c36f889fed80a2d2090e286fb911b2917f796c0",
+  "conflicts": [
+    "microros/colcon-velocity-topics.meta: retain new service pool=2 with exact SDK input CRLF bytes"
+  ],
+  "host_tests": {
+    "passed": 78,
+    "failed": 0
+  },
+  "hardware_executed": false,
+  "sdk_files": 2123,
+  "sdk_library_sha256": "dc0e3b904db255e18552390ed1d3c25036eaaf290f2beb3351a16766e70ff2d6",
+  "targets": {
+    "normal": {
+      "source_config_id": [
+        "b28ac624",
+        "b28ac624fdada1c061172101a7e2d3177c3108fb6e8bc53cf40c2134d4132d71"
+      ],
+      "bin_sha256": "41ea3e8ab9447992179e031d702871720622a5b36ee333f0b89f3e071346f480",
+      "layout": "PASS",
+      "flash_load_bytes": 318848,
+      "ram_bytes": 105072,
+      "ccm_bytes": 47644
+    },
+    "integration_query": {
+      "source_config_id": [
+        "6159fe8f",
+        "6159fe8fab2a9a38790c6f8c7f25d4fb47d8628b6e03a94cdb1aa46c35e18cdc"
+      ],
+      "bin_sha256": "99c1a35a8e0e2e7dfdccaa756199102728f2c3889ad71856fc673dc54bc01a2f",
+      "layout": "PASS",
+      "flash_load_bytes": 340456,
+      "ram_bytes": 115888,
+      "ccm_bytes": 47644
+    }
+  }
+}
