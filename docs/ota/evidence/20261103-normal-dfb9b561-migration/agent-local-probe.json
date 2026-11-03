@@ -1,0 +1,5 @@
+{
+  "exit": 0,
+  "stdout": "[{\"host\": \"127.0.0.1\", \"error\": \"timed out\"}, {\"host\": \"192.168.58.2\", \"error\": \"timed out\"}]\n",
+  "stderr": ""
+}

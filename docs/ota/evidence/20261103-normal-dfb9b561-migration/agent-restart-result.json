@@ -1,0 +1,5 @@
+{
+  "exit": 0,
+  "stdout": "{\"old_pid\": 77, \"argv\": [\"/amr_ws/chassis_ws/install/micro_ros_agent/lib/micro_ros_agent/micro_ros_agent\", \"udp4\", \"--port\", \"8888\", \"--ros-args\", \"-r\", \"__node:=micro_ros_agent\"], \"container_restarted\": false, \"business_restart_requested\": false, \"signals\": [\"SIGTERM\"], \"manually_started_pid\": 1173, \"log_path\": \"/tmp/amr-agent-maintenance-1793693455882957564.log\", \"final_agent_pids\": [1173]}\n",
+  "stderr": ""
+}

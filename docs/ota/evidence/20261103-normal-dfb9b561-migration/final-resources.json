@@ -1,0 +1,10 @@
+{
+  "build_id": 3482580156,
+  "uptime_ms": 1382366,
+  "free_heap_bytes": 12080,
+  "min_free_heap_bytes": 12080,
+  "stack_measurement_valid": 1,
+  "minimum_stack_task": 6,
+  "minimum_stack_free_bytes": 376,
+  "estop": true
+}

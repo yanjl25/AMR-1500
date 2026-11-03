@@ -1,0 +1,200 @@
+{
+  "date": "2026-11-03",
+  "status": "PASS_normal_to_OTA_SWD_and_60s_idle_ROS_after_authorized_Agent_restart",
+  "source_commit": "1a5ed314656c10f66cc2d8f190b48dacdfa6dc78",
+  "merge_commit": "c005c4e75213427e071d35ddf0821bd328d88b63",
+  "new_version": "0xcf93f4bc",
+  "new_crc32": 2226787391,
+  "old_user_reported_version": "0xdfb9b561",
+  "old_exact_source_hex_matched": false,
+  "old_binary_backup_verified": true,
+  "host_tests_passed": 80,
+  "internal_range": "0x08000000..0x0807ffff",
+  "nor_range": "0x700000..0x701fff",
+  "upper_internal_preserved": true,
+  "options_preserved": true,
+  "other_nor_written": false,
+  "fresh_internal_sha256": "7a78de1007d57bfc242ce3858658f3d6e073907c8295c527802222b0f8443bae",
+  "fresh_NOR_double_read_sha256": "b6b76a45f5bb5dace467f6d9c4418cdf083bbdeb27f9528075bd2f8b7ca25ca9",
+  "full_NOR_copies_identical": true,
+  "rescue_path": "backups/OTA迁移前/2026-11-03-normal-dfb9b561/救援封存包",
+  "already_running_on_reconnect": true,
+  "explicit_resume": false,
+  "held_sample_count": 60,
+  "agent_window": {
+    "online_all": true,
+    "starts": 1,
+    "disconnects": 0,
+    "init_failures": 0,
+    "agent_block_clear_all": true
+  },
+  "ROS_window_s": 60,
+  "ROS_counts": {
+    "/wheel/odom": 3000,
+    "/mechanism_state": 1200,
+    "/safety_state": 300,
+    "/firmware_diagnostics": 60,
+    "/system_status": 300
+  },
+  "ROS_max_gaps_s": {
+    "/wheel/odom": 0.032341183999960776,
+    "/mechanism_state": 0.06618362300014269,
+    "/safety_state": 0.21174241100015934,
+    "/firmware_diagnostics": 1.0110948089995873,
+    "/system_status": 0.21314802699998836
+  },
+  "ROS_services_discovered": [
+    "/system/reset_faults",
+    "/system/emergency_stop"
+  ],
+  "amr_drive_nodes": 1,
+  "six_business_containers_unchanged": true,
+  "agent_restart_user_approved": true,
+  "agent_before_pid": 77,
+  "agent_after_pid": 1173,
+  "agent_restart_log": "/tmp/amr-agent-maintenance-1793693455882957564.log",
+  "agent_prior_no_response_cause": "not determined; packets valid, loopback probe also timed out; restart restored communication",
+  "first_ROS_60s_counts_all_zero_retained": true,
+  "resources": {
+    "build_id": 3482580156,
+    "uptime_ms": 1382366,
+    "free_heap_bytes": 12080,
+    "min_free_heap_bytes": 12080,
+    "stack_measurement_valid": 1,
+    "minimum_stack_task": 6,
+    "minimum_stack_free_bytes": 376,
+    "estop": true
+  },
+  "motion_tested": false,
+  "service_calls_tested": false,
+  "800ms_actual_stop_tested": false,
+  "OTA_QUERY_tested_this_version": false,
+  "cold_power_cycle_tested_this_version": false,
+  "estop_kept_asserted": true,
+  "local_IN03_pressed": false,
+  "backup_restore_on_hardware_tested": false,
+  "handoff_samples": [
+    {
+      "valid": true,
+      "kind": 0,
+      "epoch": 1,
+      "generation": 1,
+      "size": 340916,
+      "crc": 2226787391,
+      "version": 3482580156,
+      "entered": 1
+    },
+    {
+      "valid": true,
+      "kind": 0,
+      "epoch": 1,
+      "generation": 1,
+      "size": 340916,
+      "crc": 2226787391,
+      "version": 3482580156,
+      "entered": 1
+    },
+    {
+      "valid": true,
+      "kind": 0,
+      "epoch": 1,
+      "generation": 1,
+      "size": 340916,
+      "crc": 2226787391,
+      "version": 3482580156,
+      "entered": 1
+    },
+    {
+      "valid": true,
+      "kind": 0,
+      "epoch": 1,
+      "generation": 1,
+      "size": 340916,
+      "crc": 2226787391,
+      "version": 3482580156,
+      "entered": 1
+    },
+    {
+      "valid": true,
+      "kind": 0,
+      "epoch": 1,
+      "generation": 1,
+      "size": 340916,
+      "crc": 2226787391,
+      "version": 3482580156,
+      "entered": 1
+    },
+    {
+      "valid": true,
+      "kind": 0,
+      "epoch": 1,
+      "generation": 1,
+      "size": 340916,
+      "crc": 2226787391,
+      "version": 3482580156,
+      "entered": 1
+    },
+    {
+      "valid": true,
+      "kind": 0,
+      "epoch": 1,
+      "generation": 1,
+      "size": 340916,
+      "crc": 2226787391,
+      "version": 3482580156,
+      "entered": 1
+    },
+    {
+      "valid": true,
+      "kind": 0,
+      "epoch": 1,
+      "generation": 1,
+      "size": 340916,
+      "crc": 2226787391,
+      "version": 3482580156,
+      "entered": 1
+    },
+    {
+      "valid": true,
+      "kind": 0,
+      "epoch": 1,
+      "generation": 1,
+      "size": 340916,
+      "crc": 2226787391,
+      "version": 3482580156,
+      "entered": 1
+    },
+    {
+      "valid": true,
+      "kind": 0,
+      "epoch": 1,
+      "generation": 1,
+      "size": 340916,
+      "crc": 2226787391,
+      "version": 3482580156,
+      "entered": 1
+    },
+    {
+      "valid": true,
+      "kind": 0,
+      "epoch": 1,
+      "generation": 1,
+      "size": 340916,
+      "crc": 2226787391,
+      "version": 3482580156,
+      "entered": 1
+    },
+    {
+      "valid": true,
+      "kind": 0,
+      "epoch": 1,
+      "generation": 1,
+      "size": 340916,
+      "crc": 2226787391,
+      "version": 3482580156,
+      "entered": 1
+    }
+  ],
+  "minimum_stack_task_name": "DMX",
+  "Agent_prior_internal_cause_confirmed": false
+}

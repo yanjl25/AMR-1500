@@ -1,0 +1,20 @@
+{
+  "new_version": "0xcf93f4bc",
+  "new_crc32": 2226787391,
+  "old_declared_version": "0xdfb9b561",
+  "old_exact_source_hex_matched": false,
+  "uid": "1d003c000b51333236383138",
+  "rescue": "E:\\200 project\\45 AMR\\backups\\OTA迁移前\\2026-11-03-normal-dfb9b561\\救援封存包",
+  "draft": "E:\\200 project\\45 AMR\\deliverables\\OTA联调Service修复-2026-11-03-cf93f4bc\\迁移草稿",
+  "internal_range": "0x08000000..0x0807ffff",
+  "nor_range": "0x700000..0x701fff",
+  "internal_sha256_before": "7a78de1007d57bfc242ce3858658f3d6e073907c8295c527802222b0f8443bae",
+  "new_internal_sha256": "0de01c1f92981483bcb4e86d9b2b106c47aab1b0a74fb104c0e1d19b9e6e94db",
+  "new_metadata_sha256": "ac1271d89457180131cd81b0e3a0cb959c96a5a27c1a272ee2049b2ac7e1ae5b",
+  "full_internal_and_full_NOR_double_backup_verified": true,
+  "options_preserved": true,
+  "upper_internal_preserved": true,
+  "other_nor_written": false,
+  "user_confirmed_stationary": true,
+  "old_runtime_feedback_not_claimed_verified_without_matching_ELF": true
+}

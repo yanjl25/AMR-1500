@@ -1,0 +1,17 @@
+{
+  "capture": {
+    "exit": 127,
+    "stdout": "",
+    "stderr": "timeout: failed to run command \u2018tcpdump\u2019: No such file or directory\n"
+  },
+  "agent_socket": {
+    "exit": 127,
+    "stdout": "OCI runtime exec failed: exec failed: unable to start container process: exec: \"ss\": executable file not found in $PATH\r\n",
+    "stderr": ""
+  },
+  "agent_threads": {
+    "exit": 0,
+    "stdout": "{\"77\": \"futex_wait_queue\", \"114\": \"futex_wait_queue\", \"115\": \"futex_wait_queue\", \"116\": \"do_sys_poll\", \"117\": \"futex_wait_queue\", \"118\": \"futex_wait_queue\", \"119\": \"hrtimer_nanosleep\", \"126\": \"futex_wait_queue\", \"154\": \"futex_wait_queue\", \"155\": \"__skb_wait_for_more_packets\", \"156\": \"__skb_wait_for_more_packets\", \"158\": \"futex_wait_queue\", \"159\": \"__skb_wait_for_more_packets\", \"160\": \"futex_wait_queue\", \"161\": \"futex_wait_queue\", \"162\": \"futex_wait_queue\", \"841\": \"futex_wait_queue\"}\n",
+    "stderr": ""
+  }
+}

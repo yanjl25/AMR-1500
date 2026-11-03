@@ -1,0 +1,31 @@
+{
+  "status": "two_full_reads_bytewise_and_SHA256_verified",
+  "bytewise_identical": true,
+  "requested_swd_frequency": 4000000,
+  "passes": [
+    {
+      "number": 1,
+      "file": "pass-1.bin",
+      "bytes": 16777216,
+      "sha256": "b6b76a45f5bb5dace467f6d9c4418cdf083bbdeb27f9528075bd2f8b7ca25ca9",
+      "elapsed_s": 458.16715390002355,
+      "configuration_restored": true,
+      "backup_SRAM_restored": true,
+      "borrowed_clocks_restored": true,
+      "core_still_running": true
+    },
+    {
+      "number": 2,
+      "file": "pass-2.bin",
+      "bytes": 16777216,
+      "sha256": "b6b76a45f5bb5dace467f6d9c4418cdf083bbdeb27f9528075bd2f8b7ca25ca9",
+      "elapsed_s": 455.35471420013346,
+      "configuration_restored": true,
+      "backup_SRAM_restored": true,
+      "borrowed_clocks_restored": true,
+      "core_still_running": true
+    }
+  ],
+  "benchmark_passed": true,
+  "raw_manifest_path": "backups/OTA\u8fc1\u79fb\u524d/2026-11-03-normal-dfb9b561/external/manifest.json"
+}

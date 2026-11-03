@@ -1,0 +1,10 @@
+{
+  "user_reported_flash_command": "python -m pyocd flash -t stm32f407zetx build/target/amr_firmware.hex",
+  "user_reported_build_id": "0xdfb9b561",
+  "literal_observed_at": "0x0801d82c",
+  "exact_disk_hex_matched": false,
+  "source_commit_exactly_proven": false,
+  "related_main_commit": "1a5ed314656c10f66cc2d8f190b48dacdfa6dc78",
+  "disk_comparisons_are_not_restore_images": true,
+  "restore_source": "verified live internal full double read and fresh full NOR double read once complete"
+}

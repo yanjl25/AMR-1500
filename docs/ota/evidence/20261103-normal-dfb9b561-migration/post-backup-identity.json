@@ -1,0 +1,9 @@
+{
+  "uid": "1d003c000b51333236383138",
+  "options_raw": "ffaa0055ffaa0055ffff0000ffff0000",
+  "estop": true,
+  "internal_matches": true,
+  "running": true,
+  "reset": false,
+  "flash_written": false
+}

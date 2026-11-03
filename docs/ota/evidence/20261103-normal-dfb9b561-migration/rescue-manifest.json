@@ -1,0 +1,23 @@
+{
+  "kind": "rescue_capture",
+  "board_id_declared": "1d003c000b51333236383138",
+  "capture_id_declared": "20261103-normal-dfb9b561",
+  "flash_kib_declared": 1024,
+  "internal_pair_compared": true,
+  "nor_pair_compared": true,
+  "no_device_identity_or_capture_time_attestation": true,
+  "hardware_restore_verified": false,
+  "source_paths_declared": {
+    "first": "E:\\200 project\\45 AMR\\backups\\OTA迁移前\\2026-11-03-normal-dfb9b561\\internal-read-1.bin",
+    "second": "E:\\200 project\\45 AMR\\backups\\OTA迁移前\\2026-11-03-normal-dfb9b561\\internal-read-2.bin"
+  },
+  "format": 1,
+  "deployment_ready": false,
+  "files": {
+    "internal-read-a.bin": "7a78de1007d57bfc242ce3858658f3d6e073907c8295c527802222b0f8443bae",
+    "internal-read-b.bin": "7a78de1007d57bfc242ce3858658f3d6e073907c8295c527802222b0f8443bae",
+    "nor-read-a.bin": "b6b76a45f5bb5dace467f6d9c4418cdf083bbdeb27f9528075bd2f8b7ca25ca9",
+    "nor-read-b.bin": "b6b76a45f5bb5dace467f6d9c4418cdf083bbdeb27f9528075bd2f8b7ca25ca9",
+    "说明.md": "1137a3e344c4edcbb8aced40e554d1777c1a2fecb785a0f621885f5a9c7cf5a1"
+  }
+}
