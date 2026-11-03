@@ -69,3 +69,7 @@ uint32_t amr_startup_recovery_epoch(void)
 {
     uint32_t v; amr_critical_enter(); v=s_gate.recovery_epoch; amr_critical_exit(); return v;
 }
+uint32_t amr_startup_walk_recovery_epoch(void)
+{
+    uint32_t v;amr_critical_enter();v=s_gate.reset_accepted;amr_critical_exit();return v;
+}

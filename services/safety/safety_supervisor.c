@@ -190,6 +190,15 @@ bool amr_safety_motion_enabled(void)
     return enabled;
 }
 
+void amr_safety_soft_estop(void)
+{
+    amr_critical_enter();
+    s_latched |= FAULT_BIT_SOFT_ESTOP;
+    /* Every request fences a concurrently pending recovery, including repeats. */
+    fault_event();
+    amr_critical_exit();
+}
+
 bool amr_safety_dir_allowed(amr_move_dir_t dir)
 {
     bool allowed;
@@ -238,7 +247,7 @@ bool amr_safety_src_active(amr_safety_src_t src)
 fault_bitmap_t amr_safety_owned_mask(void)
 {
     unsigned i;
-    fault_bitmap_t mask = FAULT_BIT_BMS_OFFLINE | FAULT_BIT_BMS_LOW_SOC;
+    fault_bitmap_t mask = FAULT_BIT_BMS_OFFLINE | FAULT_BIT_BMS_LOW_SOC | FAULT_BIT_SOFT_ESTOP;
 
     for (i = 0u; i < (sizeof(k_latching) / sizeof(k_latching[0])); i++) {
         mask |= src_fault_bit(k_latching[i]);

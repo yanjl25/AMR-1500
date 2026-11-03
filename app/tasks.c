@@ -1814,9 +1814,9 @@ static void canopen_tick(void)
 
         amr_canopen_update(us);
         amr_motor_walk_estop(amr_safety_src_active(AMR_SSRC_ESTOP) ||
-            (amr_safety_faults() & FAULT_BIT_ESTOP)!=0u,
+            (amr_safety_faults() & (FAULT_BIT_ESTOP|FAULT_BIT_SOFT_ESTOP))!=0u,
 #if defined(AMR_ENABLE_STARTUP_SUPERVISOR) && AMR_ENABLE_STARTUP_SUPERVISOR
-            amr_startup_recovery_epoch(),us);
+            amr_startup_walk_recovery_epoch(),us);
 #else
             0u,us); /* legacy builds require MCU reset after intentional release */
 #endif

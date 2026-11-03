@@ -20,6 +20,7 @@ static state_bms_t battery;
 static mechanism_boot_t boot;
 static bool key_pressed;
 static bool clock_synced=true;
+static bool physical_estop;
 static void tick(void)
 {
     now+=10000;
@@ -36,8 +37,10 @@ static void tick(void)
     if(rotary<0){rotary+=2312536;}
     const bool zero=rotary>=40000 && rotary<=60000;
     bool active[AMR_SSRC_COUNT]={0};active[AMR_SSRC_LIMIT_LIFT_UP]=upper;active[AMR_SSRC_LIMIT_LIFT_DOWN]=lower;
+    active[AMR_SSRC_ESTOP]=physical_estop;
     assert(amr_safety_update(active)==AMR_OK);
     state_safety_t safety={.sampled=true,.io_valid=true,.stamp=now,
+        .estop=physical_estop,
         .di_bits=(upper?1:0)|(lower?2:0)|(zero?4:0)};
     state_snapshot_set_safety(&safety);
     battery.sample_stamp=battery.monitor_stamp=battery.temperature_stamp=now;
@@ -52,6 +55,9 @@ static void tick(void)
         .bms_valid=battery.data_valid,.bms_online=battery.online,.bms_stamp_us=now,.soc_permille=battery.soc_permille,
         .charging=amr_bms_charging_inhibit(&battery,now),
         .agent_online=lift.online && rotate.online,
+        .remote_references_valid=lift.action.homed && rotate.action.homed &&
+            lift.action.position_valid && rotate.action.position_valid &&
+            lift.feedback.position_valid && rotate.feedback.position_valid && !lift.output_fault && !rotate.output_fault,
         .local_home_enabled=true,
         .time_synced=amr_startup_remote_clock_gate(true,clock_synced),.session_id=lift.session_generation,
         .lift_homed=lift.action.homed,.lift_position_valid=lift.action.position_valid,
@@ -285,6 +291,53 @@ int main(void)
     assert(amr_mechanism_topics_fault_read(&again));
     assert(again.events==3 && again.stamp_us==first.stamp_us &&
         again.startup_blocks==first.startup_blocks && again.init_reason==first.init_reason);
-    puts("velocity_runtime_chain: actual runtimes + coordinator + startup + independent receive timeouts + IN03 recovery PASS");
+    /* A genuine device/output failure must not invent a reference. */
+    assert(amr_startup_request_remote_reset(now)==AMR_OK);tick();tick();
+    amr_startup_status_t remote;amr_startup_read(&remote);
+    assert(remote.remote_reset_result==SS_RESET_REJECTED && (remote.remote_reset_blocks&SS_B_REFERENCE));
+    confirm();until_ready();for(unsigned i=0;i<100;i++){tick();}
+    const uint32_t before_request=boot.request_id;
+    const uint32_t recovery_before=amr_startup_recovery_epoch();
+    for(unsigned i=0;i<30;i++){
+        if(i%10==0){assert(amr_velocity_topics_mechanism(&command,now)==AMR_OK);}
+        tick();
+    }
+    assert(lift.drive_target!=0 && rotate.drive_target!=0);
+    physical_estop=true;for(unsigned i=0;i<100;i++){tick();}
+    assert(lift.drive_target==0 && rotate.drive_target==0);
+    assert(lift.action.homed && rotate.action.homed);
+    assert(amr_startup_request_remote_reset(now)==AMR_OK);tick();tick();
+    amr_startup_read(&remote);assert(remote.remote_reset_result==SS_RESET_REJECTED);
+    physical_estop=false;for(unsigned i=0;i<100;i++){tick();}
+    assert(amr_startup_request_remote_reset(now)==AMR_OK);tick();tick();
+    for(unsigned i=0;i<100;i++){
+        tick();assert(lift.drive_target==0 && rotate.drive_target==0);
+        assert(boot.request_id==before_request); /* no HOME request */
+    }
+    amr_startup_read(&remote);
+    assert(remote.remote_reset_result==SS_RESET_ACCEPTED && remote.remote_reset_accepted==1);
+    assert(amr_startup_recovery_epoch()==recovery_before && amr_safety_faults()==0);
+    assert(boot.phase==MB_READY && lift.action.homed && rotate.action.homed);
+    assert(!cmd_snapshot_read_valid(&chassis,now));
+    assert(amr_velocity_topics_mechanism(&command,now)==AMR_OK);
+    for(unsigned i=0;i<20;i++){tick();}
+    assert(lift.drive_target!=0 && rotate.drive_target!=0);
+    /* Software ESTOP is independent of DI and fences a recovery already pending. */
+    amr_safety_soft_estop();cmd_snapshot_invalidate();
+    for(unsigned i=0;i<100;i++){tick();}
+    assert(lift.drive_target==0 && rotate.drive_target==0);
+    assert(lift.action.homed && rotate.action.homed);
+    assert(amr_velocity_topics_mechanism(&command,now)==AMR_ERR_NOT_READY);
+    assert(amr_startup_request_remote_reset(now)==AMR_OK);tick();
+    amr_safety_soft_estop();tick();amr_startup_read(&remote);
+    assert(remote.remote_reset_result==SS_RESET_ABORTED && amr_safety_faults()==FAULT_BIT_SOFT_ESTOP);
+    assert(amr_startup_request_remote_reset(now)==AMR_OK);tick();tick();
+    for(unsigned i=0;i<100;i++){
+        tick();assert(lift.drive_target==0 && rotate.drive_target==0);
+        assert(boot.request_id==before_request);
+    }
+    assert(amr_safety_faults()==0 && boot.phase==MB_READY);
+    assert(amr_startup_recovery_epoch()==recovery_before);
+    puts("velocity_runtime_chain: real runtimes, soft ESTOP, remote no-HOME recovery and hardware IN03 PASS");
     return 0;
 }

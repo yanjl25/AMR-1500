@@ -15,6 +15,12 @@ void amr_mechanism_boot_step(mechanism_boot_t *c,const mechanism_boot_input_t *i
     if(c==NULL || i==NULL){return;}
     const bool connected=i->online || i->local_home_enabled;
     c->send_lift=c->send_rotate=false;
+    if(i->resume_referenced && i->lift.homed && i->lift.position_valid &&
+       i->rotate.homed && i->rotate.position_valid && i->lift_feedback_valid &&
+       i->rotate_feedback_valid && i->lift_stopped && i->rotate_stopped &&
+       i->lift_holding && i->rotate_holding){
+        c->phase=MB_READY;c->waiting_reset=false;c->reason=0;
+    }
     if(!c->have_epoch){c->have_epoch=true;c->recovery_epoch=i->recovery_epoch;}
     else if(i->recovery_epoch!=c->recovery_epoch){
         c->recovery_epoch=i->recovery_epoch;c->phase=MB_WAITING;c->reason=1;c->waiting_reset=false;

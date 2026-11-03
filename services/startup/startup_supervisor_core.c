@@ -91,6 +91,10 @@ amr_rc_t ss_step(ss_supervisor_t *s, const ss_input_t *in,
     /* BMS communication/data validity is telemetry, never an admission gate. */
     if (in->charging) common |= SS_B_CHARGING;
     reset_blocks = common | (stopped ? 0u : SS_B_STOP_PROOF);
+    if(in->remote_reset || (s->pending && s->pending_remote)){
+        if(!in->remote_references_valid){reset_blocks |= SS_B_REFERENCE;}
+        if(!in->agent_online){reset_blocks |= SS_B_AGENT;}
+    }
     remote = in->agent_online && in->time_synced ? 0u : SS_B_AGENT;
     if (s->have_session && s->previous_session != in->session_id)
         session_changed = true;
@@ -98,6 +102,8 @@ amr_rc_t ss_step(ss_supervisor_t *s, const ss_input_t *in,
     s->previous_session = in->session_id;
     event = button_step(&s->button, io_ok, in->reset_pressed,
                          in->now_us, s->cfg.debounce_us);
+    const bool remote_event=in->remote_reset && !event;
+    event=event || in->remote_reset;
 
     if (s->pending) {
         o.reset_result = SS_RESET_PENDING;
@@ -131,6 +137,7 @@ amr_rc_t ss_step(ss_supervisor_t *s, const ss_input_t *in,
             o.reset_reject_blocks = reset_blocks ? reset_blocks : SS_B_RESET_NOT_NEEDED;
         } else {
             s->pending = true;
+            s->pending_remote = remote_event;
             s->pending_since_us = in->now_us;
             s->pending_generation = in->fault_generation;
             if (++s->token == 0) ++s->token;

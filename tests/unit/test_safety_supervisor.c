@@ -171,7 +171,22 @@ void test_safety_supervisor(void)
     TEST_BEGIN("owned_mask 包含DI锁存与BMS失联锁存");
     TEST_EQ(amr_safety_owned_mask(),
             (fault_bitmap_t)(FAULT_BIT_ESTOP | FAULT_BIT_BUMPER_FRONT |
-                             FAULT_BIT_BUMPER_REAR | FAULT_BIT_BMS_OFFLINE | FAULT_BIT_BMS_LOW_SOC));
+                             FAULT_BIT_BUMPER_REAR | FAULT_BIT_BMS_OFFLINE | FAULT_BIT_BMS_LOW_SOC | FAULT_BIT_SOFT_ESTOP));
+
+    TEST_BEGIN("Soft ESTOP latches all directions without forging DI, survives updates and duplicates");
+    amr_safety_init();set_none();amr_safety_soft_estop();
+    TEST_EQ(amr_safety_faults(),FAULT_BIT_SOFT_ESTOP);
+    TEST_CHECK(!amr_safety_motion_enabled() && !all_dirs_allowed());
+    TEST_CHECK(!amr_safety_src_active(AMR_SSRC_ESTOP));
+    const uint32_t generation=amr_safety_fault_generation();
+    set_none();amr_safety_soft_estop();
+    TEST_EQ(amr_safety_faults(),FAULT_BIT_SOFT_ESTOP);
+    TEST_CHECK(amr_safety_fault_generation()!=generation);
+    set_only(AMR_SSRC_ESTOP);
+    TEST_EQ(amr_safety_clear(FAULT_BIT_ESTOP|FAULT_BIT_SOFT_ESTOP),AMR_ERR_STATE);
+    TEST_CHECK(amr_safety_faults()&FAULT_BIT_SOFT_ESTOP);
+    set_none();TEST_EQ(amr_safety_clear(FAULT_BIT_ESTOP|FAULT_BIT_SOFT_ESTOP),AMR_OK);
+    TEST_CHECK(amr_safety_motion_enabled());
 
     TEST_BEGIN("重新 init 后回到未收到输入的状态");
     amr_safety_init();

@@ -17,6 +17,8 @@ typedef struct {
     amr_time_us_t stamp;
     uint32_t action_epoch, recovery_epoch, reset_accepted, reset_rejected;
     ss_reset_result_t last_reset_result;
+    uint32_t remote_reset_accepted, remote_reset_blocks;
+    ss_reset_result_t remote_reset_result;
     uint32_t last_reset_blocks;
 } amr_startup_status_t;
 
@@ -26,6 +28,9 @@ amr_rc_t amr_startup_init(const amr_startup_config_t *config);
  * Revalidates safety owner generation and performs guarded local reset only.
  * No CAN, reset/NRST, output power control, allocations or networking. */
 amr_rc_t amr_startup_update(const ss_input_t *input);
+/* Task-context queue, same guarded transaction as IN03; never homes or resets MCU. */
+amr_rc_t amr_startup_request_remote_reset(amr_time_us_t now);
+void amr_startup_cancel_remote_reset(void);
 void amr_startup_read(amr_startup_status_t *out);
 /** Defaults to legacy behavior only when never enabled in this build/runtime.
  * Enabled supervision fails closed when its own heartbeat is stale. */
@@ -42,4 +47,7 @@ bool amr_startup_link_pause_only(amr_time_us_t now);
 bool amr_startup_charging_pause_only(amr_time_us_t now);
 uint32_t amr_startup_action_epoch(void);
 uint32_t amr_startup_recovery_epoch(void);
+/* Every successful recovery (IN03 or remote), for released walk drives only.
+ * Kept separate from the IN03-only mechanism re-HOME epoch above. */
+uint32_t amr_startup_walk_recovery_epoch(void);
 #endif

@@ -12,7 +12,7 @@ void amr_safety_status_capture(uint16_t di_bits, uint16_t do_bits, bool io_valid
     out->di_bits = di_bits & 0xffu;
     out->do_bits = do_bits & 0xffu;
     faults = amr_safety_faults();
-    out->estop = (faults & FAULT_BIT_ESTOP) != 0u;
+    out->estop = (faults & (FAULT_BIT_ESTOP|FAULT_BIT_SOFT_ESTOP)) != 0u;
     out->bumper_front = (faults & FAULT_BIT_BUMPER_FRONT) != 0u;
     out->bumper_rear = (faults & FAULT_BIT_BUMPER_REAR) != 0u;
     out->bms_offline = !amr_safety_bms_online();

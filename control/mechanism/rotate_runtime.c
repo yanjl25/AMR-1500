@@ -158,7 +158,9 @@ void amr_rotate_runtime_step(const amr_motor_status_t *m,const state_safety_t *s
      * The gate must still exclude every real safety/manual/driver block. */
     const bool charging_pause=(!battery && amr_startup_link_pause_only(n)) ||
         amr_startup_charging_pause_only(n);
-    const bool normal_pause=link_pause || (safe && !s_recovery_pending &&
+    const bool safety_pause=s_config.local_home_without_agent && !allowed && !s_recovery_pending && !next.output_fault &&
+        s_action.status.homed && next.feedback.position_valid && next.feedback.faults==0u;
+    const bool normal_pause=safety_pause || link_pause || (safe && !s_recovery_pending &&
         !next.output_fault && charging_pause);
     if(normal_pause){hm=hc=false;}
     if(changed && !normal_pause){amr_rotate_action_step(&s_action,&next.feedback,false,n);}

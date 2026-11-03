@@ -101,6 +101,9 @@ typedef enum {
  *    所以不需要额外的启动宽限期。
  */
 void amr_safety_init(void);
+/** Task-context software emergency stop; latches until guarded IN03/remote
+ * recovery. Does not impersonate the physical input or clear hardware latches. */
+void amr_safety_soft_estop(void);
 
 /** REQ-12: boot-time configuration, called after init and before tasks start.
  * required selects communication telemetry only; BMS never gates motion. */
