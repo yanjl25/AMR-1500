@@ -6441,6 +6441,34 @@
       "test": "tests/unit/test_ota_stationary.c",
       "action": "新增",
       "kind": "准入逻辑/平台适配/测试"
+    },
+    {
+      "path": "app/microros_service_wait.h",
+      "module": "MOD-09",
+      "requirements": [
+        "REQ-02",
+        "REQ-04",
+        "REQ-06"
+      ],
+      "interfaces": [],
+      "dependencies": [],
+      "test": "CTest microros_service_wait：空队列及就绪/错误路径回归",
+      "action": "新增：Service等待集就绪检查，板测待完成",
+      "kind": "模块实现/私有声明"
+    },
+    {
+      "path": "tests/unit/test_microros_service_wait.c",
+      "module": "MOD-09",
+      "requirements": [
+        "REQ-02",
+        "REQ-04",
+        "REQ-06"
+      ],
+      "interfaces": [],
+      "dependencies": [],
+      "test": "CTest microros_service_wait：空队列及就绪/错误路径回归",
+      "action": "新增：Service等待集就绪检查，板测待完成",
+      "kind": "主机回归测试"
     }
   ],
   "modules": [
@@ -6825,7 +6853,9 @@
         "app/velocity_state.h",
         "app/agent_link_monitor.h",
         "config/agent_link_config.h",
-        "tests/unit/test_agent_link_monitor.c"
+        "tests/unit/test_agent_link_monitor.c",
+        "app/microros_service_wait.h",
+        "tests/unit/test_microros_service_wait.c"
       ]
     },
     {

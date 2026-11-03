@@ -30,6 +30,9 @@
 #include <rcl/rcl.h>
 #include <rclc/rclc.h>
 #include <rclc/executor.h>
+#if AMR_ENABLE_VELOCITY_TOPICS
+#include "microros_service_wait.h"
+#endif
 #include <rmw_microros/rmw_microros.h>
 #include <rosidl_runtime_c/message_type_support_struct.h>
 #if !AMR_ENABLE_VELOCITY_TOPICS
@@ -113,7 +116,7 @@ static bool reset_reply(rcl_service_t *service,rmw_request_id_t *header,
 }
 /* Nonblocking service ownership: Supervisor performs the transaction. No
  * callback sleeps or networking under its critical section; odom keeps running. */
-static bool reset_service_tick(rcl_service_t *service,amr_time_us_t now)
+static bool reset_service_tick(rcl_service_t *service,amr_time_us_t now,bool request_ready)
 {
     if(s_reset_waiting){
         amr_startup_status_t status;amr_startup_read(&status);
@@ -127,7 +130,8 @@ static bool reset_service_tick(rcl_service_t *service,amr_time_us_t now)
             return reset_reply(service,&s_reset_header,false,"TIMEOUT",0);
         }
     }
-    rmw_request_id_t header;
+    if(!request_ready){return true;}
+    rmw_request_id_t header={0};
     const rcl_ret_t take=rcl_take_request(service,&header,&s_reset_request);
     if(take==RCL_RET_SERVICE_TAKE_FAILED){return true;}
     if(take!=RCL_RET_OK){rcl_reset_error();return false;}
@@ -138,7 +142,7 @@ static bool reset_service_tick(rcl_service_t *service,amr_time_us_t now)
 }
 static bool soft_estop_service_tick(rcl_service_t *service)
 {
-    rmw_request_id_t header;
+    rmw_request_id_t header={0};
     const rcl_ret_t take=rcl_take_request(service,&header,&s_reset_request);
     if(take==RCL_RET_SERVICE_TAKE_FAILED){return true;}
     if(take!=RCL_RET_OK){rcl_reset_error();return false;}
@@ -663,6 +667,8 @@ void amr_microros_task(void *argument)
 #endif
 #if AMR_ENABLE_VELOCITY_TOPICS
             && (rclc_executor_add_subscription(&executor,&axis_sub,&s_axis_command,mechanism_callback,ON_NEW_DATA)==RCL_RET_OK)
+            && (rclc_executor_prepare(&executor)==RCL_RET_OK)
+            && (amr_service_wait_reserve(&executor.wait_set)==RCL_RET_OK)
 #endif
             && (rmw_uros_sync_session(100) == RMW_RET_OK)) {
             s_time_synced=true;
@@ -715,8 +721,16 @@ void amr_microros_task(void *argument)
                 }
                 (void)rclc_executor_spin_some(&executor, 1000000ULL);
 #if AMR_ENABLE_VELOCITY_TOPICS
-                if(!soft_estop_service_tick(&soft_estop_service) ||
-                   !reset_service_tick(&reset_service,local_now_us())){exit_reason=AMR_AGENT_EXIT_INIT;break;}
+                bool emergency_ready=false,reset_ready=false;
+                const rcl_ret_t service_wait=amr_service_wait_ready(&executor.wait_set,
+                    &soft_estop_service,&reset_service,&emergency_ready,&reset_ready);
+                if(service_wait!=RCL_RET_OK){
+                    exit_reason=AMR_AGENT_EXIT_INIT;exit_code=(int32_t)service_wait;rcl_reset_error();break;
+                }
+                if((emergency_ready && !soft_estop_service_tick(&soft_estop_service)) ||
+                   !reset_service_tick(&reset_service,local_now_us(),reset_ready)){
+                    exit_reason=AMR_AGENT_EXIT_INIT;exit_code=-601;break;
+                }
 #endif
 #if defined(AMR_ENABLE_LIFT_ROS_ACTION) && AMR_ENABLE_LIFT_ROS_ACTION
                 if(!amr_lift_ros_action_tick(local_now_us(),rmw_uros_epoch_nanos(),

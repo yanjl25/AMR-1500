@@ -39,6 +39,12 @@ set(AMR_TEST_SOURCES
     unit/test_light_command.c
 )
 
+add_executable(amr_service_wait_tests unit/test_microros_service_wait.c)
+if(NOT MSVC)
+    target_compile_options(amr_service_wait_tests PRIVATE -Wall -Wextra -Werror -Wpedantic)
+endif()
+add_test(NAME microros_service_wait COMMAND amr_service_wait_tests)
+
 add_executable(amr_tests ${AMR_TEST_SOURCES})
 
 target_include_directories(amr_tests PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})

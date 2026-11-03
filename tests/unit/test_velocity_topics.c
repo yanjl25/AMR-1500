@@ -21,8 +21,9 @@ int main(void)
     assert(amr_velocity_topics_twist(&twist,1000)==AMR_OK);
     assert(amr_velocity_topics_mechanism(&axes,2000)==AMR_OK);
     assert(cmd_snapshot_read_valid(&chassis,500999));
+    assert(cmd_snapshot_read_valid(&chassis,800999));
     assert(chassis.chassis.linear==50 && chassis.chassis.angular==100);
-    assert(!cmd_snapshot_read_valid(&chassis,501000));
+    assert(!cmd_snapshot_read_valid(&chassis,801000));
     cmd_snapshot_read(&chassis);
     assert(chassis.chassis.linear==0 && chassis.chassis.angular==0 && !chassis.chassis.enable);
     ready(501000);
@@ -93,16 +94,18 @@ int main(void)
         assert(chassis.chassis.linear==expected_linear[i] && chassis.chassis.angular==200);
     }
     /* The axis reader also expires receive-channel bookkeeping. It must not
-     * cancel chassis local zero completion at the 500ms boundary. */
+     * cancel chassis local zero completion at either receive timeout boundary. */
     twist=(amr_twist_input_t){0};ready(1000000);
     assert(amr_velocity_topics_twist(&twist,1000000)==AMR_OK);
     ready(1500000);assert(!amr_velocity_topics_read(1500000,&mechanism));
     assert(cmd_snapshot_read_valid(&chassis,1500000));
+    ready(1800000);assert(!amr_velocity_topics_read(1800000,&mechanism));
+    assert(cmd_snapshot_read_valid(&chassis,1800000));
     assert(chassis.chassis.linear==0 && chassis.chassis.angular==0);
     assert(!cmd_snapshot_read_valid(&chassis,4000000));
     cmd_snapshot_force_estop();ready(30003);
     assert(amr_velocity_topics_twist(&twist,30003)!=AMR_OK);
     assert(!cmd_snapshot_read_valid(&chassis,30003));
-    puts("velocity_topics: Twist and axes 500ms idle stop, ignored components, gates and wrap PASS");
+    puts("velocity_topics: Twist 800ms / axes 500ms idle stop, ignored components, gates and wrap PASS");
     return 0;
 }
