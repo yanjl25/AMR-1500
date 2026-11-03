@@ -201,7 +201,11 @@ void amr_lift_runtime_step(const amr_motor_status_t *m, const state_safety_t *s,
     const bool link_pause=!local_home && safety_ok && !s_recovery_pending && !next.output_fault &&
         amr_startup_link_pause_only(now) && (!online || changed ||
         !amr_startup_axis_allowed(MECHANISM_LIFT,s_action.status.phase,now));
-    const bool normal_pause=link_pause || (safety_ok && !s_recovery_pending && !next.output_fault &&
+    /* Zero-only safety pause retains a trustworthy reference. Real feedback/
+     * device faults still enter the kernel and invalidate it normally. */
+    const bool safety_pause=s_config.local_home_without_agent && !allowed && !s_recovery_pending && !next.output_fault &&
+        s_action.status.homed && next.feedback.position_valid && next.feedback.faults==0u;
+    const bool normal_pause=safety_pause || link_pause || (safety_ok && !s_recovery_pending && !next.output_fault &&
         amr_startup_charging_pause_only(now));
     if(normal_pause){have_motion=have_control=false;}
     if(changed && !normal_pause){(void)amr_mechanism_action_step(&s_action,&next.feedback,false,now);}

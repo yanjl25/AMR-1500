@@ -105,6 +105,8 @@ void amr_startup_board_tick(amr_time_us_t now, bool system_healthy)
     in->lift_position_valid = s_lift.action.position_valid && s_lift.feedback.position_valid;
     in->rotate_homed = s_rotate.action.homed;
     in->rotate_position_valid = s_rotate.action.position_valid && s_rotate.feedback.position_valid;
+    in->remote_references_valid=in->lift_homed && in->lift_position_valid &&
+        in->rotate_homed && in->rotate_position_valid && !s_lift.output_fault && !s_rotate.output_fault;
     in->agent_online = s_lift.online && s_rotate.online;
     in->session_id = s_lift.session_generation;
     in->running = s_motion.active || s_lift.action.result == MECHANISM_ACCEPTED ||

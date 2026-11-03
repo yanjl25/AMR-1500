@@ -77,4 +77,9 @@ void test_safety_status(void)
     state_snapshot_init();
     state_snapshot_read(&snapshot);
     TEST_CHECK(!amr_safety_status_valid(&snapshot.safety, 5000u));
+    TEST_BEGIN("Soft ESTOP appears in latch status, not physical DI");
+    amr_safety_soft_estop();
+    amr_safety_status_capture(0,0,true,6000,&s);
+    TEST_CHECK(s.estop);TEST_EQ(s.di_bits,0);
+    TEST_EQ(s.blocked_directions,255);
 }

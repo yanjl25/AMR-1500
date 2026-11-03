@@ -8,5 +8,5 @@ set(AMR_LIFT_MAX_SPEED_UM_S 20000 CACHE STRING "Lift ceiling: 20 mm/s" FORCE)
 set(AMR_ROTATE_MAX_SPEED_UDEG_S 180000000 CACHE STRING "Tray rotation ceiling: 180 deg/s" FORCE)
 set(AMR_ENABLE_VELOCITY_TOPICS ON CACHE BOOL "Twist and two-axis velocity Topic" FORCE)
 set(AMR_ENABLE_LIFT_ROS_ACTION OFF CACHE BOOL "No external HOME/position" FORCE)
-set(AMR_MICROROS_LIB_DIR "${CMAKE_CURRENT_LIST_DIR}/../build/liveliness_20261028/libmicroros"
-    CACHE PATH "Matching v0.4.1 static library with 10s hard liveliness cleanup" FORCE)
+set(AMR_MICROROS_LIB_DIR "${CMAKE_CURRENT_LIST_DIR}/../build/soft_estop_20261103/libmicroros"
+    CACHE PATH "Matching v0.4.1 SDK: two Services and 10s hard liveliness cleanup" FORCE)

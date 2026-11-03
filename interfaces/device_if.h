@@ -70,7 +70,8 @@ typedef uint32_t fault_bitmap_t;
 #define FAULT_BIT_STORAGE_IO        (1u << 27)
 #define FAULT_BIT_TASK_OVERRUN      (1u << 28)  /**< 任务超期   */
 #define FAULT_BIT_INTERNAL          (1u << 31)
-#define FAULT_BIT_CRITICAL_MASK     (FAULT_BIT_ESTOP | FAULT_BIT_CAN_BUSOFF | \
+#define FAULT_BIT_SOFT_ESTOP        (1u << 29) /**< RK software emergency-stop latch. */
+#define FAULT_BIT_CRITICAL_MASK     (FAULT_BIT_ESTOP | FAULT_BIT_SOFT_ESTOP | FAULT_BIT_CAN_BUSOFF | \
                                      FAULT_BIT_MOTOR_EMCY | FAULT_BIT_BMS_PROTECT)
 
 /* ------------------------------------------------------------------ */

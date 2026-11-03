@@ -260,8 +260,46 @@ static void charging_pause_is_not_a_safety_override(void)
     active[AMR_SSRC_ESTOP]=true;tick(10000);
     CHECK(!amr_startup_charging_pause_only(now));
 }
+static void remote_reset_transaction(void)
+{
+    setup(true,false,true);in.remote_references_valid=true;
+    const uint32_t recovery=view.recovery_epoch;
+    const uint32_t walk_epoch=amr_startup_walk_recovery_epoch();
+    CHECK(amr_startup_request_remote_reset(now)==AMR_OK);
+    CHECK(amr_startup_request_remote_reset(now)==AMR_ERR_BUSY);
+    tick(10000);CHECK(view.remote_reset_result==SS_RESET_PENDING);
+    tick(10000);CHECK(view.remote_reset_result==SS_RESET_ACCEPTED);
+    CHECK(view.remote_reset_accepted==1 && view.recovery_epoch==recovery);
+    CHECK(amr_startup_walk_recovery_epoch()!=walk_epoch);
+    tick(10000);ready();
+    CHECK(amr_startup_request_remote_reset(now)==AMR_OK);
+    tick(10000);CHECK(view.remote_reset_result==SS_RESET_REJECTED);
+    CHECK(view.remote_reset_blocks&SS_B_RESET_NOT_NEEDED);
+    setup(true,false,true);in.remote_references_valid=false;
+    CHECK(amr_startup_request_remote_reset(now)==AMR_OK);
+    tick(10000);CHECK(view.remote_reset_result==SS_RESET_REJECTED);
+    CHECK(view.remote_reset_blocks&SS_B_REFERENCE);
+    CHECK(view.remote_reset_accepted==0 && view.decision.permits==0);
+    in.remote_references_valid=true;in.stationary=false;
+    CHECK(amr_startup_request_remote_reset(now)==AMR_OK);
+    tick(10000);CHECK(view.remote_reset_blocks&SS_B_STOP_PROOF);
+    in.stationary=true;active[AMR_SSRC_ESTOP]=true;
+    CHECK(amr_startup_request_remote_reset(now)==AMR_OK);
+    tick(10000);CHECK(view.remote_reset_result==SS_RESET_REJECTED);
+    active[AMR_SSRC_ESTOP]=false;tick(10000);
+    CHECK(amr_startup_request_remote_reset(now)==AMR_OK);tick(10000);
+    CHECK(view.remote_reset_result==SS_RESET_PENDING);
+    in.remote_references_valid=false;tick(10000);
+    CHECK(view.remote_reset_result==SS_RESET_ABORTED && view.reset_accepted==0);
+    in.remote_references_valid=true;
+    CHECK(amr_startup_request_remote_reset(now)==AMR_OK);
+    amr_startup_cancel_remote_reset();tick(10000);
+    CHECK(view.remote_reset_result==SS_RESET_ABORTED && view.reset_accepted==0);
+    setup(true,true,true);CHECK(amr_startup_request_remote_reset(now)==AMR_ERR_NOT_READY);
+}
 int main(void)
 {
+    remote_reset_transaction();
     charging_pause_is_not_a_safety_override();
     startup_and_disabled_key();low_soc_is_report_only_and_estop_still_latches();
     interlocks_and_new_fault_race();offline_confirmation_and_command_fence();

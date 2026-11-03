@@ -16,7 +16,8 @@ enum {
     SS_B_CHARGING = 1u << 6, SS_B_LOW_SOC = 1u << 7, /* LOW_SOC reserved, never raised */
     SS_B_MANUAL = 1u << 8, SS_B_LATCH = 1u << 9,
     SS_B_AGENT = 1u << 10, SS_B_STOP_PROOF = 1u << 11,
-    SS_B_RESET_RACE = 1u << 12, SS_B_RESET_NOT_NEEDED = 1u << 13
+    SS_B_RESET_RACE = 1u << 12, SS_B_RESET_NOT_NEEDED = 1u << 13,
+    SS_B_REFERENCE = 1u << 15
 };
 enum {
     SS_P_CHASSIS = 1u << 0, SS_P_LIFT_HOME = 1u << 1,
@@ -38,6 +39,7 @@ typedef struct {
     bool config_valid, system_healthy;
     bool io_valid; uint32_t io_stamp_us;
     bool reset_pressed; /* normalized after confirmed IN03 electrical mapping */
+    bool remote_reset, remote_references_valid;
     uint32_t active_causes, external_latches, fault_generation;
     bool drives_valid, drives_healthy; uint32_t drive_stamp_us;
     bool walk_release_inhibited; /* reset may acknowledge healthy released wheels;
@@ -81,7 +83,7 @@ typedef struct {
     ss_button_t button;
     bool initialized, manual_required, admitted;
     bool local_admitted;
-    bool pending; uint32_t pending_since_us, pending_generation, token;
+    bool pending, pending_remote; uint32_t pending_since_us, pending_generation, token;
     uint32_t epoch, previous_permits, previous_session;
     bool have_session;
     bool previous_mechanism_recovery;

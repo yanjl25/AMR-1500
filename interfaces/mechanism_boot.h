@@ -5,6 +5,7 @@ typedef enum {MB_INIT,MB_WAITING,MB_HOME_LIFT,MB_HOME_ROTATE,MB_READY,MB_FAULT} 
 typedef struct {
     bool permitted,online,rearmed,link_wait,charging_wait;
     bool local_home_enabled; /* ROS link does not gate local sequential HOME. */
+    bool resume_referenced; /* Accepted remote reset: no HOME, references mandatory. */
     uint32_t recovery_epoch;
     mechanism_action_status_t lift,rotate;
     bool lift_stopped,lift_holding,rotate_stopped,rotate_holding;

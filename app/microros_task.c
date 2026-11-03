@@ -4,6 +4,7 @@
 #include "microros_task.h"
 #include "agent_link_monitor.h"
 #include "startup_supervisor.h"
+#include "safety_supervisor.h"
 #include "rotate_runtime.h"
 #if AMR_ENABLE_VELOCITY_TOPICS
 #include "velocity_state.h"
@@ -12,6 +13,8 @@
 #include <geometry_msgs/msg/twist.h>
 #include <amr_msgs/msg/mechanism_command.h>
 #include <amr_msgs/msg/firmware_diagnostics.h>
+#include <std_srvs/srv/trigger.h>
+#include <stdio.h>
 #endif
 #if defined(AMR_ENABLE_ROTATE_ACTION) && AMR_ENABLE_ROTATE_ACTION && !AMR_ENABLE_VELOCITY_TOPICS
 #include "rotate_ros_action.h"
@@ -90,6 +93,61 @@ static void record_agent_exit(amr_agent_exit_t reason,int32_t code)
 static geometry_msgs__msg__Twist s_command;
 static amr_msgs__msg__MechanismCommand s_axis_command;
 static amr_msgs__msg__FirmwareDiagnostics s_diagnostics;
+static std_srvs__srv__Trigger_Request s_reset_request;
+static std_srvs__srv__Trigger_Response s_reset_response;
+static rmw_request_id_t s_reset_header;
+static bool s_reset_waiting;
+static amr_time_us_t s_reset_at;
+static char s_reset_text[128];
+
+static bool reset_reply(rcl_service_t *service,rmw_request_id_t *header,
+    bool success,const char *reason,uint32_t blocks)
+{
+    s_reset_response.success=success;
+    (void)snprintf(s_reset_text,sizeof(s_reset_text),"%s blocks=0x%08lx",reason,(unsigned long)blocks);
+    s_reset_response.message.data=s_reset_text;
+    s_reset_response.message.size=strlen(s_reset_text);
+    s_reset_response.message.capacity=sizeof(s_reset_text);
+    if(rcl_send_response(service,header,&s_reset_response)!=RCL_RET_OK){rcl_reset_error();return false;}
+    return true;
+}
+/* Nonblocking service ownership: Supervisor performs the transaction. No
+ * callback sleeps or networking under its critical section; odom keeps running. */
+static bool reset_service_tick(rcl_service_t *service,amr_time_us_t now)
+{
+    if(s_reset_waiting){
+        amr_startup_status_t status;amr_startup_read(&status);
+        if(status.remote_reset_result!=SS_RESET_PENDING){
+            s_reset_waiting=false;
+            const bool success=status.remote_reset_result==SS_RESET_ACCEPTED;
+            return reset_reply(service,&s_reset_header,success,success?"RECOVERED_NO_HOME":"REJECTED",status.remote_reset_blocks);
+        }
+        if(amr_time_diff(now,s_reset_at)>=1500000u){
+            amr_startup_cancel_remote_reset();s_reset_waiting=false;
+            return reset_reply(service,&s_reset_header,false,"TIMEOUT",0);
+        }
+    }
+    rmw_request_id_t header;
+    const rcl_ret_t take=rcl_take_request(service,&header,&s_reset_request);
+    if(take==RCL_RET_SERVICE_TAKE_FAILED){return true;}
+    if(take!=RCL_RET_OK){rcl_reset_error();return false;}
+    if(s_reset_waiting){return reset_reply(service,&header,false,"BUSY",0);}
+    const amr_rc_t rc=amr_startup_request_remote_reset(now);
+    if(rc!=AMR_OK){return reset_reply(service,&header,false,rc==AMR_ERR_BUSY?"BUSY":"NOT_READY",0);}
+    s_reset_header=header;s_reset_at=now;s_reset_waiting=true;return true;
+}
+static bool soft_estop_service_tick(rcl_service_t *service)
+{
+    rmw_request_id_t header;
+    const rcl_ret_t take=rcl_take_request(service,&header,&s_reset_request);
+    if(take==RCL_RET_SERVICE_TAKE_FAILED){return true;}
+    if(take!=RCL_RET_OK){rcl_reset_error();return false;}
+    /* Latch/invalidate before responding. Recovery cannot win this request. */
+    amr_startup_cancel_remote_reset();
+    amr_safety_soft_estop();
+    cmd_snapshot_invalidate();
+    return reset_reply(service,&header,true,"SOFT_ESTOP_LATCHED",0);
+}
 static const rmw_qos_profile_t s_velocity_qos={
     .history=RMW_QOS_POLICY_HISTORY_KEEP_LAST,.depth=1,
     .reliability=RMW_QOS_POLICY_RELIABILITY_BEST_EFFORT,
@@ -447,6 +505,11 @@ void amr_microros_task(void *argument)
         rcl_subscription_t axis_sub=rcl_get_zero_initialized_subscription();
         rcl_publisher_t pub_diagnostics=rcl_get_zero_initialized_publisher();
         bool axis_ready=false,diagnostics_ready=false;
+        rcl_service_t reset_service=rcl_get_zero_initialized_service();
+        rcl_service_t soft_estop_service=rcl_get_zero_initialized_service();
+        bool reset_service_ready=false;
+        bool soft_estop_service_ready=false;
+        s_reset_waiting=false;
         TickType_t last_diagnostics=0;
 #endif
         rclc_executor_t executor = {0};
@@ -508,6 +571,10 @@ void amr_microros_task(void *argument)
 #if AMR_ENABLE_VELOCITY_TOPICS
         if(node_ready && rclc_subscription_init(&sub,&node,
             ROSIDL_GET_MSG_TYPE_SUPPORT(geometry_msgs,msg,Twist),"cmd_vel",&s_velocity_qos)==RCL_RET_OK){sub_ready=true;}
+        if(node_ready && rclc_service_init_default(&reset_service,&node,
+            ROSIDL_GET_SRV_TYPE_SUPPORT(std_srvs,srv,Trigger),"system/reset_faults")==RCL_RET_OK){reset_service_ready=true;}
+        if(node_ready && rclc_service_init_default(&soft_estop_service,&node,
+            ROSIDL_GET_SRV_TYPE_SUPPORT(std_srvs,srv,Trigger),"system/emergency_stop")==RCL_RET_OK){soft_estop_service_ready=true;}
         if(node_ready && rclc_subscription_init(&axis_sub,&node,
             ROSIDL_GET_MSG_TYPE_SUPPORT(amr_msgs,msg,MechanismCommand),"mechanism_cmd",&s_velocity_qos)==RCL_RET_OK){axis_ready=true;}
         if(node_ready && rclc_publisher_init(&pub_diagnostics,&node,
@@ -573,7 +640,7 @@ void amr_microros_task(void *argument)
 #endif
         if (pub_system_ready &&
 #if AMR_ENABLE_VELOCITY_TOPICS
-            axis_ready && diagnostics_ready &&
+            axis_ready && diagnostics_ready && reset_service_ready && soft_estop_service_ready &&
 #endif
 #if defined(AMR_ENABLE_LIFT_ROS_ACTION) && AMR_ENABLE_LIFT_ROS_ACTION
             lift_ready &&
@@ -647,6 +714,10 @@ void amr_microros_task(void *argument)
                     s_time_synced=rmw_uros_sync_session(10)==RMW_RET_OK;
                 }
                 (void)rclc_executor_spin_some(&executor, 1000000ULL);
+#if AMR_ENABLE_VELOCITY_TOPICS
+                if(!soft_estop_service_tick(&soft_estop_service) ||
+                   !reset_service_tick(&reset_service,local_now_us())){exit_reason=AMR_AGENT_EXIT_INIT;break;}
+#endif
 #if defined(AMR_ENABLE_LIFT_ROS_ACTION) && AMR_ENABLE_LIFT_ROS_ACTION
                 if(!amr_lift_ros_action_tick(local_now_us(),rmw_uros_epoch_nanos(),
                     (uint32_t)xTaskGetTickCount())){exit_reason=AMR_AGENT_EXIT_ACTION;break;}
@@ -746,6 +817,9 @@ void amr_microros_task(void *argument)
 #endif
 #if AMR_ENABLE_VELOCITY_TOPICS
         if(axis_ready && rcl_subscription_fini(&axis_sub,&node)!=RCL_RET_OK){rcl_reset_error();}
+        amr_startup_cancel_remote_reset();s_reset_waiting=false;
+        if(reset_service_ready && rcl_service_fini(&reset_service,&node)!=RCL_RET_OK){rcl_reset_error();}
+        if(soft_estop_service_ready && rcl_service_fini(&soft_estop_service,&node)!=RCL_RET_OK){rcl_reset_error();}
         if(diagnostics_ready && rcl_publisher_fini(&pub_diagnostics,&node)!=RCL_RET_OK){rcl_reset_error();}
 #endif
         if (pub_system_ready && rcl_publisher_fini(&pub_system, &node) != RCL_RET_OK) {
