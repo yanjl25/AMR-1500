@@ -1,0 +1,13 @@
+{
+  "uid": "1d003c000b51333236383138",
+  "vtor": "0x0",
+  "estop": true,
+  "spi_clock": false,
+  "options": "ffaa0055ffaa0055ffff0000ffff0000",
+  "handoff": {
+    "valid": false,
+    "raw": "0843ff600000000000900200071b1000b4a144e600000000a0ff0120a0ff0120a8ff01209b2b0108f8a60020b0ff012018a700202816211b0000035278a60020"
+  },
+  "internal_sha256": "7a78de1007d57bfc242ce3858658f3d6e073907c8295c527802222b0f8443bae",
+  "matches": []
+}

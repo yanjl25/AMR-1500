@@ -1,0 +1,20 @@
+{
+  "date": "2026-11-03",
+  "status": "BLOCKED_current_image_differs_before_any_write",
+  "requested_version": "0xcf93f4bc",
+  "expected_installed": "0x6159fe8f",
+  "actual_version": "unknown",
+  "actual_layout_observation": "vector initial MSP0x20020000/reset0x08000ccd, VTOR0, no valid ABI2 handoff",
+  "fresh_internal_two_reads_match": true,
+  "internal_sha256": "7a78de1007d57bfc242ce3858658f3d6e073907c8295c527802222b0f8443bae",
+  "estop_asserted": true,
+  "options_raw": "ffaa0055ffaa0055ffff0000ffff0000",
+  "flash_written": false,
+  "core_reset_or_halted": false,
+  "spi_borrowed": false,
+  "rk_access": "WiFi 192.168.2.65 SSH verified against trusted RK key; only container/Agent inspection",
+  "agent_restarted": false,
+  "ros_observer_executed": false,
+  "awaiting": "Origin/artifact of unexpected current firmware and exclusive migration coordination",
+  "run": "记录/20261103-151737-736"
+}

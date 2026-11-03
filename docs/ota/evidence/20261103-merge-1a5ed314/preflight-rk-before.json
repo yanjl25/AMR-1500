@@ -1,0 +1,12 @@
+{
+  "containers": {
+    "exit": 0,
+    "stdout": "53157f6f2e8efd860abda0ad71d88a90560de644b4dd55d90c3382681563ae64 amr-navigation Up About an hour\nbeae4aafc1c1cc06dfc7e866b2feaff6b289bb482cfccaed0834f175dbdacbe3 ros2_humble_arm64 Up About an hour\nbc04a432134e4388128cc52d6176cc385464dbf7cd4cbcf988a35411517cd061 amr-manage Up About an hour\n9b8bf41d6a75ba6ad65eaf5b13d959e9eeeafab3512cbd18dd638375cdcc3bbd amr-hmi Up About an hour\n1f53ff09bf69f09aa377a33a6be6b0543d7ac89e63714c0d76468d6e820a9e0f amr-lidar Up About an hour\n64717c984eeae503ec55e4c6818e273ba9e2ca1c64d12ba09778b93fe7d5d5d9 amr-slam Up About an hour\n",
+    "stderr": ""
+  },
+  "agent": {
+    "exit": 0,
+    "stdout": "77 /amr_ws/chassis_ws/install/micro_ros_agent/lib/micro_ros_agent/micro_ros_agent udp4 --port 8888 --ros-args -r __node:=micro_ros_agent\n",
+    "stderr": ""
+  }
+}
