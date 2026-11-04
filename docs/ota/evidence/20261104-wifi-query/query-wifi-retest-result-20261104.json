@@ -1,0 +1,6 @@
+{
+  "exit": 0,
+  "stdout": "{\"ok\": true, \"evidence\": \"/home/neardi/amr_ota/checks/query-cf93f4bc-wifi-retest-20261104.jsonl\", \"retries\": 0}\n",
+  "stderr": "",
+  "remote_evidence": "/home/neardi/amr_ota/checks/query-cf93f4bc-wifi-retest-20261104.jsonl"
+}

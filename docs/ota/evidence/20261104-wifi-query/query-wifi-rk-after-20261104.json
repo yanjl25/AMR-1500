@@ -1,0 +1,12 @@
+{
+  "business_states": {
+    "exit": 0,
+    "stdout": "/ros2_humble_arm64 beae4aafc1c1cc06dfc7e866b2feaff6b289bb482cfccaed0834f175dbdacbe3 {\"Dead\":false,\"Error\":\"\",\"ExitCode\":0,\"FinishedAt\":\"2026-11-03T09:33:27.815000828Z\",\"OOMKilled\":false,\"Paused\":false,\"Pid\":2403,\"Restarting\":false,\"Running\":true,\"StartedAt\":\"2026-11-03T09:33:29.329231047Z\",\"Status\":\"running\"}\n/amr-navigation 53157f6f2e8efd860abda0ad71d88a90560de644b4dd55d90c3382681563ae64 {\"Dead\":false,\"Error\":\"\",\"ExitCode\":0,\"FinishedAt\":\"2026-11-03T09:33:27.8139363Z\",\"OOMKilled\":false,\"Paused\":false,\"Pid\":2395,\"Restarting\":false,\"Running\":true,\"StartedAt\":\"2026-11-03T09:33:29.332633192Z\",\"Status\":\"running\"}\n/amr-manage bc04a432134e4388128cc52d6176cc385464dbf7cd4cbcf988a35411517cd061 {\"Dead\":false,\"Error\":\"\",\"ExitCode\":0,\"FinishedAt\":\"2026-11-03T09:33:27.814516843Z\",\"OOMKilled\":false,\"Paused\":false,\"Pid\":2397,\"Restarting\":false,\"Running\":true,\"StartedAt\":\"2026-11-03T09:33:29.321164932Z\",\"Status\":\"running\"}\n/amr-hmi 9b8bf41d6a75ba6ad65eaf5b13d959e9eeeafab3512cbd18dd638375cdcc3bbd {\"Dead\":false,\"Error\":\"\",\"ExitCode\":0,\"FinishedAt\":\"2026-11-03T09:33:27.816953989Z\",\"OOMKilled\":false,\"Paused\":false,\"Pid\":2380,\"Restarting\":false,\"Running\":true,\"StartedAt\":\"2026-11-03T09:33:29.322937619Z\",\"Status\":\"running\"}\n/amr-lidar 1f53ff09bf69f09aa377a33a6be6b0543d7ac89e63714c0d76468d6e820a9e0f {\"Dead\":false,\"Error\":\"\",\"ExitCode\":0,\"FinishedAt\":\"2026-11-03T09:33:27.819459564Z\",\"OOMKilled\":false,\"Paused\":false,\"Pid\":2388,\"Restarting\":false,\"Running\":true,\"StartedAt\":\"2026-11-03T09:33:29.336464079Z\",\"Status\":\"running\"}\n/amr-slam 64717c984eeae503ec55e4c6818e273ba9e2ca1c64d12ba09778b93fe7d5d5d9 {\"Dead\":false,\"Error\":\"\",\"ExitCode\":0,\"FinishedAt\":\"2026-11-03T09:33:27.813951719Z\",\"OOMKilled\":false,\"Paused\":false,\"Pid\":2373,\"Restarting\":false,\"Running\":true,\"StartedAt\":\"2026-11-03T09:33:29.326484815Z\",\"Status\":\"running\"}\n",
+    "stderr": ""
+  },
+  "agent": {
+    "exit": 0,
+    "stdout": "79 /amr_ws/chassis_ws/install/micro_ros_agent/lib/micro_ros_agent/micro_ros_agent udp4 --port 8888 --ros-args -r __node:=micro_ros_agent\n",
+    "stderr": ""
+  }
+}

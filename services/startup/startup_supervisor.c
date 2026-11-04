@@ -14,12 +14,13 @@ static uint32_t s_previous_permits;
 static amr_time_us_t s_admission_at;
 static bool s_admission_matured;
 static bool s_remote_queued, s_remote_active;
+static bool s_maintenance_active, s_maintenance_recovery;
 
 amr_rc_t amr_startup_request_remote_reset(amr_time_us_t now)
 {
     amr_critical_enter();
     amr_rc_t rc=AMR_OK;
-    if(!s_status.enabled || s_status.readonly || !s_status.have_sample ||
+    if(!s_status.enabled || s_status.readonly || s_maintenance_active || s_maintenance_recovery || !s_status.have_sample ||
        amr_time_diff(now,s_status.stamp)>=AMR_STARTUP_TTL_US){rc=AMR_ERR_NOT_READY;}
     else if(s_remote_queued || s_remote_active || s_core.pending){rc=AMR_ERR_BUSY;}
     else{s_remote_queued=true;s_status.remote_reset_result=SS_RESET_PENDING;s_status.remote_reset_blocks=0;}
@@ -50,6 +51,7 @@ amr_rc_t amr_startup_init(const amr_startup_config_t *config)
     if (rc != AMR_OK) { return rc; }
     amr_critical_enter();
     s_config = *config;
+    s_maintenance_active=s_maintenance_recovery=false;
     memset(&s_status, 0, sizeof(s_status));
     s_status.enabled = true;
     s_status.readonly = config->readonly;
@@ -73,6 +75,8 @@ amr_rc_t amr_startup_update(const ss_input_t *input)
     in.reset_ack_token = 0u; in.reset_ack_success = false;
     if (!s_config.in03_enabled) { in.reset_pressed = false; }
     amr_critical_enter();
+    s_maintenance_active=in.maintenance_active;
+    s_maintenance_recovery=in.maintenance_recovery_required;
     in.remote_reset=s_remote_queued;
     if(s_remote_queued){s_remote_queued=false;s_remote_active=true;}
     if(s_status.readonly){in.remote_reset=false;}

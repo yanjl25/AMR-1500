@@ -1,0 +1,28 @@
+{
+  "date": "2026-11-04",
+  "firmware": "0xcf93f4bc",
+  "crc32": 2226787391,
+  "transport": "PC WiFi -> RK192.168.2.65 SSH -> amr_ota loopback8891 -> STM32 TCP192.168.58.100:8890",
+  "status": "PASS_bounded_positive_retest_20_of_20",
+  "first_run": "0/20, first connection reset, no retries, cause not determined",
+  "instrumented_query": "1/1 passed with gate continuously true; does not retroactively resolve first failure",
+  "retest_passed": 20,
+  "automatic_retries": 0,
+  "elapsed_min_s": 2.046335885,
+  "elapsed_max_s": 2.130343757,
+  "before_after_exact_hex_and_three_held_samples_passed": true,
+  "business_containers_and_Agent_unchanged": true,
+  "independent_readonly_service_started": true,
+  "Agent_restarted": false,
+  "Flash_written": false,
+  "core_reset_or_halt": false,
+  "first_SWD_failure": "probe initially absent; later attached and exact HEX verified",
+  "not_tested": [
+    "long-run",
+    "admission revocation",
+    "upload",
+    "STAGE",
+    "REBOOT",
+    "motion"
+  ]
+}

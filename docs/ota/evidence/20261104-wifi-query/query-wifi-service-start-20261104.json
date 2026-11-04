@@ -1,0 +1,5 @@
+{
+  "exit": 0,
+  "stdout": "{\"service\": \"amr_ota\", \"container_id\": \"bac3b37a6635c82fd5cfb41ad73670d0f291c36524c27f86e07c2aa7c2d97e54\", \"pid\": 26650, \"query_only\": true, \"bound_control\": \"127.0.0.1:8891\", \"source_files_verified\": 7, \"check_tool_sha256\": \"6d1578db6f4b834410850a89ab10171af1421b869c40b2a2628bcc00f3a9f7ec\"}\n",
+  "stderr": ""
+}

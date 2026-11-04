@@ -1,0 +1,15 @@
+{
+  "handoff": {
+    "valid": true,
+    "kind": 0,
+    "epoch": 1,
+    "generation": 1,
+    "size": 340916,
+    "crc": 2226787391,
+    "version": 3482580156,
+    "entered": 1
+  },
+  "spi_clock": true,
+  "estop": true,
+  "vtor": "0x8010000"
+}

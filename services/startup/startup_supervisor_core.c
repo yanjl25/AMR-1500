@@ -78,6 +78,7 @@ amr_rc_t ss_step(ss_supervisor_t *s, const ss_input_t *in,
     /* SOC threshold/admission belongs to RK, including valid 0% samples.
      * Legacy low_soc output fields remain false for interface compatibility. */
     if (in->external_latches != 0) s->manual_required = true;
+    if(in->maintenance_active || in->maintenance_recovery_required)s->manual_required=true;
     if(in->mechanism_recovery_required && (!s->previous_mechanism_recovery ||
        in->mechanism_recovery_generation!=s->previous_mechanism_recovery_generation)){s->manual_required=true;}
     s->previous_mechanism_recovery=in->mechanism_recovery_required;
@@ -90,8 +91,10 @@ amr_rc_t ss_step(ss_supervisor_t *s, const ss_input_t *in,
     if (!in->system_healthy) common |= SS_B_SYSTEM;
     /* BMS communication/data validity is telemetry, never an admission gate. */
     if (in->charging) common |= SS_B_CHARGING;
+    if(in->maintenance_active)common|=SS_B_MAINTENANCE;
     reset_blocks = common | (stopped ? 0u : SS_B_STOP_PROOF);
     if(in->remote_reset || (s->pending && s->pending_remote)){
+        if(in->maintenance_recovery_required)reset_blocks|=SS_B_MAINTENANCE;
         if(!in->remote_references_valid){reset_blocks |= SS_B_REFERENCE;}
         if(!in->agent_online){reset_blocks |= SS_B_AGENT;}
     }
@@ -100,7 +103,8 @@ amr_rc_t ss_step(ss_supervisor_t *s, const ss_input_t *in,
         session_changed = true;
     s->have_session = true;
     s->previous_session = in->session_id;
-    event = button_step(&s->button, io_ok, in->reset_pressed,
+    /* A button press begun inside maintenance is not a post-exit confirmation. */
+    event = button_step(&s->button, io_ok && !in->maintenance_active, in->reset_pressed,
                          in->now_us, s->cfg.debounce_us);
     const bool remote_event=in->remote_reset && !event;
     event=event || in->remote_reset;

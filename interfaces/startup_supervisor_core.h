@@ -17,7 +17,7 @@ enum {
     SS_B_MANUAL = 1u << 8, SS_B_LATCH = 1u << 9,
     SS_B_AGENT = 1u << 10, SS_B_STOP_PROOF = 1u << 11,
     SS_B_RESET_RACE = 1u << 12, SS_B_RESET_NOT_NEEDED = 1u << 13,
-    SS_B_REFERENCE = 1u << 15
+    SS_B_MAINTENANCE = 1u << 14, SS_B_REFERENCE = 1u << 15
 };
 enum {
     SS_P_CHASSIS = 1u << 0, SS_P_LIFT_HOME = 1u << 1,
@@ -40,6 +40,7 @@ typedef struct {
     bool io_valid; uint32_t io_stamp_us;
     bool reset_pressed; /* normalized after confirmed IN03 electrical mapping */
     bool remote_reset, remote_references_valid;
+    bool maintenance_active, maintenance_recovery_required;
     uint32_t active_causes, external_latches, fault_generation;
     bool drives_valid, drives_healthy; uint32_t drive_stamp_us;
     bool walk_release_inhibited; /* reset may acknowledge healthy released wheels;

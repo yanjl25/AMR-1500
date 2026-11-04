@@ -299,6 +299,18 @@ static void remote_reset_transaction(void)
 }
 int main(void)
 {
+    setup(true,false,true);
+    in.maintenance_active=true;tick(10000);key();tick(10000);
+    CHECK(view.reset_accepted==0 && view.decision.permits==0);
+    CHECK(view.decision.blocks&SS_B_MAINTENANCE);
+    CHECK(amr_startup_request_remote_reset(now)==AMR_ERR_NOT_READY);
+    in.reset_pressed=true;tick(60000);
+    in.maintenance_active=false;in.maintenance_recovery_required=true;tick(10000);
+    CHECK(view.decision.permits==0);
+    CHECK(amr_startup_request_remote_reset(now)==AMR_ERR_NOT_READY);
+    in.reset_pressed=false;tick(10000);tick(50000);CHECK(view.reset_accepted==0);
+    key();tick(10000);CHECK(view.reset_accepted==1);
+    in.maintenance_recovery_required=false;tick(10000);ready();
     remote_reset_transaction();
     charging_pause_is_not_a_safety_override();
     startup_and_disabled_key();low_soc_is_report_only_and_estop_still_latches();
