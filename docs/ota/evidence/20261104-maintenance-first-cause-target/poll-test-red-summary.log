@@ -1,0 +1,15 @@
+   FAIL  E:/200 project/45 AMR/firmware-ota/tests/unit/test_motor_velocity_poll.c:511  st.velocity_sdo_seen && age<100000u
+   FAIL  E:/200 project/45 AMR/firmware-ota/tests/unit/test_motor_velocity_poll.c:515  velocity_reads[1]>velocities_before+15u
+slow position SDO max_velocity_age_us=9500000
+
+=== 2742 checks, 2401 failures ===
+RESULT: FAIL
+
+
+0% tests passed, 1 tests failed out of 1
+
+Total Test time (real) =   0.27 sec
+
+The following tests FAILED:
+	 20 - motor_velocity (Failed)
+Errors while running CTest

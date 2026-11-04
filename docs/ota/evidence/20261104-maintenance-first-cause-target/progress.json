@@ -1,0 +1,15 @@
+{
+  "all_physical_estop": true,
+  "all_permits_zero": true,
+  "samples": 170,
+  "first_progress": [
+    227869,
+    512
+  ],
+  "last_progress": [
+    299348,
+    176640
+  ],
+  "observed_body_rate_bytes_s": 2464.0523790204115,
+  "limit": "sampled interval body rate, not worst-case completion time; FINISH not reached"
+}

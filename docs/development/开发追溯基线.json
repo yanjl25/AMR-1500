@@ -987,7 +987,8 @@
       ],
       "test": "tests/unit/test_motor_device.c",
       "action": "保留；变更随工作包登记",
-      "kind": "模块实现/私有声明"
+      "kind": "模块实现/私有声明",
+      "ota_diagnostic_dependency": "§31: due velocity before optional position;20ms delayed6063 competition red/green; request-time/100ms safety unchanged; hardware retest pending"
     },
     {
       "path": "drivers/safety_io/safety_io.c",
@@ -3031,7 +3032,8 @@
       ],
       "test": "主机聚合/目标板；见模块对应TC",
       "action": "保留；变更随工作包登记",
-      "kind": "测试"
+      "kind": "测试",
+      "ota_diagnostic_dependency": "§31: due velocity before optional position;20ms delayed6063 competition red/green; request-time/100ms safety unchanged; hardware retest pending"
     },
     {
       "path": "tests/unit/test_safety_channel.c",
@@ -9593,8 +9595,10 @@
       "status": "host_passed_target_build_flash_QUERY_enter_fault_exit_passed_full_upload_failed_pending_first_cause",
       "evidence": [
         "docs/ota/evidence/20261104-maintenance-upload/summary.json",
-        "docs/ota/evidence/20261104-maintenance-throughput/summary.json"
-      ]
+        "docs/ota/evidence/20261104-maintenance-throughput/summary.json",
+        "docs/ota/evidence/20261104-maintenance-first-cause-target/summary.json"
+      ],
+      "execution_notes": "Installed6d80d1fd: flash/60held/first-cause capture/EXIT/NOR preservation passed; unique full upload failed right velocity SDO age101ms. Offline priority fix9c52b61a host83/83 and upload/QUERY builds passed, NOT flashed; throughput and remaining target cases pending."
     },
     {
       "id": "OTA-REQ17",
@@ -9618,8 +9622,10 @@
       "status": "host_passed_target_build_flash_QUERY_enter_fault_exit_passed_full_upload_failed_pending_first_cause",
       "evidence": [
         "docs/ota/evidence/20261104-maintenance-upload/summary.json",
-        "docs/ota/evidence/20261104-maintenance-throughput/summary.json"
-      ]
+        "docs/ota/evidence/20261104-maintenance-throughput/summary.json",
+        "docs/ota/evidence/20261104-maintenance-first-cause-target/summary.json"
+      ],
+      "execution_notes": "Installed6d80d1fd: flash/60held/first-cause capture/EXIT/NOR preservation passed; unique full upload failed right velocity SDO age101ms. Offline priority fix9c52b61a host83/83 and upload/QUERY builds passed, NOT flashed; throughput and remaining target cases pending."
     }
   ],
   "interfaces": [
@@ -15367,9 +15373,10 @@
         "docs/ota/13-独立下载通道与坏包验证方案.md"
       ],
       "evidence": [
-        "docs/ota/evidence/20261104-maintenance-throughput/summary.json"
+        "docs/ota/evidence/20261104-maintenance-throughput/summary.json",
+        "docs/ota/evidence/20261104-maintenance-first-cause-target/summary.json"
       ],
-      "execution_notes": "Partial: ENTER/FAULT/explicit EXIT observed; complete case including actual IN03 recovery and continuous board evidence not run."
+      "execution_notes": "Installed6d80d1fd: flash/60held/first-cause capture/EXIT/NOR preservation passed; unique full upload failed right velocity SDO age101ms. Offline priority fix9c52b61a host83/83 and upload/QUERY builds passed, NOT flashed; throughput and remaining target cases pending."
     },
     {
       "id": "OTA-TC17",
@@ -15398,9 +15405,10 @@
         "docs/ota/13-独立下载通道与坏包验证方案.md"
       ],
       "evidence": [
-        "docs/ota/evidence/20261104-maintenance-throughput/summary.json"
+        "docs/ota/evidence/20261104-maintenance-throughput/summary.json",
+        "docs/ota/evidence/20261104-maintenance-first-cause-target/summary.json"
       ],
-      "execution_notes": "Real candidate DATA failed status5/state4 after about47s; no FINISH, no retry; cancel/disconnect cases and physical readback not run."
+      "execution_notes": "Installed6d80d1fd: flash/60held/first-cause capture/EXIT/NOR preservation passed; unique full upload failed right velocity SDO age101ms. Offline priority fix9c52b61a host83/83 and upload/QUERY builds passed, NOT flashed; throughput and remaining target cases pending."
     }
   ],
   "packages": [
@@ -16649,7 +16657,8 @@
       "completion_definition": "主机与构建证据和实板证据分别记录；未烧录不算实板完成",
       "evidence": [
         "docs/ota/evidence/20261104-maintenance-upload/summary.json",
-        "docs/ota/evidence/20261104-maintenance-throughput/summary.json"
+        "docs/ota/evidence/20261104-maintenance-throughput/summary.json",
+        "docs/ota/evidence/20261104-maintenance-first-cause-target/summary.json"
       ],
       "stage_status": {
         "design": "implemented",
@@ -16657,7 +16666,8 @@
         "host": "83_of_83_passed",
         "target_build": "upload_and_QUERY_compat_passed",
         "hardware": "flash_readback_60held_QUERY_ENTER_FAULT_EXIT_passed_complete_upload_failed_cancel_disconnect_readback_pending"
-      }
+      },
+      "execution_notes": "Installed6d80d1fd: flash/60held/first-cause capture/EXIT/NOR preservation passed; unique full upload failed right velocity SDO age101ms. Offline priority fix9c52b61a host83/83 and upload/QUERY builds passed, NOT flashed; throughput and remaining target cases pending."
     },
     {
       "id": "OTA-WP08B",
@@ -16682,7 +16692,8 @@
       "completion_definition": "主机与构建证据和实板证据分别记录；未烧录不算实板完成",
       "evidence": [
         "docs/ota/evidence/20261104-maintenance-upload/summary.json",
-        "docs/ota/evidence/20261104-maintenance-throughput/summary.json"
+        "docs/ota/evidence/20261104-maintenance-throughput/summary.json",
+        "docs/ota/evidence/20261104-maintenance-first-cause-target/summary.json"
       ],
       "stage_status": {
         "design": "implemented",
@@ -16690,7 +16701,8 @@
         "host": "83_of_83_passed",
         "target_build": "upload_and_QUERY_compat_passed",
         "hardware": "flash_readback_60held_QUERY_ENTER_FAULT_EXIT_passed_complete_upload_failed_cancel_disconnect_readback_pending"
-      }
+      },
+      "execution_notes": "Installed6d80d1fd: flash/60held/first-cause capture/EXIT/NOR preservation passed; unique full upload failed right velocity SDO age101ms. Offline priority fix9c52b61a host83/83 and upload/QUERY builds passed, NOT flashed; throughput and remaining target cases pending."
     },
     {
       "id": "OTA-WP08C",
@@ -16715,7 +16727,8 @@
       "completion_definition": "主机与构建证据和实板证据分别记录；未烧录不算实板完成",
       "evidence": [
         "docs/ota/evidence/20261104-maintenance-upload/summary.json",
-        "docs/ota/evidence/20261104-maintenance-throughput/summary.json"
+        "docs/ota/evidence/20261104-maintenance-throughput/summary.json",
+        "docs/ota/evidence/20261104-maintenance-first-cause-target/summary.json"
       ],
       "stage_status": {
         "design": "implemented",
@@ -16723,7 +16736,8 @@
         "host": "83_of_83_passed",
         "target_build": "upload_and_QUERY_compat_passed",
         "hardware": "flash_readback_60held_QUERY_ENTER_FAULT_EXIT_passed_complete_upload_failed_cancel_disconnect_readback_pending"
-      }
+      },
+      "execution_notes": "Installed6d80d1fd: flash/60held/first-cause capture/EXIT/NOR preservation passed; unique full upload failed right velocity SDO age101ms. Offline priority fix9c52b61a host83/83 and upload/QUERY builds passed, NOT flashed; throughput and remaining target cases pending."
     }
   ],
   "planned_files": [
@@ -16768,5 +16782,5 @@
     "previous_query_bundle": "historical_not_current",
     "evidence": "docs/ota/evidence/20261030-merge-5551/summary.json"
   },
-  "current_ota_delivery_policy": "installed fbe5a8fb normal supervised motion plus explicit unsigned laboratory candidate upload; STAGE/reset disabled; failed full upload, explicit EXIT leaves RECOVERY pending new IN03; independent amr_ota stopped; SWD disconnected, first cause and candidate/unchanged-region readback pending"
+  "current_ota_delivery_policy": "Installed6d80d1fd diagnostic, STAGE/reset disabled; full upload failed right speed request age101ms; explicit EXIT RECOVERY owner0, service stopped. Offline priority fix9c52b61a tested but NOT installed; throughput and hardware retest pending."
 }

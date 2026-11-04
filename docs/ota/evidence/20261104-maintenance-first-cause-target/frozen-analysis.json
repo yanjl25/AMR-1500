@@ -1,0 +1,181 @@
+{
+  "frozen_events": [
+    {
+      "captured_ms": 299310,
+      "first_source": 1,
+      "first_reason": 5,
+      "owner": 1543956366,
+      "input": {
+        "now_ms": 299310,
+        "local_recovery_epoch": 1,
+        "fresh": 0,
+        "physical_estop": 1,
+        "stationary": 0,
+        "holding": 1,
+        "zero_targets": 1,
+        "charging_known": 1,
+        "charging": 0,
+        "confirmed_application": 1
+      },
+      "supervisor_input": {
+        "now_us": 299310000,
+        "config_valid": 1,
+        "system_healthy": 1,
+        "io_valid": 1,
+        "io_stamp_us": 299310000,
+        "reset_pressed": 0,
+        "remote_reset": 0,
+        "remote_references_valid": 0,
+        "maintenance_active": 0,
+        "maintenance_recovery_required": 0,
+        "active_causes": 0,
+        "external_latches": 0,
+        "fault_generation": 0,
+        "drives_valid": 1,
+        "drives_healthy": 1,
+        "drive_stamp_us": 299310000,
+        "walk_release_inhibited": 1,
+        "hold_valid": 0,
+        "stationary": 1,
+        "zero_targets": 1,
+        "holding": 1,
+        "hold_stamp_us": 299310000,
+        "bms_valid": 1,
+        "bms_online": 1,
+        "charging": 0,
+        "bms_stamp_us": 298700000,
+        "soc_permille": 352,
+        "agent_online": 1,
+        "time_synced": 1,
+        "session_id": 1,
+        "local_home_enabled": 1,
+        "lift_homed": 0,
+        "lift_position_valid": 0,
+        "rotate_homed": 0,
+        "rotate_position_valid": 0,
+        "running": 0,
+        "mechanism_recovery_required": 0,
+        "mechanism_recovery_generation": 0,
+        "reset_ack_token": 0,
+        "reset_ack_success": 0
+      },
+      "startup_stamp_age_us": 10000,
+      "startup_permits": 0,
+      "safety": {
+        "di_bits": 134,
+        "do_bits": 0,
+        "estop": 1,
+        "bumper_front": 0,
+        "bumper_rear": 0,
+        "bms_offline": 0,
+        "low_battery": 0,
+        "blocked_directions": 255,
+        "sampled": 1,
+        "io_valid": 1,
+        "stamp": 299310000
+      },
+      "motors": [
+        {
+          "role": 0,
+          "online": 1,
+          "status_word": 16945,
+          "faults": 0,
+          "fb_seen": 1,
+          "velocity_raw": 0,
+          "velocity_sdo_seen": 1,
+          "velocity_sdo": 0,
+          "target_seen": 1,
+          "target": 0,
+          "ages_us": {
+            "last_sw": 578000,
+            "last_alive": 6000,
+            "last_fb": 296307000,
+            "last_velocity_sdo": 12000,
+            "last_target_cmd": 47000
+          }
+        },
+        {
+          "role": 1,
+          "online": 1,
+          "status_word": 16945,
+          "faults": 0,
+          "fb_seen": 1,
+          "velocity_raw": 0,
+          "velocity_sdo_seen": 1,
+          "velocity_sdo": 0,
+          "target_seen": 1,
+          "target": 0,
+          "ages_us": {
+            "last_sw": 576000,
+            "last_alive": 3000,
+            "last_fb": 296306000,
+            "last_velocity_sdo": 101000,
+            "last_target_cmd": 45000
+          }
+        },
+        {
+          "role": 2,
+          "online": 1,
+          "status_word": 22071,
+          "faults": 0,
+          "fb_seen": 1,
+          "velocity_raw": 0,
+          "velocity_sdo_seen": 0,
+          "velocity_sdo": 0,
+          "target_seen": 1,
+          "target": 0,
+          "ages_us": {
+            "last_sw": 328000,
+            "last_alive": 5000,
+            "last_fb": 5000,
+            "last_velocity_sdo": 299310000,
+            "last_target_cmd": 13000
+          }
+        },
+        {
+          "role": 3,
+          "online": 1,
+          "status_word": 22071,
+          "faults": 0,
+          "fb_seen": 1,
+          "velocity_raw": 0,
+          "velocity_sdo_seen": 0,
+          "velocity_sdo": 0,
+          "target_seen": 1,
+          "target": 0,
+          "ages_us": {
+            "last_sw": 319000,
+            "last_alive": 5000,
+            "last_fb": 6000,
+            "last_velocity_sdo": 299310000,
+            "last_target_cmd": 10000
+          }
+        }
+      ],
+      "first_byte_failure": {
+        "cause": 3,
+        "stamp_ms": 299419,
+        "lease_started_ms": 194847,
+        "spi_sr": 2,
+        "hal_status": 0,
+        "maintenance": [
+          1,
+          0,
+          2,
+          1543956366,
+          1,
+          1,
+          0,
+          0,
+          1,
+          0,
+          299300,
+          0
+        ],
+        "valid": 1,
+        "writing": 0
+      }
+    }
+  ],
+  "note": "IO/link source uses last Supervisor input, not newly sampled at IO failure; no retrospective inference from ordinary sequential live reads."
+}

@@ -938,20 +938,11 @@ static void status_poll_run(motor_rt_t *m, uint8_t node, amr_time_us_t now)
         }else if(rc!=AMR_ERR_BUSY){rotate_audit_finish(0,0,0,rc,now);}
         return;
     }
-    if (s_position_poll && node <= 2u) {
-        const bool tpdo_fresh=m->fb_seen && amr_time_reached(now,m->last_fb) &&
-            amr_time_diff(now,m->last_fb)<AMR_MOTOR_POSITION_POLL_US;
-        if (!tpdo_fresh && amr_time_diff(now,m->position_poll_at)>=AMR_MOTOR_POSITION_POLL_US) {
-            m->position_poll_at=now;
-            const amr_rc_t rc=amr_canopen_sdo_read_u32(node,0x6063u,0u,now);
-            if (rc==AMR_OK) {
-                m->poll_obj=0x6063u;m->sdo_pending=true;m->position_requested_at=now;
-            } else if (rc==AMR_ERR_BUSY && amr_canopen_sdo_deferred(node)) {
-                m->position_poll_at=now-(AMR_MOTOR_POSITION_POLL_US-1000u);
-            }
-            return;
-        }
-    }
+    /* A due actual-velocity read must precede optional position reads. With
+     * a slow 6063 response, its 10ms timer is already due again on completion;
+     * position-first could therefore starve 606C indefinitely. Preserve health,
+     * target and stop priorities above, one SDO owner, 50ms velocity cadence and
+     * all request-time freshness limits. No synthetic sample or TTL extension. */
     if (((s_velocity_poll || m->walk_inhibit) && node <= 2u) || m->stop_req) {
         const bool tpdo_fresh = m->fb_seen && amr_time_reached(now, m->last_fb) &&
                                amr_time_diff(now, m->last_fb) < 50000u;
@@ -968,6 +959,7 @@ static void status_poll_run(motor_rt_t *m, uint8_t node, amr_time_us_t now)
                  * same SYNC phase 50ms later. No frame or sample timestamp is renewed. */
                 m->velocity_poll_at = now - 49000u;
             }
+            return; /* one SDO admission per node and tick */
         } else if (node<=2u && m->tpdo2_config_next < 4u) {
             static const uint8_t sub[4] = {1u, 2u, 3u, 5u};
             if (amr_canopen_sdo_read_u32(node, 0x1801u,
@@ -976,6 +968,21 @@ static void status_poll_run(motor_rt_t *m, uint8_t node, amr_time_us_t now)
                 m->sdo_pending = true;
                 m->tpdo2_config_next++;
             }
+            return;
+        }
+    }
+    if (s_position_poll && node <= 2u) {
+        const bool tpdo_fresh=m->fb_seen && amr_time_reached(now,m->last_fb) &&
+            amr_time_diff(now,m->last_fb)<AMR_MOTOR_POSITION_POLL_US;
+        if (!tpdo_fresh && amr_time_diff(now,m->position_poll_at)>=AMR_MOTOR_POSITION_POLL_US) {
+            m->position_poll_at=now;
+            const amr_rc_t rc=amr_canopen_sdo_read_u32(node,0x6063u,0u,now);
+            if (rc==AMR_OK) {
+                m->poll_obj=0x6063u;m->sdo_pending=true;m->position_requested_at=now;
+            } else if (rc==AMR_ERR_BUSY && amr_canopen_sdo_deferred(node)) {
+                m->position_poll_at=now-(AMR_MOTOR_POSITION_POLL_US-1000u);
+            }
+            return;
         }
     }
 }

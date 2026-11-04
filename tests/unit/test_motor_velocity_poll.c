@@ -8,6 +8,8 @@
 #include <string.h>
 
 static amr_can_frame_t replies[16];
+static amr_time_us_t reply_at[16];
+static unsigned position_reply_delay_ms;
 static unsigned reply_count, velocity_reads[5], config_reads[5], writes, sw_reads[5];
 static unsigned position_reads[5];
 static unsigned target_reads[5];
@@ -115,7 +117,11 @@ reply:
     if(rotate_audit_fixture && node==4u && index==0x6060u && f.data[0]==0x4fu){
         f.data[5]=f.data[6]=f.data[7]=0xffu;
     }
-    if (reply_count < 16u) { replies[reply_count++] = f; }
+    if (reply_count < 16u) {
+        reply_at[reply_count]=clock_us+1000u+
+            (index==0x6063u?position_reply_delay_ms*1000u:0u);
+        replies[reply_count++] = f;
+    }
     return AMR_OK;
 }
 
@@ -125,7 +131,10 @@ static void run_ms(unsigned milliseconds)
     for (i = 0u; i < milliseconds; i++) {
         clock_us += 1000u;
         n = reply_count; reply_count = 0u;
-        for (unsigned j = 0u; j < n; j++) { amr_canopen_rx(&replies[j], clock_us); }
+        for (unsigned j = 0u; j < n; j++) {
+            if(amr_time_reached(clock_us,reply_at[j]))amr_canopen_rx(&replies[j], clock_us);
+            else {replies[reply_count]=replies[j];reply_at[reply_count++]=reply_at[j];}
+        }
         amr_canopen_update(clock_us);
         amr_motor_update(clock_us);
         if(poll_trace){
@@ -482,5 +491,29 @@ void test_motor_velocity_poll(void)
                 else{TEST_EQ(poll_trace_objects[i],baseline[i]);}
             }
         }
+    }
+    TEST_BEGIN("slow position SDO must not starve fresh velocity at standstill");
+    {
+        reply_count=0;clock_us=0;failure=0;poll_trace=false;
+        amr_canopen_init(&ops);TEST_EQ(amr_motor_init(),AMR_OK);
+        TEST_EQ(amr_motor_start(15u,0),AMR_OK);run_ms(8000u);
+        velocity[1]=velocity[2]=0;
+        amr_motor_enable_velocity_poll(true);amr_motor_enable_position_poll(true);
+        position_reply_delay_ms=20u;run_ms(300u);
+        const unsigned positions_before=position_reads[1],velocities_before=velocity_reads[1];
+        uint32_t max_age=0;
+        for(unsigned i=0;i<1200u;i++){
+            run_ms(1u);
+            for(unsigned role=0;role<2u;role++){
+                amr_motor_status_t st;amr_motor_read_status((amr_motor_role_t)role,&st);
+                const uint32_t age=amr_time_diff(clock_us,st.last_velocity_sdo);
+                if(age>max_age)max_age=age;
+                TEST_CHECK(st.velocity_sdo_seen && age<100000u);
+            }
+        }
+        TEST_CHECK(position_reads[1]>positions_before+10u);
+        TEST_CHECK(velocity_reads[1]>velocities_before+15u);
+        printf("slow position SDO max_velocity_age_us=%lu\n",(unsigned long)max_age);
+        position_reply_delay_ms=0u;run_ms(100u);
     }
 }

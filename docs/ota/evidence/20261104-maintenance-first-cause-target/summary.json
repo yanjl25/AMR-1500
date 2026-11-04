@@ -1,0 +1,43 @@
+{
+  "installed_version": "0x6d80d1fd",
+  "installed_source": "03a0a783a57cc24a6b5c4810428871d5651856f3",
+  "flash_readback_and_60_held": "passed",
+  "CCM_initialization_preflight": "passed: three invalid first-fault flags, eligible1/ESTOP/permits0",
+  "single_upload": "failed DATA status3/state4 at104.94sec; no FINISH, no retry",
+  "task": "8cfc107721fe495b998beee192b90fd6",
+  "first_trigger": "Supervisor observation: reason5 STALE+STATIONARY; right wheel actual velocity SDO request age101000us exceeds strict100000us; no fresh walk TPDO",
+  "first_inputs": {
+    "physical_estop": true,
+    "all_velocities_zero": true,
+    "all_targets_zero": true,
+    "holding": true,
+    "BMS_fresh_not_charging": true,
+    "left_velocity_sdo_age_us": 12000,
+    "right_velocity_sdo_age_us": 101000
+  },
+  "SPI_first_byte_failure": "cause3 readonly/safety/lease gate; HAL_OK; maintenance input stamp299300 precedes Supervisor fault at299310 RTOSms; HAL timestamps are a different clock domain",
+  "candidate_exact": false,
+  "candidate_matching_prefix_bytes": 176896,
+  "candidate_limit": "matching prefix includes header and potentially partially committed next DATA; not equal acknowledged byte count",
+  "metadata_unchanged": true,
+  "rollback_1MiB_unchanged": true,
+  "resources_restored": true,
+  "final_strict_held": "passed three samples with exact firmware after EXIT and NOR reads",
+  "final_maintenance": "RECOVERY owner0 busy0, new local IN03 still required",
+  "independent_service": "stopped",
+  "motion_stage_reset_requests": false,
+  "business_or_Agent_changes": false,
+  "offline_fix_version": "0x9c52b61a",
+  "offline_fix": "due velocity SDO before optional position SDO; original health/target/stop priorities and request-time freshness preserved",
+  "offline_fix_host": "83/83 passed",
+  "offline_fix_target": "upload and QUERY compatibility passed; NOT flashed",
+  "competition_regression": "old driver fails when position SDO delayed20ms; new max velocity age70000us in tested simulation; not target timing proof",
+  "red_log_sha256": "46d5ddc6e9e819ca6d95160ff8b91e447ddadca0807bbde046741c1360838699",
+  "remaining": [
+    "target retest of velocity scheduling fix",
+    "120s complete-upload throughput margin",
+    "whole candidate FINISH/readback success",
+    "separate cancel/disconnect/bad-image cases",
+    "actual IN03 recovery and long-run/realtime checks"
+  ]
+}
