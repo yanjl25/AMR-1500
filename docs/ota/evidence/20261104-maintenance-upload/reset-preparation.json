@@ -1,0 +1,18 @@
+{
+  "status": "PASS_authorized_reset_old_image_estop_SPI_released",
+  "flash_written": false,
+  "debug_apb1_fz_before": 115350015,
+  "reset_performed": true,
+  "handoff_after": {
+    "valid": true,
+    "kind": 0,
+    "epoch": 2,
+    "generation": 1,
+    "size": 340916,
+    "crc": 2226787391,
+    "version": 3482580156,
+    "entered": 1
+  },
+  "spi1_clock_enabled": false,
+  "debug_restored": true
+}

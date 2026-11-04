@@ -1,0 +1,49 @@
+{
+  "containers": [
+    {
+      "name": "amr-slam",
+      "restarts": 0,
+      "policy": {
+        "Name": "always",
+        "MaximumRetryCount": 0
+      },
+      "state": {
+        "Status": "running",
+        "Running": true,
+        "Paused": false,
+        "Restarting": false,
+        "OOMKilled": false,
+        "Dead": false,
+        "Pid": 282657,
+        "ExitCode": 0,
+        "Error": "",
+        "StartedAt": "2026-11-04T01:48:03.05016659Z",
+        "FinishedAt": "2026-11-04T01:48:02.907589746Z"
+      }
+    },
+    {
+      "name": "amr-hmi",
+      "restarts": 1,
+      "policy": {
+        "Name": "always",
+        "MaximumRetryCount": 0
+      },
+      "state": {
+        "Status": "running",
+        "Running": true,
+        "Paused": false,
+        "Restarting": false,
+        "OOMKilled": false,
+        "Dead": false,
+        "Pid": 290073,
+        "ExitCode": 0,
+        "Error": "",
+        "StartedAt": "2026-11-04T01:50:12.314574272Z",
+        "FinishedAt": "2026-11-04T01:50:12.115696549Z"
+      }
+    }
+  ],
+  "event_exit": 0,
+  "events": "1793756662 kill bac3b37a6635c82fd5cfb41ad73670d0f291c36524c27f86e07c2aa7c2d97e54\n1793756667 kill bac3b37a6635c82fd5cfb41ad73670d0f291c36524c27f86e07c2aa7c2d97e54\n1793756667 stop bac3b37a6635c82fd5cfb41ad73670d0f291c36524c27f86e07c2aa7c2d97e54\n1793756667 die bac3b37a6635c82fd5cfb41ad73670d0f291c36524c27f86e07c2aa7c2d97e54\n1793756852 kill 64717c984eeae503ec55e4c6818e273ba9e2ca1c64d12ba09778b93fe7d5d5d9\n1793756882 kill 64717c984eeae503ec55e4c6818e273ba9e2ca1c64d12ba09778b93fe7d5d5d9\n1793756882 stop 64717c984eeae503ec55e4c6818e273ba9e2ca1c64d12ba09778b93fe7d5d5d9\n1793756882 die 64717c984eeae503ec55e4c6818e273ba9e2ca1c64d12ba09778b93fe7d5d5d9\n1793756883 start 64717c984eeae503ec55e4c6818e273ba9e2ca1c64d12ba09778b93fe7d5d5d9\n1793756883 restart 64717c984eeae503ec55e4c6818e273ba9e2ca1c64d12ba09778b93fe7d5d5d9\n1793757012 die 9b8bf41d6a75ba6ad65eaf5b13d959e9eeeafab3512cbd18dd638375cdcc3bbd\n1793757012 start 9b8bf41d6a75ba6ad65eaf5b13d959e9eeeafab3512cbd18dd638375cdcc3bbd",
+  "stderr": ""
+}

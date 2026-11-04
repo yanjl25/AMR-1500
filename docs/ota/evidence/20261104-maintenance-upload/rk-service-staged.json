@@ -1,0 +1,16 @@
+{
+  "status": "files_staged_NOT_started",
+  "release": "/home/neardi/amr_ota/releases/6921b071274c",
+  "start_script": "/home/neardi/amr_ota/start-maintenance-7b16c383.sh",
+  "source_commit": "6921b071274c83a3fcc376908fb7550e00ff5c8d",
+  "files": {
+    "/home/neardi/amr_ota/releases/6921b071274c/tools/ota_tcp.py": "656df94c027ad8db4af3adec19f560f14ac64def0c6da7c14c0d28f6f87e43b5",
+    "/home/neardi/amr_ota/releases/6921b071274c/tools/ota_package.py": "1d37b25e4e5c5acf92af539033d11cf3c4b4702dc9382578b8f6a1beb130ef4c",
+    "/home/neardi/amr_ota/releases/6921b071274c/tools/ota_rk/docker-compose.yml": "ed19b44c2dbd9b27026c4f48e537a4f72ae7c688905d2f95433cdeb311ed7c3d",
+    "/home/neardi/amr_ota/releases/6921b071274c/tools/ota_rk/upload-lab.override.yml": "5d128a66ff3dcd9d006821e1710fd8022da482b54cbdb97ddeece289131f0db1",
+    "/home/neardi/amr_ota/releases/6921b071274c/tools/ota_rk/start.sh": "99d64f36739269f317fc5c58dd92b2b30a55464594b0aa9410524e775a69a09a",
+    "/home/neardi/amr_ota/releases/6921b071274c/tools/ota_rk/README.md": "379ac12c4837e0c081142ab09769c7da55a0f07551b1becc1fc6db3229f74ed2",
+    "/home/neardi/amr_ota/start-maintenance-7b16c383.sh": "6c0977602a25036de98685b789baeee23c9b25cf491606ab19745dd05bc55bcd"
+  },
+  "agent_or_business_changes": false
+}

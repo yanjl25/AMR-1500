@@ -1,0 +1,11 @@
+{
+  "status": "PASS_full_internal_double_read_exact_current_layout_no_reset",
+  "reset_performed": false,
+  "flash_written": false,
+  "options_raw": "ffaa0055ffaa0055ffff0000ffff0000",
+  "spi1_clock_enabled": true,
+  "spi1_cr1": 892,
+  "spi1_cr2": 0,
+  "sha256_1": "686792ff98d719ea04629255ff71018f3f3639a4c46abc8a94c3fe108a2f84aa",
+  "sha256_2": "686792ff98d719ea04629255ff71018f3f3639a4c46abc8a94c3fe108a2f84aa"
+}

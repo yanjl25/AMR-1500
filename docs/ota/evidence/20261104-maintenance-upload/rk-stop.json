@@ -1,0 +1,126 @@
+{
+  "business_before": [
+    {
+      "name": "ros2_humble_arm64",
+      "id": "beae4aafc1c1cc06dfc7e866b2feaff6b289bb482cfccaed0834f175dbdacbe3",
+      "image": "sha256:9a5c538db53279251220f7ec3767285b9eac4d75f11d5756a6071956da536566",
+      "pid": 2403,
+      "running": true,
+      "started": "2026-11-03T09:33:29.329231047Z"
+    },
+    {
+      "name": "amr-lidar",
+      "id": "1f53ff09bf69f09aa377a33a6be6b0543d7ac89e63714c0d76468d6e820a9e0f",
+      "image": "sha256:9a5c538db53279251220f7ec3767285b9eac4d75f11d5756a6071956da536566",
+      "pid": 2388,
+      "running": true,
+      "started": "2026-11-03T09:33:29.336464079Z"
+    },
+    {
+      "name": "amr-slam",
+      "id": "64717c984eeae503ec55e4c6818e273ba9e2ca1c64d12ba09778b93fe7d5d5d9",
+      "image": "sha256:9a5c538db53279251220f7ec3767285b9eac4d75f11d5756a6071956da536566",
+      "pid": 2373,
+      "running": true,
+      "started": "2026-11-03T09:33:29.326484815Z"
+    },
+    {
+      "name": "amr-navigation",
+      "id": "53157f6f2e8efd860abda0ad71d88a90560de644b4dd55d90c3382681563ae64",
+      "image": "sha256:9a5c538db53279251220f7ec3767285b9eac4d75f11d5756a6071956da536566",
+      "pid": 2395,
+      "running": true,
+      "started": "2026-11-03T09:33:29.332633192Z"
+    },
+    {
+      "name": "amr-manage",
+      "id": "bc04a432134e4388128cc52d6176cc385464dbf7cd4cbcf988a35411517cd061",
+      "image": "sha256:9a5c538db53279251220f7ec3767285b9eac4d75f11d5756a6071956da536566",
+      "pid": 2397,
+      "running": true,
+      "started": "2026-11-03T09:33:29.321164932Z"
+    },
+    {
+      "name": "amr-hmi",
+      "id": "9b8bf41d6a75ba6ad65eaf5b13d959e9eeeafab3512cbd18dd638375cdcc3bbd",
+      "image": "sha256:9a5c538db53279251220f7ec3767285b9eac4d75f11d5756a6071956da536566",
+      "pid": 2380,
+      "running": true,
+      "started": "2026-11-03T09:33:29.322937619Z"
+    }
+  ],
+  "business_after": [
+    {
+      "name": "ros2_humble_arm64",
+      "id": "beae4aafc1c1cc06dfc7e866b2feaff6b289bb482cfccaed0834f175dbdacbe3",
+      "image": "sha256:9a5c538db53279251220f7ec3767285b9eac4d75f11d5756a6071956da536566",
+      "pid": 2403,
+      "running": true,
+      "started": "2026-11-03T09:33:29.329231047Z"
+    },
+    {
+      "name": "amr-lidar",
+      "id": "1f53ff09bf69f09aa377a33a6be6b0543d7ac89e63714c0d76468d6e820a9e0f",
+      "image": "sha256:9a5c538db53279251220f7ec3767285b9eac4d75f11d5756a6071956da536566",
+      "pid": 2388,
+      "running": true,
+      "started": "2026-11-03T09:33:29.336464079Z"
+    },
+    {
+      "name": "amr-slam",
+      "id": "64717c984eeae503ec55e4c6818e273ba9e2ca1c64d12ba09778b93fe7d5d5d9",
+      "image": "sha256:9a5c538db53279251220f7ec3767285b9eac4d75f11d5756a6071956da536566",
+      "pid": 2373,
+      "running": true,
+      "started": "2026-11-03T09:33:29.326484815Z"
+    },
+    {
+      "name": "amr-navigation",
+      "id": "53157f6f2e8efd860abda0ad71d88a90560de644b4dd55d90c3382681563ae64",
+      "image": "sha256:9a5c538db53279251220f7ec3767285b9eac4d75f11d5756a6071956da536566",
+      "pid": 2395,
+      "running": true,
+      "started": "2026-11-03T09:33:29.332633192Z"
+    },
+    {
+      "name": "amr-manage",
+      "id": "bc04a432134e4388128cc52d6176cc385464dbf7cd4cbcf988a35411517cd061",
+      "image": "sha256:9a5c538db53279251220f7ec3767285b9eac4d75f11d5756a6071956da536566",
+      "pid": 2397,
+      "running": true,
+      "started": "2026-11-03T09:33:29.321164932Z"
+    },
+    {
+      "name": "amr-hmi",
+      "id": "9b8bf41d6a75ba6ad65eaf5b13d959e9eeeafab3512cbd18dd638375cdcc3bbd",
+      "image": "sha256:9a5c538db53279251220f7ec3767285b9eac4d75f11d5756a6071956da536566",
+      "pid": 2380,
+      "running": true,
+      "started": "2026-11-03T09:33:29.322937619Z"
+    }
+  ],
+  "agent_before": [
+    "3152                Wed                 Nov 4 00:44:09 2026 /amr_ws/chassis_ws/install/micro_ros_agent/lib/micro_ros_agent/micro_ros_agent udp4 --port 8888 --ros-args -r __node:=micro_ros_agent"
+  ],
+  "agent_after": [
+    "3152                Wed                 Nov 4 00:44:09 2026 /amr_ws/chassis_ws/install/micro_ros_agent/lib/micro_ros_agent/micro_ros_agent udp4 --port 8888 --ros-args -r __node:=micro_ros_agent"
+  ],
+  "ota_before": {
+    "name": "amr_ota",
+    "id": "bac3b37a6635c82fd5cfb41ad73670d0f291c36524c27f86e07c2aa7c2d97e54",
+    "image": "sha256:9a5c538db53279251220f7ec3767285b9eac4d75f11d5756a6071956da536566",
+    "pid": 26650,
+    "running": true,
+    "started": "2026-11-04T00:50:01.963999624Z"
+  },
+  "ota_after": {
+    "name": "amr_ota",
+    "id": "bac3b37a6635c82fd5cfb41ad73670d0f291c36524c27f86e07c2aa7c2d97e54",
+    "image": "sha256:9a5c538db53279251220f7ec3767285b9eac4d75f11d5756a6071956da536566",
+    "pid": 0,
+    "running": false,
+    "started": "2026-11-04T00:50:01.963999624Z"
+  },
+  "stopped": "amr_ota",
+  "no_business_or_agent_changes": true
+}

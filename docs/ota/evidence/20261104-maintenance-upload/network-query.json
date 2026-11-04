@@ -1,0 +1,5 @@
+{
+  "exit": 0,
+  "stdout": "{\"query\": {\"upload_state\": 0, \"received\": 0, \"next_sequence\": 0, \"persistent_state\": 1, \"generation\": 1, \"active_version\": 2065089411, \"active_crc32\": 1892241574, \"candidate_version\": 0, \"candidate_crc32\": 0, \"candidate_bytes\": 0, \"interface\": 401, \"app_base\": 134283264, \"boot_abi\": 2, \"board_class\": 4094099457, \"capabilities\": 27}, \"maintenance\": {\"upload_state\": 0, \"received\": 0, \"next_sequence\": 0, \"maintenance_state\": 0, \"reason\": 0, \"epoch\": 1, \"owner_session\": 0, \"eligible\": 1, \"busy\": 0, \"recovery_required\": 0, \"last_command_reason\": 0, \"accepted\": 0, \"rejected\": 0, \"stamp_ms\": 171900, \"reserved\": 0}, \"mutating_command_sent\": false}\n",
+  "stderr": ""
+}

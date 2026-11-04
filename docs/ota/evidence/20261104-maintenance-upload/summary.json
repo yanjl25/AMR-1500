@@ -1,0 +1,53 @@
+{
+  "date": "2026-11-04",
+  "source_commit": "6921b071274c83a3fcc376908fb7550e00ff5c8d",
+  "installed_version": "0x7b16c383",
+  "app_bytes": 348956,
+  "app_crc32": "70c950a6",
+  "host_tests": {
+    "passed": 82,
+    "total": 82
+  },
+  "sealed_bundle_files": 2144,
+  "network_caps": 27,
+  "flash": "PASS_flash_readback_and_60_samples_held_no_motion_test",
+  "query": "PASS_exact_identity_capabilities_and_CONFIRMED",
+  "spi_close": "PASS_clock_off_owner_zero_port_restored_no_port_failure",
+  "pre_upload_backup": "PASS_candidate_double_read_metadata_and_full_rollback_saved_resources_restored",
+  "upload": "NOT_RUN",
+  "maintenance_enter_exit_hardware": "NOT_RUN",
+  "rk_service": "NEW_FILES_STAGED_NOT_STARTED_old_service_stopped",
+  "coordination": "waiting_user_confirmation_after_slam_and_hmi_restarted_outside_our_commands",
+  "agent_pid": 3152,
+  "agent_changed_by_this_task": false,
+  "IN03_operated": false,
+  "motion_requested": false,
+  "network_stage_or_reboot_requested": false,
+  "scope": "Internal low512KiB and metadata8KiB updated only; no candidate Flash writes yet; historical full16MiB NOR rescue preserved, not freshly re-read this round",
+  "risks": [
+    "first_cf93_wifi_query_failure_unresolved",
+    "upload_latency_120s_lease_not_yet_measured",
+    "hardware_power_loss_and_IN03_exit_recovery_not_run"
+  ],
+  "evidence": {
+    "host-tests.log": "7d983492ac0de1b6fa64a7d69ebb9ace8f79886cc0ad920d0accbadcc472124c",
+    "upload-build.log": "5133aa6d1923feade2e1db1144cfa72f667e382ab9ab88112b968721e2f5104e",
+    "normal-compat-build.log": "3662f27ee146569bc20b540fb79b2ceb6190737b606c22f17ba014700503c2eb",
+    "query-compat-build.log": "e404e9e68445a19d46ba405e992e831d387d673edf7ada938c394bcd5e50753d",
+    "boot-build.log": "7ebc5e110463d8ba6a2669791f31826409248a2c73ab025d69fccb72eb85b833",
+    "flash-result.json": "8b1533242a0e0229f6b4de4dbe833a4ae8f59ceb90695960fd475bc15e90ed5f",
+    "flash-backup.json": "210e77de80b01658e4fe42851fb93ca94d21084d08dcd1980529b16aa4dcaaf5",
+    "metadata-install.json": "08033d9fa44aa256b986910c526ae64f27dc800d39db5b799e030c4898b28030",
+    "internal-install.json": "2bf2b8379620d4f92ffaeba50903c9120e024d11ac4b986ed75696e3ee3fd2af",
+    "reset-preparation.json": "50034bfbde2e19565d44ac26746b96ca32c9b9de5c83b400f78a6f0239aea962",
+    "pre-reset-backup.json": "0cb90601160760996e2fb07cec3a70b752fa5b437a33ab7eeae0e78505c22589",
+    "network-query.json": "9a072feab5655cfbc5dc74dfe5c2bee4bbfccb6372ed8952e3730dd23cb6fbec",
+    "query-closed-state.json": "5615a6acb9c8bd60283433b2f90758a99fa957e0c3dcb5e36574e42c61fddfac",
+    "nor-pre-upload.json": "a7b8fb6ddd50915939f3716f010eda446a937c7e74d06168e22ed45c06292c44",
+    "rk-service-staged.json": "3fcd03e2ccc2acf53a977ed49df4eadac18ad16590bcc731b1c775f3ca3656e5",
+    "rk-stop.json": "e304ed7fdbbca42e8c6b2d694611e4a987dfbd2c1456360c689912f0376e1467",
+    "rk-start-rejected.json": "60b96428dc1fe99b58bf6ca1fac45c83aaa1bfa14eabb9777e025eb165365b1c",
+    "rk-environment-compare.json": "d48651b55b9cba60ba420791dda2ce85da7d32d651f469ce23129c038a719bc8",
+    "rk-restart-events-filtered.json": "c3e70f3b7e812cb65f157be44dc0d3824bf9a14d45f4691742eea4f69b58a136"
+  }
+}

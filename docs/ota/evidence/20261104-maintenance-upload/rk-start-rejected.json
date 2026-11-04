@@ -1,0 +1,5 @@
+{
+  "exit": 1,
+  "stdout": "",
+  "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 11, in <module>\nAssertionError: Business/Agent changed outside this action\n"
+}

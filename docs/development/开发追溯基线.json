@@ -9555,7 +9555,10 @@
       "files": [
         "docs/ota/13-独立下载通道与坏包验证方案.md"
       ],
-      "status": "implemented_host_and_target_build_validation_in_progress_hardware_not_run"
+      "status": "host_passed_target_build_passed_uploaded_firmware_hardware_transfer_not_run",
+      "evidence": [
+        "docs/ota/evidence/20261104-maintenance-upload/summary.json"
+      ]
     },
     {
       "id": "OTA-REQ17",
@@ -9576,7 +9579,10 @@
       "files": [
         "docs/ota/13-独立下载通道与坏包验证方案.md"
       ],
-      "status": "implemented_host_and_target_build_validation_in_progress_hardware_not_run"
+      "status": "host_passed_target_build_passed_uploaded_firmware_hardware_transfer_not_run",
+      "evidence": [
+        "docs/ota/evidence/20261104-maintenance-upload/summary.json"
+      ]
     }
   ],
   "interfaces": [
@@ -15303,12 +15309,14 @@
       "requirements": [
         "OTA-REQ16"
       ],
-      "status": "not_run",
+      "status": "passed",
       "environment": "主机纯状态机、真实C协议与Python回环",
       "files": [
         "docs/ota/13-独立下载通道与坏包验证方案.md"
       ],
-      "evidence": []
+      "evidence": [
+        "docs/ota/evidence/20261104-maintenance-upload/summary.json"
+      ]
     },
     {
       "id": "OTA-TC16H",
@@ -15329,12 +15337,14 @@
       "requirements": [
         "OTA-REQ17"
       ],
-      "status": "not_run",
+      "status": "passed",
       "environment": "主机纯状态机、真实C协议与Python回环",
       "files": [
         "docs/ota/13-独立下载通道与坏包验证方案.md"
       ],
-      "evidence": []
+      "evidence": [
+        "docs/ota/evidence/20261104-maintenance-upload/summary.json"
+      ]
     },
     {
       "id": "OTA-TC17H",
@@ -16592,8 +16602,18 @@
       "files": [
         "docs/ota/13-独立下载通道与坏包验证方案.md"
       ],
-      "status": "implemented_validation_in_progress",
-      "completion_definition": "主机与构建证据和实板证据分别记录；未烧录不算实板完成"
+      "status": "host_and_target_build_passed_hardware_maintenance_upload_pending",
+      "completion_definition": "主机与构建证据和实板证据分别记录；未烧录不算实板完成",
+      "evidence": [
+        "docs/ota/evidence/20261104-maintenance-upload/summary.json"
+      ],
+      "stage_status": {
+        "design": "implemented",
+        "code": "implemented",
+        "host": "82_of_82_passed",
+        "target_build": "normal_QUERY_and_lab_upload_passed",
+        "hardware": "new_firmware_flash_QUERY_SPI_release_passed_transfer_not_run"
+      }
     },
     {
       "id": "OTA-WP08B",
@@ -16614,8 +16634,18 @@
       "files": [
         "docs/ota/13-独立下载通道与坏包验证方案.md"
       ],
-      "status": "implemented_validation_in_progress",
-      "completion_definition": "主机与构建证据和实板证据分别记录；未烧录不算实板完成"
+      "status": "host_and_target_build_passed_hardware_maintenance_upload_pending",
+      "completion_definition": "主机与构建证据和实板证据分别记录；未烧录不算实板完成",
+      "evidence": [
+        "docs/ota/evidence/20261104-maintenance-upload/summary.json"
+      ],
+      "stage_status": {
+        "design": "implemented",
+        "code": "implemented",
+        "host": "82_of_82_passed",
+        "target_build": "normal_QUERY_and_lab_upload_passed",
+        "hardware": "new_firmware_flash_QUERY_SPI_release_passed_transfer_not_run"
+      }
     },
     {
       "id": "OTA-WP08C",
@@ -16636,8 +16666,18 @@
       "files": [
         "docs/ota/13-独立下载通道与坏包验证方案.md"
       ],
-      "status": "implemented_validation_in_progress",
-      "completion_definition": "主机与构建证据和实板证据分别记录；未烧录不算实板完成"
+      "status": "host_and_target_build_passed_hardware_maintenance_upload_pending",
+      "completion_definition": "主机与构建证据和实板证据分别记录；未烧录不算实板完成",
+      "evidence": [
+        "docs/ota/evidence/20261104-maintenance-upload/summary.json"
+      ],
+      "stage_status": {
+        "design": "implemented",
+        "code": "implemented",
+        "host": "82_of_82_passed",
+        "target_build": "normal_QUERY_and_lab_upload_passed",
+        "hardware": "new_firmware_flash_QUERY_SPI_release_passed_transfer_not_run"
+      }
     }
   ],
   "planned_files": [
@@ -16682,5 +16722,5 @@
     "previous_query_bundle": "historical_not_current",
     "evidence": "docs/ota/evidence/20261030-merge-5551/summary.json"
   },
-  "current_ota_delivery_policy": "installed cf93f4bc QUERY-only; explicit laboratory maintenance-upload candidate under offline validation, STAGE/reset disabled, not deployed"
+  "current_ota_delivery_policy": "installed 7b16c383 normal supervised motion plus explicit laboratory maintenance-upload; STAGE/reset disabled; physical ESTOP held, permits0; RK new service staged not started pending coordination"
 }
