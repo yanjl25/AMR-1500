@@ -57,7 +57,11 @@
   "pending": [
     "deploy isolated client and combined diagnostic app in coordinated window",
     "target complete upload within120sec including setup/BEGIN/FINISH",
-    "source snapshot/SDK/firmware final bundle below",
     "bad-package/disconnect/cancel/real IN03/long-run target cases"
-  ]
+  ],
+  "sealed_source_commit": "a085e290fd5caf04e133e758a04455781014e5ae",
+  "sealed_bundle": "../deliverables/OTA页对齐与计时-2026-11-04-c7f3489b",
+  "sealed_baseline_files_verified": 2144,
+  "offline_deploy_plan": "passed; execute=false; no hardware or RK deployment",
+  "candidate_sha256": "f876bf3e90d0902cdfcf07b92f38646d1c40d0d2075da47f9c3f691edfaef49b"
 }

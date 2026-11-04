@@ -1,0 +1,13 @@
+{
+  "source_commit": "a085e290fd5caf04e133e758a04455781014e5ae",
+  "version": "0xc7f3489b",
+  "app_crc32": "0xaff7446e",
+  "app_bytes": 350460,
+  "candidate_bytes": 350524,
+  "candidate_sha256": "f876bf3e90d0902cdfcf07b92f38646d1c40d0d2075da47f9c3f691edfaef49b",
+  "sealed_baseline_files_verified": 2144,
+  "hardware_deployment": "NOT performed",
+  "RK_deployment": "NOT performed",
+  "current_installed": "0x6d80d1fd",
+  "host_tests": "83/83 passed"
+}
