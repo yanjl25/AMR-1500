@@ -96,6 +96,10 @@ static void task(void *unused)
            !amr_ota_worker_open(&worker)){lwip_close(fd);continue;}
         uint8_t bytes[288];
         for(;;){
+            /* Admission is continuously observed while a control connection
+             * is idle too. Otherwise the next request starts a new one-second
+             * qualification after an artificial >100ms observation gap. */
+            (void)safety_gate(NULL);
             if(!amr_ota_worker_poll(&worker))break;
             int n=lwip_recv(fd,bytes,sizeof bytes,0);
             if(n==0)break;
