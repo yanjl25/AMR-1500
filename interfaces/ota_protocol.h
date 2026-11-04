@@ -5,7 +5,7 @@
 #define AMR_OTA_QUERY_SIZE 64u
 #define AMR_OTA_REBOOT_SIZE 20u
 
-/* Optional OTA-IF14 control plane. All callbacks share the protocol context;
+/* Optional OTA-IF18 control plane. All callbacks share the protocol context;
  * status is 12 copied u32 words, no borrowed pointers. read_allowed must not
  * touch Flash. begin/end bracket a whole synchronous operation, including
  * error paths. lost never releases motion. NULL preserves legacy semantics. */
