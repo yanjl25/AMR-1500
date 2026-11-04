@@ -101,6 +101,7 @@ class Peer:
             self.process.wait()
         if self.process.returncode:
             raise AssertionError(self.process.stderr.read().decode(errors='replace'))
+        self.cost = json.loads(self.process.stderr.read().decode())
         if self.errors:
             raise AssertionError(self.errors)
         self.process.stdout.close()
@@ -157,12 +158,73 @@ class Interop(unittest.TestCase):
 
     def test_complete_explicit_flow(self):
         job = self.transfer()
+        self.assertEqual(job['transfer_metrics']['acknowledged_bytes'], 8192)
+        self.assertEqual(job['transfer_metrics']['phases']['begin']['requests'], 1)
+        self.assertEqual(job['transfer_metrics']['phases']['finish']['requests'], 1)
         self.assertEqual(job['state'], 'verified')
         q = self.service.execute(dict(command='query'))
         self.assertEqual((q['upload_state'], q['persistent_state'], q['received']), (2, 1, 8192))
         self.assertEqual(self.mutate('stage', job)['state'], 'staged')
         self.assertEqual(self.service.execute(dict(command='query'))['persistent_state'], 2)
         self.assertEqual(self.mutate('reboot', job)['state'], 'reboot_acknowledged_not_installation_verified')
+
+    def test_page_aligned_transfer_reduces_real_c_program_calls(self):
+        costs = []
+        original = ota.upload_blocks
+        def legacy(size):
+            return ((offset, min(256, size-offset)) for offset in range(0, size, 256))
+        for planner in (legacy, original):
+            peer = Peer()
+            with tempfile.TemporaryDirectory() as spool:
+                service = ota.UpgradeService(spool, '127.0.0.1', peer.port, True, 2)
+                try:
+                    with patch.object(ota, 'upload_blocks', planner):
+                        job = service.execute(dict(command='transfer',
+                            package_b64=base64.b64encode(self.package).decode(),
+                            sha256=self.sha, unsigned_lab=True))
+                    self.assertEqual(job['state'], 'verified')
+                finally:
+                    service.close()
+                    peer.close()
+                costs.append(peer.cost)
+        self.assertEqual(costs[0]['candidate_program_bytes'], costs[1]['candidate_program_bytes'])
+        self.assertEqual(costs[0]['candidate_programs'], 65)
+        self.assertEqual(costs[1]['candidate_programs'], 34)
+        self.assertLess(costs[1]['metadata_read_bytes'], costs[0]['metadata_read_bytes'])
+        print('real C cost comparison:', costs)
+
+    def test_page_plan_boundaries_and_maximum_size(self):
+        for size in (1, 63, 64, 191, 192, 193, 255, 256, 257, 8192, ota_package.APP_SIZE):
+            blocks = list(ota.upload_blocks(size))
+            self.assertEqual(blocks[0], (0, min(192, size)))
+            end = 0
+            for offset, length in blocks:
+                self.assertEqual(offset, end)
+                self.assertTrue(1 <= length <= 256)
+                self.assertLessEqual((64+offset) % 256 + length, 256)
+                end += length
+            self.assertEqual(end, size)
+        for size in (0, -1, ota_package.APP_SIZE+1):
+            with self.assertRaises(ValueError):
+                list(ota.upload_blocks(size))
+
+    def test_failure_keeps_timings_and_only_acknowledged_progress(self):
+        original = ota.Device.request
+        def interrupted(device, op, *args, **kwargs):
+            if op == ota.DATA and len(args) > 1 and args[1] > 0:
+                raise ConnectionError('injected interruption before second DATA')
+            return original(device, op, *args, **kwargs)
+        with patch.object(ota.Device, 'request', interrupted):
+            with self.assertRaisesRegex(ValueError, 'Transfer stopped'):
+                self.transfer()
+        jobs = list(Path(self.temp.name).glob('*.json'))
+        self.assertEqual(len(jobs), 1)
+        job = json.loads(jobs[0].read_text())
+        self.assertEqual(job['state'], 'transfer_failed_no_resume')
+        self.assertEqual(job['transfer_metrics']['acknowledged_bytes'], 192)
+        self.assertEqual(job['transfer_metrics']['phases']['data']['requests'], 2)
+        self.assertNotIn('finish', job['transfer_metrics']['phases'])
+        self.assertIsNone(self.service.device)
 
     def test_abort_and_fresh_upload(self):
         job = self.transfer()

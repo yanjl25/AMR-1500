@@ -28,6 +28,14 @@ static bool started,tracking,cached,have_cache;
 static uint32_t cache_ms,previous_ms,healthy_ms;
 /* Read-only SWD observability; not part of the existing task-table minimum. */
 volatile uint32_t amr_ota_tcp_stack_free_bytes;
+#if AMR_OTA_UPLOAD_INTEGRATION
+/* Passive SWD totals, HAL ms incl. scheduling. recv includes peer idle time;
+ * feed includes nested storage work. These spans overlap, not additive CPU. */
+static volatile struct {
+    uint32_t recv_calls,recv_ms,recv_bytes,send_calls,send_ms,send_bytes;
+    uint32_t feed_calls,feed_ms,feed_max_ms;
+} amr_ota_tcp_profile;
+#endif
 static bool safety_gate(void *context)
 {
     (void)context;
@@ -61,7 +69,14 @@ static bool emit(void *context,const uint8_t *p,size_t size)
         if(!safety_gate(NULL))return false;
 #endif
         if((uint32_t)(HAL_GetTick()-began)>=200u)return false;
+#if AMR_OTA_UPLOAD_INTEGRATION
+        uint32_t io_began=HAL_GetTick();
+#endif
         int sent=lwip_send(fd,p,size,0);
+#if AMR_OTA_UPLOAD_INTEGRATION
+        ++amr_ota_tcp_profile.send_calls;amr_ota_tcp_profile.send_ms+=HAL_GetTick()-io_began;
+        if(sent>0)amr_ota_tcp_profile.send_bytes+=(uint32_t)sent;
+#endif
         if(sent<=0)return false;
         p+=sent;size-=(size_t)sent;
     }
@@ -101,10 +116,26 @@ static void task(void *unused)
              * qualification after an artificial >100ms observation gap. */
             (void)safety_gate(NULL);
             if(!amr_ota_worker_poll(&worker))break;
+#if AMR_OTA_UPLOAD_INTEGRATION
+            uint32_t io_began=HAL_GetTick();
+#endif
             int n=lwip_recv(fd,bytes,sizeof bytes,0);
+#if AMR_OTA_UPLOAD_INTEGRATION
+            ++amr_ota_tcp_profile.recv_calls;amr_ota_tcp_profile.recv_ms+=HAL_GetTick()-io_began;
+            if(n>0)amr_ota_tcp_profile.recv_bytes+=(uint32_t)n;
+#endif
             if(n==0)break;
             if(n<0){if(errno==EWOULDBLOCK||errno==EAGAIN)continue;break;}
-            if(!amr_ota_worker_feed(&worker,bytes,(size_t)n,emit,&fd))break;
+#if AMR_OTA_UPLOAD_INTEGRATION
+            uint32_t feed_began=HAL_GetTick();
+#endif
+            bool ok=amr_ota_worker_feed(&worker,bytes,(size_t)n,emit,&fd);
+#if AMR_OTA_UPLOAD_INTEGRATION
+            uint32_t feed_ms=HAL_GetTick()-feed_began;
+            ++amr_ota_tcp_profile.feed_calls;amr_ota_tcp_profile.feed_ms+=feed_ms;
+            if(feed_ms>amr_ota_tcp_profile.feed_max_ms)amr_ota_tcp_profile.feed_max_ms=feed_ms;
+#endif
+            if(!ok)break;
         }
         if(worker.active)(void)amr_ota_worker_close(&worker);
 #if AMR_OTA_UPLOAD_INTEGRATION

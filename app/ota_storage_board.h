@@ -24,6 +24,15 @@ typedef struct {
 #if AMR_OTA_UPLOAD_INTEGRATION
     bool port_saved,port_failed,writing;
     ota_cooperate_policy_t cooperate;
+    /* Passive RAM profiling, modulo-u32 HAL milliseconds, once-per-boot totals.
+     * Durations include preemption; nested read/metadata/permit/prepare spans
+     * overlap and MUST NOT be added together as independent wall time. */
+    struct {
+        uint32_t read_calls,read_bytes,read_ms,metadata_read_calls,metadata_read_bytes,metadata_read_ms;
+        uint32_t erase_calls,erase_ms,erase_max_ms,program_calls,program_bytes,program_ms,program_max_ms;
+        uint32_t permit_calls,permit_ms,prepare_calls,prepare_ms,active_crc_ms;
+        uint32_t delay_calls,yield_calls;
+    } profile;
     /* RAM-only, first failed SPI byte until MCU restart. cause:
      * 1 maintenance write gate, 2 owner/context, 3 read/lease/safety gate,
      * 4 HAL SPI. status words are sampled at capture, not historical inputs. */

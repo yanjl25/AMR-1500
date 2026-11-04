@@ -27,6 +27,22 @@ MAX_PACKAGE = ota_package.APP_SIZE + 64
 MAX_CONTROL = 1024 * 1024
 
 
+def upload_blocks(image_size):
+    """AU01 body offsets; keep each DATA within one 256-byte NOR page.
+
+    The 64-byte package header occupies the first page. Sending 256 body bytes
+    initially would cross that page and split almost every subsequent DATA.
+    This changes neither the wire format nor target verification policy.
+    """
+    if not isinstance(image_size, int) or not 0 < image_size <= ota_package.APP_SIZE:
+        raise ValueError('Invalid image size')
+    offset = 0
+    while offset < image_size:
+        length = min(256 - (ota_package.HEADER_SIZE + offset) % 256, image_size - offset)
+        yield offset, length
+        offset += length
+
+
 def encode(op, session, sequence=0, offset=0, payload=b'', flags=0):
     if not 1 <= op <= 10 or flags not in (0, 1) or len(payload) > 256:
         raise ValueError('Invalid frame')
@@ -231,34 +247,52 @@ class UpgradeService:
                 stream.flush()
                 os.fsync(stream.fileno())
             self.save(job)  # Write-ahead, before any device mutation.
+            started = time.monotonic()
+            job['transfer_metrics'] = dict(phases={}, acknowledged_bytes=0)
+
+            def timed(phase, op, *args, **kwargs):
+                began = time.monotonic()
+                try:
+                    return dev.request(op, *args, **kwargs)
+                finally:
+                    elapsed = time.monotonic() - began
+                    stats = job['transfer_metrics']['phases'].setdefault(
+                        phase, dict(requests=0, elapsed_s=0.0, max_request_s=0.0))
+                    stats['requests'] += 1
+                    stats['elapsed_s'] += elapsed
+                    stats['max_request_s'] = max(stats['max_request_s'], elapsed)
+
             try:
                 dev = self.connect()
-                query = dev.query()
+                query = timed('query', QUERY, sequence=0)
                 self.compatible(query)
                 if query['persistent_state'] != 1 or not query['capabilities'] & 8:
                     raise ValueError('Device not CONFIRMED or unsigned lab disabled')
                 if not query['capabilities'] & 2:
                     raise ValueError('Firmware upload disabled')
                 if query['capabilities'] & 16:
-                    maintenance = dev.request(MAINTENANCE_STATUS, sequence=0)
+                    maintenance = timed('maintenance_status', MAINTENANCE_STATUS, sequence=0)
                     if (maintenance['maintenance_state'] != 1 or not maintenance['eligible'] or
                             maintenance['busy'] or maintenance['owner_session'] != dev.session):
                         raise ValueError('Explicit enter on this live connection required; no automatic enter/resume')
-                dev.request(BEGIN, package[:64], sequence=0)
-                for offset in range(0, len(package) - 64, 256):
+                timed('begin', BEGIN, package[:64], sequence=0)
+                for offset, length in upload_blocks(info['image_bytes']):
                     dev.sequence += 1
-                    response = dev.request(DATA, package[64+offset:64+offset+256], offset)
-                    if response['received'] != min(offset+256, len(package)-64) or response['next_sequence'] != dev.sequence+1:
+                    response = timed('data', DATA, package[64+offset:64+offset+length], offset)
+                    if response['received'] != offset+length or response['next_sequence'] != dev.sequence+1:
                         raise ValueError('Device progress mismatch')
-                response = dev.request(FINISH)
+                    job['transfer_metrics']['acknowledged_bytes'] = response['received']
+                response = timed('finish', FINISH)
                 if response['upload_state'] != 2 or response['received'] != info['image_bytes']:
                     raise ValueError('FINISH did not verify complete candidate')
                 job['state'] = 'verified'
+                job['transfer_metrics']['elapsed_s'] = time.monotonic() - started
                 self.live_task = job['task']
                 self.save(job)
                 return job
             except Exception as error:
                 job['state'], job['error'] = 'transfer_failed_no_resume', str(error)
+                job['transfer_metrics']['elapsed_s'] = time.monotonic() - started
                 self.close()
                 self.save(job)
                 raise ValueError(f"Transfer stopped; task={job['task']}: {error}") from error

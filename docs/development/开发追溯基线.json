@@ -6328,7 +6328,8 @@
       ],
       "test": "tools/check_ota_layout.py",
       "action": "新增",
-      "kind": "平台私有声明/实现"
+      "kind": "平台私有声明/实现",
+      "throughput_design": "§32: passive upload-only RAM timing; nested HAL-ms spans, no new wire or safety policy"
     },
     {
       "path": "app/ota_storage_board.c",
@@ -6348,7 +6349,8 @@
       "test": "tools/check_ota_layout.py",
       "action": "新增",
       "kind": "平台私有声明/实现",
-      "diagnostic_design": "docs/ota/13-独立下载通道与坏包验证方案.md §30; first failed SPI byte guard/context/HAL evidence; candidate scope unchanged"
+      "diagnostic_design": "docs/ota/13-独立下载通道与坏包验证方案.md §30; first failed SPI byte guard/context/HAL evidence; candidate scope unchanged",
+      "throughput_design": "§32: passive upload-only RAM timing; nested HAL-ms spans, no new wire or safety policy"
     },
     {
       "path": "interfaces/ota_stationary.h",
@@ -6424,7 +6426,8 @@
       ],
       "test": "tests/unit/test_ota_stationary.c",
       "action": "新增",
-      "kind": "准入逻辑/平台适配/测试"
+      "kind": "准入逻辑/平台适配/测试",
+      "throughput_design": "§32: passive upload-only RAM timing; nested HAL-ms spans, no new wire or safety policy"
     },
     {
       "path": "tests/unit/test_ota_stationary.c",
@@ -9610,7 +9613,8 @@
       ],
       "tests": [
         "OTA-TC17",
-        "OTA-TC17H"
+        "OTA-TC17H",
+        "OTA-TC18"
       ],
       "packages": [
         "OTA-WP08B",
@@ -9623,9 +9627,10 @@
       "evidence": [
         "docs/ota/evidence/20261104-maintenance-upload/summary.json",
         "docs/ota/evidence/20261104-maintenance-throughput/summary.json",
-        "docs/ota/evidence/20261104-maintenance-first-cause-target/summary.json"
+        "docs/ota/evidence/20261104-maintenance-first-cause-target/summary.json",
+        "docs/ota/evidence/20261104-throughput-page-alignment/summary.json"
       ],
-      "execution_notes": "Installed6d80d1fd: flash/60held/first-cause capture/EXIT/NOR preservation passed; unique full upload failed right velocity SDO age101ms. Offline priority fix9c52b61a host83/83 and upload/QUERY builds passed, NOT flashed; throughput and remaining target cases pending."
+      "execution_notes": "Offline page-aligned client and passive profiling passed host83/83, upload/QUERY builds; c7f3489b NOT deployed. Target remains6d80d1fd, complete120s upload still unverified."
     }
   ],
   "interfaces": [
@@ -15409,6 +15414,23 @@
         "docs/ota/evidence/20261104-maintenance-first-cause-target/summary.json"
       ],
       "execution_notes": "Installed6d80d1fd: flash/60held/first-cause capture/EXIT/NOR preservation passed; unique full upload failed right velocity SDO age101ms. Offline priority fix9c52b61a host83/83 and upload/QUERY builds passed, NOT flashed; throughput and remaining target cases pending."
+    },
+    {
+      "id": "OTA-TC18",
+      "name": "页对齐真实C传输、成本计数及失败计时留存",
+      "requirements": [
+        "OTA-REQ17"
+      ],
+      "status": "passed",
+      "environment": "主机真实C协议/NOR模型＋Python回环；不代表实板耗时",
+      "files": [
+        "tests/test_ota_tcp.py",
+        "tests/host/ota_protocol_peer.c",
+        "tools/ota_tcp.py"
+      ],
+      "evidence": [
+        "docs/ota/evidence/20261104-throughput-page-alignment/summary.json"
+      ]
     }
   ],
   "packages": [
@@ -16715,7 +16737,8 @@
         "OTA-TC16",
         "OTA-TC16H",
         "OTA-TC17",
-        "OTA-TC17H"
+        "OTA-TC17H",
+        "OTA-TC18"
       ],
       "packages": [
         "OTA-WP08B"
@@ -16728,7 +16751,8 @@
       "evidence": [
         "docs/ota/evidence/20261104-maintenance-upload/summary.json",
         "docs/ota/evidence/20261104-maintenance-throughput/summary.json",
-        "docs/ota/evidence/20261104-maintenance-first-cause-target/summary.json"
+        "docs/ota/evidence/20261104-maintenance-first-cause-target/summary.json",
+        "docs/ota/evidence/20261104-throughput-page-alignment/summary.json"
       ],
       "stage_status": {
         "design": "implemented",
@@ -16737,7 +16761,7 @@
         "target_build": "upload_and_QUERY_compat_passed",
         "hardware": "flash_readback_60held_QUERY_ENTER_FAULT_EXIT_passed_complete_upload_failed_cancel_disconnect_readback_pending"
       },
-      "execution_notes": "Installed6d80d1fd: flash/60held/first-cause capture/EXIT/NOR preservation passed; unique full upload failed right velocity SDO age101ms. Offline priority fix9c52b61a host83/83 and upload/QUERY builds passed, NOT flashed; throughput and remaining target cases pending."
+      "execution_notes": "Offline page-aligned client and passive profiling passed host83/83, upload/QUERY builds; c7f3489b NOT deployed. Target remains6d80d1fd, complete120s upload still unverified."
     }
   ],
   "planned_files": [
@@ -16782,5 +16806,5 @@
     "previous_query_bundle": "historical_not_current",
     "evidence": "docs/ota/evidence/20261030-merge-5551/summary.json"
   },
-  "current_ota_delivery_policy": "Installed6d80d1fd diagnostic, STAGE/reset disabled; full upload failed right speed request age101ms; explicit EXIT RECOVERY owner0, service stopped. Offline priority fix9c52b61a tested but NOT installed; throughput and hardware retest pending."
+  "current_ota_delivery_policy": "Installed6d80d1fd diagnostic, STAGE/reset disabled; full upload failed right speed request age101ms; explicit EXIT RECOVERY owner0, service stopped. Offline priority fix9c52b61a tested but NOT installed; throughput and hardware retest pending. Offline c7f3489b adds page-aligned independent service candidate and passive profiling, not deployed; §32 governs target completion evidence."
 }

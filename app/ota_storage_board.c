@@ -106,7 +106,7 @@ static void cooperate(void *context)
 {
 #if AMR_OTA_UPLOAD_INTEGRATION
     amr_ota_storage_t *s=context;
-    if(ota_cooperate_byte(&s->cooperate))taskYIELD();
+    if(ota_cooperate_byte(&s->cooperate)){++s->profile.yield_calls;taskYIELD();}
 #else
     (void)context;taskYIELD();
 #endif
@@ -120,7 +120,7 @@ static void select_spi(void *context,bool active)
     /* Delay only with CS released. In particular, busy polling yields CPU. */
     if(!active){
 #if AMR_OTA_UPLOAD_INTEGRATION
-        if(ota_cooperate_delay(&s->cooperate,HAL_GetTick()))vTaskDelay(1);
+        if(ota_cooperate_delay(&s->cooperate,HAL_GetTick())){++s->profile.delay_calls;vTaskDelay(1);}
 #else
         vTaskDelay(1);
 #endif
@@ -150,7 +150,22 @@ static bool spi_byte(void *context,uint8_t tx,uint8_t *rx)
 #endif
 }
 static bool read_nor(void *c,uint32_t a,uint8_t *p,size_t n)
-{amr_ota_storage_t *s=c;return owns(s)&&readonly_gate(s)&&amr_ota_nor_read(&s->nor,a,p,n);}
+{
+    amr_ota_storage_t *s=c;
+#if AMR_OTA_UPLOAD_INTEGRATION
+    uint32_t began=HAL_GetTick();
+#endif
+    bool ok=owns(s)&&readonly_gate(s)&&amr_ota_nor_read(&s->nor,a,p,n);
+#if AMR_OTA_UPLOAD_INTEGRATION
+    uint32_t ms=HAL_GetTick()-began;
+    ++s->profile.read_calls;s->profile.read_bytes+=(uint32_t)n;s->profile.read_ms+=ms;
+    if(a>=AMR_OTA_META_A&&a<AMR_OTA_CANDIDATE){
+        ++s->profile.metadata_read_calls;s->profile.metadata_read_bytes+=(uint32_t)n;
+        s->profile.metadata_read_ms+=ms;
+    }
+#endif
+    return ok;
+}
 static bool erase_nor(void *c,uint32_t a)
 {
 #if AMR_OTA_UPLOAD_INTEGRATION
@@ -158,7 +173,11 @@ static bool erase_nor(void *c,uint32_t a)
     if(!(owns(s)&&readonly_gate(s)&&s->verified&&amr_ota_maintenance_board_writable()&&
         !(a&(AMR_OTA_SECTOR_SIZE-1u))&&amr_ota_range_contains(AMR_OTA_CANDIDATE,
             AMR_OTA_ROLLBACK-AMR_OTA_CANDIDATE,a,AMR_OTA_SECTOR_SIZE)))return false;
-    s->writing=true;bool ok=amr_ota_nor_erase(&s->nor,a);s->writing=false;return ok;
+    uint32_t began=HAL_GetTick();
+    s->writing=true;bool ok=amr_ota_nor_erase(&s->nor,a);s->writing=false;
+    uint32_t ms=HAL_GetTick()-began;++s->profile.erase_calls;s->profile.erase_ms+=ms;
+    if(ms>s->profile.erase_max_ms)s->profile.erase_max_ms=ms;
+    return ok;
 #elif AMR_OTA_QUERY_INTEGRATION
     (void)c;(void)a;return false;
 #else
@@ -172,7 +191,11 @@ static bool write_nor(void *c,uint32_t a,const uint8_t *p,size_t n)
     if(!(owns(s)&&readonly_gate(s)&&s->verified&&amr_ota_maintenance_board_writable()&&
         n&&n<=256&&amr_ota_range_contains(AMR_OTA_CANDIDATE,AMR_OTA_ROLLBACK-AMR_OTA_CANDIDATE,a,(uint32_t)n)&&
         ((a&255u)+n<=256u)))return false;
-    s->writing=true;bool ok=amr_ota_nor_program(&s->nor,a,p,n);s->writing=false;return ok;
+    uint32_t began=HAL_GetTick();
+    s->writing=true;bool ok=amr_ota_nor_program(&s->nor,a,p,n);s->writing=false;
+    uint32_t ms=HAL_GetTick()-began;++s->profile.program_calls;s->profile.program_bytes+=(uint32_t)n;
+    s->profile.program_ms+=ms;if(ms>s->profile.program_max_ms)s->profile.program_max_ms=ms;
+    return ok;
 #elif AMR_OTA_QUERY_INTEGRATION
     (void)c;(void)a;(void)p;(void)n;return false;
 #else
@@ -194,11 +217,18 @@ static bool same(const amr_ota_image_t *a,const amr_ota_image_t *b)
 static bool permitted(void *c)
 {
     amr_ota_storage_t *s=c;amr_ota_metadata_t m;
-    return owns(s)&&readonly_gate(s)&&s->verified&&snapshot(s,&m)&&
+#if AMR_OTA_UPLOAD_INTEGRATION
+    uint32_t began=HAL_GetTick();
+#endif
+    bool ok=owns(s)&&readonly_gate(s)&&s->verified&&snapshot(s,&m)&&
 #if AMR_OTA_UPLOAD_INTEGRATION
         amr_ota_maintenance_board_writable()&&
 #endif
         m.state==AMR_OTA_CONFIRMED&&same(&s->active,&m.active);
+#if AMR_OTA_UPLOAD_INTEGRATION
+    ++s->profile.permit_calls;s->profile.permit_ms+=HAL_GetTick()-began;
+#endif
+    return ok;
 }
 static bool read_app(void *c,uint32_t a,uint8_t *p,size_t n)
 {
@@ -222,7 +252,7 @@ static amr_ota_rc_t stage(void *c)
     return amr_ota_boot_stage(&io,s->lab);
 #endif
 }
-static bool prepare(void *c)
+static bool prepare_impl(void *c)
 {
     amr_ota_storage_t *s=c;s->verified=false;
     if(!owns(s)||!readonly_gate(s))return false;
@@ -256,14 +286,31 @@ static bool prepare(void *c)
        (m.state!=AMR_OTA_CONFIRMED&&m.state!=AMR_OTA_STAGED)||
        !same(&h.image,&m.active)||!amr_ota_image_valid(&m.active))return false;
     uint32_t crc=UINT32_MAX;
+#if AMR_OTA_UPLOAD_INTEGRATION
+    uint32_t crc_began=HAL_GetTick();
+#endif
+    bool crc_ok=true;
     for(uint32_t off=0;off<m.active.size;){
         size_t n=m.active.size-off;if(n>256)n=256;
         if(!readonly_gate(s)||!read_app(s,AMR_OTA_APP_BASE+off,bytes,n)||
-           (!off&&!amr_ota_vectors_valid(&m.active,bytes)))return false;
+           (!off&&!amr_ota_vectors_valid(&m.active,bytes))){crc_ok=false;break;}
         crc=amr_ota_crc32_update(crc,bytes,n);off+=(uint32_t)n;vTaskDelay(1);
     }
-    if((crc^UINT32_MAX)!=m.active.crc32)return false;
+#if AMR_OTA_UPLOAD_INTEGRATION
+    s->profile.active_crc_ms+=HAL_GetTick()-crc_began;
+#endif
+    if(!crc_ok||(crc^UINT32_MAX)!=m.active.crc32)return false;
     s->active=m.active;s->verified=true;return true;
+}
+static bool prepare(void *c)
+{
+#if AMR_OTA_UPLOAD_INTEGRATION
+    amr_ota_storage_t *s=c;uint32_t began=HAL_GetTick();
+    bool ok=prepare_impl(c);++s->profile.prepare_calls;s->profile.prepare_ms+=HAL_GetTick()-began;
+    return ok;
+#else
+    return prepare_impl(c);
+#endif
 }
 #if AMR_OTA_UPLOAD_INTEGRATION
 static bool control_allowed(void *c)

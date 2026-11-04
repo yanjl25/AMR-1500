@@ -14,6 +14,7 @@ static uint8_t nor[AMR_OTA_END-AMR_OTA_META_A],app[512];
 static amr_ota_download_t download;
 static amr_ota_protocol_t protocol;
 static unsigned resets, responses;
+static unsigned candidate_programs, candidate_program_bytes, metadata_read_bytes;
 static uint32_t now_ms=100;
 static bool allow_reboot=true;
 static bool maintenance_model,read_admitted=true;
@@ -26,7 +27,8 @@ static void put32(uint8_t *p,uint32_t v)
 static size_t pos(uint32_t a,size_t n)
 {CHECK(n<=UINT32_MAX&&amr_ota_range_contains(AMR_OTA_META_A,sizeof nor,a,(uint32_t)n));return a-AMR_OTA_META_A;}
 static bool read_nor(void *c,uint32_t a,uint8_t *p,size_t n)
-{(void)c;memcpy(p,nor+pos(a,n),n);return true;}
+{(void)c;if(a>=AMR_OTA_META_A&&a<AMR_OTA_CANDIDATE)metadata_read_bytes+=(unsigned)n;
+ memcpy(p,nor+pos(a,n),n);return true;}
 static bool erase_nor(void *c,uint32_t a)
 {(void)c;CHECK(!(a&4095));
  if(maintenance_model)CHECK(amr_ota_maintenance_write_allowed(&maintenance,now_ms)&&
@@ -35,6 +37,7 @@ static bool erase_nor(void *c,uint32_t a)
 static bool write_nor(void *c,uint32_t a,const uint8_t *p,size_t n)
 {
     (void)c;CHECK(n&&((a&255)+n<=256));size_t offset=pos(a,n);
+    if(a>=AMR_OTA_CANDIDATE&&a<AMR_OTA_ROLLBACK){candidate_programs++;candidate_program_bytes+=(unsigned)n;}
     if(maintenance_model)CHECK(amr_ota_maintenance_write_allowed(&maintenance,now_ms)&&
         amr_ota_range_contains(AMR_OTA_CANDIDATE,AMR_OTA_ROLLBACK-AMR_OTA_CANDIDATE,a,(uint32_t)n));
     for(size_t i=0;i<n;i++){CHECK((nor[offset+i]&p[i])==p[i]);nor[offset+i]&=p[i];}
@@ -231,5 +234,7 @@ int main(int argc,char **argv)
         if(!amr_ota_protocol_feed(&protocol,b,n,emit,NULL))return 3;
         if(protocol.reset_pending){CHECK(amr_ota_protocol_response_sent(&protocol));}
     }
+    fprintf(stderr,"{\"candidate_programs\":%u,\"candidate_program_bytes\":%u,\"metadata_read_bytes\":%u}\n",
+            candidate_programs,candidate_program_bytes,metadata_read_bytes);
     return ferror(stdin)?4:0;
 }

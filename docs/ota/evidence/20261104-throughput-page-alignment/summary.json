@@ -1,0 +1,63 @@
+{
+  "installed_version_unchanged": "0x6d80d1fd",
+  "new_build_version": "0xc7f3489b",
+  "hardware_or_RK_service_changed": false,
+  "host_tests": "83/83 passed",
+  "upload_and_QUERY_build": "passed",
+  "real_C_8192_byte_comparison": [
+    {
+      "candidate_programs": 65,
+      "candidate_program_bytes": 8256,
+      "metadata_read_bytes": 35068
+    },
+    {
+      "candidate_programs": 34,
+      "candidate_program_bytes": 8256,
+      "metadata_read_bytes": 27388
+    }
+  ],
+  "program_call_reduction": 0.47692307692307695,
+  "metadata_read_reduction": 0.2190030797308087,
+  "plans": [
+    {
+      "image_bytes": 8192,
+      "legacy_data_frames": 32,
+      "aligned_data_frames": 33,
+      "legacy_program_calls": 65,
+      "aligned_program_calls": 34,
+      "kind": "static plan count based on receiver page splitting; not target timing"
+    },
+    {
+      "image_bytes": 349732,
+      "legacy_data_frames": 1367,
+      "aligned_data_frames": 1367,
+      "legacy_program_calls": 2734,
+      "aligned_program_calls": 1368,
+      "kind": "static plan count based on receiver page splitting; not target timing"
+    },
+    {
+      "image_bytes": 458752,
+      "legacy_data_frames": 1792,
+      "aligned_data_frames": 1793,
+      "legacy_program_calls": 3585,
+      "aligned_program_calls": 1794,
+      "kind": "static plan count based on receiver page splitting; not target timing"
+    }
+  ],
+  "unchanged_guards": [
+    "physical ESTOP/freshness/maintenance ownership",
+    "page precheck/program/readback and sector erased readback",
+    "per-operation persistent metadata verification",
+    "candidate-only boundaries",
+    "120sec absolute lease",
+    "whole-image CRC/FINISH",
+    "no stage/reset or automatic recovery"
+  ],
+  "profiling": "client per-phase timing and ACK byte counts; target HAL-ms nested storage/network totals in RAM, not additive CPU time",
+  "pending": [
+    "deploy isolated client and combined diagnostic app in coordinated window",
+    "target complete upload within120sec including setup/BEGIN/FINISH",
+    "source snapshot/SDK/firmware final bundle below",
+    "bad-package/disconnect/cancel/real IN03/long-run target cases"
+  ]
+}
