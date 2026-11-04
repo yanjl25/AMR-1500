@@ -13,9 +13,36 @@
 static amr_ota_maintenance_t maintenance;
 static amr_startup_status_t startup __attribute__((section(".ccmram"),aligned(8)));
 static amr_motor_status_t motors[4] __attribute__((section(".ccmram"),aligned(8)));
+/* Private SWD evidence. No ROS/wire change or Flash write. Sources are the
+ * last Supervisor sample for IO/link faults; only OBSERVE identifies the exact
+ * failing Supervisor input. Publish valid last, once per boot. */
+static ss_input_t last_supervisor_input __attribute__((section(".ccmram"),aligned(8)));
+static state_safety_t last_safety;
+static volatile struct {
+    uint32_t captured_ms;
+    amr_ota_maintenance_fault_t transition;
+    ss_input_t supervisor_input;
+    amr_startup_status_t startup;
+    state_safety_t safety;
+    amr_motor_status_t motors[4];
+    bool valid;
+} first_fault __attribute__((section(".ccmram"),aligned(8)));
 static bool initialized;
 static uint32_t ticket_counter,last_command_reason;
 static struct {uint32_t ticket,session;bool pending,exit,done;uint32_t reason;} request;
+
+/* Caller holds the existing short critical section; one bounded RAM copy,
+ * no allocation, IO, formatting, retry, or recovery side effect. */
+static void capture_fault(void)
+{
+    if(first_fault.valid || !maintenance.first_fault.valid)return;
+    first_fault.captured_ms=(uint32_t)xTaskGetTickCount();
+    first_fault.transition=maintenance.first_fault;
+    first_fault.supervisor_input=last_supervisor_input;
+    first_fault.startup=startup;first_fault.safety=last_safety;
+    for(unsigned i=0;i<4;i++)first_fault.motors[i]=motors[i];
+    first_fault.valid=true;
+}
 
 void amr_ota_maintenance_board_tick(ss_input_t *in,const state_safety_t *io)
 {
@@ -37,8 +64,10 @@ void amr_ota_maintenance_board_tick(ss_input_t *in,const state_safety_t *io)
         .charging=in->charging,.confirmed_application=amr_ota_app_phase==AMR_TRIAL_CONFIRMED};
     bool clear=false;
     amr_critical_enter();
+    last_supervisor_input=*in;last_safety=*io;
     if(!initialized){amr_ota_maintenance_init(&maintenance);initialized=true;}
     amr_ota_maintenance_observe(&maintenance,&input);
+    capture_fault();
     if(request.pending){
         request.reason=request.exit?
             amr_ota_maintenance_exit(&maintenance,request.session,input.now_ms,true):
@@ -92,9 +121,9 @@ bool amr_ota_maintenance_board_begin(uint32_t session)
     amr_critical_exit();return ok;
 }
 void amr_ota_maintenance_board_end(bool success)
-{amr_critical_enter();amr_ota_maintenance_end_io(&maintenance,success);amr_critical_exit();}
+{amr_critical_enter();amr_ota_maintenance_end_io(&maintenance,success);capture_fault();amr_critical_exit();}
 void amr_ota_maintenance_board_lost(uint32_t session)
-{amr_critical_enter();amr_ota_maintenance_lost(&maintenance,session);amr_critical_exit();}
+{amr_critical_enter();amr_ota_maintenance_lost(&maintenance,session);capture_fault();amr_critical_exit();}
 bool amr_ota_maintenance_board_writable(void)
 {
     amr_critical_enter();bool ok=initialized && amr_ota_maintenance_write_allowed(&maintenance,(uint32_t)xTaskGetTickCount());

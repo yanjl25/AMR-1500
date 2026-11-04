@@ -2,6 +2,14 @@
 #include <string.h>
 
 static void advance(uint32_t *v) { if (++*v == 0u) ++*v; }
+static void freeze_fault(amr_ota_maintenance_t *m,amr_ota_fault_source_t source,uint32_t reason)
+{
+    if(m->first_fault.valid)return;
+    m->first_fault.input=m->last_input;
+    m->first_fault.reason=reason;m->first_fault.source=source;
+    m->first_fault.owner_session=m->owner_session;m->first_fault.epoch=m->epoch;
+    m->first_fault.valid=true;
+}
 static bool fresh(const amr_ota_maintenance_t *m,uint32_t now)
 {return m && m->observed && (uint32_t)(now-m->stamp_ms)<30u;}
 static uint32_t admission(const amr_ota_maintenance_t *m,uint32_t now)
@@ -23,12 +31,16 @@ void amr_ota_maintenance_observe(amr_ota_maintenance_t *m,const amr_ota_maintena
     if(!in->zero_targets)blocks|=AMR_MAINT_B_ZERO;
     if(!in->confirmed_application)blocks|=AMR_MAINT_B_BOOT;
     if(!m->observed||(uint32_t)(in->now_ms-m->stamp_ms)>100u)m->tracking=false;
+    m->last_input=*in;
     m->observed=true;m->stamp_ms=in->now_ms;m->local_recovery_epoch=in->local_recovery_epoch;
     if(blocks)m->tracking=false;
     else if(!m->tracking){m->tracking=true;m->stable_since_ms=in->now_ms;}
     if(!blocks&&(uint32_t)(in->now_ms-m->stable_since_ms)<1000u)blocks|=AMR_MAINT_B_STABLE;
     m->eligible=blocks==0;
-    if(m->state==AMR_MAINT_ACTIVE && blocks){m->state=AMR_MAINT_FAULT;advance(&m->epoch);}
+    if(m->state==AMR_MAINT_ACTIVE && blocks){
+        freeze_fault(m,AMR_MAINT_FAULT_OBSERVE,blocks);
+        m->state=AMR_MAINT_FAULT;advance(&m->epoch);
+    }
     /* Preserve causal link/IO diagnostics until explicit EXIT. A recovered gate
      * does not silently restore writes or clear the motion inhibition. */
     if(m->state==AMR_MAINT_FAULT)m->reason|=blocks;
@@ -72,11 +84,15 @@ void amr_ota_maintenance_end_io(amr_ota_maintenance_t *m,bool success)
 {
     if(!m)return;
     m->busy=false;
-    if(!success&&m->state==AMR_MAINT_ACTIVE){m->state=AMR_MAINT_FAULT;m->reason|=AMR_MAINT_B_IO;advance(&m->epoch);}
+    if(!success&&m->state==AMR_MAINT_ACTIVE){
+        freeze_fault(m,AMR_MAINT_FAULT_IO,AMR_MAINT_B_IO);
+        m->state=AMR_MAINT_FAULT;m->reason|=AMR_MAINT_B_IO;advance(&m->epoch);
+    }
 }
 void amr_ota_maintenance_lost(amr_ota_maintenance_t *m,uint32_t session)
 {
     if(m&&m->state==AMR_MAINT_ACTIVE&&m->owner_session==session){
+        freeze_fault(m,AMR_MAINT_FAULT_LINK,AMR_MAINT_B_LINK);
         m->state=AMR_MAINT_FAULT;m->reason|=AMR_MAINT_B_LINK;advance(&m->epoch);
     }
 }

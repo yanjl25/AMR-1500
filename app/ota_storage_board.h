@@ -24,6 +24,14 @@ typedef struct {
 #if AMR_OTA_UPLOAD_INTEGRATION
     bool port_saved,port_failed,writing;
     ota_cooperate_policy_t cooperate;
+    /* RAM-only, first failed SPI byte until MCU restart. cause:
+     * 1 maintenance write gate, 2 owner/context, 3 read/lease/safety gate,
+     * 4 HAL SPI. status words are sampled at capture, not historical inputs. */
+    struct {
+        uint32_t cause,stamp_ms,lease_started_ms,spi_sr,hal_status;
+        uint32_t maintenance[12];
+        bool valid,writing;
+    } first_byte_failure;
     uint32_t saved_cr1,saved_cr2;
     uint32_t pins[4][6]; /* MODER/OTYPER/OSPEEDR/PUPDR/AFR0/ODR */
 #endif

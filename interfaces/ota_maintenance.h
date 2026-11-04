@@ -21,11 +21,23 @@ typedef struct {
     bool fresh, physical_estop, stationary, holding, zero_targets;
     bool charging_known, charging, confirmed_application;
 } amr_ota_maintenance_input_t;
+/* RAM-only first transition evidence, retained across EXIT/ENTER until init.
+ * IO/link evidence uses the last observed input, not a new physical sample. */
+typedef enum { AMR_MAINT_FAULT_NONE, AMR_MAINT_FAULT_OBSERVE,
+               AMR_MAINT_FAULT_IO, AMR_MAINT_FAULT_LINK } amr_ota_fault_source_t;
+typedef struct {
+    amr_ota_maintenance_input_t input;
+    uint32_t reason, owner_session, epoch;
+    amr_ota_fault_source_t source;
+    bool valid;
+} amr_ota_maintenance_fault_t;
 typedef struct {
     amr_ota_maintenance_state_t state;
     uint32_t reason, epoch, owner_session, stamp_ms, stable_since_ms;
     uint32_t local_recovery_epoch, exit_recovery_epoch, accepted, rejected;
     bool observed, tracking, eligible, busy;
+    amr_ota_maintenance_input_t last_input;
+    amr_ota_maintenance_fault_t first_fault;
 } amr_ota_maintenance_t;
 
 void amr_ota_maintenance_init(amr_ota_maintenance_t *);

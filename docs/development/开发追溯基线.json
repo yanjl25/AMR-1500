@@ -6345,7 +6345,8 @@
       ],
       "test": "tools/check_ota_layout.py",
       "action": "新增",
-      "kind": "平台私有声明/实现"
+      "kind": "平台私有声明/实现",
+      "diagnostic_design": "docs/ota/13-独立下载通道与坏包验证方案.md §30; first failed SPI byte guard/context/HAL evidence; candidate scope unchanged"
     },
     {
       "path": "interfaces/ota_stationary.h",
@@ -6485,7 +6486,8 @@
       ],
       "test": "tests/unit/test_ota_maintenance.c",
       "action": "新增",
-      "kind": "公共契约"
+      "kind": "公共契约",
+      "diagnostic_design": "docs/ota/13-独立下载通道与坏包验证方案.md §30; first cause retained across recovery and re-enter; host verified"
     },
     {
       "path": "services/update/ota_maintenance.c",
@@ -6502,7 +6504,8 @@
       ],
       "test": "tests/unit/test_ota_maintenance.c",
       "action": "新增",
-      "kind": "模块内部"
+      "kind": "模块内部",
+      "diagnostic_design": "docs/ota/13-独立下载通道与坏包验证方案.md §30; first cause retained across recovery and re-enter; host verified"
     },
     {
       "path": "tests/unit/test_ota_maintenance.c",
@@ -6519,7 +6522,8 @@
       ],
       "test": "tests/unit/test_ota_maintenance.c",
       "action": "新增",
-      "kind": "模块内部"
+      "kind": "模块内部",
+      "diagnostic_design": "docs/ota/13-独立下载通道与坏包验证方案.md §30; first cause retained across recovery and re-enter; host verified"
     },
     {
       "path": "app/ota_maintenance_board.h",
@@ -6555,7 +6559,8 @@
       ],
       "test": "tests/unit/test_ota_maintenance.c",
       "action": "新增",
-      "kind": "平台私有"
+      "kind": "平台私有",
+      "diagnostic_design": "docs/ota/13-独立下载通道与坏包验证方案.md §30; private once-per-boot first transition/source snapshot; target unverified"
     },
     {
       "path": "app/ota_cooperate_policy.h",

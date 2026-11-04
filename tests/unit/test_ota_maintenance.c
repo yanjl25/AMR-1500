@@ -58,5 +58,29 @@ int main(void)
         assert(amr_ota_maintenance_exit(&m,7,in.now_ms,true));
     }
     setup(0);stable();observe(101);assert(!m.eligible); /* scheduling gap restarts qualification */
+    /* First cause survives later accumulated IO/link failures, restored inputs,
+     * explicit EXIT and a new upload. No stale fault is copied into admission. */
+    setup(100);stable();assert(!m.first_fault.valid);
+    assert(!amr_ota_maintenance_enter(&m,71,in.now_ms));
+    in.fresh=false;in.stationary=false;observe(10);
+    assert(m.first_fault.valid&&m.first_fault.source==AMR_MAINT_FAULT_OBSERVE);
+    assert(m.first_fault.reason==(AMR_MAINT_B_STALE|AMR_MAINT_B_STATIONARY));
+    assert(m.first_fault.owner_session==71&&!m.first_fault.input.fresh);
+    uint32_t first_stamp=m.first_fault.input.now_ms,first_epoch=m.first_fault.epoch;
+    amr_ota_maintenance_end_io(&m,false);amr_ota_maintenance_lost(&m,71);
+    in.fresh=true;in.stationary=true;observe(10);stable();
+    assert(!amr_ota_maintenance_exit(&m,71,in.now_ms,true));
+    assert(!amr_ota_maintenance_enter(&m,72,in.now_ms));
+    amr_ota_maintenance_end_io(&m,false);
+    assert(m.first_fault.source==AMR_MAINT_FAULT_OBSERVE&&m.first_fault.owner_session==71);
+    assert(m.first_fault.input.now_ms==first_stamp&&m.first_fault.epoch==first_epoch);
+    setup(UINT32_MAX-500);stable();assert(!amr_ota_maintenance_enter(&m,73,in.now_ms));
+    amr_ota_maintenance_lost(&m,74);assert(!m.first_fault.valid);
+    amr_ota_maintenance_lost(&m,73);
+    assert(m.first_fault.source==AMR_MAINT_FAULT_LINK&&m.first_fault.reason==AMR_MAINT_B_LINK);
+    setup(0);stable();assert(!amr_ota_maintenance_enter(&m,75,in.now_ms));
+    amr_ota_maintenance_end_io(&m,false);
+    assert(m.first_fault.source==AMR_MAINT_FAULT_IO&&m.first_fault.reason==AMR_MAINT_B_IO);
+    assert(m.first_fault.input.now_ms==in.now_ms);
     puts("ota_maintenance: owner/stale/charging/holding/fault/link/busy/IN03/wrap PASS");return 0;
 }

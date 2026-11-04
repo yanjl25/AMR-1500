@@ -28,6 +28,9 @@ WANTED = {
     ("tasks.c", "amr_lift_config"): "lift_config",
 }
 OPTIONAL_WANTED = {
+    ('ota_maintenance_board.c', 'first_fault'): 'first_ota_fault',
+    ('ota_maintenance_board.c', 'maintenance'): 'ota_maintenance',
+    ('ota_tcp_board.c', 'storage'): 'ota_storage',
     ('mechanism_topics.c', 's_first_fault'): 'first_mechanism_fault',
     ('bms_task.c', 's_status'): 'bms_client_status',
     ('microros_task.c', 's_agent_monitor'): 'agent_monitor',

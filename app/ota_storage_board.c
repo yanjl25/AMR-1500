@@ -130,9 +130,24 @@ static bool spi_byte(void *context,uint8_t tx,uint8_t *rx)
 {
     amr_ota_storage_t *s=context;
 #if AMR_OTA_UPLOAD_INTEGRATION
-    if(s->writing&&!amr_ota_maintenance_board_writable())return false;
-#endif
+    uint32_t cause=0;HAL_StatusTypeDef status=HAL_OK;
+    if(s->writing&&!amr_ota_maintenance_board_writable())cause=1;
+    else if(!owns(s))cause=2;
+    else if(!readonly_gate(s))cause=3;
+    else {status=HAL_SPI_TransmitReceive(&s->spi,&tx,rx,1,20);if(status!=HAL_OK)cause=4;}
+    if(!cause)return true;
+    if(!s->first_byte_failure.valid){
+        s->first_byte_failure.cause=cause;s->first_byte_failure.stamp_ms=HAL_GetTick();
+        s->first_byte_failure.lease_started_ms=s->lease_started_ms;
+        s->first_byte_failure.spi_sr=SPI1->SR;s->first_byte_failure.hal_status=(uint32_t)status;
+        s->first_byte_failure.writing=s->writing;
+        amr_ota_maintenance_board_status(s->first_byte_failure.maintenance);
+        s->first_byte_failure.valid=true;
+    }
+    return false;
+#else
     return owns(s) && readonly_gate(s) && HAL_SPI_TransmitReceive(&s->spi,&tx,rx,1,20)==HAL_OK;
+#endif
 }
 static bool read_nor(void *c,uint32_t a,uint8_t *p,size_t n)
 {amr_ota_storage_t *s=c;return owns(s)&&readonly_gate(s)&&amr_ota_nor_read(&s->nor,a,p,n);}
