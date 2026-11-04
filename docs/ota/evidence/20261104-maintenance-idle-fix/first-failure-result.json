@@ -1,0 +1,4 @@
+{
+  "exit": 1,
+  "stderr": "Traceback (most recent call last):\n  File \"/home/neardi/amr_ota/checks/maintenance-check-7b16c383.py\", line 26, in <module>\n    compatible(cli('query'));m=cli('enter');assert m['maintenance_state']==1 and m['eligible']\n  File \"/home/neardi/amr_ota/checks/maintenance-check-7b16c383.py\", line 18, in cli\n    raise RuntimeError('No retry: '+command+' failed')\nRuntimeError: No retry: enter failed\n"
+}

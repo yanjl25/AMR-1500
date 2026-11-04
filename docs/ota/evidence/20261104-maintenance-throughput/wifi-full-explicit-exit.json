@@ -1,0 +1,5 @@
+{
+  "stdout": "{\"exit_command_returncode\": 0, \"stdout\": \"{\\n  \\\"upload_state\\\": 0,\\n  \\\"received\\\": 0,\\n  \\\"next_sequence\\\": 0,\\n  \\\"maintenance_state\\\": 3,\\n  \\\"reason\\\": 0,\\n  \\\"epoch\\\": 4,\\n  \\\"owner_session\\\": 0,\\n  \\\"eligible\\\": 1,\\n  \\\"busy\\\": 0,\\n  \\\"recovery_required\\\": 1,\\n  \\\"last_command_reason\\\": 0,\\n  \\\"accepted\\\": 2,\\n  \\\"rejected\\\": 0,\\n  \\\"stamp_ms\\\": 11297190,\\n  \\\"reserved\\\": 0\\n}\\n\", \"stderr\": \"\"}\n{\"stop_returncode\": 0, \"stdout\": \"amr_ota\\n\", \"stderr\": \"\"}\n",
+  "stderr": "",
+  "exit": 0
+}

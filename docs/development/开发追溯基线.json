@@ -9585,9 +9585,10 @@
       "files": [
         "docs/ota/13-独立下载通道与坏包验证方案.md"
       ],
-      "status": "host_passed_target_build_passed_uploaded_firmware_hardware_transfer_not_run",
+      "status": "host_passed_target_build_flash_QUERY_enter_fault_exit_passed_full_upload_failed_pending_first_cause",
       "evidence": [
-        "docs/ota/evidence/20261104-maintenance-upload/summary.json"
+        "docs/ota/evidence/20261104-maintenance-upload/summary.json",
+        "docs/ota/evidence/20261104-maintenance-throughput/summary.json"
       ]
     },
     {
@@ -9609,9 +9610,10 @@
       "files": [
         "docs/ota/13-独立下载通道与坏包验证方案.md"
       ],
-      "status": "host_passed_target_build_passed_uploaded_firmware_hardware_transfer_not_run",
+      "status": "host_passed_target_build_flash_QUERY_enter_fault_exit_passed_full_upload_failed_pending_first_cause",
       "evidence": [
-        "docs/ota/evidence/20261104-maintenance-upload/summary.json"
+        "docs/ota/evidence/20261104-maintenance-upload/summary.json",
+        "docs/ota/evidence/20261104-maintenance-throughput/summary.json"
       ]
     }
   ],
@@ -15359,7 +15361,10 @@
       "files": [
         "docs/ota/13-独立下载通道与坏包验证方案.md"
       ],
-      "evidence": []
+      "evidence": [
+        "docs/ota/evidence/20261104-maintenance-throughput/summary.json"
+      ],
+      "execution_notes": "Partial: ENTER/FAULT/explicit EXIT observed; complete case including actual IN03 recovery and continuous board evidence not run."
     },
     {
       "id": "OTA-TC17",
@@ -15382,12 +15387,15 @@
       "requirements": [
         "OTA-REQ17"
       ],
-      "status": "not_run",
+      "status": "failed",
       "environment": "STM32实际Flash/SPI、物理急停及IN03，需新维护窗口",
       "files": [
         "docs/ota/13-独立下载通道与坏包验证方案.md"
       ],
-      "evidence": []
+      "evidence": [
+        "docs/ota/evidence/20261104-maintenance-throughput/summary.json"
+      ],
+      "execution_notes": "Real candidate DATA failed status5/state4 after about47s; no FINISH, no retry; cancel/disconnect cases and physical readback not run."
     }
   ],
   "packages": [
@@ -16632,17 +16640,18 @@
       "files": [
         "docs/ota/13-独立下载通道与坏包验证方案.md"
       ],
-      "status": "host_and_target_build_passed_hardware_maintenance_upload_pending",
+      "status": "host_build_passed_target_full_upload_failed_requires_first_cause_diagnosis",
       "completion_definition": "主机与构建证据和实板证据分别记录；未烧录不算实板完成",
       "evidence": [
-        "docs/ota/evidence/20261104-maintenance-upload/summary.json"
+        "docs/ota/evidence/20261104-maintenance-upload/summary.json",
+        "docs/ota/evidence/20261104-maintenance-throughput/summary.json"
       ],
       "stage_status": {
         "design": "implemented",
         "code": "implemented",
-        "host": "82_of_82_passed",
-        "target_build": "normal_QUERY_and_lab_upload_passed",
-        "hardware": "new_firmware_flash_QUERY_SPI_release_passed_transfer_not_run"
+        "host": "83_of_83_passed",
+        "target_build": "upload_and_QUERY_compat_passed",
+        "hardware": "flash_readback_60held_QUERY_ENTER_FAULT_EXIT_passed_complete_upload_failed_cancel_disconnect_readback_pending"
       }
     },
     {
@@ -16664,17 +16673,18 @@
       "files": [
         "docs/ota/13-独立下载通道与坏包验证方案.md"
       ],
-      "status": "host_and_target_build_passed_hardware_maintenance_upload_pending",
+      "status": "host_build_passed_target_full_upload_failed_requires_first_cause_diagnosis",
       "completion_definition": "主机与构建证据和实板证据分别记录；未烧录不算实板完成",
       "evidence": [
-        "docs/ota/evidence/20261104-maintenance-upload/summary.json"
+        "docs/ota/evidence/20261104-maintenance-upload/summary.json",
+        "docs/ota/evidence/20261104-maintenance-throughput/summary.json"
       ],
       "stage_status": {
         "design": "implemented",
         "code": "implemented",
-        "host": "82_of_82_passed",
-        "target_build": "normal_QUERY_and_lab_upload_passed",
-        "hardware": "new_firmware_flash_QUERY_SPI_release_passed_transfer_not_run"
+        "host": "83_of_83_passed",
+        "target_build": "upload_and_QUERY_compat_passed",
+        "hardware": "flash_readback_60held_QUERY_ENTER_FAULT_EXIT_passed_complete_upload_failed_cancel_disconnect_readback_pending"
       }
     },
     {
@@ -16696,17 +16706,18 @@
       "files": [
         "docs/ota/13-独立下载通道与坏包验证方案.md"
       ],
-      "status": "host_and_target_build_passed_hardware_maintenance_upload_pending",
+      "status": "host_build_passed_target_full_upload_failed_requires_first_cause_diagnosis",
       "completion_definition": "主机与构建证据和实板证据分别记录；未烧录不算实板完成",
       "evidence": [
-        "docs/ota/evidence/20261104-maintenance-upload/summary.json"
+        "docs/ota/evidence/20261104-maintenance-upload/summary.json",
+        "docs/ota/evidence/20261104-maintenance-throughput/summary.json"
       ],
       "stage_status": {
         "design": "implemented",
         "code": "implemented",
-        "host": "82_of_82_passed",
-        "target_build": "normal_QUERY_and_lab_upload_passed",
-        "hardware": "new_firmware_flash_QUERY_SPI_release_passed_transfer_not_run"
+        "host": "83_of_83_passed",
+        "target_build": "upload_and_QUERY_compat_passed",
+        "hardware": "flash_readback_60held_QUERY_ENTER_FAULT_EXIT_passed_complete_upload_failed_cancel_disconnect_readback_pending"
       }
     }
   ],
@@ -16752,5 +16763,5 @@
     "previous_query_bundle": "historical_not_current",
     "evidence": "docs/ota/evidence/20261030-merge-5551/summary.json"
   },
-  "current_ota_delivery_policy": "installed 7b16c383 normal supervised motion plus explicit laboratory maintenance-upload; STAGE/reset disabled; physical ESTOP held, permits0; RK new service staged not started pending coordination"
+  "current_ota_delivery_policy": "installed fbe5a8fb normal supervised motion plus explicit unsigned laboratory candidate upload; STAGE/reset disabled; failed full upload, explicit EXIT leaves RECOVERY pending new IN03; independent amr_ota stopped; SWD disconnected, first cause and candidate/unchanged-region readback pending"
 }

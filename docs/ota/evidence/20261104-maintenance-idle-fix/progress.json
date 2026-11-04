@@ -1,0 +1,14 @@
+{
+  "source_commit": "fba445d7a98f2419e9a57fd2c1d6d5edd235749f",
+  "new_version": "0x771a2aff",
+  "prior_version": "0x7b16c383",
+  "failure": "persistent_connection_idle_observation_gap_rejects_second_QUERY_before_ENTER",
+  "first_failure_candidate_write_sent": false,
+  "first_failure_maintenance_accepted": 0,
+  "first_failure_all_20_samples_estop_and_permits_zero": true,
+  "fix": "observe physical admission each receive loop; no threshold changes",
+  "host_passed": 82,
+  "host_total": 82,
+  "hardware_fix_validation": "same-connection idle .25/1.25/2sec QUERY passed on771a2aff; subsequent full upload failed120sec lease; holding-gap case unresolved; pushed-car nonzero velocities externally explained",
+  "later_evidence": "../20261104-maintenance-throughput/summary.json"
+}

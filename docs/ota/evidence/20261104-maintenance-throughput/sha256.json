@@ -1,0 +1,13 @@
+{
+  ".gitattributes": "8b9c3028d6467ff3be7c793141927841d70f47f52d0590677438f488ca154992",
+  "flash-result.json": "43a68da37a1c96b380126c3fc4baa991edba319d2c150b4bc728b5a23312059d",
+  "host-tests.log": "beeb5b994770cd992d30aebfc2ab6b270710a57f610eef5ea5167633d081b301",
+  "summary.json": "c1eab99b0495981bc8bb212fe884ed5cf761e053b68a3b413c067506ecde4e1a",
+  "wifi-full-explicit-exit.json": "758a955847f9906e32f9f3212a4e9d1d87fba5594bd9fde54528a794cc772843",
+  "wifi-full-failed.jsonl": "a936cc8717c6307ba764ea507b6a79c2e26da669decd2bcf2281df539622f2eb",
+  "wifi-full-failure-status.json": "44050ea2f42d8475a6b1eb1bb31a573b57f7557d8ac31e63b2c0cee9fa9dcc80",
+  "wifi-full-result.json": "42a37fafcd6a092673d30b787f87446e02798ddc6576ae8b013056e39449174b",
+  "wifi-idle-rejected.jsonl": "ec1b410aa4ec0afb6729e5d8bdce5e5c4bcae3fc099bc08461224c94987e1e5d",
+  "wifi-maintenance-status.json": "141ed3cd7afc134d27defcfb7cc997dd2b2cb5dae8b0512d65ba6d870fe0693b",
+  "wifi-preflight-passed.json": "0822bfd82963392f4fda47d46d5e5fcd96113c6306d62d06bbf3b7e9aa0cdad7"
+}

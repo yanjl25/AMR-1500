@@ -1,0 +1,2 @@
+{"event": "started", "phase": "idle", "elapsed_s": 0.00035144299909006804, "package_bytes": 349228, "package_sha256": "461387912518e847d3d4ba3d99decedf5b57bff5f11ded5cf56f1628eec7d936"}
+{"event": "FAILED_no_retry_no_automatic_recovery", "phase": "idle", "elapsed_s": 0.013768382999842288, "error": "Device rejected operation 6: status=3, state=0"}

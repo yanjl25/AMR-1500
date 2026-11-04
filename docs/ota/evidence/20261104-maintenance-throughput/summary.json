@@ -1,0 +1,43 @@
+{
+  "source_commit": "8b7f32c109a700b6d2ebcf5545705d5c9866d40b",
+  "sealed_version": "0xfbe5a8fb",
+  "app_crc32": "0x47a9302f",
+  "package_sha256": "461387912518e847d3d4ba3d99decedf5b57bff5f11ded5cf56f1628eec7d936",
+  "flash_readback_and_60_held": "passed_before_SWD_disconnected",
+  "host_tests": "83/83 passed",
+  "wifi_first_query": "rejected status=3 state=0; no retry",
+  "current_network_identity": "verified version 0xfbe5a8fb CRC 0x47a9302f cap27 CONFIRMED generation1",
+  "maintenance_status_samples": 3,
+  "maintenance_state": 3,
+  "eligible": 1,
+  "reason": 0,
+  "candidate_write_this_round": true,
+  "service_running": false,
+  "next_condition": "reconnect SWD for first-cause freshness/drive/scheduling inspection; retain ESTOP, do not press IN03",
+  "no_swd_limits": [
+    "cannot independently read actual Flash or physical IO registers",
+    "candidate readback and unchanged-region comparisons pending"
+  ],
+  "preflight": "three eligible1/reason0 NORMAL samples and exact QUERY identity passed after user locked ESTOP",
+  "full_upload": "FAILED DATA opcode2 status5 state4; no retry; FINISH not reached",
+  "transfer_duration_s": 47.072,
+  "task": "fa68340ed9784ce1bdc29a4389918d32",
+  "fault_reason": 4229,
+  "fault_reason_bits": [
+    "STALE=1",
+    "STATIONARY=4",
+    "STABLE=128",
+    "IO=4096"
+  ],
+  "fault_causality": "latched aggregate; earliest cause unknown without frozen board evidence",
+  "candidate_status": "partial or uncertain; not verified; not staged; not installed",
+  "owner_session": 0,
+  "busy": 0,
+  "recovery_required": 1,
+  "cancel_and_interrupt_cases": "not run after full upload failure",
+  "business_or_agent_modified": false,
+  "initial_rejected_reason_decoded": [
+    "physical ESTOP admission not met",
+    "stationary admission not met"
+  ]
+}

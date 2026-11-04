@@ -1,0 +1,5 @@
+{
+  "stdout": "{\"upload_state\": 0, \"received\": 0, \"next_sequence\": 0, \"maintenance_state\": 0, \"reason\": 6, \"epoch\": 1, \"owner_session\": 0, \"eligible\": 0, \"busy\": 0, \"recovery_required\": 0, \"last_command_reason\": 0, \"accepted\": 0, \"rejected\": 0, \"stamp_ms\": 10882400, \"reserved\": 0}\n{\"upload_state\": 0, \"received\": 0, \"next_sequence\": 0, \"maintenance_state\": 0, \"reason\": 6, \"epoch\": 1, \"owner_session\": 0, \"eligible\": 0, \"busy\": 0, \"recovery_required\": 0, \"last_command_reason\": 0, \"accepted\": 0, \"rejected\": 0, \"stamp_ms\": 10883410, \"reserved\": 0}\n{\"upload_state\": 0, \"received\": 0, \"next_sequence\": 0, \"maintenance_state\": 0, \"reason\": 6, \"epoch\": 1, \"owner_session\": 0, \"eligible\": 0, \"busy\": 0, \"recovery_required\": 0, \"last_command_reason\": 0, \"accepted\": 0, \"rejected\": 0, \"stamp_ms\": 10884410, \"reserved\": 0}\n",
+  "stderr": "",
+  "exit": 0
+}
