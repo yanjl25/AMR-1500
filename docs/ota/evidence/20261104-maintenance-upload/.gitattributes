@@ -1,0 +1,2 @@
+# Preserve captured bytes: summary.json records raw SHA256, including EOLs.
+* -text
