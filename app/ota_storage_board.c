@@ -82,7 +82,11 @@ static bool take(void *context)
 {
     amr_ota_storage_t *s=context;
     if (__get_IPSR() || !xTaskGetCurrentTaskHandle() || xSemaphoreTake(s->mutex,0)!=pdTRUE) return false;
-    s->owner=xTaskGetCurrentTaskHandle();s->lease_started_ms=HAL_GetTick();return true;
+    s->owner=xTaskGetCurrentTaskHandle();s->lease_started_ms=HAL_GetTick();
+#if AMR_OTA_UPLOAD_INTEGRATION
+    ota_cooperate_init(&s->cooperate,s->lease_started_ms);
+#endif
+    return true;
 }
 static void release(void *context)
 {
@@ -99,14 +103,28 @@ static uintptr_t owner_id(void *context)
 {(void)context;return __get_IPSR()?0:(uintptr_t)xTaskGetCurrentTaskHandle();}
 static uint32_t millis(void *context){(void)context;return HAL_GetTick();}
 static void cooperate(void *context)
-{(void)context;taskYIELD(); /* Never feed the hardware watchdog from storage. */}
+{
+#if AMR_OTA_UPLOAD_INTEGRATION
+    amr_ota_storage_t *s=context;
+    if(ota_cooperate_byte(&s->cooperate))taskYIELD();
+#else
+    (void)context;taskYIELD();
+#endif
+    /* Never feed the hardware watchdog from storage. */
+}
 static void select_spi(void *context,bool active)
 {
     amr_ota_storage_t *s=context;
     if (!owns(s)) return;
     HAL_GPIO_WritePin(GPIOD,GPIO_PIN_3,active?GPIO_PIN_RESET:GPIO_PIN_SET);
     /* Delay only with CS released. In particular, busy polling yields CPU. */
-    if(!active) vTaskDelay(1);
+    if(!active){
+#if AMR_OTA_UPLOAD_INTEGRATION
+        if(ota_cooperate_delay(&s->cooperate,HAL_GetTick()))vTaskDelay(1);
+#else
+        vTaskDelay(1);
+#endif
+    }
 }
 static bool spi_byte(void *context,uint8_t tx,uint8_t *rx)
 {

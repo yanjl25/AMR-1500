@@ -6556,6 +6556,34 @@
       "test": "tests/unit/test_ota_maintenance.c",
       "action": "新增",
       "kind": "平台私有"
+    },
+    {
+      "path": "app/ota_cooperate_policy.h",
+      "module": "OTA-MOD06",
+      "requirements": [
+        "OTA-REQ17"
+      ],
+      "interfaces": [],
+      "dependencies": [
+        "ota_cooperate_policy"
+      ],
+      "test": "tests/unit/test_ota_cooperate.c",
+      "action": "新增",
+      "kind": "模块私有调度策略"
+    },
+    {
+      "path": "tests/unit/test_ota_cooperate.c",
+      "module": "OTA-MOD06",
+      "requirements": [
+        "OTA-REQ17"
+      ],
+      "interfaces": [],
+      "dependencies": [
+        "ota_cooperate_policy"
+      ],
+      "test": "tests/unit/test_ota_cooperate.c",
+      "action": "新增",
+      "kind": "边界与回绕验证"
     }
   ],
   "modules": [
@@ -7204,7 +7232,9 @@
         "services/update/ota_maintenance.c",
         "tests/unit/test_ota_maintenance.c",
         "app/ota_maintenance_board.h",
-        "app/ota_maintenance_board.c"
+        "app/ota_maintenance_board.c",
+        "app/ota_cooperate_policy.h",
+        "tests/unit/test_ota_cooperate.c"
       ]
     }
   ],

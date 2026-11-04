@@ -6,6 +6,7 @@
 #include "semphr.h"
 #include "task.h"
 #include "stm32f4xx_hal.h"
+#include "ota_cooperate_policy.h"
 /* Board-private. Exactly ONE instance for SPI1/PD3, shared by all users.
  * Construct once before use; constructor does not configure pins or touch NOR.
  * All subsequent callbacks are task-only. No automatic initialization/retry. */
@@ -22,6 +23,7 @@ typedef struct {
     uint32_t lease_started_ms,lease_limit_ms;
 #if AMR_OTA_UPLOAD_INTEGRATION
     bool port_saved,port_failed,writing;
+    ota_cooperate_policy_t cooperate;
     uint32_t saved_cr1,saved_cr2;
     uint32_t pins[4][6]; /* MODER/OTYPER/OSPEEDR/PUPDR/AFR0/ODR */
 #endif
