@@ -65,7 +65,12 @@ void amr_ota_maintenance_board_tick(ss_input_t *in,const state_safety_t *io)
     bool clear=false;
     amr_critical_enter();
     last_supervisor_input=*in;last_safety=*io;
-    if(!initialized){amr_ota_maintenance_init(&maintenance);initialized=true;}
+    if(!initialized){
+        /* .ccmram is NOLOAD; unlike .bss it may retain another image's bytes.
+         * Do not interpret the retained valid byte as evidence this boot. */
+        first_fault.valid=false;
+        amr_ota_maintenance_init(&maintenance);initialized=true;
+    }
     amr_ota_maintenance_observe(&maintenance,&input);
     capture_fault();
     if(request.pending){

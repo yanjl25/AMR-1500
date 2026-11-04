@@ -1,0 +1,10 @@
+{
+  "installed": "0xb75af5e3",
+  "flash_and_60held": "passed",
+  "preflight": "failed: board first_fault valid not zero while pure FSM first_fault valid zero",
+  "root_cause_of_diagnostic_defect": "CCM NOLOAD object missing explicit valid initialization",
+  "original_upload_root_cause": "still unresolved",
+  "network_upload_sent": false,
+  "service_started": false,
+  "fix": "explicit first_fault.valid=false on first Supervisor initialization; no manual RAM patch"
+}
