@@ -31,8 +31,8 @@ def pipe_exact(pipe, size):
 
 
 class Peer:
-    def __init__(self):
-        self.process = subprocess.Popen([PEER], stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+    def __init__(self, maintenance=False):
+        self.process = subprocess.Popen([PEER] + (['--maintenance'] if maintenance else []), stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
         self.server = socket.socket()
         self.server.bind(('127.0.0.1', 0))
         self.server.listen(2)
@@ -77,6 +77,8 @@ class Peer:
                         # Split responses too: client must receive exact lengths.
                         conn.sendall(reply[:11])
                         conn.sendall(reply[11:])
+                        if head[5] == ota.EXIT_MAINTENANCE and struct.unpack_from('<I', reply, 32)[0] == 0:
+                            break
                 except (ConnectionError, socket.timeout, ConnectionResetError, BrokenPipeError):
                     pass
                 except Exception as error:
@@ -108,7 +110,7 @@ class Peer:
 class Interop(unittest.TestCase):
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()
-        self.peer = Peer()
+        self.peer = Peer(getattr(self, 'maintenance', False))
         self.service = ota.UpgradeService(self.temp.name, '127.0.0.1', self.peer.port, True, 2)
         image = bytearray(8192)
         struct.pack_into('<II', image, 0, ota_package.HANDOFF_BASE, ota_package.APP_BASE+257)
@@ -246,6 +248,69 @@ class Interop(unittest.TestCase):
             finally:
                 server.shutdown()
                 thread.join(2)
+
+
+class MaintenanceInterop(unittest.TestCase):
+    maintenance = True
+    setUp = Interop.setUp
+    tearDown = Interop.tearDown
+    transfer = Interop.transfer
+    mutate = Interop.mutate
+
+    def test_explicit_enter_upload_abort_exit(self):
+        self.assertEqual(self.service.execute(dict(command='query'))['capabilities'], 27)
+        entered = self.service.execute(dict(command='enter'))
+        self.assertEqual(entered['maintenance_state'], 1)
+        job = self.transfer()
+        self.assertEqual(job['state'], 'verified')
+        query = self.service.execute(dict(command='query'))
+        self.assertEqual(query['persistent_state'], 1)  # no metadata registration
+        self.assertEqual(query['candidate_bytes'], 0)
+        with self.assertRaisesRegex(ValueError, 'abort'):
+            self.service.execute(dict(command='exit'))
+        # The refused exit closes the link: live data cannot be resumed.
+        status = self.service.execute(dict(command='maintenance-status'))
+        self.assertEqual(status['maintenance_state'], 2)
+        result = self.service.execute(dict(command='exit'))
+        self.assertEqual(result['maintenance_state'], 3)
+        self.assertEqual(result['recovery_required'], 1)
+
+    def test_no_automatic_enter_or_link_resume(self):
+        with self.assertRaisesRegex(ValueError, 'Explicit enter'):
+            self.transfer()
+        self.assertEqual(self.service.execute(dict(command='maintenance-status'))['maintenance_state'], 0)
+        self.service.execute(dict(command='enter'))
+        self.service.close()
+        status = self.service.execute(dict(command='maintenance-status'))
+        self.assertEqual(status['maintenance_state'], 2)
+        with self.assertRaises(ValueError):
+            self.service.execute(dict(command='enter'))
+        self.assertEqual(self.service.execute(dict(command='exit'))['maintenance_state'], 3)
+
+    def test_abort_never_restores_motion(self):
+        self.service.execute(dict(command='enter'))
+        job = self.transfer()
+        self.assertEqual(self.mutate('abort', job)['state'], 'aborted')
+        status = self.service.execute(dict(command='maintenance-status'))
+        self.assertEqual(status['maintenance_state'], 2)  # close latches FAULT
+        self.assertEqual(self.service.execute(dict(command='exit'))['maintenance_state'], 3)
+
+    def test_stage_disabled_and_readonly_service_stays_readonly(self):
+        self.service.execute(dict(command='enter'))
+        job = self.transfer()
+        with self.assertRaisesRegex(ValueError, 'STAGE disabled'):
+            self.mutate('stage', job)
+        self.assertEqual(self.service.load(job['task'])['state'], 'verified')
+        self.assertEqual(self.service.execute(dict(command='query'))['persistent_state'], 1)
+        self.assertEqual(self.mutate('abort', job)['state'], 'aborted')
+        self.assertEqual(self.service.execute(dict(command='exit'))['maintenance_state'], 3)
+        self.service.close()
+        self.service = ota.UpgradeService(self.temp.name, '127.0.0.1', self.peer.port, query_only=True)
+        with patch.object(self.service, 'connect') as connect:
+            for command in ('enter', 'exit', 'maintenance-status', 'transfer'):
+                with self.assertRaisesRegex(ValueError, 'QUERY-only'):
+                    self.service.execute(dict(command=command))
+            connect.assert_not_called()
 
 
 if __name__ == '__main__':

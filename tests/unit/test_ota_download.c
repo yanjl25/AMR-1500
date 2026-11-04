@@ -186,7 +186,7 @@ static void test_wire(void)
     for(size_t n=0;n<used;n++)CHECK(!amr_ota_frame_decode(b,n,&out));
     CHECK(!amr_ota_frame_decode(b,289,&out));b[33]^=1;CHECK(!amr_ota_frame_decode(b,used,&out));b[33]^=1;
     b[7]=1;put(b+28,amr_ota_crc32(b,28));CHECK(!amr_ota_frame_decode(b,used,&out));
-    CHECK(amr_ota_frame_encode(&frame,b,sizeof b,&used));b[5]=8;put(b+28,amr_ota_crc32(b,28));
+    CHECK(amr_ota_frame_encode(&frame,b,sizeof b,&used));b[5]=11;put(b+28,amr_ota_crc32(b,28));
     CHECK(!amr_ota_frame_decode(b,used,&out));
     frame.length=0;frame.payload=NULL;CHECK(amr_ota_frame_encode(&frame,b,sizeof b,&used)&&used==32);
     CHECK(amr_ota_frame_decode(b,used,&out)&&out.length==0);

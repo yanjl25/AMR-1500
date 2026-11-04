@@ -68,6 +68,19 @@ class Tests(unittest.TestCase):
             with patch.object(f,'verify',side_effect=ValueError('bad digest')):
                 with self.assertRaises(ValueError):f.bundle_info(p)
 
+    def test_explicit_maintenance_upload_plan_still_denies_stage_and_reset(self):
+        old = dict(kind='migration_draft', application_policy='integration-query', boot_abi=2,
+                   network_query_only=True, network_reset_allowed=False, baseline_version=1)
+        new = dict(old, application_policy='integration-upload', network_query_only=False,
+                   network_upload_allowed=True, network_stage_allowed=False, baseline_version=2)
+        with patch.object(f,'bundle_info',side_effect=[new,old,dict(kind='rescue_capture')]):
+            plan=f.offline(Path('a'),Path('b'),Path('c'))
+        self.assertEqual(plan['new_application_policy'],'integration-upload')
+        self.assertFalse(plan['other_nor_written'])
+        for key,value in [('network_stage_allowed',True),('network_reset_allowed',True),('network_upload_allowed',False)]:
+            with patch.object(f,'bundle_info',side_effect=[dict(new,**{key:value}),old,dict(kind='rescue_capture')]):
+                with self.assertRaises(RuntimeError):f.offline(Path('a'),Path('b'),Path('c'))
+
     def test_command_is_failure_first_and_preserves_log(self):
         with tempfile.TemporaryDirectory() as tmp:
             out = Path(tmp)/'failed.log'

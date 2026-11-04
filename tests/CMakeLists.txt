@@ -87,6 +87,7 @@ if(NOT MSVC)
     target_compile_options(amr_ota_protocol_peer PRIVATE -Wall -Wextra -Werror -Wpedantic)
 endif()
 add_test(NAME ota_protocol COMMAND amr_ota_protocol_peer --self-test)
+add_test(NAME ota_maintenance_protocol COMMAND amr_ota_protocol_peer --maintenance-self-test)
 
 # Compile the real board power/long-press owners with only HAL tick/IO/RTOS
 # seams replaced. No hardware or relay operations occur in this executable.

@@ -1,6 +1,7 @@
 /* Host-only real C protocol peer. Never built into target firmware. */
 #include "ota_protocol.h"
 #include "ota_boot.h"
+#include "ota_maintenance.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -15,6 +16,8 @@ static amr_ota_protocol_t protocol;
 static unsigned resets, responses;
 static uint32_t now_ms=100;
 static bool allow_reboot=true;
+static bool maintenance_model,read_admitted=true;
+static amr_ota_maintenance_t maintenance;
 static uint8_t last_response[96];
 static uint32_t get32(const uint8_t *p)
 {return (uint32_t)p[0]|(uint32_t)p[1]<<8|(uint32_t)p[2]<<16|(uint32_t)p[3]<<24;}
@@ -25,10 +28,15 @@ static size_t pos(uint32_t a,size_t n)
 static bool read_nor(void *c,uint32_t a,uint8_t *p,size_t n)
 {(void)c;memcpy(p,nor+pos(a,n),n);return true;}
 static bool erase_nor(void *c,uint32_t a)
-{(void)c;CHECK(!(a&4095));memset(nor+pos(a,4096),255,4096);return true;}
+{(void)c;CHECK(!(a&4095));
+ if(maintenance_model)CHECK(amr_ota_maintenance_write_allowed(&maintenance,now_ms)&&
+     amr_ota_range_contains(AMR_OTA_CANDIDATE,AMR_OTA_ROLLBACK-AMR_OTA_CANDIDATE,a,4096));
+ memset(nor+pos(a,4096),255,4096);return true;}
 static bool write_nor(void *c,uint32_t a,const uint8_t *p,size_t n)
 {
     (void)c;CHECK(n&&((a&255)+n<=256));size_t offset=pos(a,n);
+    if(maintenance_model)CHECK(amr_ota_maintenance_write_allowed(&maintenance,now_ms)&&
+        amr_ota_range_contains(AMR_OTA_CANDIDATE,AMR_OTA_ROLLBACK-AMR_OTA_CANDIDATE,a,(uint32_t)n));
     for(size_t i=0;i<n;i++){CHECK((nor[offset+i]&p[i])==p[i]);nor[offset+i]&=p[i];}
     return true;
 }
@@ -53,13 +61,36 @@ static amr_ota_rc_t stage(void *c)
 static bool reboot_allowed(void *c,const amr_ota_image_t *image)
 {(void)c;(void)image;return allow_reboot; /* HOST MODEL ONLY; no target safety claim. */}
 static void reset(void *c){(void)c;resets++;}
+/* HOST MODEL ONLY: observations are generated here, never a target adapter. */
+static void observe(void)
+{
+    amr_ota_maintenance_input_t in={.now_ms=now_ms,.fresh=true,.physical_estop=true,
+        .stationary=true,.holding=true,.zero_targets=true,.charging_known=true,.confirmed_application=true};
+    amr_ota_maintenance_observe(&maintenance,&in);
+}
+static bool m_enter(void *c,uint32_t s)
+{(void)c;return !amr_ota_maintenance_enter(&maintenance,s,now_ms);}
+static bool m_exit(void *c,uint32_t s)
+{(void)c;return !amr_ota_maintenance_exit(&maintenance,s,now_ms,true);}
+static void m_status(void *c,uint32_t w[12])
+{(void)c;memset(w,0,48);w[0]=maintenance.state;w[1]=maintenance.reason;w[2]=maintenance.epoch;
+ w[3]=maintenance.owner_session;w[4]=maintenance.eligible;w[5]=maintenance.busy;
+ w[6]=maintenance.state==AMR_MAINT_RECOVERY;w[8]=maintenance.accepted;w[9]=maintenance.rejected;w[10]=maintenance.stamp_ms;}
+static bool m_read(void *c){(void)c;return read_admitted;}
+static bool m_begin(void *c,uint32_t s)
+{(void)c;return read_admitted&&amr_ota_maintenance_begin_io(&maintenance,s,now_ms);}
+static void m_end(void *c,bool ok){(void)c;amr_ota_maintenance_end_io(&maintenance,ok);}
+static void m_lost(void *c,uint32_t s){(void)c;amr_ota_maintenance_lost(&maintenance,s);}
+static const amr_ota_maintenance_ops_t maintenance_ops={m_enter,m_exit,m_status,m_read,m_begin,m_end,m_lost,false};
 static void connection(void)
 {
-    amr_ota_protocol_io_t io={NULL,snapshot,reboot_allowed,reset,5000,false};
+    amr_ota_protocol_io_t io={NULL,snapshot,reboot_allowed,reset,5000,false,NULL};
+    if(maintenance_model){io.maintenance=&maintenance_ops;io.reset=NULL;io.reboot_allowed=NULL;}
     CHECK(amr_ota_protocol_init(&protocol,&download,&io));
 }
 static void initialize(void)
 {
+    maintenance_model=false;read_admitted=true;
     memset(nor,255,sizeof nor);memset(app,0,sizeof app);
     put32(app,AMR_OTA_HANDOFF_BASE);put32(app+4,AMR_OTA_APP_BASE+257);
     amr_ota_metadata_t m={0};m.state=AMR_OTA_CONFIRMED;
@@ -67,6 +98,12 @@ static void initialize(void)
     amr_ota_io_t io=nor_io();CHECK(amr_ota_metadata_store(&io,&m)==AMR_OTA_OK);
     amr_ota_download_io_t dio={io,NULL,permitted,millis,stage};
     CHECK(amr_ota_download_init(&download,&dio,true,30000));connection();
+}
+static void initialize_maintenance(void)
+{
+    initialize();maintenance_model=true;amr_ota_maintenance_init(&maintenance);
+    for(unsigned i=0;i<=100;i++){observe();now_ms+=10;}
+    observe();connection();
 }
 static bool emit(void *c,const uint8_t *p,size_t n)
 {(void)c;return fwrite(p,1,n,stdout)==n&&fflush(stdout)==0;}
@@ -137,18 +174,60 @@ static void self_test(void)
     CHECK(amr_ota_protocol_response_sent(&protocol)&&resets==1&&protocol.closed);
     puts("ota_protocol: stream/session/deadline/real-stage/TX-drain reset and live recheck passed");
 }
+static void maintenance_test(void)
+{
+    initialize_maintenance();uint8_t metadata[8192],original[512];
+    memcpy(metadata,nor,sizeof metadata);memcpy(original,app,sizeof original);
+    request(AMR_UP_QUERY,99,0,NULL,0,0);CHECK(get32(last_response+92)==27u);
+    request(AMR_UP_MAINTENANCE_STATUS,99,0,NULL,0,0);CHECK(get32(last_response+48)==AMR_MAINT_NORMAL);
+    request(AMR_UP_BEGIN,99,0,NULL,0,0);CHECK(get32(last_response+32)==AMR_UP_GUARD);
+    request(AMR_UP_ENTER_MAINTENANCE,99,1,NULL,0,0);CHECK(get32(last_response+32)==AMR_UP_ARGUMENT);
+    request(AMR_UP_ENTER_MAINTENANCE,99,0,NULL,0,0);CHECK(maintenance.state==AMR_MAINT_ACTIVE);
+    request(AMR_UP_ENTER_MAINTENANCE,100,0,NULL,0,0);CHECK(get32(last_response+32)==AMR_UP_GUARD);
+    uint8_t payload[512],header[64]={0};memcpy(payload,app,sizeof payload);payload[100]=7;
+    memcpy(header,"AMR1",4);put32(header+4,0x00400001);put32(header+8,AMR_OTA_BOARD_CLASS);
+    put32(header+12,AMR_OTA_BOOT_ABI);put32(header+16,AMR_OTA_INTERFACE);put32(header+20,AMR_OTA_APP_BASE);
+    put32(header+24,512);put32(header+28,amr_ota_crc32(payload,512));put32(header+32,7);put32(header+36,1);
+    put32(header+60,amr_ota_crc32(header,60));
+    request(AMR_UP_BEGIN,100,0,header,64,0);CHECK(get32(last_response+32)==AMR_UP_GUARD);
+    request(AMR_UP_BEGIN,99,0,header,64,0);CHECK(get32(last_response+32)==AMR_UP_OK);
+    request(AMR_UP_DATA,99,1,payload,256,0);CHECK(get32(last_response+32)==AMR_UP_OK);
+    request(AMR_UP_DATA,99,1,payload,256,0);CHECK(download.received==256); /* duplicate */
+    request(AMR_UP_DATA,99,2,payload+256,256,256);CHECK(get32(last_response+32)==AMR_UP_OK);
+    request(AMR_UP_FINISH,99,2,NULL,0,0);CHECK(download.state==AMR_UP_VERIFIED);
+    request(AMR_UP_STAGE,99,2,NULL,0,0);CHECK(get32(last_response+32)==AMR_UP_GUARD);
+    request(AMR_UP_REBOOT,99,0,payload,20,0);CHECK(!protocol.reset_pending&&resets==0);
+    CHECK(!memcmp(metadata,nor,sizeof metadata)&&!memcmp(original,app,sizeof app));
+    request(AMR_UP_ABORT,99,2,NULL,0,0);CHECK(maintenance.state==AMR_MAINT_ACTIVE);
+    amr_ota_protocol_disconnect(&protocol);CHECK(maintenance.state==AMR_MAINT_FAULT);
+    connection();read_admitted=false;
+    request(AMR_UP_MAINTENANCE_STATUS,100,0,NULL,0,0);CHECK(get32(last_response+32)==AMR_UP_OK);
+    request(AMR_UP_QUERY,100,0,NULL,0,0);CHECK(get32(last_response+32)==AMR_UP_GUARD);
+    request(AMR_UP_EXIT_MAINTENANCE,99,0,NULL,0,0);CHECK(get32(last_response+32)==AMR_UP_GUARD);
+    read_admitted=true;request(AMR_UP_EXIT_MAINTENANCE,100,0,NULL,0,0);CHECK(get32(last_response+32)==AMR_UP_GUARD);
+    request(AMR_UP_EXIT_MAINTENANCE,99,0,NULL,0,0);CHECK(maintenance.state==AMR_MAINT_RECOVERY&&protocol.close_after_response);
+    CHECK(!amr_ota_protocol_poll(&protocol));amr_ota_protocol_disconnect(&protocol);
+    CHECK(maintenance.state==AMR_MAINT_RECOVERY); /* disconnect never releases inhibit */
+    initialize_maintenance();request(AMR_UP_ENTER_MAINTENANCE,99,0,NULL,0,0);
+    request(AMR_UP_BEGIN,99,0,header,64,0);now_ms+=30000;
+    CHECK(amr_ota_protocol_poll(&protocol)&&maintenance.state==AMR_MAINT_FAULT);
+    puts("maintenance_protocol: candidate-only upload, ownership, gate, timeout, disconnect, explicit exit passed");
+}
 int main(int argc,char **argv)
 {
     if(argc==2&&!strcmp(argv[1],"--self-test")){self_test();return 0;}
+    if(argc==2&&!strcmp(argv[1],"--maintenance-self-test")){maintenance_test();return 0;}
 #ifdef _WIN32
     _setmode(_fileno(stdin),_O_BINARY);_setmode(_fileno(stdout),_O_BINARY);
 #endif
-    initialize();uint8_t prefix[4],b[4096];
+    if(argc==2&&!strcmp(argv[1],"--maintenance"))initialize_maintenance();else initialize();
+    uint8_t prefix[4],b[4096];
     while(fread(prefix,1,4,stdin)==4){
         uint32_t n=get32(prefix);
         if(n==UINT32_MAX){connection();continue;}
         if(!n){amr_ota_protocol_disconnect(&protocol);continue;}
         if(n>sizeof b||fread(b,1,n,stdin)!=n)return 2;
+        if(maintenance_model){now_ms+=10;observe();}
         if(!amr_ota_protocol_feed(&protocol,b,n,emit,NULL))return 3;
         if(protocol.reset_pending){CHECK(amr_ota_protocol_response_sent(&protocol));}
     }

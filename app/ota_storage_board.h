@@ -19,6 +19,12 @@ typedef struct {
     bool (*safety_gate)(void *);
     void *gate_context;
     amr_ota_image_t active;
+    uint32_t lease_started_ms,lease_limit_ms;
+#if AMR_OTA_UPLOAD_INTEGRATION
+    bool port_saved,port_failed,writing;
+    uint32_t saved_cr1,saved_cr2;
+    uint32_t pins[4][6]; /* MODER/OTYPER/OSPEEDR/PUPDR/AFR0/ODR */
+#endif
 } amr_ota_storage_t;
 bool amr_ota_storage_create(amr_ota_storage_t *, bool (*)(void *), void *,
     bool unsigned_lab,uint32_t idle_ms,uint32_t lease_ms,amr_ota_worker_io_t *);

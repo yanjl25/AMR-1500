@@ -15,6 +15,9 @@
 #include "task.h"
 #include "microros_task.h"
 #include "../config/startup_boot_config.h"
+#if AMR_OTA_UPLOAD_INTEGRATION
+#include "ota_maintenance_board.h"
+#endif
 #if AMR_OTA_APP
 #include "ota_trial_board.h"
 #endif
@@ -136,6 +139,9 @@ void amr_startup_board_tick(amr_time_us_t now, bool system_healthy)
             .drives_ok=in->drives_valid && in->drives_healthy};
         amr_ota_app_observe((uint32_t)xTaskGetTickCount()*(uint32_t)portTICK_PERIOD_MS,&health);
     }
+#endif
+#if AMR_OTA_UPLOAD_INTEGRATION
+    amr_ota_maintenance_board_tick(in,&s_snapshot.safety);
 #endif
     (void)amr_startup_update(in);
 #if AMR_ENABLE_VELOCITY_TOPICS

@@ -5,7 +5,9 @@
 #define AMR_OTA_WIRE_HEADER 32u
 #define AMR_OTA_WIRE_PAYLOAD 256u
 typedef enum { AMR_UP_BEGIN=1,AMR_UP_DATA,AMR_UP_FINISH,AMR_UP_STAGE,
-               AMR_UP_ABORT,AMR_UP_QUERY,AMR_UP_REBOOT } amr_ota_opcode_t;
+               AMR_UP_ABORT,AMR_UP_QUERY,AMR_UP_REBOOT,
+               AMR_UP_ENTER_MAINTENANCE,AMR_UP_EXIT_MAINTENANCE,
+               AMR_UP_MAINTENANCE_STATUS } amr_ota_opcode_t;
 typedef struct {
     uint32_t session,sequence,offset;
     uint16_t flags,length;

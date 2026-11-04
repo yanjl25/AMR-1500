@@ -6469,6 +6469,93 @@
       "test": "CTest microros_service_wait：空队列及就绪/错误路径回归",
       "action": "新增：Service等待集就绪检查，板测待完成",
       "kind": "主机回归测试"
+    },
+    {
+      "path": "interfaces/ota_maintenance.h",
+      "module": "OTA-MOD06",
+      "requirements": [
+        "OTA-REQ16",
+        "OTA-REQ17"
+      ],
+      "interfaces": [
+        "OTA-IF17"
+      ],
+      "dependencies": [
+        "ota_maintenance"
+      ],
+      "test": "tests/unit/test_ota_maintenance.c",
+      "action": "新增",
+      "kind": "公共契约"
+    },
+    {
+      "path": "services/update/ota_maintenance.c",
+      "module": "OTA-MOD06",
+      "requirements": [
+        "OTA-REQ16",
+        "OTA-REQ17"
+      ],
+      "interfaces": [
+        "OTA-IF17"
+      ],
+      "dependencies": [
+        "ota_maintenance"
+      ],
+      "test": "tests/unit/test_ota_maintenance.c",
+      "action": "新增",
+      "kind": "模块内部"
+    },
+    {
+      "path": "tests/unit/test_ota_maintenance.c",
+      "module": "OTA-MOD06",
+      "requirements": [
+        "OTA-REQ16",
+        "OTA-REQ17"
+      ],
+      "interfaces": [
+        "OTA-IF17"
+      ],
+      "dependencies": [
+        "ota_maintenance"
+      ],
+      "test": "tests/unit/test_ota_maintenance.c",
+      "action": "新增",
+      "kind": "模块内部"
+    },
+    {
+      "path": "app/ota_maintenance_board.h",
+      "module": "OTA-MOD06",
+      "requirements": [
+        "OTA-REQ16",
+        "OTA-REQ17"
+      ],
+      "interfaces": [
+        "OTA-IF17"
+      ],
+      "dependencies": [
+        "startup_supervisor",
+        "ota_stationary"
+      ],
+      "test": "tests/unit/test_ota_maintenance.c",
+      "action": "新增",
+      "kind": "平台私有"
+    },
+    {
+      "path": "app/ota_maintenance_board.c",
+      "module": "OTA-MOD06",
+      "requirements": [
+        "OTA-REQ16",
+        "OTA-REQ17"
+      ],
+      "interfaces": [
+        "OTA-IF17"
+      ],
+      "dependencies": [
+        "startup_supervisor",
+        "ota_stationary"
+      ],
+      "test": "tests/unit/test_ota_maintenance.c",
+      "action": "新增",
+      "kind": "平台私有"
     }
   ],
   "modules": [
@@ -7103,6 +7190,21 @@
         "cmake/ota-integration-query.cmake",
         "tools/ota_metadata_install.py",
         "tests/test_ota_metadata_install.py"
+      ]
+    },
+    {
+      "id": "OTA-MOD06",
+      "name": "升级维护状态与启动禁动桥接",
+      "requirements": [
+        "OTA-REQ16",
+        "OTA-REQ17"
+      ],
+      "files": [
+        "interfaces/ota_maintenance.h",
+        "services/update/ota_maintenance.c",
+        "tests/unit/test_ota_maintenance.c",
+        "app/ota_maintenance_board.h",
+        "app/ota_maintenance_board.c"
       ]
     }
   ],
@@ -9432,6 +9534,49 @@
       "evidence": [
         "docs/ota/evidence/20261029-tcp-tools/summary.json"
       ]
+    },
+    {
+      "id": "OTA-REQ16",
+      "name": "显式升级维护与IN03本地恢复",
+      "priority": "P0",
+      "source": "用户2026-11-04确认维护准入/断连锁定/退出后新IN03",
+      "modules": [
+        "OTA-MOD06"
+      ],
+      "tests": [
+        "OTA-TC16",
+        "OTA-TC16H"
+      ],
+      "packages": [
+        "OTA-WP08A",
+        "OTA-WP08B",
+        "OTA-WP08C"
+      ],
+      "files": [
+        "docs/ota/13-独立下载通道与坏包验证方案.md"
+      ],
+      "status": "implemented_host_and_target_build_validation_in_progress_hardware_not_run"
+    },
+    {
+      "id": "OTA-REQ17",
+      "name": "仅候选区上传校验且禁止登记与重启",
+      "priority": "P0",
+      "source": "用户2026-11-04确认维护准入/断连锁定/退出后新IN03",
+      "modules": [
+        "OTA-MOD06"
+      ],
+      "tests": [
+        "OTA-TC17",
+        "OTA-TC17H"
+      ],
+      "packages": [
+        "OTA-WP08B",
+        "OTA-WP08C"
+      ],
+      "files": [
+        "docs/ota/13-独立下载通道与坏包验证方案.md"
+      ],
+      "status": "implemented_host_and_target_build_validation_in_progress_hardware_not_run"
     }
   ],
   "interfaces": [
@@ -12789,6 +12934,28 @@
         "cmake/ota-query-server.cmake",
         "docs/ota/13-独立下载通道与坏包验证方案.md"
       ]
+    },
+    {
+      "id": "OTA-IF17",
+      "name": "维护状态/独占owner/本地恢复",
+      "requirements": [
+        "OTA-REQ16",
+        "OTA-REQ17"
+      ],
+      "files": [
+        "interfaces/ota_maintenance.h"
+      ]
+    },
+    {
+      "id": "OTA-IF18",
+      "name": "AU01追加维护控制与64字节状态",
+      "requirements": [
+        "OTA-REQ16",
+        "OTA-REQ17"
+      ],
+      "files": [
+        "interfaces/ota_protocol.h"
+      ]
     }
   ],
   "tests": [
@@ -15129,6 +15296,58 @@
         "docs/ota/evidence/20261102-current-rescue/summary.json"
       ],
       "execution_scope": "主机假SPI，实际写入未执行"
+    },
+    {
+      "id": "OTA-TC16",
+      "name": "显式升级维护与IN03本地恢复离线",
+      "requirements": [
+        "OTA-REQ16"
+      ],
+      "status": "not_run",
+      "environment": "主机纯状态机、真实C协议与Python回环",
+      "files": [
+        "docs/ota/13-独立下载通道与坏包验证方案.md"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "OTA-TC16H",
+      "name": "显式升级维护与IN03本地恢复实板",
+      "requirements": [
+        "OTA-REQ16"
+      ],
+      "status": "not_run",
+      "environment": "STM32实际Flash/SPI、物理急停及IN03，需新维护窗口",
+      "files": [
+        "docs/ota/13-独立下载通道与坏包验证方案.md"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "OTA-TC17",
+      "name": "仅候选区上传校验且禁止登记与重启离线",
+      "requirements": [
+        "OTA-REQ17"
+      ],
+      "status": "not_run",
+      "environment": "主机纯状态机、真实C协议与Python回环",
+      "files": [
+        "docs/ota/13-独立下载通道与坏包验证方案.md"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "OTA-TC17H",
+      "name": "仅候选区上传校验且禁止登记与重启实板",
+      "requirements": [
+        "OTA-REQ17"
+      ],
+      "status": "not_run",
+      "environment": "STM32实际Flash/SPI、物理急停及IN03，需新维护窗口",
+      "files": [
+        "docs/ota/13-独立下载通道与坏包验证方案.md"
+      ],
+      "evidence": []
     }
   ],
   "packages": [
@@ -16356,6 +16575,69 @@
         "host": "pending",
         "target_hardware": "not_run"
       }
+    },
+    {
+      "id": "OTA-WP08A",
+      "name": "维护状态与启动联锁",
+      "requirements": [
+        "OTA-REQ16"
+      ],
+      "tests": [
+        "OTA-TC16",
+        "OTA-TC16H"
+      ],
+      "packages": [
+        "OTA-WP07"
+      ],
+      "files": [
+        "docs/ota/13-独立下载通道与坏包验证方案.md"
+      ],
+      "status": "implemented_validation_in_progress",
+      "completion_definition": "主机与构建证据和实板证据分别记录；未烧录不算实板完成"
+    },
+    {
+      "id": "OTA-WP08B",
+      "name": "维护协议与候选区板级适配",
+      "requirements": [
+        "OTA-REQ16",
+        "OTA-REQ17"
+      ],
+      "tests": [
+        "OTA-TC16",
+        "OTA-TC16H",
+        "OTA-TC17",
+        "OTA-TC17H"
+      ],
+      "packages": [
+        "OTA-WP08A"
+      ],
+      "files": [
+        "docs/ota/13-独立下载通道与坏包验证方案.md"
+      ],
+      "status": "implemented_validation_in_progress",
+      "completion_definition": "主机与构建证据和实板证据分别记录；未烧录不算实板完成"
+    },
+    {
+      "id": "OTA-WP08C",
+      "name": "工具链、封存及实板接收验证",
+      "requirements": [
+        "OTA-REQ16",
+        "OTA-REQ17"
+      ],
+      "tests": [
+        "OTA-TC16",
+        "OTA-TC16H",
+        "OTA-TC17",
+        "OTA-TC17H"
+      ],
+      "packages": [
+        "OTA-WP08B"
+      ],
+      "files": [
+        "docs/ota/13-独立下载通道与坏包验证方案.md"
+      ],
+      "status": "implemented_validation_in_progress",
+      "completion_definition": "主机与构建证据和实板证据分别记录；未烧录不算实板完成"
     }
   ],
   "planned_files": [
@@ -16366,7 +16648,7 @@
   ],
   "contract_update_date": "2026-10-19",
   "readiness_design": "docs/development/10-开发工作包与进度计划.md",
-  "updated_date": "2026-10-22",
+  "updated_date": "2026-11-04",
   "velocity_topics_design_version": "0.4.0",
   "velocity_topics_delivery": {
     "scope": "frozen firmware flashed and RK debug environment/held ESTOP readonly delivered; RK business excluded",
@@ -16400,5 +16682,5 @@
     "previous_query_bundle": "historical_not_current",
     "evidence": "docs/ota/evidence/20261030-merge-5551/summary.json"
   },
-  "current_ota_delivery_policy": "normal supervised motion + QUERY only; old permanent-readonly bundle historical; maintenance window and fresh rescue capture required"
+  "current_ota_delivery_policy": "installed cf93f4bc QUERY-only; explicit laboratory maintenance-upload candidate under offline validation, STAGE/reset disabled, not deployed"
 }

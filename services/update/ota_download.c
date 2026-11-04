@@ -4,7 +4,7 @@ static uint32_t get(const uint8_t *p){return (uint32_t)p[0]|(uint32_t)p[1]<<8|(u
 static void put(uint8_t *p,uint32_t v){for(unsigned i=0;i<4;i++)p[i]=(uint8_t)(v>>(8*i));}
 bool amr_ota_frame_encode(const amr_ota_frame_t *f,uint8_t *out,size_t capacity,size_t *used)
 {
-    if(!f||!out||!used||f->opcode<1||f->opcode>7||f->flags>1||
+    if(!f||!out||!used||f->opcode<1||f->opcode>10||f->flags>1||
        f->length>256||(!f->payload&&f->length)||capacity<32u+f->length)return false;
     memset(out,0,32);memcpy(out,"AU01",4);out[4]=1;out[5]=f->opcode;out[6]=(uint8_t)f->flags;
     put(out+8,f->session);put(out+12,f->sequence);put(out+16,f->offset);
@@ -15,7 +15,7 @@ bool amr_ota_frame_encode(const amr_ota_frame_t *f,uint8_t *out,size_t capacity,
 }
 bool amr_ota_frame_decode(const uint8_t *p,size_t size,amr_ota_frame_t *out)
 {
-    if(!p||!out||size<32||memcmp(p,"AU01",4)||p[4]!=1||p[5]<1||p[5]>7||
+    if(!p||!out||size<32||memcmp(p,"AU01",4)||p[4]!=1||p[5]<1||p[5]>10||
        p[6]>1||p[7]||p[22]||p[23]||get(p+28)!=amr_ota_crc32(p,28))return false;
     uint16_t n=(uint16_t)((uint16_t)p[20]|(uint16_t)p[21]<<8);
     if(n>256||size!=32u+n||get(p+24)!=amr_ota_crc32(p+32,n))return false;

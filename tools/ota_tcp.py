@@ -22,12 +22,13 @@ import zlib
 import ota_package
 
 BEGIN, DATA, FINISH, STAGE, ABORT, QUERY, REBOOT = range(1, 8)
+ENTER_MAINTENANCE, EXIT_MAINTENANCE, MAINTENANCE_STATUS = range(8, 11)
 MAX_PACKAGE = ota_package.APP_SIZE + 64
 MAX_CONTROL = 1024 * 1024
 
 
 def encode(op, session, sequence=0, offset=0, payload=b'', flags=0):
-    if not 1 <= op <= 7 or flags not in (0, 1) or len(payload) > 256:
+    if not 1 <= op <= 10 or flags not in (0, 1) or len(payload) > 256:
         raise ValueError('Invalid frame')
     head = struct.pack('<4sBBBBIIIHHI', b'AU01', 1, op, flags, 0, session,
                        sequence, offset, len(payload), 0, zlib.crc32(payload))
@@ -48,7 +49,7 @@ def receive(stream):
     head = exact(stream, 32)
     magic, version, op, flags, reserved, sid, seq, off, size, reserved2, crc = struct.unpack(
         '<4sBBBBIIIHHI', head[:28])
-    if (magic != b'AU01' or version != 1 or not 1 <= op <= 7 or flags not in (0, 1)
+    if (magic != b'AU01' or version != 1 or not 1 <= op <= 10 or flags not in (0, 1)
             or reserved or reserved2 or size > 256 or zlib.crc32(head[:28]) != struct.unpack_from('<I', head, 28)[0]):
         raise ValueError('Invalid response header')
     body = exact(stream, size)
@@ -80,13 +81,18 @@ class Device:
         status, state, received, next_sequence = struct.unpack_from('<4I', body)
         if status:
             raise ValueError(f'Device rejected operation {op}: status={status}, state={state}')
-        if len(body) != (64 if op == QUERY else 16):
+        if len(body) != (64 if op in (QUERY, ENTER_MAINTENANCE, EXIT_MAINTENANCE, MAINTENANCE_STATUS) else 16):
             raise ValueError('Wrong operation response length')
         result = dict(upload_state=state, received=received, next_sequence=next_sequence)
         if op == QUERY:
             names = ('persistent_state', 'generation', 'active_version', 'active_crc32',
                      'candidate_version', 'candidate_crc32', 'candidate_bytes', 'interface',
                      'app_base', 'boot_abi', 'board_class', 'capabilities')
+            result.update(zip(names, struct.unpack_from('<12I', body, 16)))
+        elif op in (ENTER_MAINTENANCE, EXIT_MAINTENANCE, MAINTENANCE_STATUS):
+            names = ('maintenance_state', 'reason', 'epoch', 'owner_session', 'eligible',
+                     'busy', 'recovery_required', 'last_command_reason', 'accepted', 'rejected',
+                     'stamp_ms', 'reserved')
             result.update(zip(names, struct.unpack_from('<12I', body, 16)))
         return result
 
@@ -181,6 +187,31 @@ class UpgradeService:
                 # Do not keep the STM32 maintenance lease between diagnostics.
                 if self.query_only:
                     self.close()
+        if command in ('enter', 'exit', 'maintenance-status'):
+            try:
+                dev = self.connect()
+                if command == 'maintenance-status':
+                    return dev.request(MAINTENANCE_STATUS, sequence=0)
+                if command == 'enter':
+                    query = dev.query()
+                    self.compatible(query)
+                    if not query['capabilities'] & 16:
+                        raise ValueError('Firmware does not provide explicit maintenance control')
+                    return dev.request(ENTER_MAINTENANCE, sequence=0)
+                # An EXIT after link loss is explicit recovery, never an upload
+                # resume. Owner-session is only a fence, not authentication.
+                if self.live_task:
+                    raise ValueError('Explicitly abort the live candidate before exit')
+                status = dev.request(MAINTENANCE_STATUS, sequence=0)
+                if status['maintenance_state'] not in (1, 2) or not status['owner_session']:
+                    raise ValueError('No active/fault maintenance owner to exit')
+                dev.session = status['owner_session']
+                result = dev.request(EXIT_MAINTENANCE, sequence=0)
+                self.close()
+                return result
+            except Exception:
+                self.close()
+                raise
         if command == 'transfer':
             if not self.lab or request.get('unsigned_lab') is not True:
                 raise ValueError('Explicit unsigned-lab enable required at both ends')
@@ -206,6 +237,13 @@ class UpgradeService:
                 self.compatible(query)
                 if query['persistent_state'] != 1 or not query['capabilities'] & 8:
                     raise ValueError('Device not CONFIRMED or unsigned lab disabled')
+                if not query['capabilities'] & 2:
+                    raise ValueError('Firmware upload disabled')
+                if query['capabilities'] & 16:
+                    maintenance = dev.request(MAINTENANCE_STATUS, sequence=0)
+                    if (maintenance['maintenance_state'] != 1 or not maintenance['eligible'] or
+                            maintenance['busy'] or maintenance['owner_session'] != dev.session):
+                        raise ValueError('Explicit enter on this live connection required; no automatic enter/resume')
                 dev.request(BEGIN, package[:64], sequence=0)
                 for offset in range(0, len(package) - 64, 256):
                     dev.sequence += 1
@@ -235,6 +273,14 @@ class UpgradeService:
             raise ValueError('Only a live uncommitted upload can be aborted')
         if command == 'reboot' and job['state'] not in ('staged', 'stage_uncertain', 'reboot_uncertain'):
             raise ValueError('Task has not been explicitly staged')
+        if command == 'stage':
+            try:
+                query = self.connect().query()
+            except Exception:
+                self.close()
+                raise
+            if query['capabilities'] & 16 and not query['capabilities'] & 32:
+                raise ValueError('STAGE disabled in this maintenance-upload firmware')
         # Persist uncertainty before mutating persistent state or requesting reset.
         prior_state = job['state']
         job['state'] = {'stage': 'stage_uncertain', 'reboot': 'reboot_uncertain', 'abort': 'abort_pending'}[command]
@@ -254,6 +300,8 @@ class UpgradeService:
             else:
                 query = dev.query()
                 self.compatible(query)
+                if not query['capabilities'] & 4:
+                    raise ValueError('Explicit reboot disabled by firmware')
                 if not self.match(job, query):
                     raise ValueError('No matching STAGED candidate; refusing reset')
                 info = job['package']
@@ -318,7 +366,7 @@ def main():
     call = sub.add_parser('call')
     call.add_argument('--control-port', type=int, default=8891)
     call.add_argument('--token-file', type=Path, default=Path('/var/lib/amr_ota/control.token'))
-    call.add_argument('command', choices=['query', 'status', 'transfer', 'stage', 'abort', 'reboot'])
+    call.add_argument('command', choices=['query', 'status', 'enter', 'exit', 'maintenance-status', 'transfer', 'stage', 'abort', 'reboot'])
     call.add_argument('--task')
     call.add_argument('--sha256')
     call.add_argument('--unsigned-lab', action='store_true')

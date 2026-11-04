@@ -3,7 +3,7 @@
 #include <stdbool.h>
 #include <stdint.h>
 
-/* OTA-IF13. Pure, single-owner state machine. No HAL, RTOS, Flash or ROS.
+/* OTA-IF17. Pure, single-owner state machine. No HAL, RTOS, Flash or ROS.
  * A session is a stale-request fence, NOT authentication. Nonzero owner survives
  * link loss. No state change here may directly enable an actuator. */
 typedef enum { AMR_MAINT_NORMAL, AMR_MAINT_ACTIVE, AMR_MAINT_FAULT,

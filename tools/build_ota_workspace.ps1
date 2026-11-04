@@ -1,5 +1,5 @@
 param(
-    [ValidateSet('Host','Target','OffsetTarget','MigrationBaseline','TcpResources','StorageAdapter','QueryServer','IntegrationQuery','Bootloader')][string]$Mode = 'Host',
+    [ValidateSet('Host','Target','OffsetTarget','MigrationBaseline','TcpResources','StorageAdapter','QueryServer','IntegrationQuery','IntegrationUpload','Bootloader')][string]$Mode = 'Host',
     [switch]$RunTests,
     [switch]$UnsignedLab,
     [string]$HostCompiler = 'C:/Program Files/mingw64/bin/gcc.exe',
@@ -7,7 +7,8 @@ param(
 )
 $ErrorActionPreference = 'Stop'
 if ($RunTests -and $Mode -ne 'Host') { throw 'RunTests is host-only' }
-if ($UnsignedLab -and $Mode -ne 'Bootloader') { throw 'UnsignedLab is Bootloader-only' }
+if ($UnsignedLab -and $Mode -notin @('Bootloader','IntegrationUpload')) { throw 'UnsignedLab requires Bootloader or IntegrationUpload' }
+if ($Mode -eq 'IntegrationUpload' -and -not $UnsignedLab) { throw 'IntegrationUpload requires explicit -UnsignedLab; laboratory only' }
 $otaRoot = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..'))
 $otaBuild = Join-Path $otaRoot ('build/ota-' + $Mode.ToLowerInvariant())
 if ($UnsignedLab) { $otaBuild += '-lab' }
@@ -27,13 +28,16 @@ if ($Mode -eq 'Host') {
     if ($Mode -eq 'StorageAdapter') { $otaProfile = 'cmake/ota-storage-adapter.cmake' }
     if ($Mode -eq 'QueryServer') { $otaProfile = 'cmake/ota-query-server.cmake' }
     if ($Mode -eq 'IntegrationQuery') { $otaProfile = 'cmake/ota-integration-query.cmake' }
+    if ($Mode -eq 'IntegrationUpload') { $otaProfile = 'cmake/ota-integration-upload.cmake' }
+    $otaUploadLab = 'OFF'
+    if ($Mode -eq 'IntegrationUpload' -and $UnsignedLab) { $otaUploadLab = 'ON' }
     & python (Join-Path $otaRoot 'tools/prepare_ota_workspace.py') --verify-only
     if ($LASTEXITCODE -ne 0) { throw 'Pinned SDK verification failed' }
     & cmake -S $otaRoot -B $otaBuild -G Ninja `
         -C (Join-Path $otaRoot $otaProfile) `
         '-DAMR_TARGET=target' `
         "-DCMAKE_TOOLCHAIN_FILE=$otaRoot/cmake/arm-none-eabi.cmake" `
-        "-DAMR_TOOLCHAIN_ROOT=$ArmToolchain"
+        "-DAMR_TOOLCHAIN_ROOT=$ArmToolchain" "-DAMR_OTA_ALLOW_UNSIGNED_UPLOAD_LAB=$otaUploadLab"
 }
 if ($LASTEXITCODE -ne 0) { throw 'Configuration failed' }
 & cmake --build $otaBuild -j 6
@@ -47,6 +51,7 @@ if ($Mode -ne 'Host') {
     if ($Mode -eq 'StorageAdapter') { $otaKind = 'storage' }
     if ($Mode -eq 'QueryServer') { $otaKind = 'storage' }
     if ($Mode -eq 'IntegrationQuery') { $otaKind = 'integration' }
+    if ($Mode -eq 'IntegrationUpload') { $otaKind = 'upload' }
     if ($Mode -eq 'Bootloader') { $otaKind = 'bootloader'; $otaElf = 'amr_bootloader.elf' }
     & python (Join-Path $otaRoot 'tools/check_ota_layout.py') `
         (Join-Path $otaBuild $otaElf) --kind $otaKind `

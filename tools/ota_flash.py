@@ -1,4 +1,4 @@
-"""SWD maintenance update of a sealed integration-query bundle. Default: offline plan.
+"""SWD maintenance update of a sealed supervised OTA bundle. Default: offline plan.
 
 Only lower 512KiB internal Flash and 8KiB OTA journals may change. No motion,
 IN03, Agent manipulation, protection changes, chip erase or automatic retries.
@@ -56,15 +56,19 @@ def offline(draft, installed, rescue):
     new, old, recovery = bundle_info(draft), bundle_info(installed), bundle_info(rescue)
     require(new['kind'] == old['kind'] == 'migration_draft' and
             recovery['kind'] == 'rescue_capture', 'Wrong bundle types')
-    require(new.get('application_policy') == old.get('application_policy') == 'integration-query',
-            'Only normal commissioning + QUERY bundles supported')
+    require(new.get('application_policy') in ('integration-query','integration-upload') and
+            old.get('application_policy') in ('integration-query','integration-upload'),
+            'Only explicit supervised QUERY or laboratory maintenance-upload bundles supported')
     require(new['boot_abi'] == old['boot_abi'] == 2 and
-            new.get('network_query_only') and not new.get('network_reset_allowed'),
+            not new.get('network_reset_allowed') and
+            (new.get('network_query_only') if new['application_policy']=='integration-query' else
+             new.get('network_upload_allowed') and not new.get('network_stage_allowed')),
             'Unsupported Boot ABI or network policy')
     return dict(new_version=hex(new['baseline_version']), old_version=hex(old['baseline_version']),
                 internal_range='0x08000000..0x0807ffff', nor_range='0x700000..0x701fff',
                 upper_internal_preserved=True, other_nor_written=False, options_written=False,
-                fresh_backup_scope='full internal 1MiB + overwritten NOR 8KiB only')
+                fresh_backup_scope='full internal 1MiB + overwritten NOR 8KiB only',
+                new_application_policy=new['application_policy'])
 
 
 def save(path, value):

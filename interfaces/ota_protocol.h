@@ -4,6 +4,21 @@
 
 #define AMR_OTA_QUERY_SIZE 64u
 #define AMR_OTA_REBOOT_SIZE 20u
+
+/* Optional OTA-IF14 control plane. All callbacks share the protocol context;
+ * status is 12 copied u32 words, no borrowed pointers. read_allowed must not
+ * touch Flash. begin/end bracket a whole synchronous operation, including
+ * error paths. lost never releases motion. NULL preserves legacy semantics. */
+typedef struct {
+    bool (*enter)(void *,uint32_t);
+    bool (*exit)(void *,uint32_t);
+    void (*status)(void *,uint32_t[12]);
+    bool (*read_allowed)(void *);
+    bool (*begin)(void *,uint32_t);
+    void (*end)(void *,bool);
+    void (*lost)(void *,uint32_t);
+    bool stage_enabled;
+} amr_ota_maintenance_ops_t;
 typedef struct {
     void *context;
     bool (*snapshot)(void *, amr_ota_metadata_t *);
@@ -13,6 +28,7 @@ typedef struct {
     void (*reset)(void *);
     uint32_t frame_timeout_ms; /* 1..INT32_MAX, absolute partial-frame deadline */
     bool query_only; /* explicit commissioning whitelist, independent of package format */
+    const amr_ota_maintenance_ops_t *maintenance;
 } amr_ota_protocol_io_t;
 typedef struct {
     amr_ota_download_t *download;
@@ -21,7 +37,8 @@ typedef struct {
     size_t used, expected;
     uint32_t bound_session;
     uint32_t frame_started_ms;
-    bool closed, reset_pending;
+    bool closed, reset_pending, close_after_response;
+    uint32_t maintenance_session;
 } amr_ota_protocol_t;
 /* One owner/connection; no heap, sockets, HAL, ROS or internal Flash writes.
  * emit must synchronously COPY/send the borrowed response (<=96 bytes).

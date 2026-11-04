@@ -1,0 +1,6 @@
+# Deployment is a separate maintenance operation. First verify the installed
+# upload firmware, capability 27 and an approved stationary ESTOP-held window.
+# This changes only amr_ota; no Agent or business service is added/restarted.
+services:
+  amr-ota:
+    command: [serve, --device, "${AMR_STM32_IP:?set the verified STM32 IP}", --device-port, "8890", --unsigned-lab]

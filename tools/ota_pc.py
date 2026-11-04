@@ -10,9 +10,10 @@ import ota_package
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--rk', required=True, help='SSH target, e.g. neardi@192.168.58.2')
+    parser.add_argument('--rk', required=True, help='SSH target, e.g. neardi@192.168.2.65')
+    parser.add_argument('--interactive-auth', action='store_true', help='Allow local SSH password prompt; never stores credentials')
     parser.add_argument('--container', default='amr_ota')
-    parser.add_argument('command', choices=['query', 'status', 'transfer', 'stage', 'abort', 'reboot'])
+    parser.add_argument('command', choices=['query', 'status', 'enter', 'exit', 'maintenance-status', 'transfer', 'stage', 'abort', 'reboot'])
     parser.add_argument('--package', type=Path)
     parser.add_argument('--task')
     parser.add_argument('--sha256')
@@ -34,7 +35,7 @@ def main():
             data = stream.read(ota_package.APP_SIZE + 65)
         ota_package.inspect(data)
         command.extend(['--stdin', '--unsigned-lab'])
-    elif args.command != 'query':
+    elif args.command in ('status', 'stage', 'abort', 'reboot'):
         if not args.task:
             parser.error('Task ID required')
         command.extend(['--task', args.task])
@@ -44,7 +45,7 @@ def main():
             command.extend(['--sha256', args.sha256])
     # SSH uses a remote shell: quote each remote argument, never interpolate raw
     # task IDs/filenames/container names into a shell command.
-    result = subprocess.run(['ssh', '-o', 'BatchMode=yes', '--', args.rk,
+    result = subprocess.run(['ssh', '-o', 'BatchMode=no' if args.interactive_auth else 'BatchMode=yes', '--', args.rk,
                              shlex.join(command)], input=data, timeout=180)
     raise SystemExit(result.returncode)
 

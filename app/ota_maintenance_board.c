@@ -1,0 +1,102 @@
+#include "ota_maintenance_board.h"
+#include "ota_stationary.h"
+#include "ota_trial_board.h"
+#include "safety_channel.h"
+#include "cmd_snapshot.h"
+#include "velocity_topics.h"
+#include "critical.h"
+#include "FreeRTOS.h"
+#include "task.h"
+#include "stm32f4xx_hal.h"
+#include <string.h>
+
+static amr_ota_maintenance_t maintenance;
+static amr_startup_status_t startup __attribute__((section(".ccmram"),aligned(8)));
+static amr_motor_status_t motors[4] __attribute__((section(".ccmram"),aligned(8)));
+static bool initialized;
+static uint32_t ticket_counter,last_command_reason;
+static struct {uint32_t ticket,session;bool pending,exit,done;uint32_t reason;} request;
+
+void amr_ota_maintenance_board_tick(ss_input_t *in,const state_safety_t *io)
+{
+    amr_startup_read(&startup);
+    amr_critical_enter();
+    for(unsigned i=0;i<4;i++)amr_motor_read_status((amr_motor_role_t)i,&motors[i]);
+    bool physical=amr_safety_channel_di(AMR_DI_IN13);
+    amr_critical_exit();
+    uint32_t tick_ms=(uint32_t)xTaskGetTickCount();
+    uint32_t now=tick_ms*1000u;
+    amr_ota_maintenance_input_t input={
+        .now_ms=tick_ms,.local_recovery_epoch=startup.recovery_epoch,
+        .fresh=in->io_valid && (uint32_t)(now-in->io_stamp_us)<100000u &&
+               in->hold_valid && (uint32_t)(now-in->hold_stamp_us)<100000u,
+        .physical_estop=physical && io->estop,
+        .stationary=amr_ota_query_stationary(&startup,io,motors,now),
+        .holding=in->holding,.zero_targets=in->zero_targets,
+        .charging_known=in->bms_valid && in->bms_online && (uint32_t)(now-in->bms_stamp_us)<3000000u,
+        .charging=in->charging,.confirmed_application=amr_ota_app_phase==AMR_TRIAL_CONFIRMED};
+    bool clear=false;
+    amr_critical_enter();
+    if(!initialized){amr_ota_maintenance_init(&maintenance);initialized=true;}
+    amr_ota_maintenance_observe(&maintenance,&input);
+    if(request.pending){
+        request.reason=request.exit?
+            amr_ota_maintenance_exit(&maintenance,request.session,input.now_ms,true):
+            amr_ota_maintenance_enter(&maintenance,request.session,input.now_ms);
+        clear=!request.reason;
+        last_command_reason=request.reason;request.pending=false;request.done=true;
+    }
+    in->maintenance_active=maintenance.state==AMR_MAINT_ACTIVE||maintenance.state==AMR_MAINT_FAULT;
+    in->maintenance_recovery_required=maintenance.state==AMR_MAINT_RECOVERY;
+    amr_critical_exit();
+    if(clear){cmd_snapshot_invalidate();amr_velocity_topics_ready(false,VT_REJECT_RECOVERY,now);}
+}
+static bool command(uint32_t session,bool exit)
+{
+    if(__get_IPSR() || !xTaskGetCurrentTaskHandle() || !session)return false;
+    amr_critical_enter();
+    if(!initialized || request.pending){amr_critical_exit();return false;}
+    if(++ticket_counter==0)++ticket_counter;
+    uint32_t ticket=ticket_counter;
+    request.ticket=ticket;request.session=session;request.exit=exit;
+    request.done=false;request.pending=true;
+    amr_critical_exit();
+    uint32_t start=HAL_GetTick();
+    for(;;){
+        amr_critical_enter();
+        if(request.ticket==ticket && request.done){bool ok=!request.reason;amr_critical_exit();return ok;}
+        if((uint32_t)(HAL_GetTick()-start)>=100u){
+            if(request.ticket==ticket)request.pending=false;
+            last_command_reason=AMR_MAINT_B_STALE;amr_critical_exit();return false;
+        }
+        amr_critical_exit();vTaskDelay(1);
+    }
+}
+bool amr_ota_maintenance_board_enter(uint32_t session){return command(session,false);}
+bool amr_ota_maintenance_board_exit(uint32_t session){return command(session,true);}
+void amr_ota_maintenance_board_status(uint32_t out[12])
+{
+    uint32_t now=(uint32_t)xTaskGetTickCount();
+    amr_critical_enter();memset(out,0,12*sizeof(*out));
+    out[0]=maintenance.state;out[1]=maintenance.reason|last_command_reason;
+    if(!initialized || (uint32_t)(now-maintenance.stamp_ms)>=30u)out[1]|=AMR_MAINT_B_STALE;
+    out[2]=maintenance.epoch;out[3]=maintenance.owner_session;
+    out[4]=initialized && maintenance.eligible && (uint32_t)(now-maintenance.stamp_ms)<30u;
+    out[5]=maintenance.busy;out[6]=maintenance.state==AMR_MAINT_RECOVERY;
+    out[7]=last_command_reason;out[8]=maintenance.accepted;out[9]=maintenance.rejected;
+    out[10]=maintenance.stamp_ms;amr_critical_exit();
+}
+bool amr_ota_maintenance_board_begin(uint32_t session)
+{
+    amr_critical_enter();bool ok=initialized && amr_ota_maintenance_begin_io(&maintenance,session,(uint32_t)xTaskGetTickCount());
+    amr_critical_exit();return ok;
+}
+void amr_ota_maintenance_board_end(bool success)
+{amr_critical_enter();amr_ota_maintenance_end_io(&maintenance,success);amr_critical_exit();}
+void amr_ota_maintenance_board_lost(uint32_t session)
+{amr_critical_enter();amr_ota_maintenance_lost(&maintenance,session);amr_critical_exit();}
+bool amr_ota_maintenance_board_writable(void)
+{
+    amr_critical_enter();bool ok=initialized && amr_ota_maintenance_write_allowed(&maintenance,(uint32_t)xTaskGetTickCount());
+    amr_critical_exit();return ok;
+}

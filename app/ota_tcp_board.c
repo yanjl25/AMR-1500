@@ -5,10 +5,15 @@
 #include "lwip/sockets.h"
 #include "lwip/errno.h"
 #include <string.h>
-#if (!AMR_OTA_MIGRATION_READONLY && !AMR_OTA_QUERY_INTEGRATION) || !AMR_OTA_TCP_SERVER
+#if (!AMR_OTA_MIGRATION_READONLY && !AMR_OTA_QUERY_INTEGRATION && !AMR_OTA_UPLOAD_INTEGRATION) || !AMR_OTA_TCP_SERVER
 #error "QUERY server requires an explicit commissioning or integration profile"
 #endif
+#if AMR_OTA_UPLOAD_INTEGRATION
+const uint32_t amr_ota_upload_policy_marker=UINT32_C(0x55504C44);
+const uint32_t amr_ota_query_policy_marker=0;
+#else
 const uint32_t amr_ota_query_policy_marker=UINT32_C(0x51525931);
+#endif
 #if AMR_OTA_QUERY_INTEGRATION
 const uint32_t amr_ota_integration_query_marker=UINT32_C(0x51494E54);
 #endif
@@ -35,7 +40,7 @@ static bool safety_gate(void *context)
     amr_critical_exit();
     amr_time_us_t now=(uint32_t)xTaskGetTickCount()*1000u;
     const bool safe=
-#if AMR_OTA_QUERY_INTEGRATION
+#if AMR_OTA_QUERY_INTEGRATION || AMR_OTA_UPLOAD_INTEGRATION
         amr_ota_query_stationary(&startup,&state.safety,motors,now);
 #else
         amr_ota_stationary(&startup,&state.safety,motors,now);
@@ -51,7 +56,11 @@ static bool emit(void *context,const uint8_t *p,size_t size)
 {
     int fd=*(int *)context;uint32_t began=HAL_GetTick();
     while(size){
-        if(!safety_gate(NULL)||(uint32_t)(HAL_GetTick()-began)>=200u)return false;
+        /* RAM status/denial replies must remain available when admission fails. */
+#if !AMR_OTA_UPLOAD_INTEGRATION
+        if(!safety_gate(NULL))return false;
+#endif
+        if((uint32_t)(HAL_GetTick()-began)>=200u)return false;
         int sent=lwip_send(fd,p,size,0);
         if(sent<=0)return false;
         p+=sent;size-=(size_t)sent;
@@ -62,8 +71,8 @@ static void task(void *unused)
 {
     (void)unused;amr_ota_worker_io_t io;
     /* No unsigned-lab enable and no reset callback: read-only commissioning. */
-    if(!amr_ota_storage_create(&storage,safety_gate,NULL,false,30000,120000,&io))goto stopped;
-    io.protocol.query_only=true;
+    if(!amr_ota_storage_create(&storage,safety_gate,NULL,AMR_OTA_UPLOAD_INTEGRATION!=0,30000,120000,&io))goto stopped;
+    io.protocol.query_only=AMR_OTA_UPLOAD_INTEGRATION==0;
     if(!amr_ota_worker_init(&worker,&io))goto stopped;
     int listener=lwip_socket(AF_INET,SOCK_STREAM,0);
     if(listener<0)goto stopped;
@@ -94,6 +103,17 @@ static void task(void *unused)
             if(!amr_ota_worker_feed(&worker,bytes,(size_t)n,emit,&fd))break;
         }
         if(worker.active)(void)amr_ota_worker_close(&worker);
+#if AMR_OTA_UPLOAD_INTEGRATION
+        /* Bounded FIN/drain after EXIT ACK. Never turn a lost ACK into recovery. */
+        if(worker.protocol.close_after_response){
+            (void)lwip_shutdown(fd,SHUT_WR);
+            uint32_t until=HAL_GetTick();
+            while((uint32_t)(HAL_GetTick()-until)<200u){
+                int n=lwip_recv(fd,bytes,sizeof bytes,0);
+                if(n==0 || (n<0&&errno!=EWOULDBLOCK&&errno!=EAGAIN))break;
+            }
+        }
+#endif
         lwip_close(fd);
     }
 stopped:

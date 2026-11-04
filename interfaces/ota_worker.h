@@ -9,8 +9,14 @@ typedef struct {
     bool (*try_lock)(void *);
     void (*unlock)(void *);
     uintptr_t (*owner_id)(void *); /* nonzero task identity; never ISR */
-    bool (*readonly_allowed)(void *); /* actual permanent readonly + fresh gate */
-    bool (*prepare)(void *); /* initialize/verify Flash under acquired lease */
+    /* Legacy profiles: permanent readonly + fresh physical gate. Maintenance
+     * profile: confirmed application/task context only; RAM controls remain
+     * reachable under failed admission. Every storage operation separately
+     * checks fresh safety; mutation additionally checks ACTIVE owner. */
+    bool (*readonly_allowed)(void *);
+    /* Legacy: initialize/verify Flash. Maintenance: reserve without touching
+     * pins; Flash is initialized lazily for an admitted command. */
+    bool (*prepare)(void *);
     amr_ota_download_io_t download;
     amr_ota_protocol_io_t protocol;
     uint32_t idle_timeout_ms;
