@@ -1,0 +1,4 @@
+{
+  "exit": 1,
+  "stderr": "Traceback (most recent call last):\n  File \"/home/neardi/amr_ota/checks/maintenance-check-c7f3489b.py\", line 35, in <module>\n    job=cli('transfer','--stdin','--unsigned-lab',data=package);assert job['state']=='verified'\n  File \"/home/neardi/amr_ota/checks/maintenance-check-c7f3489b.py\", line 18, in cli\n    raise RuntimeError('No retry: '+command+' failed')\nRuntimeError: No retry: transfer failed\n"
+}

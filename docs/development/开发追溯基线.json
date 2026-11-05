@@ -6594,6 +6594,42 @@
       "test": "tests/unit/test_ota_cooperate.c",
       "action": "新增",
       "kind": "边界与回绕验证"
+    },
+    {
+      "path": "vendor/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_eth.c",
+      "module": "MOD-01",
+      "requirements": [
+        "REQ-01",
+        "REQ-09",
+        "OTA-REQ17"
+      ],
+      "interfaces": [],
+      "dependencies": [
+        "STM32 HAL",
+        "CMSIS"
+      ],
+      "test": "tests/test_eth_transmit_timeout.py",
+      "action": "修改",
+      "kind": "供应商驱动本地最小补丁",
+      "design": "§33: actual HAL timeout/OWN/topology; target recovery unverified"
+    },
+    {
+      "path": "vendor/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_eth.h",
+      "module": "MOD-01",
+      "requirements": [
+        "REQ-01",
+        "REQ-09",
+        "OTA-REQ17"
+      ],
+      "interfaces": [],
+      "dependencies": [
+        "STM32 HAL",
+        "CMSIS"
+      ],
+      "test": "tests/test_eth_transmit_timeout.py",
+      "action": "保留",
+      "kind": "供应商接口与构建身份输入",
+      "design": "§33: actual HAL timeout/OWN/topology; target recovery unverified"
     }
   ],
   "modules": [
@@ -6649,7 +6685,9 @@
         "tests/unit/test_bms_hold_nc.c",
         "tests/host/power_hold/FreeRTOS.h",
         "tests/host/power_hold/stm32f4xx_hal.h",
-        "tests/host/power_hold/task.h"
+        "tests/host/power_hold/task.h",
+        "vendor/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_eth.c",
+        "vendor/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_eth.h"
       ]
     },
     {
@@ -7264,7 +7302,8 @@
       ],
       "tests": [
         "TC-01",
-        "TC-02"
+        "TC-02",
+        "OTA-TC19"
       ]
     },
     {
@@ -8049,7 +8088,8 @@
       "tests": [
         "TC-01",
         "TC-02",
-        "TC-09"
+        "TC-09",
+        "OTA-TC19"
       ]
     },
     {
@@ -9599,9 +9639,10 @@
       "evidence": [
         "docs/ota/evidence/20261104-maintenance-upload/summary.json",
         "docs/ota/evidence/20261104-maintenance-throughput/summary.json",
-        "docs/ota/evidence/20261104-maintenance-first-cause-target/summary.json"
+        "docs/ota/evidence/20261104-maintenance-first-cause-target/summary.json",
+        "docs/ota/evidence/20261105-concentrated-network-failure/summary.json"
       ],
-      "execution_notes": "Installed6d80d1fd: flash/60held/first-cause capture/EXIT/NOR preservation passed; unique full upload failed right velocity SDO age101ms. Offline priority fix9c52b61a host83/83 and upload/QUERY builds passed, NOT flashed; throughput and remaining target cases pending."
+      "execution_notes": "20261105 installedc7 flash/60held passed; full upload failed network TX; FAULT held, BMS/Agent offline, no EXIT or retry. OfflineHAL fix1e3a74f9 host84/84 and builds passed, not deployed."
     },
     {
       "id": "OTA-REQ17",
@@ -9614,7 +9655,8 @@
       "tests": [
         "OTA-TC17",
         "OTA-TC17H",
-        "OTA-TC18"
+        "OTA-TC18",
+        "OTA-TC19"
       ],
       "packages": [
         "OTA-WP08B",
@@ -9628,9 +9670,10 @@
         "docs/ota/evidence/20261104-maintenance-upload/summary.json",
         "docs/ota/evidence/20261104-maintenance-throughput/summary.json",
         "docs/ota/evidence/20261104-maintenance-first-cause-target/summary.json",
-        "docs/ota/evidence/20261104-throughput-page-alignment/summary.json"
+        "docs/ota/evidence/20261104-throughput-page-alignment/summary.json",
+        "docs/ota/evidence/20261105-concentrated-network-failure/summary.json"
       ],
-      "execution_notes": "Offline page-aligned client and passive profiling passed host83/83, upload/QUERY builds; c7f3489b NOT deployed. Target remains6d80d1fd, complete120s upload still unverified."
+      "execution_notes": "20261105 installedc7 flash/60held passed; full upload failed network TX; FAULT held, BMS/Agent offline, no EXIT or retry. OfflineHAL fix1e3a74f9 host84/84 and builds passed, not deployed."
     }
   ],
   "interfaces": [
@@ -15379,9 +15422,10 @@
       ],
       "evidence": [
         "docs/ota/evidence/20261104-maintenance-throughput/summary.json",
-        "docs/ota/evidence/20261104-maintenance-first-cause-target/summary.json"
+        "docs/ota/evidence/20261104-maintenance-first-cause-target/summary.json",
+        "docs/ota/evidence/20261105-concentrated-network-failure/summary.json"
       ],
-      "execution_notes": "Installed6d80d1fd: flash/60held/first-cause capture/EXIT/NOR preservation passed; unique full upload failed right velocity SDO age101ms. Offline priority fix9c52b61a host83/83 and upload/QUERY builds passed, NOT flashed; throughput and remaining target cases pending."
+      "execution_notes": "20261105 installedc7 flash/60held passed; full upload failed network TX; FAULT held, BMS/Agent offline, no EXIT or retry. OfflineHAL fix1e3a74f9 host84/84 and builds passed, not deployed."
     },
     {
       "id": "OTA-TC17",
@@ -15411,9 +15455,10 @@
       ],
       "evidence": [
         "docs/ota/evidence/20261104-maintenance-throughput/summary.json",
-        "docs/ota/evidence/20261104-maintenance-first-cause-target/summary.json"
+        "docs/ota/evidence/20261104-maintenance-first-cause-target/summary.json",
+        "docs/ota/evidence/20261105-concentrated-network-failure/summary.json"
       ],
-      "execution_notes": "Installed6d80d1fd: flash/60held/first-cause capture/EXIT/NOR preservation passed; unique full upload failed right velocity SDO age101ms. Offline priority fix9c52b61a host83/83 and upload/QUERY builds passed, NOT flashed; throughput and remaining target cases pending."
+      "execution_notes": "20261105 installedc7 flash/60held passed; full upload failed network TX; FAULT held, BMS/Agent offline, no EXIT or retry. OfflineHAL fix1e3a74f9 host84/84 and builds passed, not deployed."
     },
     {
       "id": "OTA-TC18",
@@ -15430,6 +15475,24 @@
       ],
       "evidence": [
         "docs/ota/evidence/20261104-throughput-page-alignment/summary.json"
+      ]
+    },
+    {
+      "id": "OTA-TC19",
+      "name": "真实ETH HAL轮询超时与发送链拓扑回归",
+      "requirements": [
+        "REQ-01",
+        "REQ-09",
+        "OTA-REQ17"
+      ],
+      "status": "passed",
+      "environment": "主机实际vendor函数＋寄存器/时钟桩，不替代真实DMA/PHY",
+      "files": [
+        "tests/test_eth_transmit_timeout.py",
+        "vendor/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_eth.c"
+      ],
+      "evidence": [
+        "docs/ota/evidence/20261105-concentrated-network-failure/summary.json"
       ]
     }
   ],
@@ -16680,7 +16743,8 @@
       "evidence": [
         "docs/ota/evidence/20261104-maintenance-upload/summary.json",
         "docs/ota/evidence/20261104-maintenance-throughput/summary.json",
-        "docs/ota/evidence/20261104-maintenance-first-cause-target/summary.json"
+        "docs/ota/evidence/20261104-maintenance-first-cause-target/summary.json",
+        "docs/ota/evidence/20261105-concentrated-network-failure/summary.json"
       ],
       "stage_status": {
         "design": "implemented",
@@ -16689,7 +16753,7 @@
         "target_build": "upload_and_QUERY_compat_passed",
         "hardware": "flash_readback_60held_QUERY_ENTER_FAULT_EXIT_passed_complete_upload_failed_cancel_disconnect_readback_pending"
       },
-      "execution_notes": "Installed6d80d1fd: flash/60held/first-cause capture/EXIT/NOR preservation passed; unique full upload failed right velocity SDO age101ms. Offline priority fix9c52b61a host83/83 and upload/QUERY builds passed, NOT flashed; throughput and remaining target cases pending."
+      "execution_notes": "20261105 installedc7 flash/60held passed; full upload failed network TX; FAULT held, BMS/Agent offline, no EXIT or retry. OfflineHAL fix1e3a74f9 host84/84 and builds passed, not deployed."
     },
     {
       "id": "OTA-WP08B",
@@ -16715,7 +16779,8 @@
       "evidence": [
         "docs/ota/evidence/20261104-maintenance-upload/summary.json",
         "docs/ota/evidence/20261104-maintenance-throughput/summary.json",
-        "docs/ota/evidence/20261104-maintenance-first-cause-target/summary.json"
+        "docs/ota/evidence/20261104-maintenance-first-cause-target/summary.json",
+        "docs/ota/evidence/20261105-concentrated-network-failure/summary.json"
       ],
       "stage_status": {
         "design": "implemented",
@@ -16724,7 +16789,7 @@
         "target_build": "upload_and_QUERY_compat_passed",
         "hardware": "flash_readback_60held_QUERY_ENTER_FAULT_EXIT_passed_complete_upload_failed_cancel_disconnect_readback_pending"
       },
-      "execution_notes": "Installed6d80d1fd: flash/60held/first-cause capture/EXIT/NOR preservation passed; unique full upload failed right velocity SDO age101ms. Offline priority fix9c52b61a host83/83 and upload/QUERY builds passed, NOT flashed; throughput and remaining target cases pending."
+      "execution_notes": "20261105 installedc7 flash/60held passed; full upload failed network TX; FAULT held, BMS/Agent offline, no EXIT or retry. OfflineHAL fix1e3a74f9 host84/84 and builds passed, not deployed."
     },
     {
       "id": "OTA-WP08C",
@@ -16752,7 +16817,8 @@
         "docs/ota/evidence/20261104-maintenance-upload/summary.json",
         "docs/ota/evidence/20261104-maintenance-throughput/summary.json",
         "docs/ota/evidence/20261104-maintenance-first-cause-target/summary.json",
-        "docs/ota/evidence/20261104-throughput-page-alignment/summary.json"
+        "docs/ota/evidence/20261104-throughput-page-alignment/summary.json",
+        "docs/ota/evidence/20261105-concentrated-network-failure/summary.json"
       ],
       "stage_status": {
         "design": "implemented",
@@ -16761,7 +16827,7 @@
         "target_build": "upload_and_QUERY_compat_passed",
         "hardware": "flash_readback_60held_QUERY_ENTER_FAULT_EXIT_passed_complete_upload_failed_cancel_disconnect_readback_pending"
       },
-      "execution_notes": "Offline page-aligned client and passive profiling passed host83/83, upload/QUERY builds; c7f3489b NOT deployed. Target remains6d80d1fd, complete120s upload still unverified."
+      "execution_notes": "20261105 installedc7 flash/60held passed; full upload failed network TX; FAULT held, BMS/Agent offline, no EXIT or retry. OfflineHAL fix1e3a74f9 host84/84 and builds passed, not deployed."
     }
   ],
   "planned_files": [
@@ -16806,5 +16872,5 @@
     "previous_query_bundle": "historical_not_current",
     "evidence": "docs/ota/evidence/20261030-merge-5551/summary.json"
   },
-  "current_ota_delivery_policy": "Installed6d80d1fd diagnostic, STAGE/reset disabled; full upload failed right speed request age101ms; explicit EXIT RECOVERY owner0, service stopped. Offline priority fix9c52b61a tested but NOT installed; throughput and hardware retest pending. Offline c7f3489b adds page-aligned independent service candidate and passive profiling, not deployed; §32 governs target completion evidence."
+  "current_ota_delivery_policy": "Installedc7f3489b, new independent service deployed then stopped. Full upload failed persistent ETH TX; FAULT owner retained, permits0, BMS/Agent offline, no EXIT. HAL fix1e3a74f9 offline84/84/builds passed, not installed. Controlled reset recovery needs explicit scope; no algorithm handback yet."
 }

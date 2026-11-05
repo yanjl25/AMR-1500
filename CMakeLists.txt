@@ -515,6 +515,8 @@ elseif(AMR_TARGET STREQUAL "target")
             "${CMAKE_CURRENT_SOURCE_DIR}/cmake/*.cmake"
             "${CMAKE_CURRENT_SOURCE_DIR}/ros_msgs/amr_msgs/msg/*.msg")
         list(APPEND identity_files "${CMAKE_CURRENT_SOURCE_DIR}/CMakeLists.txt"
+            "${CMAKE_CURRENT_SOURCE_DIR}/vendor/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_eth.c"
+            "${CMAKE_CURRENT_SOURCE_DIR}/vendor/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_eth.h"
             "${CMAKE_CURRENT_SOURCE_DIR}/ld/STM32F407ZETx.ld"
             "${CMAKE_CURRENT_SOURCE_DIR}/cmake/rk-velocity-topics.cmake"
             "${CMAKE_CURRENT_SOURCE_DIR}/microros/colcon-velocity-topics.meta")

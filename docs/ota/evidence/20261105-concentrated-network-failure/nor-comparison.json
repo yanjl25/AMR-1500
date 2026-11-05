@@ -1,0 +1,12 @@
+{
+  "status": "PASS_saved_capture_comparison_only_not_complete_candidate",
+  "original_capture_script": "failed after resource restoration due cross-date baseline path; raw report retained",
+  "metadata_unchanged": true,
+  "rollback_unchanged": true,
+  "rollback_baseline": "build/maintenance-nor-pre-upload-20261104/rollback.bin",
+  "candidate_exact": false,
+  "candidate_matching_prefix_bytes": 77824,
+  "candidate_trailing_erased": true,
+  "resources_restored": true,
+  "rollback_sha256": "0cfcc528ae564d755a298b17f3e8050aff63eb5463c82eaadcc80db23d916f8b"
+}

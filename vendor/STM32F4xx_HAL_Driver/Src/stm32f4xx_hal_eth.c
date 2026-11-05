@@ -1000,9 +1000,18 @@ HAL_StatusTypeDef HAL_ETH_Transmit(ETH_HandleTypeDef *heth, ETH_TxPacketConfig *
       {
         if (((HAL_GetTick() - tickstart) > Timeout) || (Timeout == 0U))
         {
+          /* AMR local patch: DMA may have completed while the polling task was
+           * preempted between the OWN test and this elapsed-time check. */
+          if ((dmatxdesc->DESC0 & ETH_DMATXDESC_OWN) == (uint32_t)RESET)
+          {
+            return HAL_OK;
+          }
           heth->ErrorCode |= HAL_ETH_ERROR_TIMEOUT;
-          /* Clear TX descriptor so that we can proceed */
-          dmatxdesc->DESC0 = (ETH_DMATXDESC_FS | ETH_DMATXDESC_LS);
+          /* Keep the existing HAL timeout cleanup, preserving the descriptor
+           * topology. Clearing TCH makes DMA walk through software bookkeeping
+           * instead of DESC3, leaving all subsequent transmissions stuck. */
+          dmatxdesc->DESC0 = (dmatxdesc->DESC0 & (ETH_DMATXDESC_TCH | ETH_DMATXDESC_TER)) |
+                            ETH_DMATXDESC_FS | ETH_DMATXDESC_LS;
           return HAL_ERROR;
         }
       }

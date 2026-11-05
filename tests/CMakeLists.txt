@@ -446,6 +446,10 @@ foreach(test IN ITEMS ota_boot ota_nor)
 endforeach()
 add_test(NAME ota_package COMMAND ${Python3_EXECUTABLE}
     ${CMAKE_CURRENT_SOURCE_DIR}/test_ota_package.py $<TARGET_FILE:amr_ota_update_tests>)
+if(NOT MSVC)
+    add_test(NAME eth_transmit_timeout COMMAND ${Python3_EXECUTABLE}
+        ${CMAKE_CURRENT_SOURCE_DIR}/test_eth_transmit_timeout.py ${CMAKE_C_COMPILER})
+endif()
 add_test(NAME ota_migration_package COMMAND ${Python3_EXECUTABLE}
     ${CMAKE_CURRENT_SOURCE_DIR}/test_ota_migration.py $<TARGET_FILE:amr_ota_update_tests>)
 add_executable(amr_agent_link_monitor_tests unit/test_agent_link_monitor.c)

@@ -1,0 +1,14 @@
+failed line 127: HAL_ETH_Transmit(&h,&packet,10)==HAL_OK
+failed line 128: h.ErrorCode==0
+failed line 128: desc[0].DESC0&ETH_DMATXDESC_TCH
+failed line 131: desc[0].DESC0&ETH_DMATXDESC_TCH
+failed line 134: desc[0].DESC0&ETH_DMATXDESC_TER
+failed line 136: desc[0].DESC0&ETH_DMATXDESC_TCH
+Traceback (most recent call last):
+  File "E:\200 project\45 AMR\firmware-ota\tests\test_eth_transmit_timeout.py", line 113, in <module>
+    subprocess.run([str(binary)], check=True)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\python\Lib\subprocess.py", line 577, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['C:\\Users\\Yan\\AppData\\Local\\Temp\\tmptocjh_5b\\eth_timeout.exe']' returned non-zero exit status 1.

@@ -1,0 +1,5 @@
+{
+  "stdout": "{\"returncode\": 0, \"stdout\": \"amr_ota\\n\", \"stderr\": \"\", \"EXIT_not_attempted\": \"physical gate currently lacks fresh BMS; FAULT retained\"}\n",
+  "stderr": "",
+  "exit": 0
+}

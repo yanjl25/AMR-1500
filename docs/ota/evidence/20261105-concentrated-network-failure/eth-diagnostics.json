@@ -1,0 +1,929 @@
+{
+  "hex_sha256": "5fe5f5a14881d4e5b1f58d48eae9597eb2ff91f12434ed2d6c2dd971acaeaa35",
+  "samples": [
+    {
+      "utc": "2026-11-05T01:05:32.210557+00:00",
+      "ethernet": {
+        "rx_frames": 5474,
+        "rx_alloc_fail": 0,
+        "rx_pbuf_fail": 0,
+        "rx_link_errors": 5466,
+        "tx_frames": 25179,
+        "tx_busy": 0,
+        "tx_timeout": 2108,
+        "tx_too_long": 0,
+        "dma_errors": 0,
+        "last_hal_error": 0,
+        "last_dma_error": 0,
+        "last_dma_status": 0,
+        "last_error_ms": 0,
+        "hal_error_or": 0,
+        "dma_error_or": 0,
+        "rx_buffer_unavailable": 0,
+        "rx_watchdog": 0,
+        "tx_early": 0,
+        "fatal_bus_errors": 0,
+        "rx_process_stopped": 0,
+        "tx_process_stopped": 0,
+        "dma_other": 0
+      },
+      "agent": {
+        "session_starts": 1,
+        "disconnects": 1,
+        "init_failures": 0,
+        "probe_attempts": 281,
+        "probe_failures": 3,
+        "recovered_probes": 0,
+        "consecutive_failures": 3,
+        "last_probe_ms": 284752,
+        "reason_counts": [
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "last_probe_code": 1,
+        "online": 0,
+        "have_first_disconnect": 1,
+        "first_disconnect": {
+          "stamp_ms": 284752,
+          "reason": 3,
+          "init_state": 1,
+          "init_reason": 1,
+          "startup_blocks": 17164,
+          "permits": 0,
+          "action_epoch": 2,
+          "recovery_epoch": 1,
+          "code": 1
+        },
+        "last_exit": {
+          "stamp_ms": 284752,
+          "reason": 3,
+          "init_state": 1,
+          "init_reason": 1,
+          "startup_blocks": 17164,
+          "permits": 0,
+          "action_epoch": 2,
+          "recovery_epoch": 1,
+          "code": 1
+        },
+        "last_disconnect": {
+          "stamp_ms": 284752,
+          "reason": 3,
+          "init_state": 1,
+          "init_reason": 1,
+          "startup_blocks": 17164,
+          "permits": 0,
+          "action_epoch": 2,
+          "recovery_epoch": 1,
+          "code": 1
+        }
+      },
+      "lwip": {
+        "link": {
+          "xmit": 0,
+          "recv": 0,
+          "fw": 0,
+          "drop": 0,
+          "chkerr": 0,
+          "lenerr": 0,
+          "memerr": 0,
+          "rterr": 0,
+          "proterr": 0,
+          "opterr": 0,
+          "err": 0,
+          "cachehit": 0
+        },
+        "etharp": {
+          "xmit": 22,
+          "recv": 739,
+          "fw": 0,
+          "drop": 0,
+          "chkerr": 0,
+          "lenerr": 0,
+          "memerr": 0,
+          "rterr": 0,
+          "proterr": 0,
+          "opterr": 0,
+          "err": 0,
+          "cachehit": 25789
+        },
+        "ip_frag": {
+          "xmit": 0,
+          "recv": 0,
+          "fw": 0,
+          "drop": 0,
+          "chkerr": 0,
+          "lenerr": 0,
+          "memerr": 0,
+          "rterr": 0,
+          "proterr": 0,
+          "opterr": 0,
+          "err": 0,
+          "cachehit": 0
+        },
+        "ip": {
+          "xmit": 27266,
+          "recv": 4735,
+          "fw": 0,
+          "drop": 0,
+          "chkerr": 0,
+          "lenerr": 0,
+          "memerr": 0,
+          "rterr": 3,
+          "proterr": 0,
+          "opterr": 0,
+          "err": 0,
+          "cachehit": 0
+        },
+        "icmp": {
+          "xmit": 96,
+          "recv": 0,
+          "fw": 0,
+          "drop": 0,
+          "chkerr": 0,
+          "lenerr": 0,
+          "memerr": 0,
+          "rterr": 0,
+          "proterr": 0,
+          "opterr": 0,
+          "err": 0,
+          "cachehit": 0
+        },
+        "udp": {
+          "xmit": 25887,
+          "recv": 3839,
+          "fw": 0,
+          "drop": 96,
+          "chkerr": 0,
+          "lenerr": 0,
+          "memerr": 0,
+          "rterr": 0,
+          "proterr": 96,
+          "opterr": 0,
+          "err": 0,
+          "cachehit": 0
+        },
+        "mem": {
+          "err": 0,
+          "avail": 16384,
+          "used": 84,
+          "max": 308,
+          "illegal": 0
+        },
+        "memp": [
+          536898556,
+          536899488,
+          536899536,
+          536899812,
+          536899992,
+          536900372,
+          536900584,
+          536901052,
+          536901200,
+          536901348,
+          536901560,
+          536901772,
+          536910240
+        ],
+        "sys": {
+          "sem": {
+            "used": 2,
+            "max": 4,
+            "err": 0
+          },
+          "mutex": {
+            "used": 2,
+            "max": 2,
+            "err": 0
+          },
+          "mbox": {
+            "used": 3,
+            "max": 5,
+            "err": 0
+          }
+        },
+        "pool_stats": [
+          {
+            "err": 0,
+            "avail": 15,
+            "used": 0,
+            "max": 1,
+            "illegal": 0
+          },
+          {
+            "err": 0,
+            "avail": 6,
+            "used": 1,
+            "max": 2,
+            "illegal": 0
+          },
+          {
+            "err": 0,
+            "avail": 1,
+            "used": 1,
+            "max": 1,
+            "illegal": 0
+          },
+          {
+            "err": 0,
+            "avail": 16,
+            "used": 1,
+            "max": 2,
+            "illegal": 0
+          },
+          {
+            "err": 0,
+            "avail": 5,
+            "used": 0,
+            "max": 0,
+            "illegal": 0
+          },
+          {
+            "err": 0,
+            "avail": 15,
+            "used": 0,
+            "max": 0,
+            "illegal": 0
+          },
+          {
+            "err": 0,
+            "avail": 12,
+            "used": 0,
+            "max": 6,
+            "illegal": 0
+          },
+          {
+            "err": 0,
+            "avail": 8,
+            "used": 2,
+            "max": 4,
+            "illegal": 0
+          },
+          {
+            "err": 0,
+            "avail": 8,
+            "used": 0,
+            "max": 0,
+            "illegal": 0
+          },
+          {
+            "err": 0,
+            "avail": 8,
+            "used": 0,
+            "max": 3,
+            "illegal": 0
+          },
+          {
+            "err": 0,
+            "avail": 12,
+            "used": 3,
+            "max": 3,
+            "illegal": 0
+          },
+          {
+            "err": 0,
+            "avail": 12,
+            "used": 1,
+            "max": 1,
+            "illegal": 0
+          },
+          {
+            "err": 0,
+            "avail": 16,
+            "used": 0,
+            "max": 6,
+            "illegal": 0
+          }
+        ]
+      }
+    },
+    {
+      "utc": "2026-11-05T01:05:33.284732+00:00",
+      "ethernet": {
+        "rx_frames": 5476,
+        "rx_alloc_fail": 0,
+        "rx_pbuf_fail": 0,
+        "rx_link_errors": 5468,
+        "tx_frames": 25179,
+        "tx_busy": 0,
+        "tx_timeout": 2116,
+        "tx_too_long": 0,
+        "dma_errors": 0,
+        "last_hal_error": 0,
+        "last_dma_error": 0,
+        "last_dma_status": 0,
+        "last_error_ms": 0,
+        "hal_error_or": 0,
+        "dma_error_or": 0,
+        "rx_buffer_unavailable": 0,
+        "rx_watchdog": 0,
+        "tx_early": 0,
+        "fatal_bus_errors": 0,
+        "rx_process_stopped": 0,
+        "tx_process_stopped": 0,
+        "dma_other": 0
+      },
+      "agent": {
+        "session_starts": 1,
+        "disconnects": 1,
+        "init_failures": 0,
+        "probe_attempts": 281,
+        "probe_failures": 3,
+        "recovered_probes": 0,
+        "consecutive_failures": 3,
+        "last_probe_ms": 284752,
+        "reason_counts": [
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "last_probe_code": 1,
+        "online": 0,
+        "have_first_disconnect": 1,
+        "first_disconnect": {
+          "stamp_ms": 284752,
+          "reason": 3,
+          "init_state": 1,
+          "init_reason": 1,
+          "startup_blocks": 17164,
+          "permits": 0,
+          "action_epoch": 2,
+          "recovery_epoch": 1,
+          "code": 1
+        },
+        "last_exit": {
+          "stamp_ms": 284752,
+          "reason": 3,
+          "init_state": 1,
+          "init_reason": 1,
+          "startup_blocks": 17164,
+          "permits": 0,
+          "action_epoch": 2,
+          "recovery_epoch": 1,
+          "code": 1
+        },
+        "last_disconnect": {
+          "stamp_ms": 284752,
+          "reason": 3,
+          "init_state": 1,
+          "init_reason": 1,
+          "startup_blocks": 17164,
+          "permits": 0,
+          "action_epoch": 2,
+          "recovery_epoch": 1,
+          "code": 1
+        }
+      },
+      "lwip": {
+        "link": {
+          "xmit": 0,
+          "recv": 0,
+          "fw": 0,
+          "drop": 0,
+          "chkerr": 0,
+          "lenerr": 0,
+          "memerr": 0,
+          "rterr": 0,
+          "proterr": 0,
+          "opterr": 0,
+          "err": 0,
+          "cachehit": 0
+        },
+        "etharp": {
+          "xmit": 22,
+          "recv": 740,
+          "fw": 0,
+          "drop": 0,
+          "chkerr": 0,
+          "lenerr": 0,
+          "memerr": 0,
+          "rterr": 0,
+          "proterr": 0,
+          "opterr": 0,
+          "err": 0,
+          "cachehit": 25794
+        },
+        "ip_frag": {
+          "xmit": 0,
+          "recv": 0,
+          "fw": 0,
+          "drop": 0,
+          "chkerr": 0,
+          "lenerr": 0,
+          "memerr": 0,
+          "rterr": 0,
+          "proterr": 0,
+          "opterr": 0,
+          "err": 0,
+          "cachehit": 0
+        },
+        "ip": {
+          "xmit": 27274,
+          "recv": 4736,
+          "fw": 0,
+          "drop": 0,
+          "chkerr": 0,
+          "lenerr": 0,
+          "memerr": 0,
+          "rterr": 3,
+          "proterr": 0,
+          "opterr": 0,
+          "err": 0,
+          "cachehit": 0
+        },
+        "icmp": {
+          "xmit": 96,
+          "recv": 0,
+          "fw": 0,
+          "drop": 0,
+          "chkerr": 0,
+          "lenerr": 0,
+          "memerr": 0,
+          "rterr": 0,
+          "proterr": 0,
+          "opterr": 0,
+          "err": 0,
+          "cachehit": 0
+        },
+        "udp": {
+          "xmit": 25893,
+          "recv": 3840,
+          "fw": 0,
+          "drop": 96,
+          "chkerr": 0,
+          "lenerr": 0,
+          "memerr": 0,
+          "rterr": 0,
+          "proterr": 96,
+          "opterr": 0,
+          "err": 0,
+          "cachehit": 0
+        },
+        "mem": {
+          "err": 0,
+          "avail": 16384,
+          "used": 152,
+          "max": 308,
+          "illegal": 0
+        },
+        "memp": [
+          536898556,
+          536899488,
+          536899536,
+          536899812,
+          536899992,
+          536900372,
+          536900584,
+          536901052,
+          536901200,
+          536901348,
+          536901560,
+          536901772,
+          536910240
+        ],
+        "sys": {
+          "sem": {
+            "used": 3,
+            "max": 4,
+            "err": 0
+          },
+          "mutex": {
+            "used": 2,
+            "max": 2,
+            "err": 0
+          },
+          "mbox": {
+            "used": 4,
+            "max": 5,
+            "err": 0
+          }
+        },
+        "pool_stats": [
+          {
+            "err": 0,
+            "avail": 15,
+            "used": 1,
+            "max": 1,
+            "illegal": 0
+          },
+          {
+            "err": 0,
+            "avail": 6,
+            "used": 1,
+            "max": 2,
+            "illegal": 0
+          },
+          {
+            "err": 0,
+            "avail": 1,
+            "used": 1,
+            "max": 1,
+            "illegal": 0
+          },
+          {
+            "err": 0,
+            "avail": 16,
+            "used": 1,
+            "max": 2,
+            "illegal": 0
+          },
+          {
+            "err": 0,
+            "avail": 5,
+            "used": 0,
+            "max": 0,
+            "illegal": 0
+          },
+          {
+            "err": 0,
+            "avail": 15,
+            "used": 0,
+            "max": 0,
+            "illegal": 0
+          },
+          {
+            "err": 0,
+            "avail": 12,
+            "used": 0,
+            "max": 6,
+            "illegal": 0
+          },
+          {
+            "err": 0,
+            "avail": 8,
+            "used": 3,
+            "max": 4,
+            "illegal": 0
+          },
+          {
+            "err": 0,
+            "avail": 8,
+            "used": 0,
+            "max": 0,
+            "illegal": 0
+          },
+          {
+            "err": 0,
+            "avail": 8,
+            "used": 0,
+            "max": 3,
+            "illegal": 0
+          },
+          {
+            "err": 0,
+            "avail": 12,
+            "used": 3,
+            "max": 3,
+            "illegal": 0
+          },
+          {
+            "err": 0,
+            "avail": 12,
+            "used": 0,
+            "max": 1,
+            "illegal": 0
+          },
+          {
+            "err": 0,
+            "avail": 16,
+            "used": 0,
+            "max": 6,
+            "illegal": 0
+          }
+        ]
+      }
+    },
+    {
+      "utc": "2026-11-05T01:05:34.357009+00:00",
+      "ethernet": {
+        "rx_frames": 5478,
+        "rx_alloc_fail": 0,
+        "rx_pbuf_fail": 0,
+        "rx_link_errors": 5470,
+        "tx_frames": 25179,
+        "tx_busy": 0,
+        "tx_timeout": 2124,
+        "tx_too_long": 0,
+        "dma_errors": 0,
+        "last_hal_error": 0,
+        "last_dma_error": 0,
+        "last_dma_status": 0,
+        "last_error_ms": 0,
+        "hal_error_or": 0,
+        "dma_error_or": 0,
+        "rx_buffer_unavailable": 0,
+        "rx_watchdog": 0,
+        "tx_early": 0,
+        "fatal_bus_errors": 0,
+        "rx_process_stopped": 0,
+        "tx_process_stopped": 0,
+        "dma_other": 0
+      },
+      "agent": {
+        "session_starts": 1,
+        "disconnects": 1,
+        "init_failures": 0,
+        "probe_attempts": 281,
+        "probe_failures": 3,
+        "recovered_probes": 0,
+        "consecutive_failures": 3,
+        "last_probe_ms": 284752,
+        "reason_counts": [
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "last_probe_code": 1,
+        "online": 0,
+        "have_first_disconnect": 1,
+        "first_disconnect": {
+          "stamp_ms": 284752,
+          "reason": 3,
+          "init_state": 1,
+          "init_reason": 1,
+          "startup_blocks": 17164,
+          "permits": 0,
+          "action_epoch": 2,
+          "recovery_epoch": 1,
+          "code": 1
+        },
+        "last_exit": {
+          "stamp_ms": 284752,
+          "reason": 3,
+          "init_state": 1,
+          "init_reason": 1,
+          "startup_blocks": 17164,
+          "permits": 0,
+          "action_epoch": 2,
+          "recovery_epoch": 1,
+          "code": 1
+        },
+        "last_disconnect": {
+          "stamp_ms": 284752,
+          "reason": 3,
+          "init_state": 1,
+          "init_reason": 1,
+          "startup_blocks": 17164,
+          "permits": 0,
+          "action_epoch": 2,
+          "recovery_epoch": 1,
+          "code": 1
+        }
+      },
+      "lwip": {
+        "link": {
+          "xmit": 0,
+          "recv": 0,
+          "fw": 0,
+          "drop": 0,
+          "chkerr": 0,
+          "lenerr": 0,
+          "memerr": 0,
+          "rterr": 0,
+          "proterr": 0,
+          "opterr": 0,
+          "err": 0,
+          "cachehit": 0
+        },
+        "etharp": {
+          "xmit": 22,
+          "recv": 741,
+          "fw": 0,
+          "drop": 0,
+          "chkerr": 0,
+          "lenerr": 0,
+          "memerr": 0,
+          "rterr": 0,
+          "proterr": 0,
+          "opterr": 0,
+          "err": 0,
+          "cachehit": 25799
+        },
+        "ip_frag": {
+          "xmit": 0,
+          "recv": 0,
+          "fw": 0,
+          "drop": 0,
+          "chkerr": 0,
+          "lenerr": 0,
+          "memerr": 0,
+          "rterr": 0,
+          "proterr": 0,
+          "opterr": 0,
+          "err": 0,
+          "cachehit": 0
+        },
+        "ip": {
+          "xmit": 27281,
+          "recv": 4737,
+          "fw": 0,
+          "drop": 0,
+          "chkerr": 0,
+          "lenerr": 0,
+          "memerr": 0,
+          "rterr": 3,
+          "proterr": 0,
+          "opterr": 0,
+          "err": 0,
+          "cachehit": 0
+        },
+        "icmp": {
+          "xmit": 96,
+          "recv": 0,
+          "fw": 0,
+          "drop": 0,
+          "chkerr": 0,
+          "lenerr": 0,
+          "memerr": 0,
+          "rterr": 0,
+          "proterr": 0,
+          "opterr": 0,
+          "err": 0,
+          "cachehit": 0
+        },
+        "udp": {
+          "xmit": 25900,
+          "recv": 3841,
+          "fw": 0,
+          "drop": 96,
+          "chkerr": 0,
+          "lenerr": 0,
+          "memerr": 0,
+          "rterr": 0,
+          "proterr": 96,
+          "opterr": 0,
+          "err": 0,
+          "cachehit": 0
+        },
+        "mem": {
+          "err": 0,
+          "avail": 16384,
+          "used": 0,
+          "max": 308,
+          "illegal": 0
+        },
+        "memp": [
+          536898556,
+          536899488,
+          536899536,
+          536899812,
+          536899992,
+          536900372,
+          536900584,
+          536901052,
+          536901200,
+          536901348,
+          536901560,
+          536901772,
+          536910240
+        ],
+        "sys": {
+          "sem": {
+            "used": 2,
+            "max": 4,
+            "err": 0
+          },
+          "mutex": {
+            "used": 2,
+            "max": 2,
+            "err": 0
+          },
+          "mbox": {
+            "used": 3,
+            "max": 5,
+            "err": 0
+          }
+        },
+        "pool_stats": [
+          {
+            "err": 0,
+            "avail": 15,
+            "used": 1,
+            "max": 1,
+            "illegal": 0
+          },
+          {
+            "err": 0,
+            "avail": 6,
+            "used": 0,
+            "max": 2,
+            "illegal": 0
+          },
+          {
+            "err": 0,
+            "avail": 1,
+            "used": 1,
+            "max": 1,
+            "illegal": 0
+          },
+          {
+            "err": 0,
+            "avail": 16,
+            "used": 0,
+            "max": 2,
+            "illegal": 0
+          },
+          {
+            "err": 0,
+            "avail": 5,
+            "used": 0,
+            "max": 0,
+            "illegal": 0
+          },
+          {
+            "err": 0,
+            "avail": 15,
+            "used": 0,
+            "max": 0,
+            "illegal": 0
+          },
+          {
+            "err": 0,
+            "avail": 12,
+            "used": 0,
+            "max": 6,
+            "illegal": 0
+          },
+          {
+            "err": 0,
+            "avail": 8,
+            "used": 1,
+            "max": 4,
+            "illegal": 0
+          },
+          {
+            "err": 0,
+            "avail": 8,
+            "used": 0,
+            "max": 0,
+            "illegal": 0
+          },
+          {
+            "err": 0,
+            "avail": 8,
+            "used": 0,
+            "max": 3,
+            "illegal": 0
+          },
+          {
+            "err": 0,
+            "avail": 12,
+            "used": 2,
+            "max": 3,
+            "illegal": 0
+          },
+          {
+            "err": 0,
+            "avail": 12,
+            "used": 0,
+            "max": 1,
+            "illegal": 0
+          },
+          {
+            "err": 0,
+            "avail": 16,
+            "used": 0,
+            "max": 6,
+            "illegal": 0
+          }
+        ]
+      }
+    }
+  ],
+  "layout": {
+    "ethernet": {
+      "address": 536931932,
+      "size": 88
+    },
+    "agent": {
+      "address": 536940336,
+      "size": 188
+    },
+    "lwip": {
+      "address": 536910264,
+      "size": 228
+    }
+  },
+  "firmware_matches": true
+}
