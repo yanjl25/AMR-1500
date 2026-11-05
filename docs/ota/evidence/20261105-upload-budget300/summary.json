@@ -1,0 +1,22 @@
+{
+  "date": "2026-11-05",
+  "user_decision": "adopt experimental300sec lease and synchronized tool waits; offline implementation, no repeat upload this batch",
+  "new_upload_build": "0x457b8e5d",
+  "query_build": "0xeba0f918",
+  "still_installed": "0x1e3a74f9",
+  "timeouts": {
+    "upload_connection_ms": 300000,
+    "query_connection_ms": 120000,
+    "download_idle_ms": 30000,
+    "device_request_socket_s": 90,
+    "local_control_socket_s": 360,
+    "PC_SSH_subprocess_s": 420
+  },
+  "scope": "upload lab only; continuous safety gates, candidate-only writes, no STAGE/reset binding or automatic retry/resume; no ROS/message/SDK/motion deadline changes",
+  "host": "84/84 CTest passed; added300s clock-wrap/last-ms/no-renew and early gate loss tests; default Device/control waits and one-shot timeout propagation tested",
+  "target_builds": "IntegrationUpload-lab, IntegrationQuery and Bootloader-lab passed layout checks",
+  "firmware_build_identity": "private header/constants included in existing source/config hash; no new numeric cache variable",
+  "hardware": "not_run; RK/service/SWD/Flash untouched this batch",
+  "next": "seal full source/build/SDK/firmware then coordinate new maintenance window for limited-range flash and one full upload/FINISH/readback; do not reuse hardcoded1e3 helper or150/220sec outer waits",
+  "prior_evidence": "../20261105-full1e3-lease/summary.json"
+}

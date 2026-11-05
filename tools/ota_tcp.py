@@ -25,6 +25,10 @@ BEGIN, DATA, FINISH, STAGE, ABORT, QUERY, REBOOT = range(1, 8)
 ENTER_MAINTENANCE, EXIT_MAINTENANCE, MAINTENANCE_STATUS = range(8, 11)
 MAX_PACKAGE = ota_package.APP_SIZE + 64
 MAX_CONTROL = 1024 * 1024
+# One target request may erase/read the whole candidate. The control RPC wraps
+# the complete 300s lab connection lease, with 60s for service/transport overhead.
+DEVICE_TIMEOUT_S = 90
+CONTROL_TIMEOUT_S = 360
 
 
 def upload_blocks(image_size):
@@ -75,7 +79,7 @@ def receive(stream):
 
 
 class Device:
-    def __init__(self, host, port, timeout=60):
+    def __init__(self, host, port, timeout=DEVICE_TIMEOUT_S):
         self.socket = socket.create_connection((host, port), timeout)
         self.socket.settimeout(timeout)
         self.session = secrets.randbelow(0xffffffff) + 1
@@ -117,7 +121,7 @@ class Device:
 
 
 class UpgradeService:
-    def __init__(self, spool, host, port, unsigned_lab=False, timeout=60, query_only=False):
+    def __init__(self, spool, host, port, unsigned_lab=False, timeout=DEVICE_TIMEOUT_S, query_only=False):
         if query_only and unsigned_lab:
             raise ValueError('query-only and unsigned-lab are mutually exclusive')
         self.spool = Path(spool)
@@ -354,7 +358,7 @@ class UpgradeService:
             raise ValueError(f"Outcome requires query; task={job['task']}: {error}") from error
 
 
-def control_call(port, token, request, timeout=120):
+def control_call(port, token, request, timeout=CONTROL_TIMEOUT_S):
     data = json.dumps(dict(request, token=token)).encode()
     if len(data) > MAX_CONTROL:
         raise ValueError('Control request too large')

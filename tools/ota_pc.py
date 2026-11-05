@@ -6,6 +6,10 @@ import shlex
 import subprocess
 
 import ota_package
+from ota_tcp import CONTROL_TIMEOUT_S
+
+# Outer SSH wait includes authentication, stdin and the local control RPC.
+SSH_TIMEOUT_S = CONTROL_TIMEOUT_S + 60
 
 
 def main():
@@ -46,7 +50,7 @@ def main():
     # SSH uses a remote shell: quote each remote argument, never interpolate raw
     # task IDs/filenames/container names into a shell command.
     result = subprocess.run(['ssh', '-o', 'BatchMode=no' if args.interactive_auth else 'BatchMode=yes', '--', args.rk,
-                             shlex.join(command)], input=data, timeout=180)
+                             shlex.join(command)], input=data, timeout=SSH_TIMEOUT_S)
     raise SystemExit(result.returncode)
 
 

@@ -16,6 +16,7 @@ from unittest.mock import patch
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'tools'))
 import ota_package
 import ota_tcp as ota
+import ota_pc
 
 PEER = sys.argv.pop(1)
 
@@ -373,6 +374,37 @@ class MaintenanceInterop(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, 'QUERY-only'):
                     self.service.execute(dict(command=command))
             connect.assert_not_called()
+
+
+class TimeoutContractTests(unittest.TestCase):
+    def test_default_device_wait_and_control_wait_are_bounded(self):
+        # No real delay: observe the timeout passed to each transport layer.
+        from unittest.mock import MagicMock
+        sock = MagicMock()
+        with patch.object(ota.socket, 'create_connection', return_value=sock) as connect:
+            device = ota.Device('target', 8890)
+            connect.assert_called_once_with(('target', 8890), 90)
+            sock.settimeout.assert_called_once_with(90)
+            device.close()
+        response = json.dumps(dict(ok=True, result={'state': 'verified'})).encode()
+        sock.__enter__.return_value = sock
+        sock.recv.side_effect = [struct.pack('<I', len(response)), response]
+        with patch.object(ota.socket, 'create_connection', return_value=sock) as connect:
+            self.assertEqual(ota.control_call(8891, 'test-token', dict(command='transfer')),
+                             {'state': 'verified'})
+            connect.assert_called_once_with(('127.0.0.1', 8891), 360)
+
+    def test_transport_timeouts_do_not_retry_or_replay(self):
+        with patch.object(ota.socket, 'create_connection', side_effect=TimeoutError) as connect:
+            with self.assertRaises(TimeoutError):
+                ota.control_call(8891, 'test-token', dict(command='enter'))
+            self.assertEqual(connect.call_count, 1)
+        with patch.object(sys, 'argv', ['ota_pc.py', '--rk', 'neardi@192.168.2.65', 'query']), \
+             patch.object(ota_pc.subprocess, 'run', side_effect=subprocess.TimeoutExpired('ssh', 420)) as run:
+            with self.assertRaises(subprocess.TimeoutExpired):
+                ota_pc.main()
+            self.assertEqual(run.call_count, 1)
+            self.assertEqual(run.call_args.kwargs['timeout'], 420)
 
 
 if __name__ == '__main__':

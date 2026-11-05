@@ -85,8 +85,12 @@ static bool emit(void *context,const uint8_t *p,size_t size)
 static void task(void *unused)
 {
     (void)unused;amr_ota_worker_io_t io;
-    /* No unsigned-lab enable and no reset callback: read-only commissioning. */
-    if(!amr_ota_storage_create(&storage,safety_gate,NULL,AMR_OTA_UPLOAD_INTEGRATION!=0,30000,120000,&io))goto stopped;
+    /* The explicit lab profile has a longer bounded connection lease; query
+     * profiles retain their existing budget. Neither binds a reset callback. */
+    const uint32_t lease_ms=AMR_OTA_UPLOAD_INTEGRATION ?
+        AMR_OTA_TCP_UPLOAD_LEASE_MS : AMR_OTA_TCP_QUERY_LEASE_MS;
+    if(!amr_ota_storage_create(&storage,safety_gate,NULL,AMR_OTA_UPLOAD_INTEGRATION!=0,
+                               AMR_OTA_TCP_IDLE_MS,lease_ms,&io))goto stopped;
     io.protocol.query_only=AMR_OTA_UPLOAD_INTEGRATION==0;
     if(!amr_ota_worker_init(&worker,&io))goto stopped;
     int listener=lwip_socket(AF_INET,SOCK_STREAM,0);

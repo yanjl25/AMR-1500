@@ -1,4 +1,5 @@
 #include "ota_worker.h"
+#include "../../app/ota_tcp_board.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -43,6 +44,19 @@ int main(void)
     CHECK(amr_ota_worker_open(&w));e.now+=59999;
     CHECK(amr_ota_worker_feed(&w,wire,used,emit,NULL));e.now++;
     CHECK(!amr_ota_worker_poll(&w)&&!e.locked); /* QUERY never extends lease */
+    /* Exercise the real lab budget beyond the previous 120s cutoff, including
+     * uint32 clock wrap. A last-millisecond request must not renew the lease. */
+    io.lease_timeout_ms=AMR_OTA_TCP_UPLOAD_LEASE_MS;
+    io.idle_timeout_ms=AMR_OTA_TCP_IDLE_MS;
+    CHECK(amr_ota_worker_init(&w,&io));
+    e.now=UINT32_MAX-100000u;uint32_t began=e.now;
+    CHECK(amr_ota_worker_open(&w));
+    e.now=began+120001u;CHECK(amr_ota_worker_feed(&w,wire,used,emit,NULL));
+    e.now=began+299999u;CHECK(amr_ota_worker_feed(&w,wire,used,emit,NULL));
+    e.now=began+300000u;CHECK(!amr_ota_worker_poll(&w)&&!e.locked&&!w.active);
+    CHECK(amr_ota_worker_open(&w));e.now+=1000u;e.gate=false;
+    CHECK(!amr_ota_worker_poll(&w)&&!e.locked); /* 300s never bypasses gate loss */
+    e.gate=true;
     e.task=0;unsigned takes=e.takes;CHECK(!amr_ota_worker_open(&w)&&e.takes==takes);
     puts("ota_worker: lease, competing owner, wrong task, gate loss, timeout and TX failure passed");return 0;
 }
