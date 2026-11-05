@@ -35,6 +35,27 @@ static volatile struct {
     uint32_t recv_calls,recv_ms,recv_bytes,send_calls,send_ms,send_bytes;
     uint32_t feed_calls,feed_ms,feed_max_ms;
 } amr_ota_tcp_profile;
+/* Keep the first FINISH evidence when later STATUS connections reinit worker.
+ * RAM only: reset clears it; the PC recorder must persist it before reset.
+ * close_reason: 1 poll/gate/deadline, 2 peer EOF, 3 recv error,
+ * 4 parser/feed/emit failure, 5 explicit EXIT completion. */
+static volatile struct {
+    uint32_t connection,finish_connection,close_reason,close_errno,closed_ms;
+    int32_t send_result,send_errno;
+    uint32_t send_deadline;
+    amr_ota_finish_trace_t finish;
+    amr_ota_reply_trace_t reply;
+} amr_ota_tcp_diagnostics;
+static void save_finish(void)
+{
+    if(worker.protocol.reply_trace.opcode!=AMR_UP_FINISH)return;
+    if(amr_ota_tcp_diagnostics.finish_connection &&
+       (amr_ota_tcp_diagnostics.finish_connection!=amr_ota_tcp_diagnostics.connection ||
+        amr_ota_tcp_diagnostics.reply.started_ms!=worker.protocol.reply_trace.started_ms))return;
+    amr_ota_tcp_diagnostics.finish_connection=amr_ota_tcp_diagnostics.connection;
+    amr_ota_tcp_diagnostics.finish=worker.download.finish;
+    amr_ota_tcp_diagnostics.reply=worker.protocol.reply_trace;
+}
 #endif
 static bool safety_gate(void *context)
 {
@@ -68,12 +89,24 @@ static bool emit(void *context,const uint8_t *p,size_t size)
 #if !AMR_OTA_UPLOAD_INTEGRATION
         if(!safety_gate(NULL))return false;
 #endif
-        if((uint32_t)(HAL_GetTick()-began)>=200u)return false;
+        if((uint32_t)(HAL_GetTick()-began)>=200u){
+#if AMR_OTA_UPLOAD_INTEGRATION
+            if(worker.protocol.reply_trace.opcode==AMR_UP_FINISH){
+                amr_ota_tcp_diagnostics.send_deadline=1;save_finish();
+            }
+#endif
+            return false;
+        }
 #if AMR_OTA_UPLOAD_INTEGRATION
         uint32_t io_began=HAL_GetTick();
+        save_finish();
 #endif
         int sent=lwip_send(fd,p,size,0);
 #if AMR_OTA_UPLOAD_INTEGRATION
+        if(worker.protocol.reply_trace.opcode==AMR_UP_FINISH){
+            amr_ota_tcp_diagnostics.send_result=sent;
+            amr_ota_tcp_diagnostics.send_errno=sent<=0?errno:0;
+        }
         ++amr_ota_tcp_profile.send_calls;amr_ota_tcp_profile.send_ms+=HAL_GetTick()-io_began;
         if(sent>0)amr_ota_tcp_profile.send_bytes+=(uint32_t)sent;
 #endif
@@ -107,6 +140,9 @@ static void task(void *unused)
         (void)safety_gate(NULL);
         int fd=lwip_accept(listener,NULL,NULL);
         if(fd<0){vTaskDelay(10);continue;}
+#if AMR_OTA_UPLOAD_INTEGRATION
+        ++amr_ota_tcp_diagnostics.connection;
+#endif
         struct timeval send_timeout={0,100000};
         struct linger no_linger={1,0};
         if(lwip_setsockopt(fd,SOL_SOCKET,SO_RCVTIMEO,&timeout,sizeof timeout)<0||
@@ -114,12 +150,20 @@ static void task(void *unused)
            lwip_setsockopt(fd,SOL_SOCKET,SO_LINGER,&no_linger,sizeof no_linger)<0||
            !amr_ota_worker_open(&worker)){lwip_close(fd);continue;}
         uint8_t bytes[288];
+#if AMR_OTA_UPLOAD_INTEGRATION
+        uint32_t close_reason=0;int close_errno=0;
+#endif
         for(;;){
             /* Admission is continuously observed while a control connection
              * is idle too. Otherwise the next request starts a new one-second
              * qualification after an artificial >100ms observation gap. */
             (void)safety_gate(NULL);
-            if(!amr_ota_worker_poll(&worker))break;
+            if(!amr_ota_worker_poll(&worker)){
+#if AMR_OTA_UPLOAD_INTEGRATION
+                close_reason=worker.protocol.close_after_response?5u:1u;
+#endif
+                break;
+            }
 #if AMR_OTA_UPLOAD_INTEGRATION
             uint32_t io_began=HAL_GetTick();
 #endif
@@ -128,8 +172,18 @@ static void task(void *unused)
             ++amr_ota_tcp_profile.recv_calls;amr_ota_tcp_profile.recv_ms+=HAL_GetTick()-io_began;
             if(n>0)amr_ota_tcp_profile.recv_bytes+=(uint32_t)n;
 #endif
-            if(n==0)break;
-            if(n<0){if(errno==EWOULDBLOCK||errno==EAGAIN)continue;break;}
+            if(n==0){
+#if AMR_OTA_UPLOAD_INTEGRATION
+                close_reason=2;
+#endif
+                break;
+            }
+            if(n<0){if(errno==EWOULDBLOCK||errno==EAGAIN)continue;
+#if AMR_OTA_UPLOAD_INTEGRATION
+                close_reason=3;close_errno=errno;
+#endif
+                break;
+            }
 #if AMR_OTA_UPLOAD_INTEGRATION
             uint32_t feed_began=HAL_GetTick();
 #endif
@@ -138,9 +192,23 @@ static void task(void *unused)
             uint32_t feed_ms=HAL_GetTick()-feed_began;
             ++amr_ota_tcp_profile.feed_calls;amr_ota_tcp_profile.feed_ms+=feed_ms;
             if(feed_ms>amr_ota_tcp_profile.feed_max_ms)amr_ota_tcp_profile.feed_max_ms=feed_ms;
+            save_finish();
 #endif
-            if(!ok)break;
+            if(!ok){
+#if AMR_OTA_UPLOAD_INTEGRATION
+                close_reason=4;
+#endif
+                break;
+            }
         }
+#if AMR_OTA_UPLOAD_INTEGRATION
+        if(amr_ota_tcp_diagnostics.finish_connection==amr_ota_tcp_diagnostics.connection &&
+           !amr_ota_tcp_diagnostics.close_reason){
+            amr_ota_tcp_diagnostics.close_reason=close_reason;
+            amr_ota_tcp_diagnostics.close_errno=close_errno;
+            amr_ota_tcp_diagnostics.closed_ms=HAL_GetTick();
+        }
+#endif
         if(worker.active)(void)amr_ota_worker_close(&worker);
 #if AMR_OTA_UPLOAD_INTEGRATION
         /* Bounded FIN/drain after EXIT ACK. Never turn a lost ACK into recovery. */

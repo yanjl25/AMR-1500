@@ -6156,7 +6156,8 @@
       "module": "OTA-MOD05",
       "requirements": [
         "OTA-REQ13",
-        "OTA-REQ14"
+        "OTA-REQ14",
+        "OTA-REQ17"
       ],
       "interfaces": [
         "OTA-IF12"
@@ -6167,14 +6168,16 @@
       "test": "tests/unit/test_ota_download.c",
       "action": "新增",
       "kind": "公共头文件",
-      "responsibility": "帧/状态/错误码/IO契约"
+      "responsibility": "帧/状态/错误码/IO契约",
+      "finish_diagnostics": "§38: passive RAM FINISH/dispatch/emit/close trace; PC exact-ELF observer; no wire/control/Flash-policy changes"
     },
     {
       "path": "services/update/ota_download.c",
       "module": "OTA-MOD05",
       "requirements": [
         "OTA-REQ13",
-        "OTA-REQ14"
+        "OTA-REQ14",
+        "OTA-REQ17"
       ],
       "interfaces": [
         "OTA-IF12"
@@ -6185,7 +6188,8 @@
       "test": "tests/unit/test_ota_download.c",
       "action": "新增",
       "kind": "模块实现",
-      "responsibility": "顺序下载与校验、超时、显式登记"
+      "responsibility": "顺序下载与校验、超时、显式登记",
+      "finish_diagnostics": "§38: passive RAM FINISH/dispatch/emit/close trace; PC exact-ELF observer; no wire/control/Flash-policy changes"
     },
     {
       "path": "tests/unit/test_ota_download.c",
@@ -6212,7 +6216,8 @@
       "requirements": [
         "OTA-REQ13",
         "OTA-REQ14",
-        "OTA-REQ15"
+        "OTA-REQ15",
+        "OTA-REQ17"
       ],
       "interfaces": [
         "OTA-IF13"
@@ -6223,7 +6228,8 @@
       "test": "tests/test_ota_tcp.py",
       "action": "新增",
       "kind": "公共头文件",
-      "responsibility": "流协议与查询/显式复位契约"
+      "responsibility": "流协议与查询/显式复位契约",
+      "finish_diagnostics": "§38: passive RAM FINISH/dispatch/emit/close trace; PC exact-ELF observer; no wire/control/Flash-policy changes"
     },
     {
       "path": "services/update/ota_protocol.c",
@@ -6231,7 +6237,8 @@
       "requirements": [
         "OTA-REQ13",
         "OTA-REQ14",
-        "OTA-REQ15"
+        "OTA-REQ15",
+        "OTA-REQ17"
       ],
       "interfaces": [
         "OTA-IF13"
@@ -6242,7 +6249,8 @@
       "test": "tests/test_ota_tcp.py",
       "action": "新增",
       "kind": "模块实现",
-      "responsibility": "固定缓冲流解析、连接会话及应答/复位准入"
+      "responsibility": "固定缓冲流解析、连接会话及应答/复位准入",
+      "finish_diagnostics": "§38: passive RAM FINISH/dispatch/emit/close trace; PC exact-ELF observer; no wire/control/Flash-policy changes"
     },
     {
       "path": "tests/host/ota_protocol_peer.c",
@@ -6413,7 +6421,8 @@
       "path": "app/ota_tcp_board.c",
       "module": "OTA-MOD05",
       "requirements": [
-        "OTA-REQ15"
+        "OTA-REQ15",
+        "OTA-REQ17"
       ],
       "interfaces": [
         "OTA-IF16"
@@ -6427,7 +6436,8 @@
       "test": "tests/unit/test_ota_stationary.c",
       "action": "新增",
       "kind": "准入逻辑/平台适配/测试",
-      "throughput_design": "§32: passive upload-only RAM timing; nested HAL-ms spans, no new wire or safety policy"
+      "throughput_design": "§32: passive upload-only RAM timing; nested HAL-ms spans, no new wire or safety policy",
+      "finish_diagnostics": "§38: passive RAM FINISH/dispatch/emit/close trace; PC exact-ELF observer; no wire/control/Flash-policy changes"
     },
     {
       "path": "tests/unit/test_ota_stationary.c",
@@ -9658,7 +9668,9 @@
         "OTA-TC17",
         "OTA-TC17H",
         "OTA-TC18",
-        "OTA-TC19"
+        "OTA-TC19",
+        "OTA-TC20",
+        "OTA-TC20H"
       ],
       "packages": [
         "OTA-WP08B",
@@ -9674,10 +9686,12 @@
         "docs/ota/evidence/20261104-maintenance-first-cause-target/summary.json",
         "docs/ota/evidence/20261104-throughput-page-alignment/summary.json",
         "docs/ota/evidence/20261105-concentrated-network-failure/summary.json",
-        "docs/ota/evidence/20261105-HAL-network-recovery/summary.json"
+        "docs/ota/evidence/20261105-HAL-network-recovery/summary.json",
+        "docs/ota/evidence/20261105-finish-diagnostics/summary.json"
       ],
       "execution_notes": "20261105 installedc7 flash/60held passed; full upload failed network TX; FAULT held, BMS/Agent offline, no EXIT or retry. OfflineHAL fix1e3a74f9 host84/84 and builds passed, not deployed.",
-      "recovery_followup": "20261105 controlledC7 reset restored fresh BMS; standard1e3 flash/readback/60held passed;20 readonlyQUERY and12 held/BMS/Agent samples passed, TX progressing/timeouts0/TCH correct; no upload this stage. Complete OTA remains pending."
+      "recovery_followup": "20261105 controlledC7 reset restored fresh BMS; standard1e3 flash/readback/60held passed;20 readonlyQUERY and12 held/BMS/Agent samples passed, TX progressing/timeouts0/TCH correct; no upload this stage. Complete OTA remains pending.",
+      "finish_diagnostics": "2bd6095c offline only; host85/85/build/layout passed, no target deployment. Previous457b full-body readback passed but FINISH timeout remains unresolved."
     }
   ],
   "interfaces": [
@@ -15516,6 +15530,43 @@
         "docs/ota/evidence/20261105-HAL-network-recovery/summary.json"
       ],
       "recovery_followup": "20261105 controlledC7 reset restored fresh BMS; standard1e3 flash/readback/60held passed;20 readonlyQUERY and12 held/BMS/Agent samples passed, TX progressing/timeouts0/TCH correct; no upload this stage. Complete OTA remains pending."
+    },
+    {
+      "id": "OTA-TC20",
+      "name": "FINISH进度/处理/发送诊断与PC失败增量采集",
+      "requirements": [
+        "OTA-REQ17"
+      ],
+      "status": "passed",
+      "environment": "主机C实际下载器/协议与Python假时钟/读桩；本地新旧ELF布局，不接硬件",
+      "files": [
+        "tests/unit/test_ota_download.c",
+        "tests/host/ota_protocol_peer.c",
+        "tests/test_ota_finish_capture.py",
+        "tests/test_ota_tcp.py",
+        "tools/ota_finish_capture.py",
+        "tools/ota_pc.py"
+      ],
+      "evidence": [
+        "docs/ota/evidence/20261105-finish-diagnostics/summary.json"
+      ]
+    },
+    {
+      "id": "OTA-TC20H",
+      "name": "实板完整等待窗口与FINISH失败瞬间证据链",
+      "requirements": [
+        "OTA-REQ17"
+      ],
+      "status": "not_run",
+      "environment": "单次已授权实板升级、PC独占SWD、RK独立服务；使用实际封存ELF/HEX",
+      "files": [
+        "tools/ota_finish_capture.py",
+        "docs/ota/13-独立下载通道与坏包验证方案.md"
+      ],
+      "evidence": [
+        "docs/ota/evidence/20261105-finish-diagnostics/summary.json"
+      ],
+      "completion_definition": "从精确身份核对、ENTER到控制端终态及尾窗有增量记录；异常首份记录保留FINISH阶段/进度/返回、emit与关闭状态、首因/复位与ETH；不自动重试或恢复。诊断链路通过不等于OTA-TC17H整包上传通过。"
     }
   ],
   "packages": [
@@ -16814,7 +16865,8 @@
         "docs/ota/evidence/20261105-HAL-network-recovery/summary.json",
         "docs/ota/evidence/20261105-full1e3-lease/summary.json",
         "docs/ota/evidence/20261105-upload-budget300/summary.json",
-        "docs/ota/evidence/20261105-budget300-target/summary.json"
+        "docs/ota/evidence/20261105-budget300-target/summary.json",
+        "docs/ota/evidence/20261105-finish-diagnostics/summary.json"
       ],
       "stage_status": {
         "design": "implemented",
@@ -16827,7 +16879,8 @@
       "recovery_followup": "20261105 controlledC7 reset restored fresh BMS; standard1e3 flash/readback/60held passed;20 readonlyQUERY and12 held/BMS/Agent samples passed, TX progressing/timeouts0/TCH correct; no upload this stage. Complete OTA remains pending.",
       "full_upload_followup": "20261105 actual1e3 full upload failed near120s: BEGIN29.961s/DATA87.317s/ACK274880B, noFINISH; lease expiry strongly supported, no exact cause frozen. Metadata/rollback unchanged; explicit EXIT reconciled to RECOVERY; final strict held and QUERY passed, query-only restored; no install/retry/motion.",
       "budget300_followup": "User approved300s lab lease. Implemented in new457b8e5d; host84/84, upload/query/Boot builds passed. Device90/control360/PC420s; safety/idle30s unchanged. Not deployed; target complete upload still failed on previous1e3, new build not_run.",
-      "budget300_target_followup": "20261105 installed457b8e5d/readback/60held passed. Single full body350484B ACKed (BEGIN30.016s/DATA106.449s), FINISH90.087s timeout, no retry/STAGE/install/motion. SWD complete350548B package exact and fresh metadata/rollback unchanged. First-failure terminal RAM not captured before intervening NRST; trigger unconfirmed. Restored query-only, final ESTOP/permits0/NORMAL owner0/busy0/QUERY passed. Complete OTA remains failed."
+      "budget300_target_followup": "20261105 installed457b8e5d/readback/60held passed. Single full body350484B ACKed (BEGIN30.016s/DATA106.449s), FINISH90.087s timeout, no retry/STAGE/install/motion. SWD complete350548B package exact and fresh metadata/rollback unchanged. First-failure terminal RAM not captured before intervening NRST; trigger unconfirmed. Restored query-only, final ESTOP/permits0/NORMAL owner0/busy0/QUERY passed. Complete OTA remains failed.",
+      "finish_diagnostics": "Implemented passive trace and incremental PC evidence; host85/85 and builds passed; new2bd not deployed, timeout cause not established."
     },
     {
       "id": "OTA-WP08C",
@@ -16841,7 +16894,9 @@
         "OTA-TC16H",
         "OTA-TC17",
         "OTA-TC17H",
-        "OTA-TC18"
+        "OTA-TC18",
+        "OTA-TC20",
+        "OTA-TC20H"
       ],
       "packages": [
         "OTA-WP08B"
@@ -16860,7 +16915,8 @@
         "docs/ota/evidence/20261105-HAL-network-recovery/summary.json",
         "docs/ota/evidence/20261105-full1e3-lease/summary.json",
         "docs/ota/evidence/20261105-upload-budget300/summary.json",
-        "docs/ota/evidence/20261105-budget300-target/summary.json"
+        "docs/ota/evidence/20261105-budget300-target/summary.json",
+        "docs/ota/evidence/20261105-finish-diagnostics/summary.json"
       ],
       "stage_status": {
         "design": "implemented",
@@ -16873,7 +16929,8 @@
       "recovery_followup": "20261105 controlledC7 reset restored fresh BMS; standard1e3 flash/readback/60held passed;20 readonlyQUERY and12 held/BMS/Agent samples passed, TX progressing/timeouts0/TCH correct; no upload this stage. Complete OTA remains pending.",
       "full_upload_followup": "20261105 actual1e3 full upload failed near120s: BEGIN29.961s/DATA87.317s/ACK274880B, noFINISH; lease expiry strongly supported, no exact cause frozen. Metadata/rollback unchanged; explicit EXIT reconciled to RECOVERY; final strict held and QUERY passed, query-only restored; no install/retry/motion.",
       "budget300_followup": "User approved300s lab lease. Implemented in new457b8e5d; host84/84, upload/query/Boot builds passed. Device90/control360/PC420s; safety/idle30s unchanged. Not deployed; target complete upload still failed on previous1e3, new build not_run.",
-      "budget300_target_followup": "20261105 installed457b8e5d/readback/60held passed. Single full body350484B ACKed (BEGIN30.016s/DATA106.449s), FINISH90.087s timeout, no retry/STAGE/install/motion. SWD complete350548B package exact and fresh metadata/rollback unchanged. First-failure terminal RAM not captured before intervening NRST; trigger unconfirmed. Restored query-only, final ESTOP/permits0/NORMAL owner0/busy0/QUERY passed. Complete OTA remains failed."
+      "budget300_target_followup": "20261105 installed457b8e5d/readback/60held passed. Single full body350484B ACKed (BEGIN30.016s/DATA106.449s), FINISH90.087s timeout, no retry/STAGE/install/motion. SWD complete350548B package exact and fresh metadata/rollback unchanged. First-failure terminal RAM not captured before intervening NRST; trigger unconfirmed. Restored query-only, final ESTOP/permits0/NORMAL owner0/busy0/QUERY passed. Complete OTA remains failed.",
+      "finish_diagnostics": "Implemented passive trace and incremental PC evidence; host85/85 and builds passed; new2bd not deployed, timeout cause not established."
     }
   ],
   "planned_files": [
@@ -16918,5 +16975,5 @@
     "previous_query_bundle": "historical_not_current",
     "evidence": "docs/ota/evidence/20261030-merge-5551/summary.json"
   },
-  "current_ota_delivery_policy": "20261105 installed457b8e5d/readback/60held passed. Single full body350484B ACKed (BEGIN30.016s/DATA106.449s), FINISH90.087s timeout, no retry/STAGE/install/motion. SWD complete350548B package exact and fresh metadata/rollback unchanged. First-failure terminal RAM not captured before intervening NRST; trigger unconfirmed. Restored query-only, final ESTOP/permits0/NORMAL owner0/busy0/QUERY passed. Complete OTA remains failed."
+  "current_ota_delivery_policy": "Actual installed457b8e5d; prior full body ACK and physical package readback passed, FINISH90sec timeout unresolved; service last restored query-only, ESTOP/permits0. New2bd6095c passive FINISH/emit/close diagnostics and420sec PC incremental/first-event collector implemented offline,85/85/builds/ELF layout passed, not deployed or hardware-verified. No additional upload, reset, SWD or RK access in this batch."
 }

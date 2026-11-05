@@ -377,6 +377,17 @@ class MaintenanceInterop(unittest.TestCase):
 
 
 class TimeoutContractTests(unittest.TestCase):
+    def test_PC_events_record_failure_once_and_refuse_replay(self):
+        with tempfile.TemporaryDirectory() as root:
+            events=Path(root)/'events.jsonl'
+            argv=['ota_pc.py','--rk','neardi@192.168.2.65','query','--events',str(events)]
+            with patch.object(sys,'argv',argv), patch.object(ota_pc.subprocess,'run',return_value=subprocess.CompletedProcess([],1)) as run:
+                with self.assertRaises(SystemExit) as caught:ota_pc.main()
+                self.assertEqual(caught.exception.code,1)
+                self.assertEqual([x['event'] for x in map(json.loads,events.read_text().splitlines())],['command_started','command_failed'])
+                with self.assertRaises(FileExistsError):ota_pc.main()
+                self.assertEqual(run.call_count,1)
+
     def test_default_device_wait_and_control_wait_are_bounded(self):
         # No real delay: observe the timeout passed to each transport layer.
         from unittest.mock import MagicMock

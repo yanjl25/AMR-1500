@@ -87,6 +87,8 @@ static void upload(amr_ota_download_t *d)
     CHECK(amr_ota_download_data(d,42,1,0,payload,256)==AMR_UP_OK);
     CHECK(amr_ota_download_data(d,42,2,256,payload+256,256)==AMR_UP_OK);
     CHECK(amr_ota_download_finish(d,42)==AMR_UP_OK);
+    CHECK(d->finish.phase==4&&d->finish.result==AMR_UP_OK&&d->finish.bytes==512);
+    CHECK(d->finish.crc==amr_ota_crc32(payload,512));
 }
 static void test_success(void)
 {
@@ -177,6 +179,20 @@ static void test_io_failures(void)
         CHECK(!memcmp(app,f.app,512));
     }
 }
+static void test_finish_failure_trace(void)
+{
+    amr_ota_download_t d=setup(true);
+    CHECK(amr_ota_download_begin(&d,42,header)==AMR_UP_OK);
+    CHECK(amr_ota_download_data(&d,42,1,0,payload,256)==AMR_UP_OK);
+    CHECK(amr_ota_download_data(&d,42,2,256,payload+256,256)==AMR_UP_OK);
+    f.nor[AMR_OTA_CANDIDATE-AMR_OTA_META_A+64+300]^=1;
+    CHECK(amr_ota_download_finish(&d,42)==AMR_UP_BAD_IMAGE);
+    CHECK(d.finish.phase==4&&d.finish.result==AMR_UP_BAD_IMAGE&&d.finish.bytes==512);
+    CHECK(d.state==AMR_UP_FAILED);
+    d=setup(true);CHECK(amr_ota_download_begin(&d,42,header)==AMR_UP_OK);f.allow=false;
+    CHECK(amr_ota_download_finish(&d,42)==AMR_UP_GUARD);
+    CHECK(d.finish.phase==4&&d.finish.result==AMR_UP_GUARD&&d.finish.bytes==0);
+}
 static void test_wire(void)
 {
     uint8_t b[289];size_t used;amr_ota_frame_t out;
@@ -193,4 +209,4 @@ static void test_wire(void)
     frame.length=257;CHECK(!amr_ota_frame_encode(&frame,b,sizeof b,&used));
 }
 int main(void)
-{test_success();test_rejection();test_lifecycle();test_io_failures();test_wire();printf("ota_download: %u checks passed\n",checks);return 0;}
+{test_success();test_rejection();test_lifecycle();test_io_failures();test_finish_failure_trace();test_wire();printf("ota_download: %u checks passed\n",checks);return 0;}

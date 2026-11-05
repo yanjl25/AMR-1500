@@ -82,25 +82,37 @@ amr_ota_upload_rc_t amr_ota_download_data(amr_ota_download_t *d,uint32_t session
     d->last_sequence=seq;d->last_offset=offset;d->last_length=(uint32_t)size;
     d->received+=(uint32_t)size;d->next_sequence++;touch(d);return AMR_UP_OK;
 }
+static amr_ota_upload_rc_t finish_return(amr_ota_download_t *d,amr_ota_upload_rc_t rc)
+{
+    d->finish.result=(uint32_t)rc;d->finish.ended_ms=d->io.millis(d->io.context);
+    d->finish.phase=4;return rc;
+}
+static amr_ota_upload_rc_t finish_fail(amr_ota_download_t *d,amr_ota_upload_rc_t rc)
+{return finish_return(d,fail(d,rc));}
 amr_ota_upload_rc_t amr_ota_download_finish(amr_ota_download_t *d,uint32_t session)
 {
     if(!d)return AMR_UP_ARGUMENT;
     if(d->state!=AMR_UP_RECEIVING||session!=d->session)return AMR_UP_STATE;
-    amr_ota_upload_rc_t rc=amr_ota_download_poll(d);if(rc!=AMR_UP_OK)return rc;
-    if(!guard(d))return fail(d,AMR_UP_GUARD);
-    if(d->received!=d->image.size)return AMR_UP_ORDER;
+    d->finish=(amr_ota_finish_trace_t){.started_ms=d->io.millis(d->io.context),
+        .result=UINT32_MAX,.phase=1};
+    amr_ota_upload_rc_t rc=amr_ota_download_poll(d);if(rc!=AMR_UP_OK)return finish_return(d,rc);
+    if(!guard(d))return finish_fail(d,AMR_UP_GUARD);
+    if(d->received!=d->image.size)return finish_return(d,AMR_UP_ORDER);
     uint8_t b[256];uint32_t crc=UINT32_MAX;
-    if(!d->io.nor.read(d->io.nor.context,AMR_OTA_CANDIDATE,b,64))return fail(d,AMR_UP_IO);
-    if(memcmp(b,d->header,64))return fail(d,AMR_UP_BAD_IMAGE);
+    d->finish.phase=2;
+    if(!d->io.nor.read(d->io.nor.context,AMR_OTA_CANDIDATE,b,64))return finish_fail(d,AMR_UP_IO);
+    if(memcmp(b,d->header,64))return finish_fail(d,AMR_UP_BAD_IMAGE);
+    d->finish.phase=3;
     for(uint32_t n=0;n<d->image.size;){
         uint32_t count=d->image.size-n;if(count>256)count=256;
-        if(!guard(d))return fail(d,AMR_UP_GUARD);
-        if(!d->io.nor.read(d->io.nor.context,AMR_OTA_CANDIDATE+64u+n,b,count))return fail(d,AMR_UP_IO);
-        if(!n&&!amr_ota_vectors_valid(&d->image,b))return fail(d,AMR_UP_BAD_IMAGE);
+        if(!guard(d))return finish_fail(d,AMR_UP_GUARD);
+        if(!d->io.nor.read(d->io.nor.context,AMR_OTA_CANDIDATE+64u+n,b,count))return finish_fail(d,AMR_UP_IO);
+        if(!n&&!amr_ota_vectors_valid(&d->image,b))return finish_fail(d,AMR_UP_BAD_IMAGE);
         crc=amr_ota_crc32_update(crc,b,count);n+=count;
+        d->finish.bytes=n;d->finish.crc=crc^UINT32_MAX;
     }
-    if((crc^UINT32_MAX)!=d->image.crc32)return fail(d,AMR_UP_BAD_IMAGE);
-    d->state=AMR_UP_VERIFIED;touch(d);return AMR_UP_OK;
+    if((crc^UINT32_MAX)!=d->image.crc32)return finish_fail(d,AMR_UP_BAD_IMAGE);
+    d->state=AMR_UP_VERIFIED;touch(d);return finish_return(d,AMR_UP_OK);
 }
 amr_ota_upload_rc_t amr_ota_download_stage(amr_ota_download_t *d,uint32_t session)
 {

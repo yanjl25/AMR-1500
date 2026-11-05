@@ -1,9 +1,13 @@
 """PC OTA CLI through SSH and the independent amr_ota container. No passwords."""
 import argparse
+from contextlib import nullcontext
+import json
+import os
 from pathlib import Path
 import re
 import shlex
 import subprocess
+import time
 
 import ota_package
 from ota_tcp import CONTROL_TIMEOUT_S
@@ -22,6 +26,7 @@ def main():
     parser.add_argument('--task')
     parser.add_argument('--sha256')
     parser.add_argument('--unsigned-lab', action='store_true')
+    parser.add_argument('--events', type=Path, help='Exclusive-create PC JSONL for the read-only SWD observer; never retries')
     args = parser.parse_args()
     if not re.fullmatch(r'[a-zA-Z0-9_][a-zA-Z0-9_.@:-]*', args.rk):
         parser.error('Invalid SSH target')
@@ -49,8 +54,22 @@ def main():
             command.extend(['--sha256', args.sha256])
     # SSH uses a remote shell: quote each remote argument, never interpolate raw
     # task IDs/filenames/container names into a shell command.
-    result = subprocess.run(['ssh', '-o', 'BatchMode=no' if args.interactive_auth else 'BatchMode=yes', '--', args.rk,
-                             shlex.join(command)], input=data, timeout=SSH_TIMEOUT_S)
+    if args.events:
+        args.events.parent.mkdir(parents=True, exist_ok=True)
+    began = time.monotonic()
+    with (args.events.open('x', encoding='utf-8') if args.events else nullcontext(None)) as events:
+        def record(event, **values):
+            if events:
+                events.write(json.dumps(dict(event=event,command=args.command,
+                    elapsed_s=time.monotonic()-began,utc_ns=time.time_ns(),**values))+'\n')
+                events.flush(); os.fsync(events.fileno())
+        record('command_started')
+        try:
+            result = subprocess.run(['ssh', '-o', 'BatchMode=no' if args.interactive_auth else 'BatchMode=yes', '--', args.rk,
+                                     shlex.join(command)], input=data, timeout=SSH_TIMEOUT_S)
+        except BaseException as error:
+            record('command_failed',error=str(error)); raise
+        record('PASS_command' if result.returncode==0 else 'command_failed',exit=result.returncode)
     raise SystemExit(result.returncode)
 
 

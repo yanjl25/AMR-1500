@@ -30,6 +30,12 @@ typedef struct {
     bool query_only; /* explicit commissioning whitelist, independent of package format */
     const amr_ota_maintenance_ops_t *maintenance;
 } amr_ota_protocol_io_t;
+/* Passive per-request RAM trace. phase 1 dispatch, 2 dispatched, 3 emit,
+ * 4 returned. emitted means transport accepted bytes, NOT peer received ACK.
+ * Initialization resets it; target adapter preserves FINISH across connections. */
+typedef struct {
+    uint32_t opcode,session,started_ms,dispatch_done_ms,ended_ms,result,phase,emitted;
+} amr_ota_reply_trace_t;
 typedef struct {
     amr_ota_download_t *download;
     amr_ota_protocol_io_t io;
@@ -39,6 +45,7 @@ typedef struct {
     uint32_t frame_started_ms;
     bool closed, reset_pending, close_after_response;
     uint32_t maintenance_session;
+    volatile amr_ota_reply_trace_t reply_trace;
 } amr_ota_protocol_t;
 /* One owner/connection; no heap, sockets, HAL, ROS or internal Flash writes.
  * emit must synchronously COPY/send the borrowed response (<=96 bytes).

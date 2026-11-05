@@ -138,9 +138,14 @@ static bool reply(amr_ota_protocol_t *p, const amr_ota_frame_t *request,
                   amr_ota_emit_fn emit, void *context)
 {
     uint8_t data[AMR_OTA_QUERY_SIZE]={0}, wire[32+AMR_OTA_QUERY_SIZE];
+    p->reply_trace=(amr_ota_reply_trace_t){.opcode=request->opcode,.session=request->session,
+        .started_ms=p->download->io.millis(p->download->io.context),.result=UINT32_MAX,.phase=1};
     if(amr_ota_download_poll(p->download)==AMR_UP_TIMEOUT && p->io.maintenance && p->maintenance_session)
         p->io.maintenance->end(p->io.context,false);
     amr_ota_upload_rc_t rc=dispatch(p,request);
+    p->reply_trace.result=(uint32_t)rc;
+    p->reply_trace.dispatch_done_ms=p->download->io.millis(p->download->io.context);
+    p->reply_trace.phase=2;
     amr_ota_download_t *d=p->download;
     put32(data+4,d->state); put32(data+8,d->received); put32(data+12,d->next_sequence);
     uint16_t length=16;
@@ -167,7 +172,10 @@ static bool reply(amr_ota_protocol_t *p, const amr_ota_frame_t *request,
     put32(data,rc);
     amr_ota_frame_t response={request->session,request->sequence,0,1,length,request->opcode,data};
     size_t used;
-    return amr_ota_frame_encode(&response,wire,sizeof wire,&used) && emit(context,wire,used);
+    p->reply_trace.result=(uint32_t)rc;p->reply_trace.phase=3;
+    bool sent=amr_ota_frame_encode(&response,wire,sizeof wire,&used) && emit(context,wire,used);
+    p->reply_trace.emitted=sent;p->reply_trace.ended_ms=d->io.millis(d->io.context);
+    p->reply_trace.phase=4;return sent;
 }
 bool amr_ota_protocol_feed(amr_ota_protocol_t *p, const uint8_t *bytes, size_t length,
                           amr_ota_emit_fn emit, void *context)

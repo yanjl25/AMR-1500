@@ -38,3 +38,13 @@ python tools/ota_query_check.py --rk neardi@192.168.58.2 --interactive-auth --ex
 验收：核对固件身份/CRC、CONFIRMED、接口401/Boot ABI2/capabilities1；重复查询后仍可新建连接，数据目录无上传包/任务；既有Agent PID和业务容器ID不变。保存只读结果和容器检查字段，不保存令牌。首次验证不测试上传/复位/运动。全量升级、坏包、掉电仍需独立设计与验证。
 
 撤销本服务只停止和删除 `amr_ota` 及其项目，不操作业务容器或Agent；先保留数据/部署记录。镜像和发布目录不自动删除。后续开启写入需单独配置审查，不能仅在此默认配置追加 `--unsigned-lab`。
+
+FINISH故障复测时，先在连接ST-Link的PC另开终端运行增量只读采集器，再由单独已授权的工具执行上传：
+
+```powershell
+python tools/ota_finish_capture.py --elf "<实际封存包>/baseline/amr_firmware.elf" --expected-hex "<实际封存包>/baseline/amr_firmware.hex" --out build/本轮采集.jsonl --events build/本轮上传日志.jsonl --seconds 420 --interval 1 --tail-seconds 10
+```
+
+上述尖括号路径需要替换；`--events`指PC上传执行器实时追加的本地JSONL，支持command_failed、FAILED和PASS事件。先看到identity_verified_capture_starting且输出文件出现，再开始独立上传；采集器本身没有上传、复位、烧录或运动入口。该终端独占SWD，其他读取工具也不得并行占用。每条记录flush/fsync，第一处信号另存`.first-event.json`；目标首因出现后继续记录，控制端终态后再保留10秒，最长420秒。无events时按完整时长采集。输出必须是新文件，读取错误不重连；内核停止时只记录，不恢复。
+
+新诊断固件含FINISH校验字节/CRC进度、返回码/起止时间、协议处理/emit结果及首个FINISH连接关闭原因。PC可解析旧版ELF，但旧版没有的新字段不会被编造。对外帧和ROS消息不变；emit成功只证明网络栈接受，不证明RK收到。RAM采样非原子，NRST来源不能由复位位独立认定；复位会清RAM，依靠PC已保存证据。`--layout-only`仅核对本地ELF布局，不接硬件。

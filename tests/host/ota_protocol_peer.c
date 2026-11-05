@@ -130,7 +130,9 @@ static void self_test(void)
     CHECK(responses==2&&get32(last_response+32)==AMR_UP_OK&&get32(last_response+48)==AMR_OTA_CONFIRMED);
     CHECK(amr_ota_protocol_feed(&protocol,b,2*size,capture,NULL)&&responses==4);
     b[0]^=1;CHECK(!amr_ota_protocol_feed(&protocol,b,size,capture,NULL)&&protocol.closed);connection();b[0]^=1;
-    CHECK(!amr_ota_protocol_feed(&protocol,b,size,reject_emit,NULL)&&protocol.closed);connection();
+    CHECK(!amr_ota_protocol_feed(&protocol,b,size,reject_emit,NULL)&&protocol.closed);
+    CHECK(protocol.reply_trace.phase==4&&protocol.reply_trace.result==AMR_UP_OK&&
+          !protocol.reply_trace.emitted);connection();
     frame.flags=1;CHECK(amr_ota_frame_encode(&frame,b,sizeof b,&size));
     CHECK(amr_ota_protocol_feed(&protocol,b,size,capture,NULL)&&get32(last_response+32)==AMR_UP_ARGUMENT);
     protocol.io.query_only=true;
@@ -162,6 +164,9 @@ static void self_test(void)
     request(AMR_UP_DATA,100,1,payload,256,0);CHECK(get32(last_response+32)==AMR_UP_STATE&&download.received==0);
     request(AMR_UP_DATA,99,1,payload,256,0);request(AMR_UP_DATA,99,2,payload+256,256,256);
     request(AMR_UP_FINISH,99,2,NULL,0,0);CHECK(download.state==AMR_UP_VERIFIED);
+    CHECK(protocol.reply_trace.opcode==AMR_UP_FINISH&&protocol.reply_trace.phase==4&&
+          protocol.reply_trace.result==AMR_UP_OK&&protocol.reply_trace.emitted);
+    CHECK(download.finish.bytes==512&&download.finish.result==AMR_UP_OK);
     request(AMR_UP_STAGE,99,2,NULL,0,0);CHECK(download.state==AMR_UP_STAGED&&resets==0);
     download.state=AMR_UP_RECONCILE;
     request(AMR_UP_BEGIN,99,0,header,64,0);

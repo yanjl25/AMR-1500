@@ -21,6 +21,13 @@ typedef enum { AMR_UP_IDLE,AMR_UP_RECEIVING,AMR_UP_VERIFIED,AMR_UP_STAGED,
                AMR_UP_FAILED,AMR_UP_RECONCILE } amr_ota_upload_state_t;
 typedef enum { AMR_UP_OK,AMR_UP_ARGUMENT,AMR_UP_STATE,AMR_UP_GUARD,
                AMR_UP_ORDER,AMR_UP_IO,AMR_UP_BAD_IMAGE,AMR_UP_TIMEOUT } amr_ota_upload_rc_t;
+
+/* Passive RAM evidence, no wire/Flash changes. phase: 0 none, 1 admission,
+ * 2 header, 3 body CRC, 4 returned. result UINT32_MAX means not returned.
+ * bytes counts body bytes incorporated into CRC, never bytes merely received. */
+typedef struct {
+    uint32_t started_ms,ended_ms,bytes,crc,result,phase;
+} amr_ota_finish_trace_t;
 typedef struct {
     amr_ota_io_t nor;
     void *context;
@@ -44,6 +51,7 @@ typedef struct {
     uint32_t last_activity_ms,idle_timeout_ms;
     amr_ota_upload_state_t state;
     bool unsigned_lab;
+    volatile amr_ota_finish_trace_t finish;
 } amr_ota_download_t;
 /* Fixed allocation, synchronous backend operations. Each backend call must be
  * bounded; BEGIN erases all required sectors and FINISH reads the whole image.

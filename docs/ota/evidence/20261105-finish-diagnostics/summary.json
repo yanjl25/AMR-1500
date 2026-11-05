@@ -1,0 +1,25 @@
+{
+  "date": "2026-11-05",
+  "new_upload_build": "0x2bd6095c",
+  "query_build": "0xd7de3125",
+  "app_bytes": 351508,
+  "app_crc32": "30f34552",
+  "scope": "offline diagnostic implementation only; installed457b and RK untouched",
+  "changes": [
+    "volatile FINISH bytes/CRC/phase/result/timestamps",
+    "protocol dispatch/emit result, no new wire fields",
+    "first FINISH send/close evidence retained across later control connections until reset",
+    "incremental PC JSONL fsync and first-event file, default420sec; no early stop on RAM symptom; bounded tail only after control outcome",
+    "PC --events integrates producer and observer; existing path fails before SSH; no retries or automatic controls"
+  ],
+  "host": "85/85 passed; C core/protocol trace success/error/emit rejection, PC control failure and no replay, collector partial logs/read error/preserved records/control-tail/RAM symptom full-window/clock wrap/reset/halt",
+  "target_builds": "upload351508B, query and Boot passed layout checks; local old/new ELF layout parsing passed; no hardware execution",
+  "limitations": [
+    "does not fix or establish cause of prior FINISH timeout",
+    "RAM evidence clears on reset; PC saved logs persist; NRST source remains unconfirmed",
+    "sampling not atomic; firmware emit accepted does not prove peer ACK",
+    "real SWD timing, file-to-failure capture latency and target stack/real-time impact pending actual test"
+  ],
+  "sandbox_test_note": "one direct standalone test run hit Windows sandbox temp-directory permission errors; normal-permission full CTest runs passed; no code behavior failure inferred",
+  "prior_hardware_evidence": "../20261105-budget300-target/summary.json"
+}
