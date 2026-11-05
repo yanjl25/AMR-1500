@@ -25,6 +25,11 @@ WANTED.update({('ota_tcp_board.c', 'amr_ota_tcp_diagnostics'): 'tcp_diagnostics'
                ('startup_board.c', 's_input'): 'supervisor_input',
                ('startup_supervisor.c', 's_status'): 'supervisor',
                ('ethernetif.c', 's_stats'): 'ethernet',
+               ('watchdog_service.c', 's_slot'): 'watchdog_slots',
+               ('watchdog_service.c', 's_unhealthy_count'): 'watchdog_unhealthy_count',
+               ('freertos_hooks.c', 'g_amr_rtos_fault'): 'rtos_fault',
+               ('stm32f4xx_it.c', 'g_amr_cpu_fault'): 'cpu_fault',
+               ('hal_timebase.c', 's_milliseconds'): 'hal_ms',
                ('main.c', 's_reset_cause'): 'reset_cause'})
 
 
@@ -108,11 +113,18 @@ def signals(row, previous):
     if values.get('tcp_diagnostics', {}).get('close_reason'):
         result.append('finish_connection_closed')
     if previous:
+        old_values = previous['values']
+        if values.get('watchdog_unhealthy_count',0) > old_values.get('watchdog_unhealthy_count',0):
+            result.append('watchdog_unhealthy_count_increased')
         # Unsigned delta accepts normal uint32 wrap, detects backward restart.
         if ((row['tick_ms'] - previous['tick_ms']) & 0xffffffff) >= 0x80000000:
             result.append('clock_restarted_or_inconsistent_read')
         if values.get('reset_cause') != previous['values'].get('reset_cause'):
             result.append('reset_cause_changed')
+    if values.get('rtos_fault',{}).get('kind'):
+        result.append('rtos_fault_latched')
+    if any(values.get('cpu_fault',{}).get(k,0) for k in ('cfsr','hfsr')):
+        result.append('CPU_fault_latched')
     return result
 
 
@@ -201,6 +213,7 @@ def main():
         if not segments or any(not 0x08000000 <= a < b <= 0x08080000 for a,b in segments):
             p.error('Expected HEX outside supported OTA internal range')
         info = dict(elf_sha256=hashlib.sha256(args.elf.read_bytes()).hexdigest(),
+                    reader_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
                     hex_sha256=hashlib.sha256(args.expected_hex.read_bytes()).hexdigest(),
                     variables={k:dict(address=hex(at),bytes=type_size(kind)) for k,(at,kind) in found.items()})
         if args.layout_only:

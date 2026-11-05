@@ -1,0 +1,7 @@
+Test project E:/200 project/45 AMR/firmware-ota/build/ota-host
+    Start 50: ota_finish_capture
+1/1 Test #50: ota_finish_capture ...............   Passed    0.28 sec
+
+100% tests passed, 0 tests failed out of 1
+
+Total Test time (real) =   0.31 sec

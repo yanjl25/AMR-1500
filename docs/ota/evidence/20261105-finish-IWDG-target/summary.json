@@ -1,0 +1,276 @@
+{
+  "date": "2026-11-05",
+  "source_commit": "bcadc6b1012efbfc325da1c033c2a9531ed1da6f",
+  "installed": "0x2bd6095c",
+  "app_crc32": "0x30f34552",
+  "flash": "fresh internal1MiB and metadata8KiB double backups; limited low512KiB/meta8KiB writes; image/upper/options and60held passed",
+  "job": "a5e77f78be654a148ba10871d909b824",
+  "attempts": 1,
+  "result": "FAILED_FINISH_interrupted_by_IWDG_reset",
+  "BEGIN_s": 28.667656007,
+  "DATA_s": 105.695101799,
+  "ACK_body_bytes": 351508,
+  "FINISH_wait_s": 90.089926708,
+  "script_elapsed_s": 227.671178115,
+  "capture_samples": 267,
+  "capture_end": {
+    "event": "capture_ended",
+    "samples": 267,
+    "elapsed_s": 295.4236043000128,
+    "triggered": true,
+    "control_terminal_observed": true
+  },
+  "observed_sequence": {
+    "healthy_to_false_PC_elapsed_s": 58.78452580003068,
+    "last_pre_reset_PC_elapsed_s": 214.11491840006784,
+    "last_pre_reset_RTOS_ms": 494450,
+    "last_pre_reset_finish": {
+      "started_ms": 480202,
+      "ended_ms": 0,
+      "bytes": 192768,
+      "crc": 3371616446,
+      "result": 4294967295,
+      "phase": 3
+    },
+    "last_pre_reset_reply": {
+      "opcode": 3,
+      "session": 2749031012,
+      "started_ms": 480202,
+      "dispatch_done_ms": 0,
+      "ended_ms": 0,
+      "result": 4294967295,
+      "phase": 1,
+      "emitted": 0
+    },
+    "last_pre_reset_eth": {
+      "rx_frames": 36224,
+      "rx_alloc_fail": 0,
+      "rx_pbuf_fail": 0,
+      "rx_link_errors": 34244,
+      "tx_frames": 42792,
+      "tx_busy": 0,
+      "tx_timeout": 0,
+      "tx_too_long": 0,
+      "dma_errors": 1,
+      "last_hal_error": 8,
+      "last_dma_error": 33920,
+      "last_dma_status": 6815748,
+      "last_error_ms": 206728,
+      "hal_error_or": 8,
+      "dma_error_or": 33920,
+      "rx_buffer_unavailable": 1,
+      "rx_watchdog": 0,
+      "tx_early": 1,
+      "fatal_bus_errors": 0,
+      "rx_process_stopped": 0,
+      "tx_process_stopped": 0,
+      "dma_other": 0
+    },
+    "reset_event_PC_elapsed_s": 221.44789149984717,
+    "reset_event_tick_before_after_ms": [
+      0,
+      6296
+    ],
+    "reset_cause_before_after": [
+      10,
+      18
+    ],
+    "reset_decode": "before PIN|software, after PIN|IWDG (bit16 set); IWDG reset is now positively observed, do not infer previous457 event had identical cause"
+  },
+  "conclusion": "FINISH was still reading CRC, no dispatch return/emit, supervision healthy becamefalse and IWDG reset interrupted request. Which task missed heartbeat or underlying timing/CPU issue remains unproven; no watchdog bypass/timeout extension.",
+  "capture_limits": "sample not atomic; after clock restart exactHEX recheck took several seconds (tick0..6296 in first event). Pre-reset stream is evidence; first-event file alone is post-reset. Does not identify source of earlier ambiguous NRST. Watched task slots/CPU fault data were NOT in this executed reader.",
+  "readback": "full351572B package exact, CRC30f34552; paddingFF; fresh metadata8KiB and rollback1MiB unchanged; SPI/DMA/backupSRAM/debug resources restored",
+  "final": "exactHEX +3held passed, ESTOP/permits0, current NORMAL/noowner/busy0 after IWDG; QUERY CONFIRMED generation1/no registered candidate; no explicit EXIT claimed",
+  "service": {
+    "query_only": true,
+    "id": "0d7edd86014913d5234848e56e37f707615c6c2cd9ecf5af89d35ae9daba06dd",
+    "Agent": "2111728",
+    "business_and_Agent_unchanged_whole_window": true
+  },
+  "stage_install_motion_requests": 0,
+  "diagnostic_acceptance": "OTA-TC20H captured FINISH pre-reset state, clock restart/reset flags and client terminal/tail; passes evidence-chain test, does not pass OTA-TC17H functional upload",
+  "control_producer": "one bounded RK helper over Paramiko with JSONL forwarded to PC observer; formal ota_pc --events producer only host-tested this round",
+  "offline_followup": "PC collector adds existing watchdog slots/unhealthy counter/CPU+RTOS faults/HALms and readerSHA;1/1 targeted CTest and exact2bd ELF layout passed. No new MCU code/flash or second upload; new fields not yet target-captured.",
+  "raw_files": [
+    {
+      "file": "ota-finish-diag-after-failure-health-20261105.json",
+      "sha256": "36e48efa4f45498a977977ad3dbdecb7b1e7a026e073a3b6e7bb84bef960bbf9",
+      "bytes": 118029
+    },
+    {
+      "file": "ota-finish-diag-after-failure-health-20261105.log",
+      "sha256": "3efe187f752a671d1bb9fa147b98320d05b7b8754ba73f2cf910af4fad627688",
+      "bytes": 155
+    },
+    {
+      "file": "ota-finish-diag-boot-build-20261105.log",
+      "sha256": "8aa98ba3f7749676431c790571bead4b51650eb9a2b7efeeb8052a198a8c2cc1",
+      "bytes": 2150
+    },
+    {
+      "file": "ota-finish-diag-capture-20261105.log",
+      "sha256": "03f5f9ca855c4f9827edf28c9fd95f052ac47446cce41d71fec92f3e3af58a7e",
+      "bytes": 234
+    },
+    {
+      "file": "ota-finish-diag-deploy-20261105.json",
+      "sha256": "e4d124e2985f0521e359271a06f1ae1e8d7ff9b87e7678de784483ab16c1f0bf",
+      "bytes": 1092
+    },
+    {
+      "file": "ota-finish-diag-failure-job-stop-20261105.json",
+      "sha256": "8735eb5cb69306fe9d6718c32a853a8dab38b57c1d21eee5bc648a1b80573999",
+      "bytes": 2211
+    },
+    {
+      "file": "ota-finish-diag-final-health-20261105.json",
+      "sha256": "b36d7fc2e2cf95916050bd577616761e8dfff7361973a89bbd982fd457a53c66",
+      "bytes": 118737
+    },
+    {
+      "file": "ota-finish-diag-final-health-20261105.log",
+      "sha256": "6cf7220b83594ebb6e096e1ae3c1085ca69d0a9fe0a9adb6f1b86f7e2ad42446",
+      "bytes": 147
+    },
+    {
+      "file": "ota-finish-diag-final-readonly-query-20261105.json",
+      "sha256": "a8968b317a67fd307c6f7efb2851145ef35ebd12068d237749a82a205d0d6353",
+      "bytes": 1489
+    },
+    {
+      "file": "ota-finish-diag-flash-20261105.log",
+      "sha256": "aa9ec25b67afd0b4fcee29e7d20145d6a0050da5288abba3f6de7e5e16274c56",
+      "bytes": 593
+    },
+    {
+      "file": "ota-finish-diag-host-20261105.log",
+      "sha256": "8ce0291a528f4b6a69ca8cc968a850373edc4bce8f71c67a45e86c9de39133c3",
+      "bytes": 10523
+    },
+    {
+      "file": "ota-finish-diag-host-final-20261105.log",
+      "sha256": "1e14243f7e863021bc89b4608db7f3e0f283885e8d52d3590358595fb8149bad",
+      "bytes": 9381
+    },
+    {
+      "file": "ota-finish-diag-host-release-20261105.log",
+      "sha256": "99d86583a720981138b1aec819f02bd0b12028b7d87d82d1a24951f50d083f7c",
+      "bytes": 9381
+    },
+    {
+      "file": "ota-finish-diag-host-seal-20261105.log",
+      "sha256": "e689305554e8e8a8144000b3660a78789f5a93ccbf7e08a860399211fd3842bf",
+      "bytes": 9381
+    },
+    {
+      "file": "ota-finish-diag-layout-20261105.json",
+      "sha256": "a6b8a042fb7527688c0ea37a20e8af4584f49fcd036e6b043274ef8814c531f6",
+      "bytes": 729
+    },
+    {
+      "file": "ota-finish-diag-layout-final-20261105.json",
+      "sha256": "ad42fcf9b2ae61504d5625171e5ced335f49d653c6c77df95383f9b1a5429fc3",
+      "bytes": 788
+    },
+    {
+      "file": "ota-finish-diag-network-20261105.jsonl",
+      "sha256": "4d03588a1c85363b25d408889136671a5e37ea65ebd11533e005f32582a98b42",
+      "bytes": 1432
+    },
+    {
+      "file": "ota-finish-diag-network-result-20261105.json",
+      "sha256": "775cf981aefd06b0d2180f31a55489e4fe46464252ebba989e26848d81d31399",
+      "bytes": 445
+    },
+    {
+      "file": "ota-finish-diag-nor-post-read-20261105.log",
+      "sha256": "2562bd0082cdc5d6e1a14eceb0d313b6eb58f817af0a556c198df2c38f9cff72",
+      "bytes": 2036
+    },
+    {
+      "file": "ota-finish-diag-nor-pre-read-20261105.log",
+      "sha256": "3491b00f7671a7d858072939c56fd6e12a83a5aa9a35c054cc4219b92b281e09",
+      "bytes": 2587
+    },
+    {
+      "file": "ota-finish-diag-old-layout-20261105.json",
+      "sha256": "aca7de1a3ce817318d4b6e0911165329603a08783439bb1ec1020b190be09486",
+      "bytes": 670
+    },
+    {
+      "file": "ota-finish-diag-preflight-20261105.json",
+      "sha256": "83e99762d9b75e3d6230aa0839877662f0f0472357ca7c45743b14aef5312bb0",
+      "bytes": 119520
+    },
+    {
+      "file": "ota-finish-diag-preflight-20261105.log",
+      "sha256": "dadeb8c550166eb765a847b2f68562ed25ba69a3d76e5db657395e900bbc7d84",
+      "bytes": 144
+    },
+    {
+      "file": "ota-finish-diag-query-build-20261105.log",
+      "sha256": "5ac57592c2e189f5d570a87cd9fa960f4038187cbc1066e1d321e794fa55bddb",
+      "bytes": 12373
+    },
+    {
+      "file": "ota-finish-diag-seal-20261105.log",
+      "sha256": "9bb06f3d3db92d354356866c87208b44218e50ce36855c91dc4275870f4ca622",
+      "bytes": 113
+    },
+    {
+      "file": "ota-finish-diag-staged-20261105.json",
+      "sha256": "8af8e470c25b4fea26271be0f4686819dc3926cb178a0faaef9e3bd6bf15709d",
+      "bytes": 519
+    },
+    {
+      "file": "ota-finish-diag-stop-before-flash-20261105.json",
+      "sha256": "35a52815667d3f67ac9e2b1a08b8e4cc1a07d4b9d5a28d8c44fad0da26ae3cb8",
+      "bytes": 1118
+    },
+    {
+      "file": "ota-finish-diag-target-20261105.first-event.json",
+      "sha256": "35be0a795db2df76405908f2b158488f3836bcab227aaa830fff52e9361c70f7",
+      "bytes": 25364
+    },
+    {
+      "file": "ota-finish-diag-target-20261105.jsonl",
+      "sha256": "b5a7595792c056ba35e8f7e138b8107aeab127595f2f7e244e11e56081672bd8",
+      "bytes": 3766856
+    },
+    {
+      "file": "ota-finish-diag-upload-build-20261105.log",
+      "sha256": "95e5e4dfa053438ce96ae9496d6f9a150b41c31bf128b5a308ae3d9faa3e36c5",
+      "bytes": 12478
+    },
+    {
+      "file": "ota-finish-diag-watchdog-layout-20261105.json",
+      "sha256": "1b096b72d816df79b68e772752a9e92cd57e99997e03bffb09a9412d8b42e7e0",
+      "bytes": 1155
+    },
+    {
+      "file": "ota-finish-diag-watchdog-reader-test-20261105.log",
+      "sha256": "94955aeabed5aa01b4b64c8761920d7b34b3f234858031c25e11cdb43dd3e6f0",
+      "bytes": 254
+    },
+    {
+      "file": "ota-finish-capture-executed-2bd6095c-20261105.py",
+      "sha256": "97cb35e139eb434394195903b26269aca21b0399bc3e0d6a0072dc1232a5d279",
+      "bytes": 11915
+    },
+    {
+      "file": "maintenance_check_2bd6095c.py",
+      "sha256": "ea1123a9c9bcd95f7ca6689b33d268a457abe5c0d62392711ecdb874f2c5395d",
+      "bytes": 3777
+    },
+    {
+      "file": "maintenance_nor_read_2bd6095c.py",
+      "sha256": "a91c138e01d59a54521285e0f4a4153a128ad6b6365d89775a65efe9aa0e52c7",
+      "bytes": 3587
+    },
+    {
+      "file": "eth_descriptor_finishdiag_read_20261105.py",
+      "sha256": "8ada85dc03fdafbbc0137aa98ffb0788fd85b580550a849b91331313113a16da",
+      "bytes": 2472
+    }
+  ]
+}

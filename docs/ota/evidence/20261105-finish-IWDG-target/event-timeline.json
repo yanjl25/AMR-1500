@@ -1,0 +1,120 @@
+[
+  {
+    "PC_elapsed_s": 58.78452580003068,
+    "RTOS_before_after_ms": [
+      344726,
+      344798
+    ],
+    "signals": [],
+    "reset_cause": 10,
+    "system_healthy": 0,
+    "finish": {
+      "started_ms": 0,
+      "ended_ms": 0,
+      "bytes": 0,
+      "crc": 0,
+      "result": 0,
+      "phase": 0
+    },
+    "reply": {
+      "opcode": 6,
+      "session": 2749031012,
+      "started_ms": 343074,
+      "dispatch_done_ms": 343074,
+      "ended_ms": 0,
+      "result": 0,
+      "phase": 2,
+      "emitted": 0
+    }
+  },
+  {
+    "PC_elapsed_s": 214.11491840006784,
+    "RTOS_before_after_ms": [
+      494450,
+      494450
+    ],
+    "signals": [],
+    "reset_cause": 10,
+    "system_healthy": 0,
+    "finish": {
+      "started_ms": 480202,
+      "ended_ms": 0,
+      "bytes": 192768,
+      "crc": 3371616446,
+      "result": 4294967295,
+      "phase": 3
+    },
+    "reply": {
+      "opcode": 3,
+      "session": 2749031012,
+      "started_ms": 480202,
+      "dispatch_done_ms": 0,
+      "ended_ms": 0,
+      "result": 4294967295,
+      "phase": 1,
+      "emitted": 0
+    }
+  },
+  {
+    "PC_elapsed_s": 221.44789149984717,
+    "RTOS_before_after_ms": [
+      0,
+      6296
+    ],
+    "signals": [
+      "clock_restarted_or_inconsistent_read",
+      "reset_cause_changed"
+    ],
+    "reset_cause": 18,
+    "system_healthy": 1,
+    "finish": {
+      "started_ms": 0,
+      "ended_ms": 0,
+      "bytes": 0,
+      "crc": 0,
+      "result": 0,
+      "phase": 0
+    },
+    "reply": {
+      "opcode": 0,
+      "session": 0,
+      "started_ms": 0,
+      "dispatch_done_ms": 0,
+      "ended_ms": 0,
+      "result": 0,
+      "phase": 0,
+      "emitted": 0
+    }
+  },
+  {
+    "PC_elapsed_s": 284.5398039999418,
+    "RTOS_before_after_ms": [
+      69319,
+      69391
+    ],
+    "signals": [
+      "control_event:command_failed",
+      "control_event:FAILED_no_retry_no_automatic_recovery"
+    ],
+    "reset_cause": 18,
+    "system_healthy": 1,
+    "finish": {
+      "started_ms": 0,
+      "ended_ms": 0,
+      "bytes": 0,
+      "crc": 0,
+      "result": 0,
+      "phase": 0
+    },
+    "reply": {
+      "opcode": 0,
+      "session": 0,
+      "started_ms": 0,
+      "dispatch_done_ms": 0,
+      "ended_ms": 0,
+      "result": 0,
+      "phase": 0,
+      "emitted": 0
+    }
+  }
+]

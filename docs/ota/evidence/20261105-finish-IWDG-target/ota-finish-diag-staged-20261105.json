@@ -1,0 +1,14 @@
+{
+  "files": {
+    "/home/neardi/amr_ota/checks/maintenance-check-2bd6095c.py": {
+      "bytes": 3777,
+      "sha256": "ea1123a9c9bcd95f7ca6689b33d268a457abe5c0d62392711ecdb874f2c5395d"
+    },
+    "/home/neardi/amr_ota/checks/maintenance-2bd6095c.pkg": {
+      "bytes": 351572,
+      "sha256": "391a2c10c6daf4e87c18a33a2c434525faef59f130ac3ae38cdd8064cb389336"
+    }
+  },
+  "RK_service_source": "unchanged pinned dccc12961c2a, SHA matched current ota_tcp.py",
+  "action": "staged only, service stopped"
+}

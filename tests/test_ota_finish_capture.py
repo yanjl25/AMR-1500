@@ -29,6 +29,11 @@ class CaptureTests(unittest.TestCase):
         self.assertIn('clock_restarted_during_nonatomic_sample',signals(row,None))
         row['running']=False
         self.assertIn('core_not_running_no_resume',signals(row,None))
+        row=self.row(100,watchdog_unhealthy_count=1,rtos_fault={'kind':2},cpu_fault={'hfsr':1})
+        found=signals(row,self.row(90,watchdog_unhealthy_count=0))
+        self.assertIn('watchdog_unhealthy_count_increased',found)
+        self.assertIn('rtos_fault_latched',found)
+        self.assertIn('CPU_fault_latched',found)
 
     def test_partial_control_record_waits_for_newline(self):
         with tempfile.TemporaryDirectory() as d:
