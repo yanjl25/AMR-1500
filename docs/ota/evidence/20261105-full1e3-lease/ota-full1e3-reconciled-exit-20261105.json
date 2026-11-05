@@ -1,0 +1,5 @@
+{
+  "stdout": "{\"fresh_status\": {\"upload_state\": 0, \"received\": 0, \"next_sequence\": 0, \"maintenance_state\": 2, \"reason\": 4096, \"epoch\": 3, \"owner_session\": 4044209523, \"eligible\": 1, \"busy\": 0, \"recovery_required\": 0, \"last_command_reason\": 0, \"accepted\": 1, \"rejected\": 0, \"stamp_ms\": 2204210, \"reserved\": 0}}\n{\"exit_returncode\": 0, \"stdout\": \"{\\n  \\\"upload_state\\\": 0,\\n  \\\"received\\\": 0,\\n  \\\"next_sequence\\\": 0,\\n  \\\"maintenance_state\\\": 3,\\n  \\\"reason\\\": 0,\\n  \\\"epoch\\\": 4,\\n  \\\"owner_session\\\": 0,\\n  \\\"eligible\\\": 1,\\n  \\\"busy\\\": 0,\\n  \\\"recovery_required\\\": 1,\\n  \\\"last_command_reason\\\": 0,\\n  \\\"accepted\\\": 2,\\n  \\\"rejected\\\": 0,\\n  \\\"stamp_ms\\\": 2206420,\\n  \\\"reserved\\\": 0\\n}\\n\", \"stderr\": \"\"}\n{\"stop_returncode\": 0, \"stdout\": \"amr_ota\\n\", \"stderr\": \"\"}\n",
+  "stderr": "",
+  "exit": 0
+}

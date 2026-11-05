@@ -1,0 +1,197 @@
+{
+  "date": "2026-11-05",
+  "installed": "0x1e3a74f9",
+  "source_commit": "9baefc833ea69aa6ad001e8c3e5f8a37b5554a2c",
+  "authorization": "one full upload/readback; no STAGE/install/motion; no auto retry",
+  "result": "FAILED_full_upload_before_FINISH",
+  "job": "358814a9b42a40b49b2410b8cfc2fa41",
+  "script_elapsed_s": 120.39354,
+  "transfer_elapsed_s": 117.349202888,
+  "BEGIN_s": 29.961024507,
+  "DATA_s": 87.317438349,
+  "DATA_requests": 1075,
+  "ACK_body_bytes": 274880,
+  "body_bytes_expected": 350476,
+  "body_bytes_per_s": 3148.053873286218,
+  "FINISH": "not_executed",
+  "first_fault": {
+    "source": 2,
+    "reason": 4096,
+    "frozen_input_ms": 1912840,
+    "all_safety_conditions_valid": true,
+    "SPI_byte_failure_record_valid": false
+  },
+  "cause_assessment": "Timing and healthy frozen gates strongly support expiration of fixed120000ms storage lease; exact expiration cause not frozen, so inference rather than new diagnostic proof. No TX timeout reproduced.",
+  "readback": {
+    "candidate_complete": false,
+    "matching_prefix_including_header": 274944,
+    "trailing_erased": true,
+    "metadata_seed_unchanged": true,
+    "rollback_1MiB_unchanged": true,
+    "resources_restored": true,
+    "rollback_baseline": "build/maintenance-nor-pre-upload-20261104/rollback.bin"
+  },
+  "closeout": "cached EXIT connection failed; SWD reconciled FAULT unchanged; fresh STATUS then explicit EXIT succeeded; RECOVERY/owner0/busy0 requires IN03; no IN03 performed",
+  "final_health": "exactHEX and3 strict held samples passed; permits0/ESTOP/fresh stopped/holding/BMS/Agent",
+  "network": {
+    "TX_timeouts": 0,
+    "TX_frames_final": [
+      232690,
+      232780,
+      232872
+    ],
+    "all_TCH_and_pointer_in_ring": true,
+    "DMA_IRQ_count": 1,
+    "rx_buffer_unavailable": 1,
+    "tx_early": 1,
+    "fatal_bus_errors": 0,
+    "note": "one nonfatal IRQ in closeout, first seen after halted NOR capture; no before/after IRQ sample pinpointing event, cause not proven; no persistent loss observed"
+  },
+  "final_QUERY": "passed active1e3/CRC085c08ce/CONFIRMED generation1/no candidate",
+  "service": "query-only restored; container c94eca161a4288765eebd11fe3451b4127d27b2df66c307012fec66ca24e828d",
+  "business": "six containers unchanged; Agent PID3143 unchanged",
+  "next_decision": "propose experimental300sec lease and synchronized tool timeouts; not implemented or approved yet; further full upload/negative/IN03/longrun remain pending",
+  "binary_readback_location": "../deliverables/OTA网卡超时修复-2026-11-05-1e3a74f9/实板上传验证-20261105/NOR读回",
+  "raw_files": [
+    {
+      "file": "ota-full1e3-after-failure-20261105.json",
+      "bytes": 77435,
+      "sha256": "dc61b2f44f7a119d5930d51ce9ab2abac132c3ccc0b326d3c56255a1c4f920fb"
+    },
+    {
+      "file": "ota-full1e3-before-upload-20261105.json",
+      "bytes": 76949,
+      "sha256": "762d70e8fe2dc536d030cc8a338314b26539a3d7a2ef655a11fa34f6d252e8eb"
+    },
+    {
+      "file": "ota-full1e3-during-upload-20261105.json",
+      "bytes": 4694037,
+      "sha256": "34d37b203ad593b3f75b679a3554a73c52dcf1a5f0370becbf98b4a512cb612b"
+    },
+    {
+      "file": "ota-full1e3-exit-reconcile-20261105.json",
+      "bytes": 77369,
+      "sha256": "8de84493af0fa0db080f71d87ae31938eb91ac4f533e507703a9d111c685dab5"
+    },
+    {
+      "file": "ota-full1e3-explicit-exit-20261105.json",
+      "bytes": 276,
+      "sha256": "025278fd74ade432b911ee7efe54e791d643833caeb07c4e56189a352c29e07a"
+    },
+    {
+      "file": "ota-full1e3-failed-job-status-20261105.json",
+      "bytes": 1647,
+      "sha256": "255d7ebcc6956ade9ea010daf281c965e2793926404803037ae64cd9a393e794"
+    },
+    {
+      "file": "ota-full1e3-final-eth-20261105.json",
+      "bytes": 14712,
+      "sha256": "7c8bc77a7beb7f617b90c659ca3c2f8b8ac6d527bd942a26a9db3031b8fcafb1"
+    },
+    {
+      "file": "ota-full1e3-final-health-20261105.json",
+      "bytes": 119242,
+      "sha256": "d3c8362436c6f81a863d6cc30878be13abb0566d094469a28941f40f2819fca7"
+    },
+    {
+      "file": "ota-full1e3-final-query-20261105.json",
+      "bytes": 616,
+      "sha256": "508fef22a10af6232cb722c1f365944186f9c3a4797fc199274370355feb676d"
+    },
+    {
+      "file": "ota-full1e3-frozen-analysis-20261105.json",
+      "bytes": 4799,
+      "sha256": "dfa2aa0228361cb61b7d2ae17f8442b1280acc29e7930f9c18c1122aff7f246b"
+    },
+    {
+      "file": "ota-full1e3-network-baseline-20261105.json",
+      "bytes": 14650,
+      "sha256": "310aae4d79a4ae660ec6ac88f376b495865b0e96a04617c5d6b118a15ced0084"
+    },
+    {
+      "file": "ota-full1e3-network-result-20261105.json",
+      "bytes": 443,
+      "sha256": "069c137f941fcdf62355c89a4a50b2539b822be6bf447335cb63c5195748b780"
+    },
+    {
+      "file": "ota-full1e3-preflight-20261105.json",
+      "bytes": 118779,
+      "sha256": "354667ce9b580fcacb23eb1eb1f6bc35e65c16ee1292fda5898a87b764ef8ccc"
+    },
+    {
+      "file": "ota-full1e3-reconciled-exit-20261105.json",
+      "bytes": 936,
+      "sha256": "4d91963f72c93fb9cdca8b9f62d41e4169c60ae6a30aa4442e8ea3bbbf6fbdf2"
+    },
+    {
+      "file": "ota-full1e3-restore-readonly-20261105.json",
+      "bytes": 1196,
+      "sha256": "099f615dfa2aa360143d438ca7016503811f84209ae38c090d25e6020cc035d3"
+    },
+    {
+      "file": "ota-full1e3-service-deploy-20261105.json",
+      "bytes": 2320,
+      "sha256": "c3037f0807d759025182705cf93b81989b85d1e20b49128b9c4b226a5b433cf4"
+    },
+    {
+      "file": "ota-full1e3-staged-20261105.json",
+      "bytes": 264,
+      "sha256": "b5ee382c47818c688f3569695ebb7923174a7f5a8c62b5c7c21c9407778a82e7"
+    },
+    {
+      "file": "ota-full1e3-network-20261105.jsonl",
+      "bytes": 1471,
+      "sha256": "568b8b39d861b7eb0e7668a51b3ce58e745d628115c5d7d14afac03c3a93275a"
+    },
+    {
+      "file": "ota-full1e3-after-failure-20261105.log",
+      "bytes": 2925,
+      "sha256": "4e133a9aad5fb1953407fbaba4e40040ffe1a5561dfcfcf1882611aa4cd4588c"
+    },
+    {
+      "file": "ota-full1e3-before-upload-20261105.log",
+      "bytes": 2811,
+      "sha256": "b020fd3cdcd2af3cf92b802eddfe7f8f9ebb992804b0f5ed7aef048c5550ce42"
+    },
+    {
+      "file": "ota-full1e3-during-upload-20261105.log",
+      "bytes": 169541,
+      "sha256": "491a31868e5cae30d90e890cfb3be4d49fcee80410e242dc6de8bb877ddd8689"
+    },
+    {
+      "file": "ota-full1e3-exit-reconcile-20261105.log",
+      "bytes": 2901,
+      "sha256": "e85a4addc7ebd46dfcf51532eaca4e9b262546da21022cbf91a3d55de61f89b5"
+    },
+    {
+      "file": "ota-full1e3-nor-readback-20261105.log",
+      "bytes": 2034,
+      "sha256": "d377959c2909c6d3b96df2eaa5b55b70c66d04d72b812b319b1026bbef821db9"
+    },
+    {
+      "file": "maintenance_check_1e3a74f9.py",
+      "bytes": 3777,
+      "sha256": "3d78120ef59a941bb815c6f2bc83da226ca11e062edea34adeaab4e3787b22f6"
+    },
+    {
+      "file": "maintenance_target_read_1e3a74f9.py",
+      "bytes": 2589,
+      "sha256": "5b2c5c4fb13d043343fb5e2a6a3423cf615e6c9cfded5137f7c68f6683b61993"
+    },
+    {
+      "file": "maintenance_nor_read_1e3a74f9.py",
+      "bytes": 3579,
+      "sha256": "41b125362d2b19afde4951fe8e298cba1ffc32236be0c7f6792768066f98187e"
+    },
+    {
+      "file": "maintenance_first_cause_analyze.py",
+      "bytes": 1812,
+      "sha256": "94504e9a96324174691e80ff36f5d3c5ac3522ddd662bcb7dd402676e669dcdd"
+    },
+    {
+      "file": "eth_descriptor_recovery_read_20261105.py",
+      "bytes": 2472,
+      "sha256": "801bb9d2874464bb3af1e6b0142aac62365da1ff439c88ead6c7d511a4af4738"
+    }
+  ]
+}

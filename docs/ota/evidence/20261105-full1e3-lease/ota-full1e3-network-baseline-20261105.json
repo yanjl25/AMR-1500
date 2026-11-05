@@ -1,0 +1,589 @@
+{
+  "version": "0x1e3a74f9",
+  "firmware_matches": true,
+  "hex_sha256": "b950b28dcb9ab83ed9970bacc622db38fbd4ad71b9898b5ab3575fc734fadc4a",
+  "samples": [
+    {
+      "s_rx_desc": [
+        {
+          "DESC0": 2152334113,
+          "DESC1": 17912,
+          "DESC2": 536921760,
+          "DESC3": 536915312,
+          "DESC4": 65,
+          "DESC5": 0,
+          "DESC6": 0,
+          "DESC7": 0,
+          "BackupAddr0": 536921760,
+          "BackupAddr1": 0
+        },
+        {
+          "DESC0": 2152334113,
+          "DESC1": 17912,
+          "DESC2": 536923296,
+          "DESC3": 536915352,
+          "DESC4": 65,
+          "DESC5": 0,
+          "DESC6": 0,
+          "DESC7": 0,
+          "BackupAddr0": 536923296,
+          "BackupAddr1": 0
+        },
+        {
+          "DESC0": 2157839137,
+          "DESC1": 17912,
+          "DESC2": 536918688,
+          "DESC3": 536915392,
+          "DESC4": 65,
+          "DESC5": 0,
+          "DESC6": 0,
+          "DESC7": 0,
+          "BackupAddr0": 536918688,
+          "BackupAddr1": 0
+        },
+        {
+          "DESC0": 2152334113,
+          "DESC1": 17912,
+          "DESC2": 536920224,
+          "DESC3": 536915272,
+          "DESC4": 65,
+          "DESC5": 0,
+          "DESC6": 0,
+          "DESC7": 0,
+          "BackupAddr0": 536920224,
+          "BackupAddr1": 0
+        }
+      ],
+      "s_tx_desc": [
+        {
+          "DESC0": 818937856,
+          "DESC1": 774,
+          "DESC2": 536927936,
+          "DESC3": 536915472,
+          "DESC4": 0,
+          "DESC5": 0,
+          "DESC6": 0,
+          "DESC7": 0,
+          "BackupAddr0": 0,
+          "BackupAddr1": 0
+        },
+        {
+          "DESC0": 818937856,
+          "DESC1": 130,
+          "DESC2": 536927936,
+          "DESC3": 536915512,
+          "DESC4": 0,
+          "DESC5": 0,
+          "DESC6": 0,
+          "DESC7": 0,
+          "BackupAddr0": 0,
+          "BackupAddr1": 0
+        },
+        {
+          "DESC0": 818937856,
+          "DESC1": 774,
+          "DESC2": 536927936,
+          "DESC3": 536915552,
+          "DESC4": 0,
+          "DESC5": 0,
+          "DESC6": 0,
+          "DESC7": 0,
+          "BackupAddr0": 0,
+          "BackupAddr1": 0
+        },
+        {
+          "DESC0": 818937856,
+          "DESC1": 774,
+          "DESC2": 536927936,
+          "DESC3": 536915432,
+          "DESC4": 0,
+          "DESC5": 0,
+          "DESC6": 0,
+          "DESC7": 0,
+          "BackupAddr0": 0,
+          "BackupAddr1": 0
+        }
+      ],
+      "s_eth": {
+        "Instance": 1073905664,
+        "Init": {
+          "MACAddr": 536870936,
+          "MediaInterface": 8388608,
+          "TxDesc": 536915432,
+          "RxDesc": 536915272,
+          "RxBuffLen": 1536
+        },
+        "TxDescList": {
+          "TxDesc": [
+            536915432,
+            536915472,
+            536915512,
+            536915552
+          ],
+          "CurTxDesc": 2,
+          "PacketAddress": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "CurrentPacketAddress": 0,
+          "BuffersInUse": 134926,
+          "releaseIndex": 0
+        },
+        "RxDescList": {
+          "RxDesc": [
+            536915272,
+            536915312,
+            536915352,
+            536915392
+          ],
+          "ItMode": 1,
+          "RxDescIdx": 3,
+          "RxDescCnt": 1,
+          "RxDataLength": 70,
+          "RxBuildDescIdx": 3,
+          "RxBuildDescCnt": 0,
+          "pRxLastRxDesc": 4850465,
+          "TimeStamp": {
+            "TimeStampLow": 0,
+            "TimeStampHigh": 0
+          },
+          "pRxStart": 0,
+          "pRxEnd": 536909708
+        },
+        "gState": 35,
+        "ErrorCode": 0,
+        "DMAErrorCode": 0,
+        "MACErrorCode": 0,
+        "MACWakeUpEvent": 0,
+        "MACLPIEvent": 0,
+        "IsPtpConfigured": 0,
+        "rxAllocateCallback": 0,
+        "rxLinkCallback": 0,
+        "txFreeCallback": 0,
+        "txPtpCallback": 0
+      },
+      "s_stats": {
+        "rx_frames": 23427,
+        "rx_alloc_fail": 0,
+        "rx_pbuf_fail": 0,
+        "rx_link_errors": 23398,
+        "tx_frames": 134926,
+        "tx_busy": 0,
+        "tx_timeout": 0,
+        "tx_too_long": 0,
+        "dma_errors": 0,
+        "last_hal_error": 0,
+        "last_dma_error": 0,
+        "last_dma_status": 0,
+        "last_error_ms": 0,
+        "hal_error_or": 0,
+        "dma_error_or": 0,
+        "rx_buffer_unavailable": 0,
+        "rx_watchdog": 0,
+        "tx_early": 0,
+        "fatal_bus_errors": 0,
+        "rx_process_stopped": 0,
+        "tx_process_stopped": 0,
+        "dma_other": 0
+      },
+      "registers": {
+        "MACCR": 52748,
+        "DMASR": 6685700,
+        "DMAOMR": 35659782,
+        "DMACHTDR": 536915552
+      },
+      "physical_estop": true,
+      "running": true
+    },
+    {
+      "s_rx_desc": [
+        {
+          "DESC0": 2152334113,
+          "DESC1": 17912,
+          "DESC2": 536921760,
+          "DESC3": 536915312,
+          "DESC4": 65,
+          "DESC5": 0,
+          "DESC6": 0,
+          "DESC7": 0,
+          "BackupAddr0": 536921760,
+          "BackupAddr1": 0
+        },
+        {
+          "DESC0": 2152334113,
+          "DESC1": 17912,
+          "DESC2": 536923296,
+          "DESC3": 536915352,
+          "DESC4": 65,
+          "DESC5": 0,
+          "DESC6": 0,
+          "DESC7": 0,
+          "BackupAddr0": 536923296,
+          "BackupAddr1": 0
+        },
+        {
+          "DESC0": 2151678753,
+          "DESC1": 17912,
+          "DESC2": 536924832,
+          "DESC3": 536915392,
+          "DESC4": 66,
+          "DESC5": 0,
+          "DESC6": 0,
+          "DESC7": 0,
+          "BackupAddr0": 536924832,
+          "BackupAddr1": 0
+        },
+        {
+          "DESC0": 2152334113,
+          "DESC1": 17912,
+          "DESC2": 536920224,
+          "DESC3": 536915272,
+          "DESC4": 65,
+          "DESC5": 0,
+          "DESC6": 0,
+          "DESC7": 0,
+          "BackupAddr0": 536920224,
+          "BackupAddr1": 0
+        }
+      ],
+      "s_tx_desc": [
+        {
+          "DESC0": 818937856,
+          "DESC1": 774,
+          "DESC2": 536927936,
+          "DESC3": 536915472,
+          "DESC4": 0,
+          "DESC5": 0,
+          "DESC6": 0,
+          "DESC7": 0,
+          "BackupAddr0": 0,
+          "BackupAddr1": 0
+        },
+        {
+          "DESC0": 818937856,
+          "DESC1": 774,
+          "DESC2": 536927936,
+          "DESC3": 536915512,
+          "DESC4": 0,
+          "DESC5": 0,
+          "DESC6": 0,
+          "DESC7": 0,
+          "BackupAddr0": 0,
+          "BackupAddr1": 0
+        },
+        {
+          "DESC0": 818937856,
+          "DESC1": 130,
+          "DESC2": 536927936,
+          "DESC3": 536915552,
+          "DESC4": 0,
+          "DESC5": 0,
+          "DESC6": 0,
+          "DESC7": 0,
+          "BackupAddr0": 0,
+          "BackupAddr1": 0
+        },
+        {
+          "DESC0": 818937856,
+          "DESC1": 98,
+          "DESC2": 536927936,
+          "DESC3": 536915432,
+          "DESC4": 0,
+          "DESC5": 0,
+          "DESC6": 0,
+          "DESC7": 0,
+          "BackupAddr0": 0,
+          "BackupAddr1": 0
+        }
+      ],
+      "s_eth": {
+        "Instance": 1073905664,
+        "Init": {
+          "MACAddr": 536870936,
+          "MediaInterface": 8388608,
+          "TxDesc": 536915432,
+          "RxDesc": 536915272,
+          "RxBuffLen": 1536
+        },
+        "TxDescList": {
+          "TxDesc": [
+            536915432,
+            536915472,
+            536915512,
+            536915552
+          ],
+          "CurTxDesc": 0,
+          "PacketAddress": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "CurrentPacketAddress": 0,
+          "BuffersInUse": 135020,
+          "releaseIndex": 0
+        },
+        "RxDescList": {
+          "RxDesc": [
+            536915272,
+            536915312,
+            536915352,
+            536915392
+          ],
+          "ItMode": 1,
+          "RxDescIdx": 3,
+          "RxDescCnt": 1,
+          "RxDataLength": 60,
+          "RxBuildDescIdx": 3,
+          "RxBuildDescCnt": 0,
+          "pRxLastRxDesc": 4195105,
+          "TimeStamp": {
+            "TimeStampLow": 0,
+            "TimeStampHigh": 0
+          },
+          "pRxStart": 0,
+          "pRxEnd": 536909708
+        },
+        "gState": 35,
+        "ErrorCode": 0,
+        "DMAErrorCode": 0,
+        "MACErrorCode": 0,
+        "MACWakeUpEvent": 0,
+        "MACLPIEvent": 0,
+        "IsPtpConfigured": 0,
+        "rxAllocateCallback": 0,
+        "rxLinkCallback": 0,
+        "txFreeCallback": 0,
+        "txPtpCallback": 0
+      },
+      "s_stats": {
+        "rx_frames": 23444,
+        "rx_alloc_fail": 0,
+        "rx_pbuf_fail": 0,
+        "rx_link_errors": 23415,
+        "tx_frames": 135021,
+        "tx_busy": 0,
+        "tx_timeout": 0,
+        "tx_too_long": 0,
+        "dma_errors": 0,
+        "last_hal_error": 0,
+        "last_dma_error": 0,
+        "last_dma_status": 0,
+        "last_error_ms": 0,
+        "hal_error_or": 0,
+        "dma_error_or": 0,
+        "rx_buffer_unavailable": 0,
+        "rx_watchdog": 0,
+        "tx_early": 0,
+        "fatal_bus_errors": 0,
+        "rx_process_stopped": 0,
+        "tx_process_stopped": 0,
+        "dma_other": 0
+      },
+      "registers": {
+        "MACCR": 52748,
+        "DMASR": 6685700,
+        "DMAOMR": 35659782,
+        "DMACHTDR": 536915512
+      },
+      "physical_estop": true,
+      "running": true
+    },
+    {
+      "s_rx_desc": [
+        {
+          "DESC0": 2152334113,
+          "DESC1": 17912,
+          "DESC2": 536921760,
+          "DESC3": 536915312,
+          "DESC4": 65,
+          "DESC5": 0,
+          "DESC6": 0,
+          "DESC7": 0,
+          "BackupAddr0": 536921760,
+          "BackupAddr1": 0
+        },
+        {
+          "DESC0": 2152334113,
+          "DESC1": 17912,
+          "DESC2": 536923296,
+          "DESC3": 536915352,
+          "DESC4": 65,
+          "DESC5": 0,
+          "DESC6": 0,
+          "DESC7": 0,
+          "BackupAddr0": 536923296,
+          "BackupAddr1": 0
+        },
+        {
+          "DESC0": 2151678753,
+          "DESC1": 17912,
+          "DESC2": 536924832,
+          "DESC3": 536915392,
+          "DESC4": 66,
+          "DESC5": 0,
+          "DESC6": 0,
+          "DESC7": 0,
+          "BackupAddr0": 536924832,
+          "BackupAddr1": 0
+        },
+        {
+          "DESC0": 2151678752,
+          "DESC1": 17912,
+          "DESC2": 536926368,
+          "DESC3": 536915272,
+          "DESC4": 65,
+          "DESC5": 0,
+          "DESC6": 0,
+          "DESC7": 0,
+          "BackupAddr0": 536926368,
+          "BackupAddr1": 0
+        }
+      ],
+      "s_tx_desc": [
+        {
+          "DESC0": 818937856,
+          "DESC1": 98,
+          "DESC2": 536927936,
+          "DESC3": 536915472,
+          "DESC4": 0,
+          "DESC5": 0,
+          "DESC6": 0,
+          "DESC7": 0,
+          "BackupAddr0": 0,
+          "BackupAddr1": 0
+        },
+        {
+          "DESC0": 818937856,
+          "DESC1": 774,
+          "DESC2": 536927936,
+          "DESC3": 536915512,
+          "DESC4": 0,
+          "DESC5": 0,
+          "DESC6": 0,
+          "DESC7": 0,
+          "BackupAddr0": 0,
+          "BackupAddr1": 0
+        },
+        {
+          "DESC0": 818937856,
+          "DESC1": 130,
+          "DESC2": 536927936,
+          "DESC3": 536915552,
+          "DESC4": 0,
+          "DESC5": 0,
+          "DESC6": 0,
+          "DESC7": 0,
+          "BackupAddr0": 0,
+          "BackupAddr1": 0
+        },
+        {
+          "DESC0": 818937856,
+          "DESC1": 774,
+          "DESC2": 536927936,
+          "DESC3": 536915432,
+          "DESC4": 0,
+          "DESC5": 0,
+          "DESC6": 0,
+          "DESC7": 0,
+          "BackupAddr0": 0,
+          "BackupAddr1": 0
+        }
+      ],
+      "s_eth": {
+        "Instance": 1073905664,
+        "Init": {
+          "MACAddr": 536870936,
+          "MediaInterface": 8388608,
+          "TxDesc": 536915432,
+          "RxDesc": 536915272,
+          "RxBuffLen": 1536
+        },
+        "TxDescList": {
+          "TxDesc": [
+            536915432,
+            536915472,
+            536915512,
+            536915552
+          ],
+          "CurTxDesc": 0,
+          "PacketAddress": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "CurrentPacketAddress": 0,
+          "BuffersInUse": 135112,
+          "releaseIndex": 0
+        },
+        "RxDescList": {
+          "RxDesc": [
+            536915272,
+            536915312,
+            536915352,
+            536915392
+          ],
+          "ItMode": 1,
+          "RxDescIdx": 0,
+          "RxDescCnt": 1,
+          "RxDataLength": 60,
+          "RxBuildDescIdx": 0,
+          "RxBuildDescCnt": 0,
+          "pRxLastRxDesc": 4195104,
+          "TimeStamp": {
+            "TimeStampLow": 0,
+            "TimeStampHigh": 0
+          },
+          "pRxStart": 0,
+          "pRxEnd": 536909708
+        },
+        "gState": 35,
+        "ErrorCode": 0,
+        "DMAErrorCode": 0,
+        "MACErrorCode": 0,
+        "MACWakeUpEvent": 0,
+        "MACLPIEvent": 0,
+        "IsPtpConfigured": 0,
+        "rxAllocateCallback": 0,
+        "rxLinkCallback": 0,
+        "txFreeCallback": 0,
+        "txPtpCallback": 0
+      },
+      "s_stats": {
+        "rx_frames": 23460,
+        "rx_alloc_fail": 0,
+        "rx_pbuf_fail": 0,
+        "rx_link_errors": 23431,
+        "tx_frames": 135112,
+        "tx_busy": 0,
+        "tx_timeout": 0,
+        "tx_too_long": 0,
+        "dma_errors": 0,
+        "last_hal_error": 0,
+        "last_dma_error": 0,
+        "last_dma_status": 0,
+        "last_error_ms": 0,
+        "hal_error_or": 0,
+        "dma_error_or": 0,
+        "rx_buffer_unavailable": 0,
+        "rx_watchdog": 0,
+        "tx_early": 0,
+        "fatal_bus_errors": 0,
+        "rx_process_stopped": 0,
+        "tx_process_stopped": 0,
+        "dma_other": 0
+      },
+      "registers": {
+        "MACCR": 52748,
+        "DMASR": 6685700,
+        "DMAOMR": 35659782,
+        "DMACHTDR": 536915472
+      },
+      "physical_estop": true,
+      "running": true
+    }
+  ]
+}

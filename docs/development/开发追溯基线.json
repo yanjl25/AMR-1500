@@ -15428,10 +15428,12 @@
         "docs/ota/evidence/20261104-maintenance-throughput/summary.json",
         "docs/ota/evidence/20261104-maintenance-first-cause-target/summary.json",
         "docs/ota/evidence/20261105-concentrated-network-failure/summary.json",
-        "docs/ota/evidence/20261105-HAL-network-recovery/summary.json"
+        "docs/ota/evidence/20261105-HAL-network-recovery/summary.json",
+        "docs/ota/evidence/20261105-full1e3-lease/summary.json"
       ],
       "execution_notes": "20261105 installedc7 flash/60held passed; full upload failed network TX; FAULT held, BMS/Agent offline, no EXIT or retry. OfflineHAL fix1e3a74f9 host84/84 and builds passed, not deployed.",
-      "recovery_followup": "20261105 controlledC7 reset restored fresh BMS; standard1e3 flash/readback/60held passed;20 readonlyQUERY and12 held/BMS/Agent samples passed, TX progressing/timeouts0/TCH correct; no upload this stage. Complete OTA remains pending."
+      "recovery_followup": "20261105 controlledC7 reset restored fresh BMS; standard1e3 flash/readback/60held passed;20 readonlyQUERY and12 held/BMS/Agent samples passed, TX progressing/timeouts0/TCH correct; no upload this stage. Complete OTA remains pending.",
+      "full_upload_followup": "20261105 actual1e3 full upload failed near120s: BEGIN29.961s/DATA87.317s/ACK274880B, noFINISH; lease expiry strongly supported, no exact cause frozen. Metadata/rollback unchanged; explicit EXIT reconciled to RECOVERY; final strict held and QUERY passed, query-only restored; no install/retry/motion."
     },
     {
       "id": "OTA-TC17",
@@ -15463,10 +15465,12 @@
         "docs/ota/evidence/20261104-maintenance-throughput/summary.json",
         "docs/ota/evidence/20261104-maintenance-first-cause-target/summary.json",
         "docs/ota/evidence/20261105-concentrated-network-failure/summary.json",
-        "docs/ota/evidence/20261105-HAL-network-recovery/summary.json"
+        "docs/ota/evidence/20261105-HAL-network-recovery/summary.json",
+        "docs/ota/evidence/20261105-full1e3-lease/summary.json"
       ],
       "execution_notes": "20261105 installedc7 flash/60held passed; full upload failed network TX; FAULT held, BMS/Agent offline, no EXIT or retry. OfflineHAL fix1e3a74f9 host84/84 and builds passed, not deployed.",
-      "recovery_followup": "20261105 controlledC7 reset restored fresh BMS; standard1e3 flash/readback/60held passed;20 readonlyQUERY and12 held/BMS/Agent samples passed, TX progressing/timeouts0/TCH correct; no upload this stage. Complete OTA remains pending."
+      "recovery_followup": "20261105 controlledC7 reset restored fresh BMS; standard1e3 flash/readback/60held passed;20 readonlyQUERY and12 held/BMS/Agent samples passed, TX progressing/timeouts0/TCH correct; no upload this stage. Complete OTA remains pending.",
+      "full_upload_followup": "20261105 actual1e3 full upload failed near120s: BEGIN29.961s/DATA87.317s/ACK274880B, noFINISH; lease expiry strongly supported, no exact cause frozen. Metadata/rollback unchanged; explicit EXIT reconciled to RECOVERY; final strict held and QUERY passed, query-only restored; no install/retry/motion."
     },
     {
       "id": "OTA-TC18",
@@ -16748,24 +16752,26 @@
       "files": [
         "docs/ota/13-独立下载通道与坏包验证方案.md"
       ],
-      "status": "host_build_passed_target_full_upload_failed_requires_first_cause_diagnosis",
+      "status": "host_build_passed_target_upload_failed_120sec_budget_review_pending",
       "completion_definition": "主机与构建证据和实板证据分别记录；未烧录不算实板完成",
       "evidence": [
         "docs/ota/evidence/20261104-maintenance-upload/summary.json",
         "docs/ota/evidence/20261104-maintenance-throughput/summary.json",
         "docs/ota/evidence/20261104-maintenance-first-cause-target/summary.json",
         "docs/ota/evidence/20261105-concentrated-network-failure/summary.json",
-        "docs/ota/evidence/20261105-HAL-network-recovery/summary.json"
+        "docs/ota/evidence/20261105-HAL-network-recovery/summary.json",
+        "docs/ota/evidence/20261105-full1e3-lease/summary.json"
       ],
       "stage_status": {
         "design": "implemented",
         "code": "implemented",
         "host": "83_of_83_passed",
         "target_build": "upload_and_QUERY_compat_passed",
-        "hardware": "flash_readback_60held_QUERY_ENTER_FAULT_EXIT_passed_complete_upload_failed_cancel_disconnect_readback_pending"
+        "hardware": "1e3_full_upload_failed_before_FINISH_metadata_rollback_unchanged_EXIT_RECOVERY_verified"
       },
       "execution_notes": "20261105 installedc7 flash/60held passed; full upload failed network TX; FAULT held, BMS/Agent offline, no EXIT or retry. OfflineHAL fix1e3a74f9 host84/84 and builds passed, not deployed.",
-      "recovery_followup": "20261105 controlledC7 reset restored fresh BMS; standard1e3 flash/readback/60held passed;20 readonlyQUERY and12 held/BMS/Agent samples passed, TX progressing/timeouts0/TCH correct; no upload this stage. Complete OTA remains pending."
+      "recovery_followup": "20261105 controlledC7 reset restored fresh BMS; standard1e3 flash/readback/60held passed;20 readonlyQUERY and12 held/BMS/Agent samples passed, TX progressing/timeouts0/TCH correct; no upload this stage. Complete OTA remains pending.",
+      "full_upload_followup": "20261105 actual1e3 full upload failed near120s: BEGIN29.961s/DATA87.317s/ACK274880B, noFINISH; lease expiry strongly supported, no exact cause frozen. Metadata/rollback unchanged; explicit EXIT reconciled to RECOVERY; final strict held and QUERY passed, query-only restored; no install/retry/motion."
     },
     {
       "id": "OTA-WP08B",
@@ -16786,24 +16792,26 @@
       "files": [
         "docs/ota/13-独立下载通道与坏包验证方案.md"
       ],
-      "status": "host_build_passed_target_full_upload_failed_requires_first_cause_diagnosis",
+      "status": "host_build_passed_target_upload_failed_120sec_budget_review_pending",
       "completion_definition": "主机与构建证据和实板证据分别记录；未烧录不算实板完成",
       "evidence": [
         "docs/ota/evidence/20261104-maintenance-upload/summary.json",
         "docs/ota/evidence/20261104-maintenance-throughput/summary.json",
         "docs/ota/evidence/20261104-maintenance-first-cause-target/summary.json",
         "docs/ota/evidence/20261105-concentrated-network-failure/summary.json",
-        "docs/ota/evidence/20261105-HAL-network-recovery/summary.json"
+        "docs/ota/evidence/20261105-HAL-network-recovery/summary.json",
+        "docs/ota/evidence/20261105-full1e3-lease/summary.json"
       ],
       "stage_status": {
         "design": "implemented",
         "code": "implemented",
         "host": "83_of_83_passed",
         "target_build": "upload_and_QUERY_compat_passed",
-        "hardware": "flash_readback_60held_QUERY_ENTER_FAULT_EXIT_passed_complete_upload_failed_cancel_disconnect_readback_pending"
+        "hardware": "1e3_full_upload_failed_before_FINISH_metadata_rollback_unchanged_EXIT_RECOVERY_verified"
       },
       "execution_notes": "20261105 installedc7 flash/60held passed; full upload failed network TX; FAULT held, BMS/Agent offline, no EXIT or retry. OfflineHAL fix1e3a74f9 host84/84 and builds passed, not deployed.",
-      "recovery_followup": "20261105 controlledC7 reset restored fresh BMS; standard1e3 flash/readback/60held passed;20 readonlyQUERY and12 held/BMS/Agent samples passed, TX progressing/timeouts0/TCH correct; no upload this stage. Complete OTA remains pending."
+      "recovery_followup": "20261105 controlledC7 reset restored fresh BMS; standard1e3 flash/readback/60held passed;20 readonlyQUERY and12 held/BMS/Agent samples passed, TX progressing/timeouts0/TCH correct; no upload this stage. Complete OTA remains pending.",
+      "full_upload_followup": "20261105 actual1e3 full upload failed near120s: BEGIN29.961s/DATA87.317s/ACK274880B, noFINISH; lease expiry strongly supported, no exact cause frozen. Metadata/rollback unchanged; explicit EXIT reconciled to RECOVERY; final strict held and QUERY passed, query-only restored; no install/retry/motion."
     },
     {
       "id": "OTA-WP08C",
@@ -16825,7 +16833,7 @@
       "files": [
         "docs/ota/13-独立下载通道与坏包验证方案.md"
       ],
-      "status": "host_build_passed_target_full_upload_failed_requires_first_cause_diagnosis",
+      "status": "host_build_passed_target_upload_failed_120sec_budget_review_pending",
       "completion_definition": "主机与构建证据和实板证据分别记录；未烧录不算实板完成",
       "evidence": [
         "docs/ota/evidence/20261104-maintenance-upload/summary.json",
@@ -16833,17 +16841,19 @@
         "docs/ota/evidence/20261104-maintenance-first-cause-target/summary.json",
         "docs/ota/evidence/20261104-throughput-page-alignment/summary.json",
         "docs/ota/evidence/20261105-concentrated-network-failure/summary.json",
-        "docs/ota/evidence/20261105-HAL-network-recovery/summary.json"
+        "docs/ota/evidence/20261105-HAL-network-recovery/summary.json",
+        "docs/ota/evidence/20261105-full1e3-lease/summary.json"
       ],
       "stage_status": {
         "design": "implemented",
         "code": "implemented",
         "host": "83_of_83_passed",
         "target_build": "upload_and_QUERY_compat_passed",
-        "hardware": "flash_readback_60held_QUERY_ENTER_FAULT_EXIT_passed_complete_upload_failed_cancel_disconnect_readback_pending"
+        "hardware": "1e3_full_upload_failed_before_FINISH_metadata_rollback_unchanged_EXIT_RECOVERY_verified"
       },
       "execution_notes": "20261105 installedc7 flash/60held passed; full upload failed network TX; FAULT held, BMS/Agent offline, no EXIT or retry. OfflineHAL fix1e3a74f9 host84/84 and builds passed, not deployed.",
-      "recovery_followup": "20261105 controlledC7 reset restored fresh BMS; standard1e3 flash/readback/60held passed;20 readonlyQUERY and12 held/BMS/Agent samples passed, TX progressing/timeouts0/TCH correct; no upload this stage. Complete OTA remains pending."
+      "recovery_followup": "20261105 controlledC7 reset restored fresh BMS; standard1e3 flash/readback/60held passed;20 readonlyQUERY and12 held/BMS/Agent samples passed, TX progressing/timeouts0/TCH correct; no upload this stage. Complete OTA remains pending.",
+      "full_upload_followup": "20261105 actual1e3 full upload failed near120s: BEGIN29.961s/DATA87.317s/ACK274880B, noFINISH; lease expiry strongly supported, no exact cause frozen. Metadata/rollback unchanged; explicit EXIT reconciled to RECOVERY; final strict held and QUERY passed, query-only restored; no install/retry/motion."
     }
   ],
   "planned_files": [
@@ -16888,5 +16898,5 @@
     "previous_query_bundle": "historical_not_current",
     "evidence": "docs/ota/evidence/20261030-merge-5551/summary.json"
   },
-  "current_ota_delivery_policy": "Actual installed1e3a74f9 HAL repair, fresh backup/readback/60held passed; read-only network20QUERY/12health/TX-ring passed; no candidate upload/install this recovery stage. Physical ESTOP/permits0, maintenanceNORMAL noowner/busy/fault, SPI released. Independentamr_ota running query-only; business/Agent unchanged. Full upload120sec and negative/IN03/long-run target acceptance remain pending."
+  "current_ota_delivery_policy": "20261105 actual1e3 full upload failed near120s: BEGIN29.961s/DATA87.317s/ACK274880B, noFINISH; lease expiry strongly supported, no exact cause frozen. Metadata/rollback unchanged; explicit EXIT reconciled to RECOVERY; final strict held and QUERY passed, query-only restored; no install/retry/motion. DMA IRQ1 RX-unavailable/earlyTX after NOR pause, fatal0/TXtimeouts0/ring valid; cause not proven. Experimental300sec budget proposed pending user decision."
 }

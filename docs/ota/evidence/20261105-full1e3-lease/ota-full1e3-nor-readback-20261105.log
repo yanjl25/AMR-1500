@@ -1,0 +1,25 @@
+Board ID 48FE is not recognized
+{"name": "metadata", "bytes": 8192, "total": 8192}
+{"name": "candidate", "bytes": 65536, "total": 352256}
+{"name": "candidate", "bytes": 131072, "total": 352256}
+{"name": "candidate", "bytes": 196608, "total": 352256}
+{"name": "candidate", "bytes": 262144, "total": 352256}
+{"name": "candidate", "bytes": 327680, "total": 352256}
+{"name": "candidate", "bytes": 352256, "total": 352256}
+{"name": "rollback", "bytes": 65536, "total": 1048576}
+{"name": "rollback", "bytes": 131072, "total": 1048576}
+{"name": "rollback", "bytes": 196608, "total": 1048576}
+{"name": "rollback", "bytes": 262144, "total": 1048576}
+{"name": "rollback", "bytes": 327680, "total": 1048576}
+{"name": "rollback", "bytes": 393216, "total": 1048576}
+{"name": "rollback", "bytes": 458752, "total": 1048576}
+{"name": "rollback", "bytes": 524288, "total": 1048576}
+{"name": "rollback", "bytes": 589824, "total": 1048576}
+{"name": "rollback", "bytes": 655360, "total": 1048576}
+{"name": "rollback", "bytes": 720896, "total": 1048576}
+{"name": "rollback", "bytes": 786432, "total": 1048576}
+{"name": "rollback", "bytes": 851968, "total": 1048576}
+{"name": "rollback", "bytes": 917504, "total": 1048576}
+{"name": "rollback", "bytes": 983040, "total": 1048576}
+{"name": "rollback", "bytes": 1048576, "total": 1048576}
+{"status": "PASS_read_capture_metadata_rollback_unchanged_resources_restored_candidate_result_separate", "ranges": {"metadata": {"base": "0x700000", "bytes": 8192, "sha256": "c2f759f998f78d791e2e9c432edc06d68c96969777ed809cc21d16faa38a4cde", "elapsed_s": 0.2709490000270307}, "candidate": {"base": "0x702000", "bytes": 352256, "sha256": "83040da9c98fccc5c2597a6f3d62c71c1d2714af870586a62e6c29f07c595e39", "elapsed_s": 9.58593160007149}, "rollback": {"base": "0x800000", "bytes": 1048576, "sha256": "0cfcc528ae564d755a298b17f3e8050aff63eb5463c82eaadcc80db23d916f8b", "elapsed_s": 28.475732099963352}}, "configuration_restored": true, "backup_SRAM_restored": true, "resumed_debug_restored": true}

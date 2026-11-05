@@ -1,0 +1,5 @@
+{
+  "stdout": "{\"exit_returncode\": 1, \"stdout\": \"\", \"stderr\": \"OTA operation stopped: Connection closed; outcome may be uncertain\\n\"}\n",
+  "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 3, in <module>\nAssertionError\n",
+  "exit": 1
+}
