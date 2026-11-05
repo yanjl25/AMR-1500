@@ -1,0 +1,17 @@
+{
+  "watchdog.c/s_reset_cause": {
+    "address": "0x2000eec0",
+    "value": 2
+  },
+  "watchdog.c/s_reset_cause_latched": {
+    "address": "0x2000eec4",
+    "value": 1
+  },
+  "main.c/s_reset_cause": {
+    "address": "0x2000f250",
+    "value": 2
+  },
+  "RCC_CSR_unmodified": 3,
+  "physical_estop": true,
+  "running": true
+}

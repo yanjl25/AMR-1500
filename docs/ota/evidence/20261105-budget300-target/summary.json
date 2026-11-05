@@ -1,0 +1,232 @@
+{
+  "date": "2026-11-05",
+  "source_commit": "dccc12961c2afae69406beb12947ed81486e9f5c",
+  "installed": "0x457b8e5d",
+  "app_crc32": "0x3c9f18c4",
+  "flash": "fresh full1MiB internal and NORmeta8KiB double-read; only internal low512KiB/meta8KiB changed; image/upper/options and60held passed",
+  "lease": "target300000ms and idle30000ms read back; RK Device90/control360s confirmed",
+  "attempts": 1,
+  "job": "853de3d22c88451b836183ef9cd99adb",
+  "result": "FAILED_FINISH_response_timeout_no_retry",
+  "BEGIN_s": 30.015744128,
+  "DATA_s": 106.448806061,
+  "DATA_requests": 1370,
+  "ACK_body_bytes": 350484,
+  "FINISH_request_s": 90.086529075,
+  "transfer_elapsed_s": 226.662856697,
+  "script_elapsed_s": 230.064803413,
+  "FINISH_success": false,
+  "candidate_readback": "complete350548B package exact; bodyCRC3c9f18c4; remaining candidate-sector paddingFF",
+  "metadata_and_rollback": "fresh before/after metadata8KiB and rollback1MiB byte-identical; rollback also matches historical baseline",
+  "resource_restoration": "pre/post NOR capture restored SPI/GPIO/DMA/backupSRAM/debug and resumed",
+  "telemetry": "300 live samples; all current maintenance first_fault.valid0; last stamp457570ms, ACTIVE/busy1 with full body received and FINISH partial reads; last observed BMS/Agent and gates valid. Recording ended before90sec FINISH wait expired, so not evidence of terminal cause.",
+  "evidence_gap": "later snapshot shows maintenance epoch1/accepted0/storage counters0, reset cause2=NRST pin. User says exclusive and does not recall RESET. Trigger/source of reset unconfirmed; cannot use cleared RAM or later ETH counts as first-failure evidence.",
+  "business": "deploy/stop/restore each changed onlyamr_ota and retained business/Agent around each operation; during long intervening gap six business containers and Agent changed from3143 to2111728 externally/unknown, not actions by this task",
+  "network": "post-gap exactHEX TX progresses, timeout0, TCH/current pointer correct; RX-buffer-unavailable IRQ27/fatal0 is post-reset later observation, not evidence of failure instant",
+  "final": "exactHEX+3held passed; ESTOP/permits0, maintenanceNORMAL owner0/busy0 after observed intervening NRST; current QUERY confirms generation1/CONFIRMED/no registered candidate; no EXIT claimed for failed session",
+  "service": "query-only restored, id96415677b6cacd453581a34dc2b452d18d50005bd0725bbcf7fcdd42e5761a12; Agent2111728 unchanged by restoration",
+  "stage_install_motion_requests": 0,
+  "pending": "FINISH completion/response cause unknown. Before next separately authorized attempt use full-window incremental telemetry, record CRC progress/dispatch result/emit/close reason and automatic first-failure capture. Do not extend timeout or retry on assumption. Cancel/disconnect/bad-package/actualIN03/install/longrun remain pending.",
+  "raw_files": [
+    {
+      "file": "ota-budget300-after-failure-20261105.json",
+      "sha256": "0059825887abda49329a9e94d9605d773b87b412d2b74819e7827c4c02097964",
+      "bytes": 76046
+    },
+    {
+      "file": "ota-budget300-after-failure-eth-20261105.json",
+      "sha256": "813878ef3000df998247a0cdd5c663b3303234f2edf043e1549554ed59a70ab7",
+      "bytes": 14733
+    },
+    {
+      "file": "ota-budget300-current-reset-cause-20261105.json",
+      "sha256": "5f5866cddb491c9d464ed982318bcc11391a6142c0d0fc0368a12458ef67037c",
+      "bytes": 339
+    },
+    {
+      "file": "ota-budget300-during-upload-20261105.json",
+      "sha256": "268a731d97c330b1a3cefca4cd7d658b602f3396e95a618fc0c11cbfb9bc4a7e",
+      "bytes": 7807916
+    },
+    {
+      "file": "ota-budget300-failed-job-status-20261105.json",
+      "sha256": "9c35f07788498e3a7a10e0a6e09b01e70d08bdedad4c95e826b81649c43cd92d",
+      "bytes": 2424
+    },
+    {
+      "file": "ota-budget300-final-health-20261105.json",
+      "sha256": "b975ad8d7639092d221cd301d34e348ac2736ffaf4316bfd16e2eac1b213a664",
+      "bytes": 118869
+    },
+    {
+      "file": "ota-budget300-final-query-20261105.json",
+      "sha256": "3cf2dbbe4d62e7e8c47e7eb0dc94063549e955a95ec5901957b25c9fbafefbc7",
+      "bytes": 590
+    },
+    {
+      "file": "ota-budget300-network-result-20261105.json",
+      "sha256": "9a79c219e4ebf56e96d19803353fc8e4a6bea640245a31ed67799bcc895585f3",
+      "bytes": 445
+    },
+    {
+      "file": "ota-budget300-pre-upload-eth-20261105.json",
+      "sha256": "e33b1f67c1a22e7ddc8b5f6f359e12e678041dfa30bcf703bfe248abf345c1fb",
+      "bytes": 14697
+    },
+    {
+      "file": "ota-budget300-pre-upload-state-20261105.json",
+      "sha256": "da75ea6df4aa355e0324d16c0d67e4c1bbab6d25fb6956b174a71acc701f3238",
+      "bytes": 75941
+    },
+    {
+      "file": "ota-budget300-preflight-20261105.json",
+      "sha256": "a714d098da0b2b31ce4fa86ba18d853e0d6f320fa0dfbc24d6f1eaf08638efe9",
+      "bytes": 119108
+    },
+    {
+      "file": "ota-budget300-restore-readonly-20261105.json",
+      "sha256": "e56d2634034987cd3624272b354ead4f089babef4963ef5dc74ddb16b29386ac",
+      "bytes": 1210
+    },
+    {
+      "file": "ota-budget300-RK-checks-stage-20261105.json",
+      "sha256": "4c8e73bcc22f49f49887fcdce3f040f4fdb8fe7f148465d0b90cc10dad02b996",
+      "bytes": 350
+    },
+    {
+      "file": "ota-budget300-RK-deploy-20261105.json",
+      "sha256": "d4fcc38c5583d606a6e6d20b5558eb196a3008d1d7e1955c21eeb2314d509880",
+      "bytes": 1211
+    },
+    {
+      "file": "ota-budget300-RK-stage-20261105.json",
+      "sha256": "d1fa367337ab57611624482150d23d5bfc960e01d722d66cabb336a77eee7ceb",
+      "bytes": 1902
+    },
+    {
+      "file": "ota-budget300-stop-after-failure-20261105.json",
+      "sha256": "7615ba36058b6bde038a5fd2aa1d8ca38c851701dc9b313554b6bba741c77634",
+      "bytes": 1040
+    },
+    {
+      "file": "ota-budget300-supplemental-check-note-20261105.json",
+      "sha256": "d4e5ec1c5158d42631eff4f14c797cf25b9c373b0ef5be2323529c689d5e6c2e",
+      "bytes": 455
+    },
+    {
+      "file": "ota-budget300-network-20261105.jsonl",
+      "sha256": "5a952f46bf4e7c2ca7ef69613cc99dc6bcc9768489742bdd0d5f08f6e6942de0",
+      "bytes": 1433
+    },
+    {
+      "file": "ota-budget300-after-failure-20261105.log",
+      "sha256": "8e71133c1ddb18a603f732ca3cfe3d15126612e58d8ca5de64f6d794032c98be",
+      "bytes": 2829
+    },
+    {
+      "file": "ota-budget300-after-failure-eth-20261105.log",
+      "sha256": "ed808ec0924e28264ff248071bdd716a2155597554ab24cf480bafcd0ff79be6",
+      "bytes": 420
+    },
+    {
+      "file": "ota-budget300-boot-build-20261105.log",
+      "sha256": "35b3e886202298e86872a7024bfff7e543aadfce8e1bc90564d35b0b0994eadc",
+      "bytes": 2150
+    },
+    {
+      "file": "ota-budget300-during-upload-20261105.log",
+      "sha256": "c352174523a1fb3f2ba2eb1660201278391603dec9a5d5ed3e0993db20c4bc65",
+      "bytes": 281851
+    },
+    {
+      "file": "ota-budget300-final-health-20261105.log",
+      "sha256": "6d9835afc6831e72b23aa1e9094048df37e7c493495a20604f01c904ca8add43",
+      "bytes": 145
+    },
+    {
+      "file": "ota-budget300-flash-20261105.log",
+      "sha256": "17f42d8e22fe76ee1345be57883c44cf25008e1dc44d133fc55ac262304c5e13",
+      "bytes": 593
+    },
+    {
+      "file": "ota-budget300-host-20261105.log",
+      "sha256": "2556d5b43146616f3d5cae65c91855ece4fcd845a51e221a9bcd8fadc6797851",
+      "bytes": 9402
+    },
+    {
+      "file": "ota-budget300-nor-post-read-20261105.log",
+      "sha256": "6d8f46acf246496036678979d3e0562adca69464c0ea9fb7b5515b91459fef77",
+      "bytes": 2034
+    },
+    {
+      "file": "ota-budget300-nor-pre-read-20261105.log",
+      "sha256": "6ae9f9e09fc4dc8908a5ff6f8cd16aa7cf1146d65be190bdc81a8dba0df43ba4",
+      "bytes": 2587
+    },
+    {
+      "file": "ota-budget300-offline-plan-20261105.log",
+      "sha256": "bcf6d030f5a21b9dd86e69a373f26815dd2c2213d5c03db575c6ad28802697c7",
+      "bytes": 406
+    },
+    {
+      "file": "ota-budget300-package-20261105.log",
+      "sha256": "c3cb36adb0b534187e81473ab780db16063288b004828013bf9301634428a763",
+      "bytes": 264
+    },
+    {
+      "file": "ota-budget300-pre-upload-eth-20261105.log",
+      "sha256": "fc91fc52820151bb4c57955f671954b60d85fa0ee6702d149d1a22c339c00f24",
+      "bytes": 411
+    },
+    {
+      "file": "ota-budget300-pre-upload-state-20261105.log",
+      "sha256": "380f92c39976f42da6e2d688eeded1905a370cf61295357b8bac8d3bca3a1b8d",
+      "bytes": 2811
+    },
+    {
+      "file": "ota-budget300-preflight-20261105.log",
+      "sha256": "9250a3eef27d92c91aea1147a453ad50e080358789e6526dc2971069e4cff591",
+      "bytes": 142
+    },
+    {
+      "file": "ota-budget300-query-build-20261105.log",
+      "sha256": "6b393f0b72ed1d11e7a67b79164703bef3df3a781a67abafc4536a4de29e340d",
+      "bytes": 12045
+    },
+    {
+      "file": "ota-budget300-seal-20261105.log",
+      "sha256": "9bb06f3d3db92d354356866c87208b44218e50ce36855c91dc4275870f4ca622",
+      "bytes": 113
+    },
+    {
+      "file": "ota-budget300-seal-sandbox-failure-20261105.log",
+      "sha256": "914888a2db0317bd73c3c16fd46d3788152630f010a8a986d85f4204c126ced0",
+      "bytes": 309
+    },
+    {
+      "file": "ota-budget300-upload-build-20261105.log",
+      "sha256": "2e96dcca24e4e438f652df15e7519431fa582eb33fcac239b094ff8c6df3ec91",
+      "bytes": 12150
+    },
+    {
+      "file": "maintenance_check_457b8e5d.py",
+      "sha256": "b93c5335b85e3fce2221da5cdc75821b01b412cbbad5897c22e3ebc4a8d54f13",
+      "bytes": 3777
+    },
+    {
+      "file": "maintenance_target_read_457b8e5d.py",
+      "sha256": "e20e4c2603a5ac6c72b7be7380f3d9179ac9bddde7c43ac5b4e90fc0627abdc0",
+      "bytes": 2589
+    },
+    {
+      "file": "maintenance_nor_read_457b8e5d.py",
+      "sha256": "a3318ac73ab06016b7aea0dd77c64976b5a50b021c3eac116615974943be72b3",
+      "bytes": 3583
+    },
+    {
+      "file": "eth_descriptor_budget300_read_20261105.py",
+      "sha256": "e4494095957d056d6b82488a5beadb52c9b3100f889a83c2520be05620a33c76",
+      "bytes": 2472
+    }
+  ]
+}

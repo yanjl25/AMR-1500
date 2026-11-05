@@ -1,0 +1,11 @@
+{
+  "format": 1,
+  "board_class": "0xf4070001",
+  "boot_abi": 2,
+  "interface_version": 401,
+  "load_address": "0x8010000",
+  "image_bytes": 350484,
+  "image_crc32": "3c9f18c4",
+  "release_version": 1165725277,
+  "authentication": "UNSIGNED_LAB_ONLY"
+}

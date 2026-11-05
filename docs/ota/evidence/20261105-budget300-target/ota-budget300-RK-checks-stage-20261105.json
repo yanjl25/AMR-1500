@@ -1,0 +1,10 @@
+{
+  "/home/neardi/amr_ota/checks/maintenance-check-457b8e5d.py": {
+    "bytes": 3777,
+    "sha256": "b93c5335b85e3fce2221da5cdc75821b01b412cbbad5897c22e3ebc4a8d54f13"
+  },
+  "/home/neardi/amr_ota/checks/maintenance-457b8e5d.pkg": {
+    "bytes": 350548,
+    "sha256": "31888d51aa8359befb45bd9a3703cfb17fdcb23c168da046a1d89a4442c01341"
+  }
+}

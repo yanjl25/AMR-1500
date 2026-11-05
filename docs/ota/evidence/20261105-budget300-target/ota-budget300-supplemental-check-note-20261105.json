@@ -1,0 +1,4 @@
+{
+  "supplemental_check": "earlier all-60 input timestamp<1.5s assertion failed",
+  "assessment": "1.5s was an extra tool-side threshold, not the actual3s maintenance BMS gate. Live s_input RAM is not a frozen atomic sample and may contain zero/intermediate stamps. No safety criterion changed or bypassed. Standard exactHEX/60held passed, current3 maintenance eligible samples passed actual compiled3s BMS gate; subsequent ENTER still applies it."
+}

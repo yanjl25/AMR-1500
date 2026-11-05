@@ -1,0 +1,4 @@
+Board ID 48FE is not recognized
+{"TX_frames": 14728, "TX_timeouts": 0, "DMA_errors": 1, "TCH_all": true, "current_tx_in_ring": true, "physical_estop": true}
+{"TX_frames": 14820, "TX_timeouts": 0, "DMA_errors": 1, "TCH_all": true, "current_tx_in_ring": true, "physical_estop": true}
+{"TX_frames": 14912, "TX_timeouts": 0, "DMA_errors": 1, "TCH_all": true, "current_tx_in_ring": true, "physical_estop": true}
