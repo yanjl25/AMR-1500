@@ -1,5 +1,6 @@
 {
   ".gitattributes": "8b9c3028d6467ff3be7c793141927841d70f47f52d0590677438f488ca154992",
+  "current-C7-readonly-backup.json": "3315dcff10887982e90ca957d18148e9fbde61f42a1c89f9c371e7018a5325fc",
   "eth-descriptors.json": "32ac2e3b51d3ebdd6340d9388c4add37a8fa29b1b6029385b6ffc100de394453",
   "eth-diagnostics.json": "8bc3435c84ed74f051f9f3c4187b62d363da9fc4f70e3883dd534d9e18fbad13",
   "flash-backup.json": "300403618feb2ddef49b7551888ff609927ba5d49dac70e40fcd756a72bf9467",
@@ -11,11 +12,13 @@
   "job-metrics.json": "607a0330bbc2e2bf1beaeb8a945afb3becd268e7e43105e81f3a582788f9b44e",
   "network.json": "4b75f40d9de47d820cff3ccd5fd61b88668d4d146eb53451b9d9e074933d4323",
   "nor-comparison.json": "a2cdd14edf2fb6f9108594b78d439dad4a18e72d255ad94e645214d26ec8ba36",
+  "offline-HAL-flash-plan.json": "346609ac093acf69ae324c83bbfc1bc1c959ecc3a773ab35995f7f71bb764bb0",
   "query-compat.log": "f196862eb24aa27ced5fcfb16eb650cb1b45bad7d626f884b26a9fb3ccaef595",
+  "sealed-HAL-release.json": "7000a034b079e5fac8b55067bdf36752cc7954ca9e62bb9211949ffe2d9de22d",
   "service-before.json": "df5a5ed379d39f93423e9454e8dafe42fe32402ee95e6c419a4c615dc5ca5f9b",
   "service-deploy.json": "48a99223dfaeeaecef8b46a8c895c4d6474df811e4e21f5d2ed4ffe0e2a32d87",
   "service-stop.json": "3780985fafda2cf27a4d99b5b512b5c9bba514628b6e75166dc2cdab8e7c7cca",
-  "summary.json": "2b3c1514b6ad24d368896c302de0d9c606bcc443e2087a4d35441c803a96becc",
+  "summary.json": "4afbf63f9d77bceb1603d60df26f0eeff2ed7c429f2fd5e252da50b6a24ca354",
   "upload-build.log": "680301062b2444068e97acf97467e826768d32e40ce3463b94b6e7b6b1ab2722",
   "upload-result.json": "60204655da13f129da8aa52f4d818d50e833ded8ef204069511a8393bb61f625",
   "upload.jsonl": "75d2ee14271c3756db18ffc760478a264847b8508260611c32c029ec108d454e"

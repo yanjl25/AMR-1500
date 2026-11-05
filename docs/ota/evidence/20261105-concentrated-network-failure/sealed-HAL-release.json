@@ -1,0 +1,13 @@
+{
+  "source_commit": "9baefc833ea69aa6ad001e8c3e5f8a37b5554a2c",
+  "version": "0x1e3a74f9",
+  "app_bytes": 350476,
+  "app_crc32": "0x085c08ce",
+  "package_sha256": "c9ccdadf53987017378173493398d68e507b92bd07265d64fb5668223fa915ca",
+  "host": "84/84 passed",
+  "baseline_files_verified": 2144,
+  "deployed": false,
+  "current_installed": "0xc7f3489b",
+  "current_network": "TX failed; FAULT held, BMS/Agent offline",
+  "scope": "controlled reset current image then fresh gate/new backup and bounded new flash/read-only network validation; no upload this recovery stage"
+}

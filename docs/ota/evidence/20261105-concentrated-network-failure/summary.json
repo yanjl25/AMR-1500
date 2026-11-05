@@ -35,5 +35,12 @@
     "cancel/disconnect/bad packages",
     "IN03 recovery",
     "120sec total throughput qualification"
-  ]
+  ],
+  "sealed_fix_source": "9baefc833ea69aa6ad001e8c3e5f8a37b5554a2c",
+  "sealed_fix_files_verified": 2144,
+  "sealed_fix_package_sha256": "c9ccdadf53987017378173493398d68e507b92bd07265d64fb5668223fa915ca",
+  "current_C7_internal_double_backup": "PASS SHA2561072ad799da2470a886567008df1ea9399f1c3de2f134f3aa8438951962608a9",
+  "recovery_reset_performed": false,
+  "recovery_flash_performed": false,
+  "recovery_permission": "requested; pending user response"
 }

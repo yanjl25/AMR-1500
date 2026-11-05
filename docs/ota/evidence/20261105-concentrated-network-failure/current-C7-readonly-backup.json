@@ -1,0 +1,12 @@
+{
+  "status": "PASS_readonly_exact_current_C7_internal_1MiB_double_backup",
+  "uid": "1d003c000b51333236383138",
+  "options": "ffaa0055ffaa0055ffff0000ffff0000",
+  "sha256": [
+    "1072ad799da2470a886567008df1ea9399f1c3de2f134f3aa8438951962608a9",
+    "1072ad799da2470a886567008df1ea9399f1c3de2f134f3aa8438951962608a9"
+  ],
+  "reset": false,
+  "flash_written": false,
+  "SPI_touched": false
+}
