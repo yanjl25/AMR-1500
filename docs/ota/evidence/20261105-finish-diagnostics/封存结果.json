@@ -1,0 +1,15 @@
+{
+  "source_commit": "bcadc6b1012efbfc325da1c033c2a9531ed1da6f",
+  "firmware": "0x2bd6095c",
+  "app_bytes": 351508,
+  "app_crc32": "30f34552",
+  "package_sha256": "391a2c10c6daf4e87c18a33a2c434525faef59f130ac3ae38cdd8064cb389336",
+  "source_zip_sha256": "3ce8cdb991382fffaaf3a611ec57ba08e1b1a2660530f4fb8a7f5cc8e4f847f6",
+  "migration_files_verified": 2144,
+  "host": "85/85 passed",
+  "builds": "upload/query/Boot passed",
+  "deployed": false,
+  "hardware_verified": false,
+  "last_confirmed_board": "0x457b8e5d",
+  "limits": "prior FINISH response timeout not fixed or explained; physical next attempt requires new window and explicit one-attempt authorization; existing300/90/360/420/idle30 budgets unchanged"
+}
