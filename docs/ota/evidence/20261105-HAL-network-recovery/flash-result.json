@@ -1,0 +1,15 @@
+{
+  "plan": {
+    "new_version": "0x1e3a74f9",
+    "old_version": "0xc7f3489b",
+    "internal_range": "0x08000000..0x0807ffff",
+    "nor_range": "0x700000..0x701fff",
+    "upper_internal_preserved": true,
+    "other_nor_written": false,
+    "options_written": false,
+    "fresh_backup_scope": "full internal 1MiB + overwritten NOR 8KiB only",
+    "new_application_policy": "integration-upload"
+  },
+  "execute": true,
+  "status": "PASS_flash_readback_and_60_samples_held_no_motion_test"
+}

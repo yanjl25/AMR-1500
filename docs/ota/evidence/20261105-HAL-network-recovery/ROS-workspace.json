@@ -1,0 +1,5 @@
+{
+  "stdout": "{\"workspace_entries\": [\"libhv.20261105.log\", \".cartographer_slam_mode_manager_state.json.journal\", \"amr.rviz\", \"startup\", \"tark.rviz\", \"agv_reader\", \"config\", \"manage_ws\", \"navigation_ws\", \"joycontrol_ws\", \"maps\", \"chassis_ws\", \".cartographer_slam_mode_manager_state.json\", \"slam_ws\"], \"ROS_setup_lines\": [\"source /opt/ros/humble/setup.bash\"]}\n",
+  "stderr": "",
+  "exit": 0
+}

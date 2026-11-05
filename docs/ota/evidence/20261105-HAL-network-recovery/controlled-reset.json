@@ -1,0 +1,75 @@
+{
+  "status": "PASS_current_C7_reset_running_ESTOPlocked_options_unchanged_no_Flash_write",
+  "approved_scope": "one current-image SYSRESETREQ; no Flash/SPI writes; ESTOP held; no IN03 or motion",
+  "reset_performed": true,
+  "debug_before": {
+    "DEMCR": 16777216,
+    "APB1FZ": 115350015
+  },
+  "samples": [
+    {
+      "vtor": "0x8010000",
+      "running": true,
+      "physical_estop": true
+    },
+    {
+      "vtor": "0x8010000",
+      "running": true,
+      "physical_estop": true
+    },
+    {
+      "vtor": "0x8010000",
+      "running": true,
+      "physical_estop": true
+    },
+    {
+      "vtor": "0x8010000",
+      "running": true,
+      "physical_estop": true
+    },
+    {
+      "vtor": "0x8010000",
+      "running": true,
+      "physical_estop": true
+    },
+    {
+      "vtor": "0x8010000",
+      "running": true,
+      "physical_estop": true
+    },
+    {
+      "vtor": "0x8010000",
+      "running": true,
+      "physical_estop": true
+    },
+    {
+      "vtor": "0x8010000",
+      "running": true,
+      "physical_estop": true
+    },
+    {
+      "vtor": "0x8010000",
+      "running": true,
+      "physical_estop": true
+    },
+    {
+      "vtor": "0x8010000",
+      "running": true,
+      "physical_estop": true
+    },
+    {
+      "vtor": "0x8010000",
+      "running": true,
+      "physical_estop": true
+    },
+    {
+      "vtor": "0x8010000",
+      "running": true,
+      "physical_estop": true
+    }
+  ],
+  "debug_after": {
+    "DEMCR": 16777216,
+    "APB1FZ": 115350015
+  }
+}

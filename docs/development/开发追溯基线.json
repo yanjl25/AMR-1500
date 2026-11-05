@@ -9640,9 +9640,11 @@
         "docs/ota/evidence/20261104-maintenance-upload/summary.json",
         "docs/ota/evidence/20261104-maintenance-throughput/summary.json",
         "docs/ota/evidence/20261104-maintenance-first-cause-target/summary.json",
-        "docs/ota/evidence/20261105-concentrated-network-failure/summary.json"
+        "docs/ota/evidence/20261105-concentrated-network-failure/summary.json",
+        "docs/ota/evidence/20261105-HAL-network-recovery/summary.json"
       ],
-      "execution_notes": "20261105 installedc7 flash/60held passed; full upload failed network TX; FAULT held, BMS/Agent offline, no EXIT or retry. OfflineHAL fix1e3a74f9 host84/84 and builds passed, not deployed."
+      "execution_notes": "20261105 installedc7 flash/60held passed; full upload failed network TX; FAULT held, BMS/Agent offline, no EXIT or retry. OfflineHAL fix1e3a74f9 host84/84 and builds passed, not deployed.",
+      "recovery_followup": "20261105 controlledC7 reset restored fresh BMS; standard1e3 flash/readback/60held passed;20 readonlyQUERY and12 held/BMS/Agent samples passed, TX progressing/timeouts0/TCH correct; no upload this stage. Complete OTA remains pending."
     },
     {
       "id": "OTA-REQ17",
@@ -9671,9 +9673,11 @@
         "docs/ota/evidence/20261104-maintenance-throughput/summary.json",
         "docs/ota/evidence/20261104-maintenance-first-cause-target/summary.json",
         "docs/ota/evidence/20261104-throughput-page-alignment/summary.json",
-        "docs/ota/evidence/20261105-concentrated-network-failure/summary.json"
+        "docs/ota/evidence/20261105-concentrated-network-failure/summary.json",
+        "docs/ota/evidence/20261105-HAL-network-recovery/summary.json"
       ],
-      "execution_notes": "20261105 installedc7 flash/60held passed; full upload failed network TX; FAULT held, BMS/Agent offline, no EXIT or retry. OfflineHAL fix1e3a74f9 host84/84 and builds passed, not deployed."
+      "execution_notes": "20261105 installedc7 flash/60held passed; full upload failed network TX; FAULT held, BMS/Agent offline, no EXIT or retry. OfflineHAL fix1e3a74f9 host84/84 and builds passed, not deployed.",
+      "recovery_followup": "20261105 controlledC7 reset restored fresh BMS; standard1e3 flash/readback/60held passed;20 readonlyQUERY and12 held/BMS/Agent samples passed, TX progressing/timeouts0/TCH correct; no upload this stage. Complete OTA remains pending."
     }
   ],
   "interfaces": [
@@ -15423,9 +15427,11 @@
       "evidence": [
         "docs/ota/evidence/20261104-maintenance-throughput/summary.json",
         "docs/ota/evidence/20261104-maintenance-first-cause-target/summary.json",
-        "docs/ota/evidence/20261105-concentrated-network-failure/summary.json"
+        "docs/ota/evidence/20261105-concentrated-network-failure/summary.json",
+        "docs/ota/evidence/20261105-HAL-network-recovery/summary.json"
       ],
-      "execution_notes": "20261105 installedc7 flash/60held passed; full upload failed network TX; FAULT held, BMS/Agent offline, no EXIT or retry. OfflineHAL fix1e3a74f9 host84/84 and builds passed, not deployed."
+      "execution_notes": "20261105 installedc7 flash/60held passed; full upload failed network TX; FAULT held, BMS/Agent offline, no EXIT or retry. OfflineHAL fix1e3a74f9 host84/84 and builds passed, not deployed.",
+      "recovery_followup": "20261105 controlledC7 reset restored fresh BMS; standard1e3 flash/readback/60held passed;20 readonlyQUERY and12 held/BMS/Agent samples passed, TX progressing/timeouts0/TCH correct; no upload this stage. Complete OTA remains pending."
     },
     {
       "id": "OTA-TC17",
@@ -15456,9 +15462,11 @@
       "evidence": [
         "docs/ota/evidence/20261104-maintenance-throughput/summary.json",
         "docs/ota/evidence/20261104-maintenance-first-cause-target/summary.json",
-        "docs/ota/evidence/20261105-concentrated-network-failure/summary.json"
+        "docs/ota/evidence/20261105-concentrated-network-failure/summary.json",
+        "docs/ota/evidence/20261105-HAL-network-recovery/summary.json"
       ],
-      "execution_notes": "20261105 installedc7 flash/60held passed; full upload failed network TX; FAULT held, BMS/Agent offline, no EXIT or retry. OfflineHAL fix1e3a74f9 host84/84 and builds passed, not deployed."
+      "execution_notes": "20261105 installedc7 flash/60held passed; full upload failed network TX; FAULT held, BMS/Agent offline, no EXIT or retry. OfflineHAL fix1e3a74f9 host84/84 and builds passed, not deployed.",
+      "recovery_followup": "20261105 controlledC7 reset restored fresh BMS; standard1e3 flash/readback/60held passed;20 readonlyQUERY and12 held/BMS/Agent samples passed, TX progressing/timeouts0/TCH correct; no upload this stage. Complete OTA remains pending."
     },
     {
       "id": "OTA-TC18",
@@ -15492,8 +15500,10 @@
         "vendor/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_eth.c"
       ],
       "evidence": [
-        "docs/ota/evidence/20261105-concentrated-network-failure/summary.json"
-      ]
+        "docs/ota/evidence/20261105-concentrated-network-failure/summary.json",
+        "docs/ota/evidence/20261105-HAL-network-recovery/summary.json"
+      ],
+      "recovery_followup": "20261105 controlledC7 reset restored fresh BMS; standard1e3 flash/readback/60held passed;20 readonlyQUERY and12 held/BMS/Agent samples passed, TX progressing/timeouts0/TCH correct; no upload this stage. Complete OTA remains pending."
     }
   ],
   "packages": [
@@ -16744,7 +16754,8 @@
         "docs/ota/evidence/20261104-maintenance-upload/summary.json",
         "docs/ota/evidence/20261104-maintenance-throughput/summary.json",
         "docs/ota/evidence/20261104-maintenance-first-cause-target/summary.json",
-        "docs/ota/evidence/20261105-concentrated-network-failure/summary.json"
+        "docs/ota/evidence/20261105-concentrated-network-failure/summary.json",
+        "docs/ota/evidence/20261105-HAL-network-recovery/summary.json"
       ],
       "stage_status": {
         "design": "implemented",
@@ -16753,7 +16764,8 @@
         "target_build": "upload_and_QUERY_compat_passed",
         "hardware": "flash_readback_60held_QUERY_ENTER_FAULT_EXIT_passed_complete_upload_failed_cancel_disconnect_readback_pending"
       },
-      "execution_notes": "20261105 installedc7 flash/60held passed; full upload failed network TX; FAULT held, BMS/Agent offline, no EXIT or retry. OfflineHAL fix1e3a74f9 host84/84 and builds passed, not deployed."
+      "execution_notes": "20261105 installedc7 flash/60held passed; full upload failed network TX; FAULT held, BMS/Agent offline, no EXIT or retry. OfflineHAL fix1e3a74f9 host84/84 and builds passed, not deployed.",
+      "recovery_followup": "20261105 controlledC7 reset restored fresh BMS; standard1e3 flash/readback/60held passed;20 readonlyQUERY and12 held/BMS/Agent samples passed, TX progressing/timeouts0/TCH correct; no upload this stage. Complete OTA remains pending."
     },
     {
       "id": "OTA-WP08B",
@@ -16780,7 +16792,8 @@
         "docs/ota/evidence/20261104-maintenance-upload/summary.json",
         "docs/ota/evidence/20261104-maintenance-throughput/summary.json",
         "docs/ota/evidence/20261104-maintenance-first-cause-target/summary.json",
-        "docs/ota/evidence/20261105-concentrated-network-failure/summary.json"
+        "docs/ota/evidence/20261105-concentrated-network-failure/summary.json",
+        "docs/ota/evidence/20261105-HAL-network-recovery/summary.json"
       ],
       "stage_status": {
         "design": "implemented",
@@ -16789,7 +16802,8 @@
         "target_build": "upload_and_QUERY_compat_passed",
         "hardware": "flash_readback_60held_QUERY_ENTER_FAULT_EXIT_passed_complete_upload_failed_cancel_disconnect_readback_pending"
       },
-      "execution_notes": "20261105 installedc7 flash/60held passed; full upload failed network TX; FAULT held, BMS/Agent offline, no EXIT or retry. OfflineHAL fix1e3a74f9 host84/84 and builds passed, not deployed."
+      "execution_notes": "20261105 installedc7 flash/60held passed; full upload failed network TX; FAULT held, BMS/Agent offline, no EXIT or retry. OfflineHAL fix1e3a74f9 host84/84 and builds passed, not deployed.",
+      "recovery_followup": "20261105 controlledC7 reset restored fresh BMS; standard1e3 flash/readback/60held passed;20 readonlyQUERY and12 held/BMS/Agent samples passed, TX progressing/timeouts0/TCH correct; no upload this stage. Complete OTA remains pending."
     },
     {
       "id": "OTA-WP08C",
@@ -16818,7 +16832,8 @@
         "docs/ota/evidence/20261104-maintenance-throughput/summary.json",
         "docs/ota/evidence/20261104-maintenance-first-cause-target/summary.json",
         "docs/ota/evidence/20261104-throughput-page-alignment/summary.json",
-        "docs/ota/evidence/20261105-concentrated-network-failure/summary.json"
+        "docs/ota/evidence/20261105-concentrated-network-failure/summary.json",
+        "docs/ota/evidence/20261105-HAL-network-recovery/summary.json"
       ],
       "stage_status": {
         "design": "implemented",
@@ -16827,7 +16842,8 @@
         "target_build": "upload_and_QUERY_compat_passed",
         "hardware": "flash_readback_60held_QUERY_ENTER_FAULT_EXIT_passed_complete_upload_failed_cancel_disconnect_readback_pending"
       },
-      "execution_notes": "20261105 installedc7 flash/60held passed; full upload failed network TX; FAULT held, BMS/Agent offline, no EXIT or retry. OfflineHAL fix1e3a74f9 host84/84 and builds passed, not deployed."
+      "execution_notes": "20261105 installedc7 flash/60held passed; full upload failed network TX; FAULT held, BMS/Agent offline, no EXIT or retry. OfflineHAL fix1e3a74f9 host84/84 and builds passed, not deployed.",
+      "recovery_followup": "20261105 controlledC7 reset restored fresh BMS; standard1e3 flash/readback/60held passed;20 readonlyQUERY and12 held/BMS/Agent samples passed, TX progressing/timeouts0/TCH correct; no upload this stage. Complete OTA remains pending."
     }
   ],
   "planned_files": [
@@ -16872,5 +16888,5 @@
     "previous_query_bundle": "historical_not_current",
     "evidence": "docs/ota/evidence/20261030-merge-5551/summary.json"
   },
-  "current_ota_delivery_policy": "Installedc7f3489b, new independent service deployed then stopped. Full upload failed persistent ETH TX; FAULT owner retained, permits0, BMS/Agent offline, no EXIT. HAL fix1e3a74f9 offline84/84/builds passed, not installed. Controlled reset recovery needs explicit scope; no algorithm handback yet."
+  "current_ota_delivery_policy": "Actual installed1e3a74f9 HAL repair, fresh backup/readback/60held passed; read-only network20QUERY/12health/TX-ring passed; no candidate upload/install this recovery stage. Physical ESTOP/permits0, maintenanceNORMAL noowner/busy/fault, SPI released. Independentamr_ota running query-only; business/Agent unchanged. Full upload120sec and negative/IN03/long-run target acceptance remain pending."
 }

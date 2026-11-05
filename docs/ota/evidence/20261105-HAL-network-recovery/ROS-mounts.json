@@ -1,0 +1,5 @@
+{
+  "stdout": "[{\"Type\":\"bind\",\"Source\":\"/home/neardi/amr_ws\",\"Destination\":\"/amr_ws\",\"Mode\":\"rw\",\"RW\":true,\"Propagation\":\"rprivate\"},{\"Type\":\"bind\",\"Source\":\"/dev\",\"Destination\":\"/dev\",\"Mode\":\"rw\",\"RW\":true,\"Propagation\":\"rprivate\"},{\"Type\":\"bind\",\"Source\":\"/home/neardi/.Xauthority\",\"Destination\":\"/root/.Xauthority\",\"Mode\":\"rw\",\"RW\":true,\"Propagation\":\"rprivate\"},{\"Type\":\"bind\",\"Source\":\"/tmp/.X11-unix\",\"Destination\":\"/tmp/.X11-unix\",\"Mode\":\"rw\",\"RW\":true,\"Propagation\":\"rprivate\"},{\"Type\":\"bind\",\"Source\":\"/root/.config/mpv\",\"Destination\":\"/root/.config/mpv\",\"Mode\":\"ro\",\"RW\":false,\"Propagation\":\"rprivate\"}]\n",
+  "stderr": "",
+  "exit": 0
+}
