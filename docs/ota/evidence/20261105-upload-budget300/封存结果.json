@@ -1,0 +1,25 @@
+{
+  "source_commit": "dccc12961c2afae69406beb12947ed81486e9f5c",
+  "new_build": "0x457b8e5d",
+  "app_bytes": 350484,
+  "app_crc32": "3c9f18c4",
+  "package_sha256": "31888d51aa8359befb45bd9a3703cfb17fdcb23c168da046a1d89a4442c01341",
+  "source_zip_sha256": "f543acd3012bcd55bc19c61f102039584a2259882258e402df91ca4da718a522",
+  "bundle_files_verified": 2144,
+  "host_tests": "84/84 passed",
+  "target_builds": "upload/query/Boot passed",
+  "hardware_verified": false,
+  "deployed": false,
+  "still_installed": "0x1e3a74f9",
+  "RK_service_changed": false,
+  "budgets_s": {
+    "upload_lease": 300,
+    "query_lease": 120,
+    "idle": 30,
+    "device_request": 90,
+    "control": 360,
+    "PC_SSH": 420
+  },
+  "next": "new maintenance window; exact-current backup/limited flash/startup checks, new service then one upload/FINISH/readback; no STAGE/install/motion",
+  "seal_note": "first CLI short commit rejected before output; full-commit run inside sandbox failed Windows623 before output, preserved log; ARM objdump run outside sandbox succeeded"
+}
