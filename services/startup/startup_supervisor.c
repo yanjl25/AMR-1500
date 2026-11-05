@@ -109,7 +109,8 @@ amr_rc_t amr_startup_update(const ss_input_t *input)
     if (out.reset_result == SS_RESET_ACCEPTED) {
         ++s_status.reset_accepted;
         if(s_remote_active && s_core.pending_remote){++s_status.remote_reset_accepted;}
-        else{advance(&s_status.recovery_epoch);}
+        /* Fault acknowledgement never invalidates mechanism references or
+         * starts HOME, regardless of whether IN03 or ROS initiated it. */
         cmd_snapshot_confirm_local_reset();
     }
     if(s_remote_active && out.reset_result!=SS_RESET_NONE && out.reset_result!=SS_RESET_PENDING){

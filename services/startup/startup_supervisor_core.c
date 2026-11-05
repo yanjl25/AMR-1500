@@ -91,8 +91,9 @@ amr_rc_t ss_step(ss_supervisor_t *s, const ss_input_t *in,
     /* BMS communication/data validity is telemetry, never an admission gate. */
     if (in->charging) common |= SS_B_CHARGING;
     reset_blocks = common | (stopped ? 0u : SS_B_STOP_PROOF);
+    /* IN03 and ROS acknowledge faults only; neither may initialize an axis. */
+    if(!in->remote_references_valid){reset_blocks |= SS_B_REFERENCE;}
     if(in->remote_reset || (s->pending && s->pending_remote)){
-        if(!in->remote_references_valid){reset_blocks |= SS_B_REFERENCE;}
         if(!in->agent_online){reset_blocks |= SS_B_AGENT;}
     }
     remote = in->agent_online && in->time_synced ? 0u : SS_B_AGENT;

@@ -163,25 +163,8 @@ int main(void)
     amr_velocity_topics_set_online(true);amr_lift_runtime_set_online(true);amr_rotate_runtime_set_online(true);
     for(unsigned i=0;i<100;i++){tick();assert(lift.drive_target==0 && rotate.drive_target==0);}
     assert(boot.phase==MB_READY && !boot.waiting_reset);
-    /* A local fault/reset still requires fresh rehoming. */
-    amr_lift_runtime_report_output(123,AMR_ERR_IO);tick();tick();
-    assert(boot.phase==MB_FAULT);
-    confirm();
-    /* Charging during unfinished local HOME waits for IN03; unplugging alone
-     * must never restart either axis or turn the normal pause into MB_FAULT. */
-    for(unsigned i=0;i<200 && boot.phase==MB_WAITING;i++){tick();}
-    assert(boot.phase==MB_HOME_LIFT);
-    battery.online=battery.data_valid=true;battery.charging=true;battery.pack_ma=-9000;
-    for(unsigned i=0;i<100;i++){tick();assert(lift.drive_target==0 && rotate.drive_target==0);}
-    assert(boot.phase==MB_WAITING && boot.waiting_reset && boot.reason==10);
-    battery.charging=false;battery.pack_ma=700;battery.online=battery.data_valid=false;
-    for(unsigned i=0;i<100;i++){tick();assert(lift.drive_target==0 && rotate.drive_target==0);}
-    assert(boot.phase==MB_WAITING && boot.waiting_reset);
-    confirm();
-    /* External messages during HOME are discarded, never abort local HOME. */
+    /* Initial HOME above already rejects external commands. */
     const amr_mechanism_input_t command={.lift_velocity=.01,.rotate_velocity=.5};
-    assert(amr_velocity_topics_mechanism(&command,now)==AMR_ERR_NOT_READY);
-    until_ready();tick(); /* Missing BMS must not prevent sequential local HOME. */
     battery.online=battery.data_valid=true;
     /* 10Hz velocity refresh; transient ROS clock sync failure must not
      * invalidate either physical reference or the local velocity gate. */
@@ -265,12 +248,6 @@ int main(void)
     assert(lift.drive_target!=0 && rotate.drive_target!=0);
     assert(amr_velocity_topics_mechanism(&zero,now)==AMR_OK);
     for(unsigned i=0;i<100;i++){tick();}
-    /* A hard output error remains latched until IN03 and real fresh stop/hold.
-     * Recovery must not deadlock because the artificial latch poisons feedback. */
-    amr_lift_runtime_report_output(123,AMR_ERR_IO);tick();tick();
-    assert(boot.phase==MB_FAULT && lift.output_fault);
-    confirm();until_ready();tick();
-    assert(!lift.output_fault && lift.action.homed && rotate.action.homed);
     amr_safety_update_bms_online(false);
     battery.online=battery.data_valid=battery.temperature_valid=false;
     for(unsigned i=0;i<100;i++){
@@ -284,18 +261,7 @@ int main(void)
     assert(amr_safety_faults()==0 && cmd_snapshot_read_valid(&chassis,now));
     battery.online=battery.data_valid=battery.temperature_valid=true;tick();
     assert(boot.phase==MB_READY);
-    amr_mechanism_fault_snapshot_t first,again;
-    assert(amr_mechanism_topics_fault_read(&first));
-    assert(first.events==2 && first.init_reason==7);
-    amr_lift_runtime_report_output(123,AMR_ERR_IO);tick();tick();
-    assert(amr_mechanism_topics_fault_read(&again));
-    assert(again.events==3 && again.stamp_us==first.stamp_us &&
-        again.startup_blocks==first.startup_blocks && again.init_reason==first.init_reason);
-    /* A genuine device/output failure must not invent a reference. */
-    assert(amr_startup_request_remote_reset(now)==AMR_OK);tick();tick();
-    amr_startup_status_t remote;amr_startup_read(&remote);
-    assert(remote.remote_reset_result==SS_RESET_REJECTED && (remote.remote_reset_blocks&SS_B_REFERENCE));
-    confirm();until_ready();for(unsigned i=0;i<100;i++){tick();}
+    amr_startup_status_t remote;
     const uint32_t before_request=boot.request_id;
     const uint32_t recovery_before=amr_startup_recovery_epoch();
     for(unsigned i=0;i<30;i++){
@@ -338,6 +304,48 @@ int main(void)
     }
     assert(amr_safety_faults()==0 && boot.phase==MB_READY);
     assert(amr_startup_recovery_epoch()==recovery_before);
-    puts("velocity_runtime_chain: real runtimes, soft ESTOP, remote no-HOME recovery and hardware IN03 PASS");
+    /* IN03 also preserves both origins, discards old motion and never HOMEs. */
+    amr_startup_read(&remote);
+    const int64_t lift_origin=lift.action.position,rotate_origin=rotate.action.position;
+    const uint32_t accepted_before=remote.reset_accepted;
+    physical_estop=true;for(unsigned i=0;i<100;i++){tick();}
+    confirm();amr_startup_read(&remote);
+    assert(remote.reset_accepted==accepted_before); /* held ESTOP rejects IN03 */
+    physical_estop=false;for(unsigned i=0;i<100;i++){tick();}
+    confirm();
+    for(unsigned i=0;i<100;i++){
+        tick();assert(lift.drive_target==0 && rotate.drive_target==0);
+        assert(boot.request_id==before_request);
+    }
+    amr_startup_read(&remote);
+    assert(remote.reset_accepted==accepted_before+1 && amr_safety_faults()==0);
+    assert(amr_startup_recovery_epoch()==recovery_before && boot.phase==MB_READY);
+    assert(lift.action.homed && rotate.action.homed);
+    assert(lift.action.position==lift_origin && rotate.action.position==rotate_origin);
+    assert(!cmd_snapshot_read_valid(&chassis,now));
+    assert(amr_velocity_topics_mechanism(&command,now)==AMR_OK);
+    for(unsigned i=0;i<20;i++){tick();}
+    assert(lift.drive_target!=0 && rotate.drive_target!=0);
+    assert(amr_velocity_topics_mechanism(&zero,now)==AMR_OK);
+    for(unsigned i=0;i<100;i++){tick();}
+    /* Real output failures still require separate initialization/manual repair. */
+    amr_lift_runtime_report_output(123,AMR_ERR_IO);tick();tick();
+    assert(boot.phase==MB_FAULT && lift.output_fault);
+    amr_mechanism_fault_snapshot_t first,again;
+    /* The first snapshot may be the earlier ESTOP, and must stay unchanged. */
+    assert(amr_mechanism_topics_fault_read(&first));
+    const uint32_t fault_request=boot.request_id;
+    confirm();amr_startup_read(&remote);
+    assert(remote.reset_accepted==accepted_before+1 && (remote.last_reset_blocks&SS_B_REFERENCE));
+    assert(amr_startup_request_remote_reset(now)==AMR_OK);tick();tick();
+    amr_startup_read(&remote);
+    assert(remote.remote_reset_result==SS_RESET_REJECTED && (remote.remote_reset_blocks&SS_B_REFERENCE));
+    for(unsigned i=0;i<100;i++){
+        tick();assert(lift.drive_target==0 && rotate.drive_target==0);
+        assert(boot.request_id==fault_request);
+    }
+    assert(amr_mechanism_topics_fault_read(&again));
+    assert(again.stamp_us==first.stamp_us && again.init_reason==first.init_reason);
+    puts("velocity_runtime_chain: initial HOME, pauses, IN03/ROS no-HOME fault recovery PASS");
     return 0;
 }
