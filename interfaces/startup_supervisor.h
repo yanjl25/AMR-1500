@@ -48,6 +48,6 @@ bool amr_startup_charging_pause_only(amr_time_us_t now);
 uint32_t amr_startup_action_epoch(void);
 uint32_t amr_startup_recovery_epoch(void);
 /* Every successful recovery (IN03 or remote), for released walk drives only.
- * Kept separate from the IN03-only mechanism re-HOME epoch above. */
+ * Fault recovery never advances the mechanism reinitialization epoch. */
 uint32_t amr_startup_walk_recovery_epoch(void);
 #endif

@@ -46,7 +46,7 @@ static void setup(bool manual,bool readonly,bool key_enabled)
     in.config_valid=in.system_healthy=in.io_valid=in.drives_valid=in.drives_healthy=true;
     in.hold_valid=in.stationary=in.zero_targets=in.holding=true;
     in.bms_valid=in.bms_online=in.agent_online=in.time_synced=true;in.session_id=1;
-    in.soc_permille=500;
+    in.soc_permille=500;in.remote_references_valid=true;
     battery.online=battery.data_valid=battery.have_sample=battery.have_monitor=true;
     battery.temperature_valid=battery.have_temperature=true;
     battery.sample_ttl=3000000;battery.temperature_ttl=10000000;
@@ -218,16 +218,16 @@ static void actual_runtime_low_soc_keeps_goals_but_estop_aborts(void)
     CHECK(rotate_runtime.action.reason==MECHANISM_REASON_SAFETY);
     active[AMR_SSRC_ESTOP]=false;
     for(unsigned n=0;n<610;n++){actuator_tick();}
+    in.remote_references_valid=false;
+    const uint32_t epoch=amr_startup_recovery_epoch();
     key();tick(10000);
-    CHECK(view.reset_accepted==1);
+    CHECK(view.reset_accepted==0 && (view.last_reset_blocks&SS_B_REFERENCE));
     for(unsigned n=0;n<610;n++){actuator_tick();}
-    CHECK(lift_runtime.action.phase==MECHANISM_UNHOMED && rotate_runtime.action.phase==MECHANISM_UNHOMED);
-    home.action_id=3;home.accepted_at=now;home.speed_limit=1000;
-    CHECK(amr_lift_runtime_enqueue(&home)==AMR_OK);
-    home.speed_limit=5000000;CHECK(amr_rotate_runtime_enqueue(&home)==AMR_OK);
+    CHECK(amr_startup_recovery_epoch()==epoch);
+    CHECK(lift_runtime.drive_target==0 && rotate_runtime.drive_target==0);
 }
 
-static void home_failure_without_global_latch(void)
+static void referenced_fault_without_global_latch(void)
 {
     setup(false,false,true);ready();
     CHECK(amr_safety_faults()==0);
@@ -235,9 +235,9 @@ static void home_failure_without_global_latch(void)
     CHECK(!view.decision.permits && (view.decision.blocks&SS_B_MANUAL));
     const uint32_t epoch=amr_startup_recovery_epoch();
     key();CHECK(view.decision.reset_request);tick(10000);
-    CHECK(view.reset_accepted==1 && amr_startup_recovery_epoch()!=epoch);
+    CHECK(view.reset_accepted==1 && amr_startup_recovery_epoch()==epoch);
     /* Old failure observation can overlap reset acknowledgement one tick;
-     * it must not immediately re-latch and deadlock local HOME recovery. */
+     * it must not immediately re-latch after fault acknowledgement. */
     tick(10000);ready();
     in.mechanism_recovery_generation++;tick(10000);
     CHECK(!view.decision.permits && (view.decision.blocks&SS_B_MANUAL));
@@ -270,6 +270,7 @@ static void remote_reset_transaction(void)
     tick(10000);CHECK(view.remote_reset_result==SS_RESET_PENDING);
     tick(10000);CHECK(view.remote_reset_result==SS_RESET_ACCEPTED);
     CHECK(view.remote_reset_accepted==1 && view.recovery_epoch==recovery);
+    CHECK(view.reset_accepted-view.remote_reset_accepted==0); /* not an OTA local confirmation */
     CHECK(amr_startup_walk_recovery_epoch()!=walk_epoch);
     tick(10000);ready();
     CHECK(amr_startup_request_remote_reset(now)==AMR_OK);
@@ -309,7 +310,15 @@ int main(void)
     CHECK(view.decision.permits==0);
     CHECK(amr_startup_request_remote_reset(now)==AMR_ERR_NOT_READY);
     in.reset_pressed=false;tick(10000);tick(50000);CHECK(view.reset_accepted==0);
+    const uint32_t home_epoch=amr_startup_recovery_epoch();
+    in.remote_references_valid=false;
+    key();tick(10000);
+    CHECK(view.reset_accepted==0 && (view.last_reset_blocks&SS_B_REFERENCE));
+    CHECK(view.reset_accepted-view.remote_reset_accepted==0 && view.decision.permits==0);
+    in.remote_references_valid=true;
     key();tick(10000);CHECK(view.reset_accepted==1);
+    CHECK(view.reset_accepted-view.remote_reset_accepted==1);
+    CHECK(amr_startup_recovery_epoch()==home_epoch); /* local confirmation is not HOME */
     in.maintenance_recovery_required=false;tick(10000);ready();
     remote_reset_transaction();
     charging_pause_is_not_a_safety_override();
@@ -317,7 +326,7 @@ int main(void)
     interlocks_and_new_fault_race();offline_confirmation_and_command_fence();
     gpio_button_and_invalid_sample();exact_threshold_and_long_uptime();
     actual_runtime_low_soc_keeps_goals_but_estop_aborts();
-    home_failure_without_global_latch();
+    referenced_fault_without_global_latch();
     extern int amr_test_critical_depth;
     CHECK(amr_test_critical_depth==0);
     printf("PASS: startup integration, %u assertions\n",checks);return 0;

@@ -11,7 +11,7 @@
 #include "../config/rotate_config.h"
 static mechanism_boot_t s_boot;
 static bool s_initialized;
-static uint32_t s_remote_resets;
+static uint32_t s_fault_resets;
 static amr_mechanism_fault_snapshot_t s_first_fault;
 bool amr_mechanism_topics_fault_read(amr_mechanism_fault_snapshot_t *out)
 {
@@ -68,7 +68,7 @@ void amr_mechanism_topics_tick(amr_time_us_t now)
     const mechanism_boot_phase_t previous=next.phase;
     amr_startup_read(&gate);
     mechanism_boot_input_t in={
-        .resume_referenced=gate.remote_reset_accepted!=s_remote_resets,
+        .resume_referenced=gate.reset_accepted!=s_fault_resets,
         .permitted=amr_safety_motion_enabled() && amr_startup_permitted(SS_P_LIFT_HOME|SS_P_ROTATE_HOME,now),
         .online=lift.online && rotate.online,.local_home_enabled=true,
         .recovery_epoch=amr_startup_recovery_epoch(),
@@ -85,7 +85,7 @@ void amr_mechanism_topics_tick(amr_time_us_t now)
         .lift_submission=lift.submission_id,.lift_submission_rc=lift.submission_rc,
         .rotate_submission=rotate.submission_id,.rotate_submission_rc=rotate.submission_rc};
     amr_mechanism_boot_step(&next,&in,now);
-    if(in.resume_referenced && next.phase==MB_READY){s_remote_resets=gate.remote_reset_accepted;}
+    if(in.resume_referenced && next.phase==MB_READY){s_fault_resets=gate.reset_accepted;}
     if(next.phase==MB_FAULT){
         if(lift.output_fault || rotate.output_fault){next.reason=7;}
     }

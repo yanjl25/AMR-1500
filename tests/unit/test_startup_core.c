@@ -32,6 +32,7 @@ static void setup(fixture_t *f, bool unknown)
     f->i.soc_permille = 500;
     f->i.agent_online = f->i.time_synced = true;
     f->i.session_id = 1;
+    f->i.remote_references_valid = true;
     feed(f, 0);
     CHECK(f->o.state == SS_SELFTEST && f->o.permits == 0);
     feed(f, 50000); /* arm released button */
@@ -279,6 +280,19 @@ static void local_home_before_agent(void)
     key(&f);CHECK(f.o.reset_request);ack(&f,true);
     CHECK(f.o.permits==0);feed(&f,10000);CHECK(f.o.permits==home);
 }
+static void in03_reference_guard(void)
+{
+    fixture_t f; ++cases; setup(&f,true);
+    f.i.remote_references_valid=false;
+    key(&f);
+    CHECK(f.o.reset_result==SS_RESET_REJECTED && (f.o.reset_reject_blocks&SS_B_REFERENCE));
+    CHECK(!f.o.reset_request && !f.o.permits);
+    f.i.remote_references_valid=true;
+    key(&f);CHECK(f.o.reset_request);
+    f.i.remote_references_valid=false;ack(&f,true);
+    CHECK(f.o.reset_result==SS_RESET_ABORTED && (f.o.reset_reject_blocks&SS_B_REFERENCE));
+    CHECK(!f.o.permits);
+}
 int main(void)
 {
     {
@@ -290,7 +304,7 @@ int main(void)
         feed(&f,10000);CHECK(!f.o.permits);
         f.i.drives_healthy=true;feed(&f,10000);CHECK(f.o.permits);
     }
-    local_home_before_agent();
+    in03_reference_guard();local_home_before_agent();
     startup_and_origins(); empty_and_invalid(); low_soc_is_report_only();
     bms_validity_still_required(); unknown_boot_and_offline_reset();
     reset_transaction(); reset_prerequisites(); held_boot_bounce_and_sample_loss();

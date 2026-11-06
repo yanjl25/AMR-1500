@@ -1,0 +1,109 @@
+{
+  "incoming": "d3ad7c3942f2cc211493d83cc9998e98a842ea14",
+  "ota_parent": "8570d90",
+  "date": "2026-11-06",
+  "conflicts": [
+    "interfaces/startup_supervisor_core.h",
+    "services/startup/startup_supervisor_core.c"
+  ],
+  "resolution": "Keep shared IN03/remote trusted reference guard and both OTA maintenance fields/guards; remove only duplicated reference guard.",
+  "integration_fix": "OTA board local confirmation source reset_accepted - remote_reset_accepted, no longer mechanism recovery_epoch; uint32 modulo difference and coherent status read.",
+  "initial_regression": "84/86 passed; ota_trial and ota_migration_gate failed because old test assumed unreferenced IN03 could initialize. No guard bypass.",
+  "regression": "86/86 passed after updating revoked initialization expectations; additional local confirmation/remote exclusion/reference-invalid checks passed.",
+  "target_builds": {
+    "integrationupload-lab": {
+      "build_id": "3c81dda1",
+      "layout": "PASS",
+      "artifacts": [
+        {
+          "path": "build/ota-integrationupload-lab/amr_firmware.elf",
+          "bytes": 1512820,
+          "sha256": "dc44233c326989b7e1ff975fb9b9858cb35e756826b802462abb497ddcee8ddd"
+        },
+        {
+          "path": "build/ota-integrationupload-lab/amr_firmware.hex",
+          "bytes": 986903,
+          "sha256": "934c7ed61f596fcc6edb85f2b137c6a957854a1dabd7732d15acec6561858105"
+        },
+        {
+          "path": "build/ota-integrationupload-lab/amr_firmware.bin",
+          "bytes": 350844,
+          "sha256": "f03635b72355e4854ed9fe225de396c6606e4eb335ba496db6a3e424bc366938"
+        },
+        {
+          "path": "build/ota-integrationupload-lab/source-config-id.txt",
+          "bytes": 76,
+          "sha256": "cb6a75404cb7fdf28fe72810dfa7ae84eff7c1cc5f68f19c00ef63848bd5062b"
+        },
+        {
+          "path": "build/ota-integrationupload-lab/CMakeCache.txt",
+          "bytes": 21402,
+          "sha256": "cf96e2af0ec07c710a44cad084e89b9372895c40d722cef4edff10dc44eae51f"
+        }
+      ]
+    },
+    "integrationquery": {
+      "build_id": "2f3f5aa5",
+      "layout": "PASS",
+      "artifacts": [
+        {
+          "path": "build/ota-integrationquery/amr_firmware.elf",
+          "bytes": 1479332,
+          "sha256": "3177dd814733cbb5caa74d84b4dc7adfdf00bd8e45b1ae71430452bea5165299"
+        },
+        {
+          "path": "build/ota-integrationquery/amr_firmware.hex",
+          "bytes": 963429,
+          "sha256": "84ebeb54c253fa354cd096bd679944c66a68e23de926240426fb0ae8f0fc95da"
+        },
+        {
+          "path": "build/ota-integrationquery/amr_firmware.bin",
+          "bytes": 342500,
+          "sha256": "fe8ab8ddc17da9294bced8dc0c135fbdd9222492c4bcfc17ae188c37e8c65fbd"
+        },
+        {
+          "path": "build/ota-integrationquery/source-config-id.txt",
+          "bytes": 76,
+          "sha256": "5a088bd0f298c9d1b883d86a3a23cc51d9bc39d5a44f6450a2948a6854022762"
+        },
+        {
+          "path": "build/ota-integrationquery/CMakeCache.txt",
+          "bytes": 21383,
+          "sha256": "45754292bb4ba7b97a1027805c49bf1edb7e518ad9585bc13e36a0fee6a82aa3"
+        }
+      ]
+    }
+  },
+  "hardware_executed": false,
+  "flashed": false,
+  "SDK_rebuilt": false,
+  "blocker": "JUST_CONFIRMED/manual boot without trusted references cannot use IN03 to initialize. Separate trusted initialization interface not implemented; installation-to-integration recovery acceptance blocked.",
+  "previous_target_issue": "9709 DIAG deadline recurrence remains unresolved; this merge does not fix or retest it.",
+  "raw_files": [
+    {
+      "file": ".gitattributes",
+      "sha256": "8b9c3028d6467ff3be7c793141927841d70f47f52d0590677438f488ca154992",
+      "bytes": 9
+    },
+    {
+      "file": "merge-d3ad7c3-host-20261106.log",
+      "sha256": "82bdddbf3becb4f5f84e4c14fad2c1ca93eaccc4907a5d51c9c65cad218e3f00",
+      "bytes": 15087
+    },
+    {
+      "file": "merge-d3ad7c3-host-fixed-20261106.log",
+      "sha256": "a8f840b10fd594b0bd308df16a57dfe71e9e2ef8dd96ff4c0bc08db88753e191",
+      "bytes": 9957
+    },
+    {
+      "file": "merge-d3ad7c3-query-20261106.log",
+      "sha256": "d4316a8ed41fdd512f38fb65bbc3cda4f6eda754c104dbcab894c94f1d53f8ce",
+      "bytes": 13116
+    },
+    {
+      "file": "merge-d3ad7c3-upload-20261106.log",
+      "sha256": "44bd32a678483d45452cef4447240b667c96e0931cc1f0747f7c8aa53e5de4fa",
+      "bytes": 13221
+    }
+  ]
+}

@@ -54,7 +54,10 @@ void amr_ota_maintenance_board_tick(ss_input_t *in,const state_safety_t *io)
     uint32_t tick_ms=(uint32_t)xTaskGetTickCount();
     uint32_t now=tick_ms*1000u;
     amr_ota_maintenance_input_t input={
-        .now_ms=tick_ms,.local_recovery_epoch=startup.recovery_epoch,
+        /* Fault acknowledgement no longer advances the mechanism HOME epoch.
+         * Total accepted minus remote accepted counts only successful IN03
+         * transactions, including modulo-uint32 wrap, without requesting HOME. */
+        .now_ms=tick_ms,.local_recovery_epoch=startup.reset_accepted-startup.remote_reset_accepted,
         .fresh=in->io_valid && (uint32_t)(now-in->io_stamp_us)<100000u &&
                in->hold_valid && (uint32_t)(now-in->hold_stamp_us)<100000u,
         .physical_estop=physical && io->estop,
