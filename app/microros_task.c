@@ -374,7 +374,7 @@ static void fill_state_topics(void)
     s_battery_state.temperature_valid=battery.temperature_valid;s_battery_state.pack_mv=battery.pack_mv;
     s_battery_state.pack_ma=battery.pack_ma;s_battery_state.soc_permille=battery.soc_permille;
     s_battery_state.temperature_mdegc=battery.temperature_mdegc;s_battery_state.charging=battery.charging;
-    amr_velocity_state_fill(now,
+    amr_velocity_state_fill(
         &s_mechanism_state,&s_system_status);
 }
 #else

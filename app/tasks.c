@@ -3638,11 +3638,12 @@ static void task_tick(const amr_task_desc_t *d)
                 static amr_motor_status_t motor;
                 static state_snapshot_t state;
                 static lift_runtime_status_t runtime;
-                const amr_time_us_t nl=now_us();
                 taskENTER_CRITICAL();
                 amr_motor_read_status(AMR_MOTOR_LIFT,&motor);
                 taskEXIT_CRITICAL();
                 state_snapshot_read(&state);
+                /* A higher-priority CAN task may update sources during reads. */
+                const amr_time_us_t nl=now_us();
                 /* Runtime observes powered position holding. Mechanical brake
                  * feedback is absent; commissioning policy remains inhibited. */
 #if AMR_ENABLE_VELOCITY_TOPICS

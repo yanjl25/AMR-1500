@@ -6642,6 +6642,32 @@
       "action": "保留",
       "kind": "供应商接口与构建身份输入",
       "design": "§33: actual HAL timeout/OWN/topology; target recovery unverified"
+    },
+    {
+      "path": "app/velocity_state_capture.h",
+      "module": "MOD-09",
+      "requirements": [
+        "REQ-29",
+        "REQ-32"
+      ],
+      "interfaces": [],
+      "dependencies": [],
+      "test": "CTest velocity_state_capture",
+      "action": "新增：先复制反馈后取时，复现抢占/过期/回绕，保留原始时间戳与保护阈值",
+      "kind": "接口/只读快照"
+    },
+    {
+      "path": "tests/unit/test_velocity_state_capture.c",
+      "module": "MOD-09",
+      "requirements": [
+        "REQ-29",
+        "REQ-32"
+      ],
+      "interfaces": [],
+      "dependencies": [],
+      "test": "CTest velocity_state_capture",
+      "action": "新增：先复制反馈后取时，复现抢占/过期/回绕，保留原始时间戳与保护阈值",
+      "kind": "主机时序回归"
     }
   ],
   "modules": [
@@ -7030,7 +7056,9 @@
         "config/agent_link_config.h",
         "tests/unit/test_agent_link_monitor.c",
         "app/microros_service_wait.h",
-        "tests/unit/test_microros_service_wait.c"
+        "tests/unit/test_microros_service_wait.c",
+        "app/velocity_state_capture.h",
+        "tests/unit/test_velocity_state_capture.c"
       ]
     },
     {
