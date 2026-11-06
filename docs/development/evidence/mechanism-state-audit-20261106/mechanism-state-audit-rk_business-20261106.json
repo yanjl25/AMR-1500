@@ -1,0 +1,32 @@
+{
+  "case": "rk_business",
+  "samples": 3502,
+  "uptime_range_ms": [
+    648875,
+    823945
+  ],
+  "false_counts": {
+    "motion_allowed": 0,
+    "lift_velocity_valid": 0,
+    "rotate_velocity_valid": 0,
+    "lift_position_valid": 0,
+    "rotate_position_valid": 0,
+    "lift_referenced": 0,
+    "rotate_referenced": 0,
+    "lift_upper_active": 3502,
+    "lift_lower_active": 0,
+    "rotate_zero_active": 3502,
+    "lift_upper_valid": 0,
+    "lift_lower_valid": 0,
+    "rotate_zero_valid": 0,
+    "lift_drive_status_valid": 0,
+    "rotate_drive_status_valid": 0
+  },
+  "max_sample_age_ms": {
+    "lift_sample_age_ms": 21,
+    "rotate_sample_age_ms": 21
+  },
+  "init_states": [
+    4
+  ]
+}

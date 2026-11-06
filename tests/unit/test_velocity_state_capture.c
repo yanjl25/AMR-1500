@@ -23,7 +23,8 @@ void amr_rotate_runtime_read(rotate_runtime_status_t *out)
 void amr_mechanism_topics_read(mechanism_boot_t *out)
 {memset(out,0,sizeof(*out));(void)sample();}
 void amr_startup_read(amr_startup_status_t *out)
-{memset(out,0,sizeof(*out));out->stamp=sample();}
+{memset(out,0,sizeof(*out));out->stamp=sample();out->enabled=out->have_sample=true;
+ out->decision.permits=SS_P_CHASSIS|SS_P_LIFT_POSITION|SS_P_ROTATE_POSITION;}
 void amr_host_link_get_stats(amr_host_link_stats_t *out)
 {memset(out,0,sizeof(*out));(void)sample();}
 void state_snapshot_read(state_snapshot_t *out)
@@ -41,6 +42,18 @@ static void capture_case(uint32_t start,uint32_t step,bool stale)
     clock_value=start;delay=step;reads=0;expire=stale;
     amr_velocity_state_capture(&c,clock_us);
     assert(c.now==clock_value && reads==8);
+    assert(amr_velocity_state_snapshot_permitted(&c));
+    {
+        amr_velocity_state_capture_t rejected=c;
+        rejected.startup.stamp=c.now-AMR_STARTUP_TTL_US;
+        assert(!amr_velocity_state_snapshot_permitted(&rejected));
+        rejected=c;rejected.startup.stamp=c.now+1000u;
+        assert(!amr_velocity_state_snapshot_permitted(&rejected));
+        rejected=c;rejected.startup.decision.permits&=~SS_P_ROTATE_POSITION;
+        assert(!amr_velocity_state_snapshot_permitted(&rejected));
+        rejected=c;rejected.startup.have_sample=false;
+        assert(!amr_velocity_state_snapshot_permitted(&rejected));
+    }
     assert(amr_time_reached(c.now,c.lift.feedback.sampled_at));
     const uint32_t age=amr_time_diff(c.now,c.rotate.feedback.sampled_at);
     assert((age<100000u)==!stale);

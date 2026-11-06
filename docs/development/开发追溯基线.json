@@ -17147,5 +17147,14 @@
       "root_cause": "not_established",
       "retest": false
     }
+  },
+  "mechanism_state_audit_20261106": {
+    "evidence": "docs/development/evidence/mechanism-state-audit-20261106/summary.json",
+    "business_samples": 3502,
+    "isolated_samples": 343,
+    "critical_false_samples": 0,
+    "offline_motion_flag_fix": "host87/87 and ARM98bc67d2 passed; not_deployed",
+    "field_names_from_RK": "pending",
+    "on_target_causality": "unconfirmed"
   }
 }

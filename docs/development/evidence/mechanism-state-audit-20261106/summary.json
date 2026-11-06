@@ -1,0 +1,62 @@
+{
+  "date": "2026-11-06",
+  "installed": "0xc24a51ad",
+  "audited_business_samples": 3502,
+  "audited_isolated_samples": 343,
+  "observed_invalid_or_unreferenced_samples": 0,
+  "normal_false_fields": [
+    "lift_upper_active",
+    "rotate_zero_active"
+  ],
+  "record_limits": "received BEST_EFFORT samples only; cannot rule out missed frames or another test interval",
+  "host_reproduction": {
+    "before": 1,
+    "live_after_new_publication_old_now": 0,
+    "live_fresh_now": 1,
+    "captured_snapshot": 1,
+    "expired": 0
+  },
+  "offline_fix": "motion_allowed evaluates captured startup gate with captured clock; no second live gate read after clock acquisition; control admission unchanged",
+  "host": "87/87 passed",
+  "target_build": "PASS upload offset layout;351036B; build98bc67d2",
+  "deployed": false,
+  "wire_or_sdk_changes": false,
+  "pending": "RK exact false field names and decision code still requested; not proved as on-target stutter cause",
+  "raw_files": [
+    {
+      "file": ".gitattributes",
+      "bytes": 9,
+      "sha256": "8b9c3028d6467ff3be7c793141927841d70f47f52d0590677438f488ca154992"
+    },
+    {
+      "file": "mechanism-motion-flag-host-20261106.log",
+      "bytes": 9764,
+      "sha256": "3d2959ecfd6fc06c03e2039e5a0825176dce73ff4488b8b8e19f68e0b3ec35b5"
+    },
+    {
+      "file": "mechanism-motion-flag-upload-20261106.log",
+      "bytes": 12150,
+      "sha256": "c37d11b5c436d319a3a27613075f574ca2f671f176b6c1a1333e1c5a5ee5af38"
+    },
+    {
+      "file": "mechanism-state-audit-isolated-20261106.json",
+      "bytes": 717,
+      "sha256": "86a1d30d92de182b0b5060c94a73e68585da42faee24a75eada6a80f9eac4ba5"
+    },
+    {
+      "file": "mechanism-state-audit-rk_business-20261106.json",
+      "bytes": 721,
+      "sha256": "120083344796628f0dfeec8321c5dc54f554a4884cd23fbd99a9b369375432b7"
+    },
+    {
+      "file": "probe-result.json",
+      "bytes": 106,
+      "sha256": "87babedbbeb6fb236f28f9f7b7c301272f8b9edbab6d3a89a804112af78581b4"
+    },
+    {
+      "file": "probe_motion_allowed_snapshot.c",
+      "bytes": 1321,
+      "sha256": "5a70f7a65cc7c46dd57bfd89ef4882456a594d5e972385e2584063bca939b48e"
+    }
+  ]
+}

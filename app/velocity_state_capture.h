@@ -18,6 +18,17 @@ typedef struct {
     amr_time_us_t now;
 } amr_velocity_state_capture_t;
 
+/* Telemetry only: evaluate the captured gate against the captured clock.
+ * Re-reading a live gate after now can make a newer valid stamp look future.
+ * Actual command/actuator admission still uses the live supervisor APIs. */
+static inline bool amr_velocity_state_snapshot_permitted(const amr_velocity_state_capture_t *c)
+{
+    const uint32_t mask=SS_P_CHASSIS|SS_P_LIFT_POSITION|SS_P_ROTATE_POSITION;
+    return !c->startup.enabled || (c->startup.have_sample &&
+        amr_time_diff(c->now,c->startup.stamp)<AMR_STARTUP_TTL_US &&
+        (c->startup.decision.permits&mask)==mask);
+}
+
 /* Read-only copies may be preempted by newer CAN/runtime samples. The age
  * reference must be acquired AFTER every copy, never supplied by the caller
  * before these reads. Each source keeps its own original sample timestamp. */

@@ -33,7 +33,7 @@ void amr_velocity_state_fill(
     memset(m,0,sizeof(*m));memset(sys,0,sizeof(*sys));
     m->uptime_ms=(uint32_t)xTaskGetTickCount();m->init_state=(uint8_t)capture.boot.phase;m->init_reason=capture.boot.reason;
     m->motion_allowed=capture.boot.phase==MB_READY && capture.link.agent_online && amr_safety_motion_enabled() &&
-        amr_startup_permitted(SS_P_CHASSIS|SS_P_LIFT_POSITION|SS_P_ROTATE_POSITION,now);
+        amr_velocity_state_snapshot_permitted(&capture);
     /* Age is based on original TPDO timestamp, not publication or task time. */
     const uint32_t age_lift=capture.lift.feedback.position_valid && amr_time_reached(now,capture.lift.feedback.sampled_at)?
         amr_time_diff(now,capture.lift.feedback.sampled_at):UINT32_MAX;
