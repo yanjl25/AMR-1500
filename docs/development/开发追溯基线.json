@@ -5787,6 +5787,32 @@
       "test": "CTest microros_service_wait：空队列及就绪/错误路径回归",
       "action": "新增：Service等待集就绪检查，板测待完成",
       "kind": "主机回归测试"
+    },
+    {
+      "path": "app/velocity_state_capture.h",
+      "module": "MOD-09",
+      "requirements": [
+        "REQ-29",
+        "REQ-32"
+      ],
+      "interfaces": [],
+      "dependencies": [],
+      "test": "CTest velocity_state_capture",
+      "action": "新增：先复制反馈后取时，复现抢占/过期/回绕，保留原始时间戳与保护阈值",
+      "kind": "接口/只读快照"
+    },
+    {
+      "path": "tests/unit/test_velocity_state_capture.c",
+      "module": "MOD-09",
+      "requirements": [
+        "REQ-29",
+        "REQ-32"
+      ],
+      "interfaces": [],
+      "dependencies": [],
+      "test": "CTest velocity_state_capture",
+      "action": "新增：先复制反馈后取时，复现抢占/过期/回绕，保留原始时间戳与保护阈值",
+      "kind": "主机时序回归"
     }
   ],
   "modules": [
@@ -6163,7 +6189,9 @@
         "app/agent_link_monitor.h",
         "config/agent_link_config.h",
         "app/microros_service_wait.h",
-        "tests/unit/test_microros_service_wait.c"
+        "tests/unit/test_microros_service_wait.c",
+        "app/velocity_state_capture.h",
+        "tests/unit/test_velocity_state_capture.c"
       ]
     },
     {

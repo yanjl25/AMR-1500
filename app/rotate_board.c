@@ -15,6 +15,8 @@ void amr_rotate_board_step(amr_time_us_t now)
     static rotate_runtime_status_t runtime,latest;
     taskENTER_CRITICAL();amr_motor_read_status(AMR_MOTOR_ROTATE,&motor);taskEXIT_CRITICAL();
     state_snapshot_read(&state);
+    /* Refresh after copying: a CAN preemption must not create a future sample. */
+    now=(amr_time_us_t)((uint32_t)xTaskGetTickCount()*1000u);
     amr_rotate_runtime_step(&motor,&state.safety,&state.bms,
         amr_safety_motion_enabled()
 #if AMR_ENABLE_VELOCITY_TOPICS

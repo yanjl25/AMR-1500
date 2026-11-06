@@ -1,4 +1,5 @@
 #include "velocity_state.h"
+#include "velocity_state_capture.h"
 #include "mechanism_topics.h"
 #include "velocity_topics.h"
 #include "firmware_diagnostics.h"
@@ -21,65 +22,60 @@
 #ifndef AMR_FIRMWARE_BUILD_ID
 #error "Velocity firmware needs a reproducible source/config build ID"
 #endif
-void amr_velocity_state_fill(amr_time_us_t now,
+static amr_time_us_t state_now_us(void)
+{return (amr_time_us_t)((uint32_t)xTaskGetTickCount()*1000u);}
+void amr_velocity_state_fill(
     amr_msgs__msg__MechanismState *m,amr_msgs__msg__SystemStatus *sys)
 {
-    static lift_runtime_status_t lift;
-    static rotate_runtime_status_t rotate;
-    static state_snapshot_t state;
-    mechanism_boot_t boot;amr_startup_status_t startup;amr_host_link_stats_t link;
-    amr_lift_runtime_read(&lift);amr_rotate_runtime_read(&rotate);
-    amr_mechanism_topics_read(&boot);amr_startup_read(&startup);
-    amr_host_link_get_stats(&link);state_snapshot_read(&state);
+    static amr_velocity_state_capture_t capture;
+    amr_velocity_state_capture(&capture,state_now_us);
+    const amr_time_us_t now=capture.now;
     memset(m,0,sizeof(*m));memset(sys,0,sizeof(*sys));
-    m->uptime_ms=(uint32_t)xTaskGetTickCount();m->init_state=(uint8_t)boot.phase;m->init_reason=boot.reason;
-    m->motion_allowed=boot.phase==MB_READY && link.agent_online && amr_safety_motion_enabled() &&
+    m->uptime_ms=(uint32_t)xTaskGetTickCount();m->init_state=(uint8_t)capture.boot.phase;m->init_reason=capture.boot.reason;
+    m->motion_allowed=capture.boot.phase==MB_READY && capture.link.agent_online && amr_safety_motion_enabled() &&
         amr_startup_permitted(SS_P_CHASSIS|SS_P_LIFT_POSITION|SS_P_ROTATE_POSITION,now);
     /* Age is based on original TPDO timestamp, not publication or task time. */
-    static amr_motor_status_t motors[2];
-    amr_critical_enter();amr_motor_read_status(AMR_MOTOR_LIFT,&motors[0]);
-    amr_motor_read_status(AMR_MOTOR_ROTATE,&motors[1]);amr_critical_exit();
-    const uint32_t age_lift=lift.feedback.position_valid && amr_time_reached(now,lift.feedback.sampled_at)?
-        amr_time_diff(now,lift.feedback.sampled_at):UINT32_MAX;
-    const uint32_t age_rotate=rotate.feedback.position_valid && amr_time_reached(now,rotate.feedback.sampled_at)?
-        amr_time_diff(now,rotate.feedback.sampled_at):UINT32_MAX;
+    const uint32_t age_lift=capture.lift.feedback.position_valid && amr_time_reached(now,capture.lift.feedback.sampled_at)?
+        amr_time_diff(now,capture.lift.feedback.sampled_at):UINT32_MAX;
+    const uint32_t age_rotate=capture.rotate.feedback.position_valid && amr_time_reached(now,capture.rotate.feedback.sampled_at)?
+        amr_time_diff(now,capture.rotate.feedback.sampled_at):UINT32_MAX;
     m->lift_sample_age_ms=age_lift==UINT32_MAX?UINT32_MAX:age_lift/1000;
     m->rotate_sample_age_ms=age_rotate==UINT32_MAX?UINT32_MAX:age_rotate/1000;
-    m->lift_referenced=lift.action.homed;m->rotate_referenced=rotate.action.homed;
-    m->lift_position_valid=lift.action.position_valid && lift.feedback.position_valid && age_lift<100000;
-    m->rotate_position_valid=rotate.action.position_valid && rotate.feedback.position_valid && age_rotate<100000;
-    m->lift_velocity_valid=lift.height_feedback_mapped && lift.feedback.position_valid && age_lift<100000;
-    m->rotate_velocity_valid=rotate.feedback.position_valid && age_rotate<100000;
-    if(m->lift_position_valid){m->lift_height=(double)lift.action.position/1000000;}
+    m->lift_referenced=capture.lift.action.homed;m->rotate_referenced=capture.rotate.action.homed;
+    m->lift_position_valid=capture.lift.action.position_valid && capture.lift.feedback.position_valid && age_lift<100000;
+    m->rotate_position_valid=capture.rotate.action.position_valid && capture.rotate.feedback.position_valid && age_rotate<100000;
+    m->lift_velocity_valid=capture.lift.height_feedback_mapped && capture.lift.feedback.position_valid && age_lift<100000;
+    m->rotate_velocity_valid=capture.rotate.feedback.position_valid && age_rotate<100000;
+    if(m->lift_position_valid){m->lift_height=(double)capture.lift.action.position/1000000;}
     /* Wrap only the public angle; control/progress retains continuous counts.
      * Zero is the calibrated magnet centre, not the entire active sensor zone. */
-    if(m->rotate_position_valid){m->rotate_angle=(double)amr_rotate_wrap(rotate.action.position)*3.14159265358979323846/180000000;}
-    if(m->lift_velocity_valid){m->lift_velocity=(double)lift.feedback.velocity/1000000;}
-    if(m->rotate_velocity_valid){m->rotate_velocity=(double)rotate.feedback.velocity*3.14159265358979323846/180000000;}
-    const bool sensors_valid=amr_safety_status_valid(&state.safety,now);
+    if(m->rotate_position_valid){m->rotate_angle=(double)amr_rotate_wrap(capture.rotate.action.position)*3.14159265358979323846/180000000;}
+    if(m->lift_velocity_valid){m->lift_velocity=(double)capture.lift.feedback.velocity/1000000;}
+    if(m->rotate_velocity_valid){m->rotate_velocity=(double)capture.rotate.feedback.velocity*3.14159265358979323846/180000000;}
+    const bool sensors_valid=amr_safety_status_valid(&capture.state.safety,now);
     m->lift_upper_valid=m->lift_lower_valid=m->rotate_zero_valid=sensors_valid;
     if(sensors_valid){
-        m->lift_upper_active=(state.safety.di_bits&1u)!=0;
-        m->lift_lower_active=(state.safety.di_bits&2u)!=0;
-        m->rotate_zero_active=(state.safety.di_bits&4u)!=0;
+        m->lift_upper_active=(capture.state.safety.di_bits&1u)!=0;
+        m->lift_lower_active=(capture.state.safety.di_bits&2u)!=0;
+        m->rotate_zero_active=(capture.state.safety.di_bits&4u)!=0;
     }
     for(unsigned i=0;i<2;i++){
-        amr_diagnostic_motor_t view;amr_diagnostics_motor(&motors[i],now,&view);
+        amr_diagnostic_motor_t view;amr_diagnostics_motor(&capture.motors[i],now,&view);
         uint16_t code=0;
         if(view.status_valid){
             if(i==0){m->lift_drive_status_valid=true;}else{m->rotate_drive_status_valid=true;}
-            code=motors[i].state==AMR_MOTOR_ST_FAULT?UINT16_MAX:(view.status_word&8u)?0xfffe:0;
+            code=capture.motors[i].state==AMR_MOTOR_ST_FAULT?UINT16_MAX:(view.status_word&8u)?0xfffe:0;
         }
         if(i==0){m->lift_fault_code=code;}else{m->rotate_fault_code=code;}
     }
-    sys->uptime_ms=(uint32_t)xTaskGetTickCount();sys->fsm=(uint8_t)state.fsm;
-    sys->fsm_valid=state.fsm_valid && startup.have_sample && amr_time_diff(now,startup.stamp)<AMR_STARTUP_TTL_US;
-    sys->agent_online=link.agent_online;sys->health_valid=true;sys->reset_cause_bits=amr_watchdog_reset_cause();
-    sys->light_state_valid=state_snapshot_dmx_valid(&state.dmx,now,&sys->light_state_age_ms);
-    sys->light_last_send_ok=state.dmx.last_send_ok;
-    memcpy(sys->light_target_rgb,state.dmx.target_rgb,sizeof(sys->light_target_rgb));
-    memcpy(sys->light_mode,state.dmx.mode,sizeof(sys->light_mode));
-    memcpy(sys->light_freq_hz,state.dmx.freq_hz,sizeof(sys->light_freq_hz));
+    sys->uptime_ms=(uint32_t)xTaskGetTickCount();sys->fsm=(uint8_t)capture.state.fsm;
+    sys->fsm_valid=capture.state.fsm_valid && capture.startup.have_sample && amr_time_diff(now,capture.startup.stamp)<AMR_STARTUP_TTL_US;
+    sys->agent_online=capture.link.agent_online;sys->health_valid=true;sys->reset_cause_bits=amr_watchdog_reset_cause();
+    sys->light_state_valid=state_snapshot_dmx_valid(&capture.state.dmx,now,&sys->light_state_age_ms);
+    sys->light_last_send_ok=capture.state.dmx.last_send_ok;
+    memcpy(sys->light_target_rgb,capture.state.dmx.target_rgb,sizeof(sys->light_target_rgb));
+    memcpy(sys->light_mode,capture.state.dmx.mode,sizeof(sys->light_mode));
+    memcpy(sys->light_freq_hz,capture.state.dmx.freq_hz,sizeof(sys->light_freq_hz));
 }
 void amr_velocity_diagnostics_fill(amr_time_us_t now,amr_msgs__msg__FirmwareDiagnostics *d)
 {
@@ -98,7 +94,7 @@ void amr_velocity_diagnostics_fill(amr_time_us_t now,amr_msgs__msg__FirmwareDiag
     }
     for(unsigned i=0;i<4;i++){
         amr_critical_enter();amr_motor_read_status((amr_motor_role_t)i,&motor);amr_critical_exit();
-        amr_diagnostic_motor_t v;amr_diagnostics_motor(&motor,now,&v);
+        amr_diagnostic_motor_t v;amr_diagnostics_motor(&motor,state_now_us(),&v);
         if(v.status_valid){d->motor_status_valid_bits|=(uint8_t)(1u<<i);}
         if(v.feedback_valid){d->motor_feedback_valid_bits|=(uint8_t)(1u<<i);}
         if(v.target_valid){d->motor_target_valid_bits|=(uint8_t)(1u<<i);}
