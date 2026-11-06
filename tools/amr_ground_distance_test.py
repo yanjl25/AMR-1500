@@ -40,14 +40,18 @@ class CommandSourceGuard:
     """Observe DDS source identity; never exempts zero or equal-value commands."""
     def __init__(self):
         self.own_gid=None
+        self.own_mechanism_gid=None
 
     def accept(self, topic, gid):
         gid=bytes(gid)
-        return bool(gid and any(gid) and topic=='/cmd_vel' and
-                    self.own_gid is not None and gid==self.own_gid)
+        own=self.own_gid if topic=='/cmd_vel' else self.own_mechanism_gid if topic=='/mechanism_cmd' else None
+        return bool(gid and any(gid) and own is not None and gid==own)
 
 
 class GroundRunner(Runner):
+    def configure_axes(self):pass
+    def begin_distance(self):pass
+    def terminal_axes_ready(self):return True
     def poll_sources(self):
         proc=getattr(self,'source_process',None)
         if proc is None:return
@@ -132,6 +136,7 @@ class GroundRunner(Runner):
             raise TestAbort('Cannot establish own publisher GID before sending')
         self.source_guard.own_gid=bytes(own[0].endpoint_gid)
         self.event('own_publisher_identity',dict(gid=self.source_guard.own_gid.hex()))
+        self.configure_axes()
         self.pump(.5);self.graph();self.check();self.stopped()
         x0,y0,yaw0=pose(self.latest['odom']);c,s=math.cos(yaw0),math.sin(yaw0)
         baseline=self.latest['diag'];rejected=list(baseline.command_rejected_count)
@@ -141,6 +146,7 @@ class GroundRunner(Runner):
         progress_at=start;progress_anchor=0.
         self.event('ground_trial_start',dict(goal_m=goal,peak_command_m_s=limit,origin=[x0,y0,yaw0],
             acceleration_command_m_s2=.6,deceleration_command_m_s2=.3,endpoint_reserve_m=.10))
+        self.begin_distance()
         while True:
             now=time.monotonic();self.check()
             if now-start>40 or now-last_send>.25:
@@ -170,7 +176,7 @@ class GroundRunner(Runner):
             peak=max(peak,v);last_progress=progress
             if last_command==0 and progress>=goal-.15 and abs(v)<=.002 and abs(w)<=.01:
                 quiet=now if quiet is None else quiet
-                if now-quiet>=.7:
+                if now-quiet>=.7 and self.terminal_axes_ready():
                     self.event('ground_trial_finished',dict(distance_m=progress,error_m=progress-goal,
                         peak_actual_m_s=peak,scope='odometry_only_not_external_distance_accuracy_acceptance'))
                     return

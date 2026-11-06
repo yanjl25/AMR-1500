@@ -41,7 +41,7 @@ def require_graph(nodes, endpoints, own_name):
         raise TestAbort('仍存在旧motion_cmd订阅端')
 
 
-def require_states(latest, received, now, build_id):
+def require_states(latest, received, now, build_id, *, allowed_rotate_speed=0.):
     for key, timeout in [('diag', 2.5), ('safety', .3), ('mechanism', .3), ('battery', .7), ('odom', .25)]:
         if key not in latest or now-received[key] > timeout:
             raise TestAbort(key + '无新鲜接收样本')
@@ -59,7 +59,7 @@ def require_states(latest, received, now, build_id):
         raise TestAbort('机构未完成本地顺序回零或运动未放行')
     if m.lift_sample_age_ms >= 100 or m.rotate_sample_age_ms >= 100:
         raise TestAbort('机构反馈陈旧')
-    if not (m.lift_velocity_valid and m.rotate_velocity_valid) or abs(m.lift_velocity) > .002 or abs(m.rotate_velocity) > .02:
+    if not (m.lift_velocity_valid and m.rotate_velocity_valid) or abs(m.lift_velocity) > .002 or abs(m.rotate_velocity) > allowed_rotate_speed+.02:
         raise TestAbort('机构速度无效或机构发生非预期运动')
     if o.header.frame_id != 'odom' or o.child_frame_id != 'base_link':
         raise TestAbort('里程计坐标不匹配')
