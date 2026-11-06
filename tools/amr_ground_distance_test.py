@@ -9,6 +9,8 @@ import json
 import math
 from pathlib import Path
 import signal
+import os
+import subprocess
 import time
 from amr_velocity_test import Runner, TestAbort
 
@@ -34,7 +36,76 @@ def pose(odom):
     return p.x,p.y,math.atan2(2*(q.w*q.z+q.x*q.y),1-2*(q.y*q.y+q.z*q.z))
 
 
+class CommandSourceGuard:
+    """Observe DDS source identity; never exempts zero or equal-value commands."""
+    def __init__(self):
+        self.own_gid=None
+
+    def accept(self, topic, gid):
+        gid=bytes(gid)
+        return bool(gid and any(gid) and topic=='/cmd_vel' and
+                    self.own_gid is not None and gid==self.own_gid)
+
+
 class GroundRunner(Runner):
+    def poll_sources(self):
+        proc=getattr(self,'source_process',None)
+        if proc is None:return
+        if proc.poll() is not None:raise TestAbort('Source observer exited')
+        try:
+            data=os.read(proc.stdout.fileno(),65536)
+        except BlockingIOError:data=b''
+        self.source_buffer+=data
+        while b'\n' in self.source_buffer:
+            line,self.source_buffer=self.source_buffer.split(b'\n',1)
+            record=json.loads(line)
+            if record['kind']=='heartbeat':
+                self.source_beat=record['monotonic_ns']/1e9
+            elif record['kind']=='command':
+                self.event('observed_command_source',record)
+                if not self.source_guard.accept(record['topic'],bytes.fromhex(record['gid'])):
+                    raise TestAbort('Foreign/unknown command source: '+record['topic'])
+            else:raise TestAbort('Unknown source observer record')
+        now=time.monotonic()
+        if self.source_beat is None:
+            if now-self.source_started>5:raise TestAbort('Source observer never became ready')
+        elif not 0<=now-self.source_beat<.5:
+            raise TestAbort('Source observer heartbeat stale/invalid')
+
+    def pump(self,seconds):
+        end=time.monotonic()+seconds
+        while time.monotonic()<end:
+            self.poll_sources()
+            super().pump(min(.02,max(0,end-time.monotonic())))
+            self.poll_sources()
+
+    def close(self,flush_zero=True):
+        try:super().close(flush_zero)
+        finally:
+            proc=getattr(self,'source_process',None)
+            if proc is not None:
+                if proc.poll() is None:
+                    proc.terminate()
+                    try:proc.wait(timeout=3)
+                    except subprocess.TimeoutExpired:proc.kill();proc.wait(timeout=3)
+                proc.stdout.close()
+
+    def discover(self):
+        self.source_guard=CommandSourceGuard()
+        super().discover()
+        # Old Humble rclpy discards MessageInfo; use bounded, publisher-free
+        # rclcpp observer. DDS observation still is not a hardware interlock.
+        binary=Path(__file__).parent/'command-source-20261106/build/amr_command_source_observer'
+        if not binary.is_file():raise TestAbort('Compiled source observer missing')
+        self.source_process=subprocess.Popen([str(binary)],stdout=subprocess.PIPE)
+        os.set_blocking(self.source_process.stdout.fileno(),False)
+        self.source_buffer=b'';self.source_beat=None;self.source_started=time.monotonic()
+        self.event('silence_observation_started',dict(seconds=5))
+        self.pump(5.)
+        if self.source_beat is None:raise TestAbort('Missing source heartbeat')
+        self.check();self.graph()
+        self.event('silence_observation_passed',dict(seconds=5))
+
     def graph(self):
         nodes=self.node.get_node_names_and_namespaces()
         if nodes.count(('amr_drive','/'))!=1:
@@ -44,8 +115,6 @@ class GroundRunner(Runner):
             ep[topic]=dict(publishers=[x.node_name for x in self.node.get_publishers_info_by_topic(topic)],
                            subscribers=[x.node_name for x in self.node.get_subscriptions_info_by_topic(topic)])
         for topic in ('/cmd_vel','/mechanism_cmd'):
-            if any(x!=self.name for x in ep[topic]['publishers']):
-                raise TestAbort('Other motion publisher: '+topic+' '+str(ep[topic]['publishers']))
             if ep[topic]['subscribers'].count('amr_drive')!=1:
                 raise TestAbort('Missing/duplicate MCU motion subscriber')
         if ep['/wheel/odom']['publishers']!=['amr_drive'] or 'amr_drive' in ep['/motion_cmd']['subscribers']:
@@ -58,6 +127,11 @@ class GroundRunner(Runner):
         if abs(self.latest['odom'].twist.twist.linear.x)>.002 or abs(self.latest['odom'].twist.twist.angular.z)>.01:
             raise TestAbort('Vehicle not initially stationary')
         self.pub=self.node.create_publisher(self.Twist,'/cmd_vel',self.qos)
+        own=[x for x in self.node.get_publishers_info_by_topic('/cmd_vel') if x.node_name==self.name]
+        if len(own)!=1 or not any(own[0].endpoint_gid):
+            raise TestAbort('Cannot establish own publisher GID before sending')
+        self.source_guard.own_gid=bytes(own[0].endpoint_gid)
+        self.event('own_publisher_identity',dict(gid=self.source_guard.own_gid.hex()))
         self.pump(.5);self.graph();self.check();self.stopped()
         x0,y0,yaw0=pose(self.latest['odom']);c,s=math.cos(yaw0),math.sin(yaw0)
         baseline=self.latest['diag'];rejected=list(baseline.command_rejected_count)

@@ -1,0 +1,5 @@
+{
+  "stdout": "Stopped; no retry: Foreign/unknown command source: /mechanism_cmd\n",
+  "stderr": "[INFO] [1793950062.117372065] [rclcpp]: signal_handler(SIGINT/SIGTERM)\n",
+  "exit": 2
+}

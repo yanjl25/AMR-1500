@@ -1,12 +1,47 @@
 import math
 import sys
 import unittest
+import json
+import os
+import time
+from types import SimpleNamespace
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'tools'))
-from amr_ground_distance_test import speed_target,TestAbort
+from amr_ground_distance_test import speed_target,TestAbort,CommandSourceGuard,GroundRunner
 
 
 class PlanTest(unittest.TestCase):
+    def test_observer_pipe_liveness_and_foreign_source(self):
+        read,write=os.pipe();os.set_blocking(read,False)
+        stream=os.fdopen(read,'rb',buffering=0)
+        r=GroundRunner.__new__(GroundRunner)
+        r.source_process=SimpleNamespace(poll=lambda:None,stdout=stream)
+        r.source_guard=CommandSourceGuard();r.source_guard.own_gid=bytes([1])*24
+        r.source_buffer=b'';r.source_beat=None;r.source_started=time.monotonic()
+        r.event=lambda *args:None
+        def send(x):os.write(write,(json.dumps(x)+'\n').encode())
+        try:
+            send(dict(kind='heartbeat',monotonic_ns=time.monotonic_ns()))
+            send(dict(kind='command',topic='/cmd_vel',gid=r.source_guard.own_gid.hex()))
+            r.poll_sources()
+            send(dict(kind='command',topic='/cmd_vel',gid=(bytes([2])*24).hex()))
+            with self.assertRaises(TestAbort):r.poll_sources()
+            r.source_beat=time.monotonic()-1
+            with self.assertRaises(TestAbort):r.poll_sources()
+            r.source_process.poll=lambda:0
+            with self.assertRaises(TestAbort):r.poll_sources()
+        finally:stream.close();os.close(write)
+    def test_sources_before_and_after_ownership(self):
+        g=CommandSourceGuard();own=bytes([1])*24;foreign=bytes([2])*24
+        self.assertFalse(g.accept('/cmd_vel',own))
+        self.assertFalse(g.accept('/mechanism_cmd',own))
+        g.own_gid=own
+        self.assertTrue(g.accept('/cmd_vel',own))
+        for topic in ['/cmd_vel','/mechanism_cmd']:
+            self.assertFalse(g.accept(topic,foreign))
+            self.assertFalse(g.accept(topic,b''))
+            self.assertFalse(g.accept(topic,bytes(24)))
+        self.assertFalse(g.accept('/mechanism_cmd',own))
     def test_reject_nonfinite_and_terminal_zero(self):
         for value in (math.nan,math.inf,-math.inf):
             with self.assertRaises(TestAbort):speed_target(value,0,0)

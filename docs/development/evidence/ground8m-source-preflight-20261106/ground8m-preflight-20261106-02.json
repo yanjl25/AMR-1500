@@ -1,0 +1,5 @@
+{
+  "stdout": "Stopped; no retry: GroundRunner.discover.<locals>.callback.<locals>.receive() missing 1 required positional argument: 'info'\n",
+  "stderr": "",
+  "exit": 2
+}

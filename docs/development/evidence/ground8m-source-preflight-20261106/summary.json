@@ -1,0 +1,44 @@
+{
+  "date": "2026-11-06",
+  "status": "no_motion_waiting_colleague_to_pause_actual_sending",
+  "host": "4 source/heartbeat/plan checks pass",
+  "source_observer_build": "PASS_RK_rclcpp16.0.19",
+  "preflight02": "ABORT_old_rclpy_callback_missing_MessageInfo_no_publisher_created",
+  "preflight03": "ABORT_foreign_mechanism_command_after1.86s_cpp_GID_observed",
+  "foreign_gid": "010f26412d00504800000000000012030000000000000000",
+  "own_gid_loopback": "not_run",
+  "motion": "not_run",
+  "user_decision": "colleague pauses sending; do not stop their processes",
+  "raw_files": [
+    {
+      "file": ".gitattributes",
+      "bytes": 9,
+      "sha256": "8b9c3028d6467ff3be7c793141927841d70f47f52d0590677438f488ca154992"
+    },
+    {
+      "file": "ground-source-observer-build-20261106.json",
+      "bytes": 2298,
+      "sha256": "f77b3adc06447bf8137d744c3b9e3ec60054ba163d29d296ced90445fb46feb9"
+    },
+    {
+      "file": "ground8m-preflight-20261106-02.json",
+      "bytes": 177,
+      "sha256": "79630441f3ea780ccd1c51ed3f79ddec146425c23841746dab06ffd033b3694b"
+    },
+    {
+      "file": "ground8m-preflight-20261106-02.jsonl",
+      "bytes": 94224,
+      "sha256": "6421e29f0293a691fc858528d434282174b9e77943590d00982fa54f5b5c8fc3"
+    },
+    {
+      "file": "ground8m-preflight-20261106-03.json",
+      "bytes": 190,
+      "sha256": "a15ec38b8838f9502ea98c4f03b234e6a04b8c716cf971e690da7cac301f7765"
+    },
+    {
+      "file": "ground8m-preflight-20261106-03.jsonl",
+      "bytes": 189829,
+      "sha256": "a0eeb9e45ee2f211b5f792b639d2875c4f19a173cf295e79edce376606c30567"
+    }
+  ]
+}
