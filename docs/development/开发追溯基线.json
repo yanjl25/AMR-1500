@@ -17138,6 +17138,14 @@
     "condition": "straight chassis plus tray rotation",
     "evidence": "docs/development/evidence/combined-motion-c24a51ad-20261106/summary.json",
     "command_capture": "not_recorded_this_run; optional observer added syntax_checked_only",
-    "no_firmware_change": true
+    "no_firmware_change": true,
+    "isolated_followup": {
+      "user_observation": "no_stutter",
+      "execution": "aborted_terminal_stop_confirmation",
+      "evidence": "docs/development/evidence/ground8m-combined-run-20261106/summary.json",
+      "physical_final": "zero speeds confirmed readonly",
+      "root_cause": "not_established",
+      "retest": false
+    }
   }
 }

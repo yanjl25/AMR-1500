@@ -1,0 +1,169 @@
+{
+  "date": "2026-11-06",
+  "firmware": "0xc24a51ad",
+  "attempts": 1,
+  "status": "ABORT_stop_confirmation_not_complete_no_retry",
+  "user_observation": "没有卡顿",
+  "endpoint_odometry_m": 7.907635811264369,
+  "distance_error_m": -0.09236418873563057,
+  "external_distance_measured": false,
+  "peak_actual_m_s": 1.004,
+  "tray_final_deg": 89.83584300000001,
+  "abort": {
+    "monotonic_s": 111873.629414671,
+    "kind": "abort",
+    "data": {
+      "reason": "Motion after stop confirmation began"
+    }
+  },
+  "sources": [
+    "/cmd_vel:010f264198039be400000000000016030000000000000000",
+    "/mechanism_cmd:010f264198039be400000000000017030000000000000000"
+  ],
+  "diagnostic_first_last": {
+    "command_clamped_count": [
+      [
+        201,
+        0
+      ],
+      [
+        201,
+        0
+      ]
+    ],
+    "command_rejected_count": [
+      [
+        0,
+        399
+      ],
+      [
+        0,
+        399
+      ]
+    ],
+    "watchdog_unhealthy_count": [
+      0,
+      0
+    ],
+    "ethernet_dma_errors": [
+      4,
+      4
+    ],
+    "can_tx_failed": [
+      0,
+      0
+    ],
+    "startup_permits": [
+      31,
+      31
+    ]
+  },
+  "stop_tail": [
+    {
+      "t": 10.28746609800146,
+      "v": 0.073,
+      "w": 0.001
+    },
+    {
+      "t": 10.299929350003367,
+      "v": 0.087,
+      "w": 0.0
+    },
+    {
+      "t": 10.315666745998897,
+      "v": 0.068,
+      "w": -0.003
+    },
+    {
+      "t": 10.346694216001197,
+      "v": 0.058,
+      "w": -0.002
+    },
+    {
+      "t": 10.374056504006148,
+      "v": 0.04,
+      "w": 0.0
+    },
+    {
+      "t": 10.404047499992885,
+      "v": 0.001,
+      "w": 0.002
+    },
+    {
+      "t": 10.433413977996679,
+      "v": -0.014,
+      "w": 0.001
+    },
+    {
+      "t": 10.518653781997273,
+      "v": 0.008,
+      "w": -0.004
+    },
+    {
+      "t": 10.635440705998917,
+      "v": 0.006,
+      "w": -0.002
+    }
+  ],
+  "final_readonly_stop": "last1sec:51 odom+20 mechanism samples, actual chassis linear/angular0 and tray0, references valid",
+  "conclusion": "Under isolated publisher ownership this run did not reproduce the user-observed stutter. Not proof of RK root cause or completed 8m acceptance.",
+  "offline_followup": "StopConfirmation now latches terminal zero independently of quiet timer; transient nonzero resets continuous proof, cannot reaccelerate. Existing trajectory limits remain; 3s failure-to-stop guard. Host6+9 pass. Not deployed or rerun.",
+  "raw_files": [
+    {
+      "file": ".gitattributes",
+      "bytes": 9,
+      "sha256": "8b9c3028d6467ff3be7c793141927841d70f47f52d0590677438f488ca154992"
+    },
+    {
+      "file": "executed/amr_ground_combined_test.py",
+      "bytes": 5049,
+      "sha256": "7adcb6f08e3684d83c9b06c7bfaf6543cc2fcb9283a0c26b2517ec3942a66752"
+    },
+    {
+      "file": "executed/amr_ground_distance_test.py",
+      "bytes": 11018,
+      "sha256": "b9f24f44479a7f9558c32feac553b6dec1cb455cf24bb288c38018aff41d7b55"
+    },
+    {
+      "file": "executed/amr_velocity_test.py",
+      "bytes": 14076,
+      "sha256": "3e26536575371a6d43ad9d5bf386ca690caa6b2204cc9913d0f27e5c32e94a68"
+    },
+    {
+      "file": "executed/CMakeLists.txt",
+      "bytes": 504,
+      "sha256": "0caaef6b6ea82c64cb8cb44ace0cd3549e54752ea81ad45dcc0143e8f7126b92"
+    },
+    {
+      "file": "executed/observer.cpp",
+      "bytes": 2028,
+      "sha256": "de5680d17ba5d7369d2d26707726bbac51e976c7c1f2ebc8a0d3adb7a0f20b81"
+    },
+    {
+      "file": "ground8m-combined-preflight-20261106-02.json",
+      "bytes": 123,
+      "sha256": "76e3b2985e839583e4112f1c0847056c1dea888a781c612e33fef47050a583b5"
+    },
+    {
+      "file": "ground8m-combined-preflight-20261106-02.jsonl",
+      "bytes": 365050,
+      "sha256": "89b002bc35a412de51dd6ad24715b91b910c56dcb9049c3d43966ddbd7e7411a"
+    },
+    {
+      "file": "ground8m-combined-run-20261106-01-final-stop.json",
+      "bytes": 309660,
+      "sha256": "d9e348a15a4333580dba3f56e84d72974be0655afe16ba19669990f25bbfa2ae"
+    },
+    {
+      "file": "ground8m-combined-run-20261106-01.json",
+      "bytes": 389,
+      "sha256": "2af53fe542ab6f4cfab3f58b13db7c1b6b0f4f9f46119a3de683365ff030cc36"
+    },
+    {
+      "file": "ground8m-combined-run-20261106-01.jsonl",
+      "bytes": 1204436,
+      "sha256": "62e3327e78ba3da53d5aa58ec97894a306242e6aff580e792b6151f83e9a0943"
+    }
+  ],
+  "executed_source_ref": "f4402de72ffa62af02d2039514584eaf9867faaa"
+}

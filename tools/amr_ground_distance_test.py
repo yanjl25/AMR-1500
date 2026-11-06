@@ -48,6 +48,22 @@ class CommandSourceGuard:
         return bool(gid and any(gid) and own is not None and gid==own)
 
 
+class StopConfirmation:
+    def __init__(self):
+        self.latched_at=None
+        self.quiet_since=None
+
+    def update(self,terminal_zero,stopped,now):
+        if terminal_zero and self.latched_at is None:self.latched_at=now
+        if self.latched_at is None:return False
+        if stopped:
+            if self.quiet_since is None:self.quiet_since=now
+        else:self.quiet_since=None
+        if now-self.latched_at>3 and self.quiet_since is None:
+            raise TestAbort('Terminal zero not followed by stable stop')
+        return self.quiet_since is not None and now-self.quiet_since>=.7
+
+
 class GroundRunner(Runner):
     def configure_axes(self):pass
     def begin_distance(self):pass
@@ -142,7 +158,7 @@ class GroundRunner(Runner):
         baseline=self.latest['diag'];rejected=list(baseline.command_rejected_count)
         watchdog=baseline.watchdog_unhealthy_count
         start=last_send=last_graph=time.monotonic();last_send-=.1
-        last_progress=0.;quiet=None;last_command=0.;peak=0.
+        last_progress=0.;last_command=0.;peak=0.;stop=StopConfirmation()
         progress_at=start;progress_anchor=0.
         self.event('ground_trial_start',dict(goal_m=goal,peak_command_m_s=limit,origin=[x0,y0,yaw0],
             acceleration_command_m_s2=.6,deceleration_command_m_s2=.3,endpoint_reserve_m=.10))
@@ -169,19 +185,17 @@ class GroundRunner(Runner):
             target=speed_target(progress,v,now-start,limit,goal)
             if now-last_send>=.095:
                 # Do not allow position noise to restart after terminal zero.
-                if quiet is not None:target=0.
+                if stop.latched_at is not None:target=0.
                 self.send(target);last_send=now;last_command=target
                 self.event('ground_progress',dict(distance_m=progress,lateral_m=lateral,
                     heading_rad=heading,velocity_m_s=v,target_m_s=target))
             peak=max(peak,v);last_progress=progress
-            if last_command==0 and progress>=goal-.15 and abs(v)<=.002 and abs(w)<=.01:
-                quiet=now if quiet is None else quiet
-                if now-quiet>=.7 and self.terminal_axes_ready():
-                    self.event('ground_trial_finished',dict(distance_m=progress,error_m=progress-goal,
-                        peak_actual_m_s=peak,scope='odometry_only_not_external_distance_accuracy_acceptance'))
-                    return
-            elif quiet is not None:
-                raise TestAbort('Motion after stop confirmation began')
+            stable=stop.update(last_command==0 and progress>=goal-.15,
+                               abs(v)<=.002 and abs(w)<=.01,now)
+            if stable and self.terminal_axes_ready():
+                self.event('ground_trial_finished',dict(distance_m=progress,error_m=progress-goal,
+                    peak_actual_m_s=peak,scope='odometry_only_not_external_distance_accuracy_acceptance'))
+                return
             if now-last_graph>=.5:self.graph();last_graph=now
             self.pump(.01)
 

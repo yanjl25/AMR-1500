@@ -1,0 +1,5 @@
+{
+  "stdout": "Stopped; no retry: Motion after stop confirmation began\n",
+  "stderr": "[WARN] [1793951417.999204762] [amr_velocity_test_bc05cf26]: New subscription discovered on topic '/cmd_vel', requesting incompatible QoS. No messages will be sent to it. Last incompatible policy: RELIABILITY\n[INFO] [1793951429.772318059] [rclcpp]: signal_handler(SIGINT/SIGTERM)\n",
+  "exit": 2
+}
