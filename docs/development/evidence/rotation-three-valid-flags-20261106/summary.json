@@ -1,0 +1,54 @@
+{
+  "date": "2026-11-06",
+  "installed": "0xc24a51ad",
+  "fields": [
+    "rotate_velocity_valid",
+    "rotate_position_valid",
+    "rotate_zero_valid"
+  ],
+  "conditions": {
+    "rotate_velocity_valid": "runtime.feedback.position_valid and original feedback age<100ms; runtime also checks drive state/mode/heartbeat/status and encoder continuity",
+    "rotate_position_valid": "same as velocity-valid plus action.position_valid",
+    "rotate_zero_valid": "captured shared safety sampled and io_valid and original IO age<100ms; not zero sensor active"
+  },
+  "same_frame_invariants": [
+    "rotate_position_valid implies rotate_velocity_valid",
+    "rotate_zero_valid equals lift_upper_valid equals lift_lower_valid"
+  ],
+  "previous_received_samples": {
+    "business": 3502,
+    "isolated": 343,
+    "three_false_counts": [
+      0,
+      0,
+      0
+    ]
+  },
+  "live_initial_received_samples": 782,
+  "live_initial_false_counts": [
+    0,
+    0,
+    0
+  ],
+  "business_installed_message_definition": "fields/constants match local; does not establish all running process overlays match",
+  "readonly_watch": {
+    "duration_s": 1800,
+    "remote_log": "/home/neardi/amr-debug/0.4.1-20261022-3a2da044/records/rotation-validity-20261106/state.jsonl",
+    "first_false_file": "state.first-false.json",
+    "context": "40 preceding mechanism samples, latest diagnostics and observed commands; non-atomic",
+    "no_motion_publisher": true
+  },
+  "limits": "BEST_EFFORT observed samples, no first false yet; cannot establish on-target cause or exclude dropped transient",
+  "firmware_changed": false,
+  "offline_motion_allowed_fix": "separate path; does not change these three flags",
+  "raw_files": [
+    {
+      "file": ".gitattributes",
+      "sha256": "8b9c3028d6467ff3be7c793141927841d70f47f52d0590677438f488ca154992"
+    },
+    {
+      "file": "watch-start.txt",
+      "sha256": "b3364f7d7839903bcdf4241b39bae7ae353a57a75ed392c1efff4a890bc389e6"
+    }
+  ]
+}
