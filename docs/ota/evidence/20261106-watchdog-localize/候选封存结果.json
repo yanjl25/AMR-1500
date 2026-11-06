@@ -1,0 +1,18 @@
+{
+  "source_commit": "6f716e41833dd5b9969306bf150f0e2f999874a2",
+  "candidate": "0x9709b3e0",
+  "app_bytes": 350852,
+  "app_crc32": "49bc1dc8",
+  "package_sha256": "4df7a520403fdc9aa94803bbca5fd79bca5dab42a8adefe21c8df8f80e2077c1",
+  "source_zip_sha256": "fbb71d3e877ff31fc367ca60c74cab1381fdff73bd5f4f7fb9d1f043633101c3",
+  "migration_files_verified": 2144,
+  "host": "86/86 passed",
+  "builds": "upload/query passed; matching existing Boot ELF/BIN verified by package tool",
+  "deployed": false,
+  "hardware_verified": false,
+  "last_confirmed_board": "0x2bd6095c",
+  "target_findings": "one actual2bd normal full upload/FINISH174.357s/readback/EXIT passed, DIAG late once; no reset. No proof of prior IWDG exact blocking site.",
+  "mitigation": "ROS profiles stop duplicate startup/DMX periodic UART prints after diag_tick; preserve diag_tick, legacy text and fault/boot notices; do not change watchdog/deadlines/priorities/protocol/SDK",
+  "remaining": "candidate target regression with zero new DIAG late counts, stress and abnormal cases; entire17H suite/IN03/installation not complete",
+  "safety_final_previous_window": "explicit EXIT RECOVERY/ESTOP/permits0, IN03 required; independent service query-only; no Agent/business changes"
+}
