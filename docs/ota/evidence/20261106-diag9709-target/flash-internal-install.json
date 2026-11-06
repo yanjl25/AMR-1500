@@ -1,0 +1,15 @@
+{
+  "status": "PASS_programmed_verified_left_halted",
+  "restore": false,
+  "option_writes": false,
+  "internal_range": "0x08000000..0x0807ffff",
+  "chip_erase": false,
+  "planned_sha256": "864805c9a664654d04c47b64d21383dfccd7f3af5ee63ad0c829c796251b6460",
+  "explicit_preprogram_reset": "SYSRESETREQ then halt",
+  "halted_for_programming": true,
+  "debug_apb1_fz_before": 115350015,
+  "options_raw": "ffaa0055ffaa0055ffff0000ffff0000",
+  "upper_flash_preserved": true,
+  "readback_sha256": "56e03be57ea293f031eea65666dfbe81d7334259d733b6ff50cfd80aa7fbf86c",
+  "running": false
+}

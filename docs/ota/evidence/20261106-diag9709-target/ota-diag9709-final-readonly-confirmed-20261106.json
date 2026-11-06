@@ -1,0 +1,50 @@
+{
+  "service_id": "968d0099b1a1b0a88dceeff7bb11c12af7dbb436d124a588558bd9f3e1484416",
+  "query_only": true,
+  "query": {
+    "upload_state": 0,
+    "received": 0,
+    "next_sequence": 0,
+    "persistent_state": 1,
+    "generation": 1,
+    "active_version": 2533995488,
+    "active_crc32": 1237065160,
+    "candidate_version": 0,
+    "candidate_crc32": 0,
+    "candidate_bytes": 0,
+    "interface": 401,
+    "app_base": 134283264,
+    "boot_abi": 2,
+    "board_class": 4094099457,
+    "capabilities": 27
+  },
+  "business": {
+    "/ros2_humble_arm64": {
+      "id": "614b9d23f2ff0dc13b330bc159fdc8498e8021d11df5cbdc8c059736d4dc8f3d",
+      "started": "2026-11-05T08:38:15.103558671Z"
+    },
+    "/amr-navigation": {
+      "id": "9b2fb7c6d08bf9c90e4d04adc8d7448ee1eee3406dbaaabbec9fc3e1adbdc1dd",
+      "started": "2026-11-05T07:25:43.291024872Z"
+    },
+    "/amr-manage": {
+      "id": "709a3f027e7ce0cbec36bed88d5909f2ecc0b2a67aa2415801795abca66394f3",
+      "started": "2026-11-05T07:27:01.209947466Z"
+    },
+    "/amr-hmi": {
+      "id": "df634213a8b9d70c12f50fa87e2b0571c7bb586510b59ca8de5b4e1517d986de",
+      "started": "2026-11-05T06:18:08.550048751Z"
+    },
+    "/amr-lidar": {
+      "id": "9f8486cd1aa8d76e286794dd53a6977de257e66ac8e6ec0fb69e8320c399a6b3",
+      "started": "2026-11-05T06:18:08.901419428Z"
+    },
+    "/amr-slam": {
+      "id": "ecffc0147a51f8bbf2804899b52a8e860dd3567a161353f850383c160075bcbc",
+      "started": "2026-11-06T01:21:54.486073344Z"
+    }
+  },
+  "Agent": "2111728",
+  "validation_note": "query-only uses command flag, not environment variable; initial assertion was incorrect and retained",
+  "business_and_Agent_unchanged_whole_window": true
+}

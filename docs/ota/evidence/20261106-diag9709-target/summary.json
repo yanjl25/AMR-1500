@@ -1,0 +1,348 @@
+{
+  "date": "2026-11-06",
+  "actual_installed": "0x9709b3e0",
+  "source_commit": "6f716e41833dd5b9969306bf150f0e2f999874a2",
+  "attempts": 1,
+  "normal_upload": "PASS_FINISH_verified_full_physical_package_exact_abort_and_explicit_EXIT_RECOVERY",
+  "watchdog": "FAIL_DIAG_id7_late0_to1_unhealthy0_to1_other_slots0_no_reset",
+  "mitigation_conclusion": "Removing duplicate synchronous periodic text did not eliminate deadline counter recurrence; exact blocking call or measurement race not proven.",
+  "transfer": {
+    "event": "command_ok",
+    "phase": "full",
+    "elapsed_s": 173.06583895201038,
+    "command": "transfer",
+    "duration_s": 170.3704192560108,
+    "result": {
+      "task": "810e38978ec640c9a5671c7679e3fc5b",
+      "sha256": "4df7a520403fdc9aa94803bbca5fd79bca5dab42a8adefe21c8df8f80e2077c1",
+      "package": {
+        "format": 1,
+        "board_class": "0xf4070001",
+        "boot_abi": 2,
+        "interface_version": 401,
+        "load_address": "0x8010000",
+        "image_bytes": 350852,
+        "image_crc32": "49bc1dc8",
+        "release_version": 2533995488,
+        "authentication": "UNSIGNED_LAB_ONLY"
+      },
+      "state": "verified",
+      "updated_at_ns": 1793930042115579601,
+      "transfer_metrics": {
+        "phases": {
+          "query": {
+            "requests": 1,
+            "elapsed_s": 0.020163369001238607,
+            "max_request_s": 0.020163369001238607
+          },
+          "maintenance_status": {
+            "requests": 1,
+            "elapsed_s": 0.002098582001053728,
+            "max_request_s": 0.002098582001053728
+          },
+          "begin": {
+            "requests": 1,
+            "elapsed_s": 27.568593186006183,
+            "max_request_s": 27.568593186006183
+          },
+          "data": {
+            "requests": 1371,
+            "elapsed_s": 103.77836640379974,
+            "max_request_s": 0.09317151100549381
+          },
+          "finish": {
+            "requests": 1,
+            "elapsed_s": 38.39184485800797,
+            "max_request_s": 38.39184485800797
+          }
+        },
+        "acknowledged_bytes": 350852,
+        "elapsed_s": 169.84650436100492
+      }
+    }
+  },
+  "capture_samples": 369,
+  "capture_end": {
+    "event": "capture_ended",
+    "samples": 369,
+    "elapsed_s": 223.91334229987115,
+    "triggered": true,
+    "control_terminal_observed": true
+  },
+  "late_baseline": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "late_maximum": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0
+  ],
+  "unhealthy_maximum": 1,
+  "cpu_rtos_fault_samples": [],
+  "clock_backwards": [],
+  "reset_causes": [
+    10
+  ],
+  "package_sha256": "4df7a520403fdc9aa94803bbca5fd79bca5dab42a8adefe21c8df8f80e2077c1",
+  "package_bytes": 350916,
+  "application_bytes": 350852,
+  "application_crc32": "49bc1dc8",
+  "physical_readback": "Candidate exact and FF padding; metadata8KiB and rollback1MiB match fresh pre baseline; resources restored",
+  "final": "Exact firmware+3integration-held passed; RECOVERY owner0 busy0, physical ESTOP/permits0, BMS and Agent online; local confirmation required",
+  "service": {
+    "service_id": "968d0099b1a1b0a88dceeff7bb11c12af7dbb436d124a588558bd9f3e1484416",
+    "query_only": true,
+    "query": {
+      "upload_state": 0,
+      "received": 0,
+      "next_sequence": 0,
+      "persistent_state": 1,
+      "generation": 1,
+      "active_version": 2533995488,
+      "active_crc32": 1237065160,
+      "candidate_version": 0,
+      "candidate_crc32": 0,
+      "candidate_bytes": 0,
+      "interface": 401,
+      "app_base": 134283264,
+      "boot_abi": 2,
+      "board_class": 4094099457,
+      "capabilities": 27
+    },
+    "business": {
+      "/ros2_humble_arm64": {
+        "id": "614b9d23f2ff0dc13b330bc159fdc8498e8021d11df5cbdc8c059736d4dc8f3d",
+        "started": "2026-11-05T08:38:15.103558671Z"
+      },
+      "/amr-navigation": {
+        "id": "9b2fb7c6d08bf9c90e4d04adc8d7448ee1eee3406dbaaabbec9fc3e1adbdc1dd",
+        "started": "2026-11-05T07:25:43.291024872Z"
+      },
+      "/amr-manage": {
+        "id": "709a3f027e7ce0cbec36bed88d5909f2ecc0b2a67aa2415801795abca66394f3",
+        "started": "2026-11-05T07:27:01.209947466Z"
+      },
+      "/amr-hmi": {
+        "id": "df634213a8b9d70c12f50fa87e2b0571c7bb586510b59ca8de5b4e1517d986de",
+        "started": "2026-11-05T06:18:08.550048751Z"
+      },
+      "/amr-lidar": {
+        "id": "9f8486cd1aa8d76e286794dd53a6977de257e66ac8e6ec0fb69e8320c399a6b3",
+        "started": "2026-11-05T06:18:08.901419428Z"
+      },
+      "/amr-slam": {
+        "id": "ecffc0147a51f8bbf2804899b52a8e860dd3567a161353f850383c160075bcbc",
+        "started": "2026-11-06T01:21:54.486073344Z"
+      }
+    },
+    "Agent": "2111728",
+    "validation_note": "query-only uses command flag, not environment variable; initial assertion was incorrect and retained",
+    "business_and_Agent_unchanged_whole_window": true
+  },
+  "validation_corrections": [
+    "startup_read --expect held is legacy readonly-profile-only, so its configuration assertion failed on integration profile. Same saved exact-identity samples passed production ota_flash.held; initial result preserved.",
+    "Readonly launcher uses --query-only command flag, not AMR_OTA_QUERY_ONLY environment. Initial local assertion failed after actual RO restoration. Readonly reconfirmation retained separately; no second upload."
+  ],
+  "not_executed": [
+    "second upload",
+    "STAGE/candidate registration",
+    "installation/reboot install",
+    "IN03/local home/motion",
+    "bad-header/CRC/sequence injected target tests",
+    "long-run stress"
+  ],
+  "next": "Offline add bounded first-deadline snapshot and DIAG entry/exit/phase timing; inspect CRC cooperation/RTOS-HAL time progression. Keep deadlines/feed semantics unchanged. Require new authorization for another target attempt.",
+  "raw_files": [
+    {
+      "file": ".gitattributes",
+      "bytes": 9,
+      "sha256": "8b9c3028d6467ff3be7c793141927841d70f47f52d0590677438f488ca154992"
+    },
+    {
+      "file": "analyze_diag9709.py",
+      "bytes": 2604,
+      "sha256": "07f39c7725c1b4dc96e9d1d222fcf9acbf2f6c680d9f57137cb33de85ba40879"
+    },
+    {
+      "file": "executed-ota_finish_capture.py",
+      "bytes": 12775,
+      "sha256": "96a79c94319968b1b0eb47d0827fca00c32a346b0a55787431079cec226574aa"
+    },
+    {
+      "file": "flash-after.json",
+      "bytes": 2323149,
+      "sha256": "e7fc4e383e995b6616c995feed6fd26a6a29be921bbdc62eee241c819f0d086d"
+    },
+    {
+      "file": "flash-backup.json",
+      "bytes": 8169,
+      "sha256": "c0eb43333379b5ff73668af04c6ba93232d6900abd3962bebf90765057edaa3b"
+    },
+    {
+      "file": "flash-before.json",
+      "bytes": 119358,
+      "sha256": "313ed23a21df4a793fa2011120bf60bb56d4800fa3c4fed764a886a3ffe5fc63"
+    },
+    {
+      "file": "flash-internal-install.json",
+      "bytes": 595,
+      "sha256": "5cff68c372958acbe6af20a020349285f1eb66a5264b85950550976c5180117d"
+    },
+    {
+      "file": "flash-metadata-install.json",
+      "bytes": 13709,
+      "sha256": "c2e787a1c15adf6915345081f42627570742c2ebb6abadd7c836fd73e16922cb"
+    },
+    {
+      "file": "flash-result.json",
+      "bytes": 504,
+      "sha256": "3dd2e8e0280d7ae28441030611e2ace5a4a9e5f66c17f6bdb3179a3e423841bc"
+    },
+    {
+      "file": "flash-startup-resume.json",
+      "bytes": 2387,
+      "sha256": "14abed748565d3654f76dae81ba3cb84cd9434d6256853297d81b3034ddcf3e9"
+    },
+    {
+      "file": "maintenance_check_9709b3e0.py",
+      "bytes": 3777,
+      "sha256": "bb8a681261993b8c325d84f0ab72c55def8d6d89df228824816679e98dc05f39"
+    },
+    {
+      "file": "maintenance_nor_read_9709b3e0.py",
+      "bytes": 3587,
+      "sha256": "4c54da1d9ac0ec1a5f321900d327851386b34a19a027077cff2fb47367e7262e"
+    },
+    {
+      "file": "nor-post-upload-result.json",
+      "bytes": 53195,
+      "sha256": "a182c62a296c120d6dcf3cab37e615ee820be273285d2c05c33eb9747fcaeef8"
+    },
+    {
+      "file": "nor-pre-upload-result.json",
+      "bytes": 65788,
+      "sha256": "b2e2ef26d38d2ea4461e790d32cb99254aa0e2be7951b2407ee9a7d7dc8e28b7"
+    },
+    {
+      "file": "ota-diag9709-analysis-20261106.json",
+      "bytes": 9650,
+      "sha256": "5e9b2b9373e1097e7aacf904b29594b90384331237ee80f679ed243716ef9fc6"
+    },
+    {
+      "file": "ota-diag9709-capture-20261106.log",
+      "bytes": 228,
+      "sha256": "be68606cc47d0c05350a29989b0baf457d415d36da62987118d2b74e4ecc82b1"
+    },
+    {
+      "file": "ota-diag9709-deploy-20261106.json",
+      "bytes": 174,
+      "sha256": "05bc8fb671075804763d8bd425585b0e10917bda19184be9782899cd9175ecee"
+    },
+    {
+      "file": "ota-diag9709-final-health-20261106.json",
+      "bytes": 119217,
+      "sha256": "a1f8eb62b86660db0e76e316f1e7dacd3746d6dcc9f9a88df37362cc5f4b64cc"
+    },
+    {
+      "file": "ota-diag9709-final-health-20261106.log",
+      "bytes": 145,
+      "sha256": "54afabceb5b8f651adec9d318ac066eb7a56ced269e3495e6eb1e3e068f2b813"
+    },
+    {
+      "file": "ota-diag9709-final-held-check-20261106.json",
+      "bytes": 405,
+      "sha256": "f05b453e342c1fa51135935bba90e361bbe15c3bf7158bcabb0afd35558b54d2"
+    },
+    {
+      "file": "ota-diag9709-final-readonly-20261106.json",
+      "bytes": 146,
+      "sha256": "fc22fa5478a27526b6dd955abaa25f31cb172bb9edbdcf00754711f8277f2789"
+    },
+    {
+      "file": "ota-diag9709-final-readonly-confirmed-20261106.json",
+      "bytes": 1730,
+      "sha256": "84bfe9b3c83b2037b0372c4483f2ef1c18c47c4d0ee46e4fb4005b81609c7d76"
+    },
+    {
+      "file": "ota-diag9709-first-late-window-20261106.json",
+      "bytes": 5601,
+      "sha256": "2e21723411de725394fccf4cf5e166e55e70dfa758d204fb87c8420e26f82172"
+    },
+    {
+      "file": "ota-diag9709-flash-20261106.log",
+      "bytes": 593,
+      "sha256": "e2d533ded98c125870e4b839f9955dee0a2777188c7559faace16c8e98bbf178"
+    },
+    {
+      "file": "ota-diag9709-job-stop-20261106.json",
+      "bytes": 158,
+      "sha256": "b2b94515b3793683102b8b18226491fcb3b9a5323f4fb6ad386378cbb5cf9640"
+    },
+    {
+      "file": "ota-diag9709-network-20261106.jsonl",
+      "bytes": 5661,
+      "sha256": "bdc4a1377269e3aa8d3c09f814623c2eb17808a7d0ab75cb08d2beac5a7d48dc"
+    },
+    {
+      "file": "ota-diag9709-network-result-20261106.json",
+      "bytes": 34,
+      "sha256": "02f1f4da7c218f1395d6488a04151139207ed9ee7bf00eaef139a33b80e61c3a"
+    },
+    {
+      "file": "ota-diag9709-nor-post-20261106.log",
+      "bytes": 2035,
+      "sha256": "86a40a60702d288a73daaecb1d3ec0b25eeba5799c087a299afd9acdec14380f"
+    },
+    {
+      "file": "ota-diag9709-nor-pre-20261106.log",
+      "bytes": 2588,
+      "sha256": "7a5cb463fb2f021a93b7edb53ec9faacc518d1cb5c32cd0e05446ed1d69ba62e"
+    },
+    {
+      "file": "ota-diag9709-preflight-20261106.json",
+      "bytes": 119358,
+      "sha256": "08af881e163e07e0cdf608ea7a33f340f34cf43d6dfd0c9bddadaff97fdb59f7"
+    },
+    {
+      "file": "ota-diag9709-preflight-20261106.log",
+      "bytes": 141,
+      "sha256": "1f181b55efd3e288415b546e8b71681ff62d7da12c28776f98948cb395b41ac9"
+    },
+    {
+      "file": "ota-diag9709-staged-20261106.json",
+      "bytes": 350,
+      "sha256": "04106d4114af6bfde77c96a896e4a636508794ad2215395f392dffbecef904d0"
+    },
+    {
+      "file": "ota-diag9709-stop-before-flash-20261106.json",
+      "bytes": 1111,
+      "sha256": "9dba8c5a41cf7a0926f83f6f9a838e950d4c8d98b0406cff3ed06fd38cf998fa"
+    },
+    {
+      "file": "ota-diag9709-target-20261106.first-event.json",
+      "bytes": 27971,
+      "sha256": "2188396dee94244d7548162877b72d4a9eaef40967ae067bcf08b5961ea49c93"
+    },
+    {
+      "file": "ota-diag9709-target-20261106.jsonl",
+      "bytes": 5695828,
+      "sha256": "14877d02eecb00fa29e4f636adf54627eec0ebe9f2d6ad496bafefcf350495f1"
+    }
+  ]
+}

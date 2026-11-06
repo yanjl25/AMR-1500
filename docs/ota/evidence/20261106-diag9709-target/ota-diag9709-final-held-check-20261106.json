@@ -1,0 +1,5 @@
+{
+  "status": "PASS_integration_held_three_samples_and_RECOVERY_BMS_Agent",
+  "source": "ota-diag9709-final-health-20261106.json",
+  "note": "startup_read --expect held checks legacy readonly-only configuration; rejected integration readonly=0/in03_enabled=1. Original failure retained. Applying production ota_flash.held to the same exact-identity three samples passes; no safety threshold waived."
+}

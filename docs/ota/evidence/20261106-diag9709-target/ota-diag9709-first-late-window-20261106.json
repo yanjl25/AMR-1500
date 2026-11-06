@@ -1,0 +1,275 @@
+[
+  {
+    "elapsed": 194.11058879992925,
+    "tick": 513010,
+    "hal": 513065,
+    "diag": {
+      "last_alive_us": 513008000,
+      "ever_alive": 1,
+      "reports": 5131,
+      "late_count": 0
+    },
+    "now": 513080000,
+    "healthy": 1,
+    "finish": {
+      "started_ms": 489658,
+      "ended_ms": 0,
+      "bytes": 207360,
+      "crc": 1859947573,
+      "result": 4294967295,
+      "phase": 3
+    }
+  },
+  {
+    "elapsed": 194.7206533998251,
+    "tick": 513618,
+    "hal": 513674,
+    "diag": {
+      "last_alive_us": 513609000,
+      "ever_alive": 1,
+      "reports": 5137,
+      "late_count": 0
+    },
+    "now": 513690000,
+    "healthy": 1,
+    "finish": {
+      "started_ms": 489658,
+      "ended_ms": 0,
+      "bytes": 212736,
+      "crc": 669010135,
+      "result": 4294967295,
+      "phase": 3
+    }
+  },
+  {
+    "elapsed": 195.32663120003417,
+    "tick": 514229,
+    "hal": 514284,
+    "diag": {
+      "last_alive_us": 514203000,
+      "ever_alive": 1,
+      "reports": 5143,
+      "late_count": 0
+    },
+    "now": 514300000,
+    "healthy": 1,
+    "finish": {
+      "started_ms": 489658,
+      "ended_ms": 0,
+      "bytes": 218112,
+      "crc": 4205714416,
+      "result": 4294967295,
+      "phase": 3
+    }
+  },
+  {
+    "elapsed": 195.9346513999626,
+    "tick": 514834,
+    "hal": 514889,
+    "diag": {
+      "last_alive_us": 514909000,
+      "ever_alive": 1,
+      "reports": 5150,
+      "late_count": 0
+    },
+    "now": 514900000,
+    "healthy": 1,
+    "finish": {
+      "started_ms": 489658,
+      "ended_ms": 0,
+      "bytes": 223488,
+      "crc": 2625291774,
+      "result": 4294967295,
+      "phase": 3
+    }
+  },
+  {
+    "elapsed": 196.53660829993896,
+    "tick": 515436,
+    "hal": 515491,
+    "diag": {
+      "last_alive_us": 515515000,
+      "ever_alive": 1,
+      "reports": 5156,
+      "late_count": 0
+    },
+    "now": 515510000,
+    "healthy": 1,
+    "finish": {
+      "started_ms": 489658,
+      "ended_ms": 0,
+      "bytes": 228864,
+      "crc": 3269163543,
+      "result": 4294967295,
+      "phase": 3
+    }
+  },
+  {
+    "elapsed": 197.13958389987238,
+    "tick": 516038,
+    "hal": 516093,
+    "diag": {
+      "last_alive_us": 516108000,
+      "ever_alive": 1,
+      "reports": 5162,
+      "late_count": 0
+    },
+    "now": 516110000,
+    "healthy": 1,
+    "finish": {
+      "started_ms": 489658,
+      "ended_ms": 0,
+      "bytes": 234240,
+      "crc": 2032193177,
+      "result": 4294967295,
+      "phase": 3
+    }
+  },
+  {
+    "elapsed": 197.7415895999875,
+    "tick": 516272,
+    "hal": 516695,
+    "diag": {
+      "last_alive_us": 516108000,
+      "ever_alive": 1,
+      "reports": 5162,
+      "late_count": 0
+    },
+    "now": 516280000,
+    "healthy": 1,
+    "finish": {
+      "started_ms": 489658,
+      "ended_ms": 0,
+      "bytes": 241408,
+      "crc": 3892678292,
+      "result": 4294967295,
+      "phase": 3
+    }
+  },
+  {
+    "elapsed": 198.35160159994848,
+    "tick": 516398,
+    "hal": 517304,
+    "diag": {
+      "last_alive_us": 516108000,
+      "ever_alive": 1,
+      "reports": 5162,
+      "late_count": 0
+    },
+    "now": 516410000,
+    "healthy": 1,
+    "finish": {
+      "started_ms": 489658,
+      "ended_ms": 0,
+      "bytes": 249088,
+      "crc": 847416013,
+      "result": 4294967295,
+      "phase": 3
+    }
+  },
+  {
+    "elapsed": 198.95677549997345,
+    "tick": 516525,
+    "hal": 517915,
+    "diag": {
+      "last_alive_us": 516108000,
+      "ever_alive": 1,
+      "reports": 5162,
+      "late_count": 0
+    },
+    "now": 516530000,
+    "healthy": 1,
+    "finish": {
+      "started_ms": 489658,
+      "ended_ms": 0,
+      "bytes": 256512,
+      "crc": 3997484924,
+      "result": 4294967295,
+      "phase": 3
+    }
+  },
+  {
+    "elapsed": 199.56459630001336,
+    "tick": 516807,
+    "hal": 518519,
+    "diag": {
+      "last_alive_us": 516813000,
+      "ever_alive": 1,
+      "reports": 5169,
+      "late_count": 1
+    },
+    "now": 516880000,
+    "healthy": 1,
+    "finish": {
+      "started_ms": 489658,
+      "ended_ms": 0,
+      "bytes": 263168,
+      "crc": 2633899188,
+      "result": 4294967295,
+      "phase": 3
+    }
+  },
+  {
+    "elapsed": 200.17060319986194,
+    "tick": 517410,
+    "hal": 519123,
+    "diag": {
+      "last_alive_us": 517407000,
+      "ever_alive": 1,
+      "reports": 5175,
+      "late_count": 1
+    },
+    "now": 517480000,
+    "healthy": 1,
+    "finish": {
+      "started_ms": 489658,
+      "ended_ms": 0,
+      "bytes": 268544,
+      "crc": 1716564673,
+      "result": 4294967295,
+      "phase": 3
+    }
+  },
+  {
+    "elapsed": 200.78064160002396,
+    "tick": 518022,
+    "hal": 519734,
+    "diag": {
+      "last_alive_us": 518006000,
+      "ever_alive": 1,
+      "reports": 5181,
+      "late_count": 1
+    },
+    "now": 518090000,
+    "healthy": 1,
+    "finish": {
+      "started_ms": 489658,
+      "ended_ms": 0,
+      "bytes": 273920,
+      "crc": 3225528744,
+      "result": 4294967295,
+      "phase": 3
+    }
+  },
+  {
+    "elapsed": 201.38860009983182,
+    "tick": 518631,
+    "hal": 520343,
+    "diag": {
+      "last_alive_us": 518708000,
+      "ever_alive": 1,
+      "reports": 5188,
+      "late_count": 1
+    },
+    "now": 518700000,
+    "healthy": 1,
+    "finish": {
+      "started_ms": 489658,
+      "ended_ms": 0,
+      "bytes": 279296,
+      "crc": 2556195805,
+      "result": 4294967295,
+      "phase": 3
+    }
+  }
+]

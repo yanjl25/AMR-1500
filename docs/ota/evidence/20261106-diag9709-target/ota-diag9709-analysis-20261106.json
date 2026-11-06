@@ -1,0 +1,407 @@
+{
+  "date": "2026-11-06",
+  "actual_installed": "0x9709b3e0",
+  "attempts": 1,
+  "candidate_bytes": 350916,
+  "application_bytes": 350852,
+  "application_crc32": "49bc1dc8",
+  "capture_samples": 369,
+  "capture_end": {
+    "event": "capture_ended",
+    "samples": 369,
+    "elapsed_s": 223.91334229987115,
+    "triggered": true,
+    "control_terminal_observed": true
+  },
+  "late_baseline": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "late_maximum": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0
+  ],
+  "unhealthy_baseline": 0,
+  "unhealthy_maximum": 1,
+  "watchdog_pass": false,
+  "cpu_rtos_fault_samples": [],
+  "clock_backwards": [],
+  "reset_causes": [
+    10
+  ],
+  "target_signals": [
+    {
+      "elapsed_s": 199.56459630001336,
+      "signals": [
+        "watchdog_unhealthy_count_increased"
+      ]
+    },
+    {
+      "elapsed_s": 210.5237177000381,
+      "signals": [
+        "maintenance_first_fault",
+        "finish_connection_closed"
+      ]
+    },
+    {
+      "elapsed_s": 211.13163019996136,
+      "signals": [
+        "maintenance_first_fault",
+        "finish_connection_closed"
+      ]
+    },
+    {
+      "elapsed_s": 211.7425778999459,
+      "signals": [
+        "maintenance_first_fault",
+        "finish_connection_closed"
+      ]
+    },
+    {
+      "elapsed_s": 212.34868739987724,
+      "signals": [
+        "maintenance_first_fault",
+        "finish_connection_closed"
+      ]
+    },
+    {
+      "elapsed_s": 212.95751019986346,
+      "signals": [
+        "maintenance_first_fault",
+        "finish_connection_closed"
+      ]
+    },
+    {
+      "elapsed_s": 213.57560310000554,
+      "signals": [
+        "control_event:PASS_candidate_only_no_activation_no_motion_local_recovery_still_required",
+        "maintenance_first_fault",
+        "finish_connection_closed"
+      ]
+    },
+    {
+      "elapsed_s": 214.18249999987893,
+      "signals": [
+        "maintenance_first_fault",
+        "finish_connection_closed"
+      ]
+    },
+    {
+      "elapsed_s": 214.78855519997887,
+      "signals": [
+        "maintenance_first_fault",
+        "finish_connection_closed"
+      ]
+    },
+    {
+      "elapsed_s": 215.39658789988607,
+      "signals": [
+        "maintenance_first_fault",
+        "finish_connection_closed"
+      ]
+    },
+    {
+      "elapsed_s": 216.00450140004978,
+      "signals": [
+        "maintenance_first_fault",
+        "finish_connection_closed"
+      ]
+    },
+    {
+      "elapsed_s": 216.6145583000034,
+      "signals": [
+        "maintenance_first_fault",
+        "finish_connection_closed"
+      ]
+    },
+    {
+      "elapsed_s": 217.22056849999353,
+      "signals": [
+        "maintenance_first_fault",
+        "finish_connection_closed"
+      ]
+    },
+    {
+      "elapsed_s": 217.82654069992714,
+      "signals": [
+        "maintenance_first_fault",
+        "finish_connection_closed"
+      ]
+    },
+    {
+      "elapsed_s": 218.43951219995506,
+      "signals": [
+        "maintenance_first_fault",
+        "finish_connection_closed"
+      ]
+    },
+    {
+      "elapsed_s": 219.0476958998479,
+      "signals": [
+        "maintenance_first_fault",
+        "finish_connection_closed"
+      ]
+    },
+    {
+      "elapsed_s": 219.66062199999578,
+      "signals": [
+        "maintenance_first_fault",
+        "finish_connection_closed"
+      ]
+    },
+    {
+      "elapsed_s": 220.27262619999237,
+      "signals": [
+        "maintenance_first_fault",
+        "finish_connection_closed"
+      ]
+    },
+    {
+      "elapsed_s": 220.87157459999435,
+      "signals": [
+        "maintenance_first_fault",
+        "finish_connection_closed"
+      ]
+    },
+    {
+      "elapsed_s": 221.4885308998637,
+      "signals": [
+        "maintenance_first_fault",
+        "finish_connection_closed"
+      ]
+    },
+    {
+      "elapsed_s": 222.09748280001804,
+      "signals": [
+        "maintenance_first_fault",
+        "finish_connection_closed"
+      ]
+    },
+    {
+      "elapsed_s": 222.69953579991125,
+      "signals": [
+        "maintenance_first_fault",
+        "finish_connection_closed"
+      ]
+    },
+    {
+      "elapsed_s": 223.30454279994592,
+      "signals": [
+        "maintenance_first_fault",
+        "finish_connection_closed"
+      ]
+    },
+    {
+      "elapsed_s": 223.9055104998406,
+      "signals": [
+        "maintenance_first_fault",
+        "finish_connection_closed"
+      ]
+    }
+  ],
+  "network_terminal": {
+    "event": "PASS_candidate_only_no_activation_no_motion_local_recovery_still_required",
+    "phase": "full",
+    "elapsed_s": 177.18796978400496
+  },
+  "transfer": {
+    "event": "command_ok",
+    "phase": "full",
+    "elapsed_s": 173.06583895201038,
+    "command": "transfer",
+    "duration_s": 170.3704192560108,
+    "result": {
+      "task": "810e38978ec640c9a5671c7679e3fc5b",
+      "sha256": "4df7a520403fdc9aa94803bbca5fd79bca5dab42a8adefe21c8df8f80e2077c1",
+      "package": {
+        "format": 1,
+        "board_class": "0xf4070001",
+        "boot_abi": 2,
+        "interface_version": 401,
+        "load_address": "0x8010000",
+        "image_bytes": 350852,
+        "image_crc32": "49bc1dc8",
+        "release_version": 2533995488,
+        "authentication": "UNSIGNED_LAB_ONLY"
+      },
+      "state": "verified",
+      "updated_at_ns": 1793930042115579601,
+      "transfer_metrics": {
+        "phases": {
+          "query": {
+            "requests": 1,
+            "elapsed_s": 0.020163369001238607,
+            "max_request_s": 0.020163369001238607
+          },
+          "maintenance_status": {
+            "requests": 1,
+            "elapsed_s": 0.002098582001053728,
+            "max_request_s": 0.002098582001053728
+          },
+          "begin": {
+            "requests": 1,
+            "elapsed_s": 27.568593186006183,
+            "max_request_s": 27.568593186006183
+          },
+          "data": {
+            "requests": 1371,
+            "elapsed_s": 103.77836640379974,
+            "max_request_s": 0.09317151100549381
+          },
+          "finish": {
+            "requests": 1,
+            "elapsed_s": 38.39184485800797,
+            "max_request_s": 38.39184485800797
+          }
+        },
+        "acknowledged_bytes": 350852,
+        "elapsed_s": 169.84650436100492
+      }
+    }
+  },
+  "first_sample_maintenance": {
+    "state": 0,
+    "reason": 0,
+    "epoch": 1,
+    "owner_session": 0,
+    "stamp_ms": 319020,
+    "stable_since_ms": 138510,
+    "local_recovery_epoch": 1,
+    "exit_recovery_epoch": 0,
+    "accepted": 0,
+    "rejected": 0,
+    "observed": 1,
+    "tracking": 1,
+    "eligible": 1,
+    "busy": 0,
+    "last_input": {
+      "now_ms": 319020,
+      "local_recovery_epoch": 1,
+      "fresh": 1,
+      "physical_estop": 1,
+      "stationary": 1,
+      "holding": 1,
+      "zero_targets": 1,
+      "charging_known": 1,
+      "charging": 0,
+      "confirmed_application": 1
+    },
+    "first_fault": {
+      "input": {
+        "now_ms": 0,
+        "local_recovery_epoch": 0,
+        "fresh": 0,
+        "physical_estop": 0,
+        "stationary": 0,
+        "holding": 0,
+        "zero_targets": 0,
+        "charging_known": 0,
+        "charging": 0,
+        "confirmed_application": 0
+      },
+      "reason": 0,
+      "owner_session": 0,
+      "epoch": 0,
+      "source": 0,
+      "valid": 0
+    }
+  },
+  "final_maintenance": {
+    "state": 3,
+    "reason": 0,
+    "epoch": 4,
+    "owner_session": 0,
+    "stamp_ms": 540370,
+    "stable_since_ms": 138510,
+    "local_recovery_epoch": 1,
+    "exit_recovery_epoch": 1,
+    "accepted": 2,
+    "rejected": 0,
+    "observed": 1,
+    "tracking": 1,
+    "eligible": 1,
+    "busy": 0,
+    "last_input": {
+      "now_ms": 540370,
+      "local_recovery_epoch": 1,
+      "fresh": 1,
+      "physical_estop": 1,
+      "stationary": 1,
+      "holding": 1,
+      "zero_targets": 1,
+      "charging_known": 1,
+      "charging": 0,
+      "confirmed_application": 1
+    },
+    "first_fault": {
+      "input": {
+        "now_ms": 526930,
+        "local_recovery_epoch": 1,
+        "fresh": 1,
+        "physical_estop": 1,
+        "stationary": 1,
+        "holding": 1,
+        "zero_targets": 1,
+        "charging_known": 1,
+        "charging": 0,
+        "confirmed_application": 1
+      },
+      "reason": 2048,
+      "owner_session": 1769697944,
+      "epoch": 2,
+      "source": 3,
+      "valid": 1
+    }
+  },
+  "final_supervisor": {
+    "decision": {
+      "state": 7,
+      "blocks": 780,
+      "permits": 0,
+      "low_soc_active": 0,
+      "low_soc_latched": 0,
+      "low_battery_report": 0,
+      "stop_request": 1,
+      "maintain_hold": 1,
+      "invalidate_commands": 0,
+      "command_epoch": 4,
+      "reset_result": 0,
+      "reset_reject_blocks": 0,
+      "reset_token": 0,
+      "reset_fault_generation": 0,
+      "reset_request": 0
+    },
+    "enabled": 1,
+    "readonly": 0,
+    "in03_enabled": 1,
+    "have_sample": 1,
+    "stamp": 540440000,
+    "action_epoch": 4,
+    "recovery_epoch": 1,
+    "reset_accepted": 0,
+    "reset_rejected": 0,
+    "last_reset_result": 0,
+    "remote_reset_accepted": 0,
+    "remote_reset_blocks": 0,
+    "remote_reset_result": 0,
+    "last_reset_blocks": 0
+  },
+  "max_finish_bytes": 350852,
+  "pending": "Physical post readback and final readonly checks required before final acceptance"
+}
