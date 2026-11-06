@@ -400,7 +400,8 @@
       ],
       "test": "主机聚合/目标板；见模块对应TC",
       "action": "保留；变更随工作包登记",
-      "kind": "模块实现/私有声明"
+      "kind": "模块实现/私有声明",
+      "OTA_diag_dispatch": "§40: ROS config keeps diag_tick, skips duplicated periodic UART dispatcher text; legacy unchanged; tests/test_diag_dispatch.py red/green"
     },
     {
       "path": "app/tasks.h",
@@ -8099,7 +8100,12 @@
         "TC-01",
         "TC-02",
         "TC-09",
-        "OTA-TC19"
+        "OTA-TC19",
+        "OTA-TC21",
+        "OTA-TC21H"
+      ],
+      "evidence": [
+        "docs/ota/evidence/20261106-watchdog-localize/summary.json"
       ]
     },
     {
@@ -9670,7 +9676,10 @@
         "OTA-TC18",
         "OTA-TC19",
         "OTA-TC20",
-        "OTA-TC20H"
+        "OTA-TC20H",
+        "OTA-TC21",
+        "OTA-TC21H",
+        "OTA-TC17H-A"
       ],
       "packages": [
         "OTA-WP08B",
@@ -9679,7 +9688,7 @@
       "files": [
         "docs/ota/13-独立下载通道与坏包验证方案.md"
       ],
-      "status": "host_passed_target_build_flash_QUERY_enter_fault_exit_passed_full_upload_failed_pending_first_cause",
+      "status": "one_normal_target_upload_passed_DIAG_deadline_risk_open",
       "evidence": [
         "docs/ota/evidence/20261104-maintenance-upload/summary.json",
         "docs/ota/evidence/20261104-maintenance-throughput/summary.json",
@@ -9687,7 +9696,8 @@
         "docs/ota/evidence/20261104-throughput-page-alignment/summary.json",
         "docs/ota/evidence/20261105-concentrated-network-failure/summary.json",
         "docs/ota/evidence/20261105-HAL-network-recovery/summary.json",
-        "docs/ota/evidence/20261105-finish-diagnostics/summary.json"
+        "docs/ota/evidence/20261105-finish-diagnostics/summary.json",
+        "docs/ota/evidence/20261106-watchdog-localize/summary.json"
       ],
       "execution_notes": "20261105 installedc7 flash/60held passed; full upload failed network TX; FAULT held, BMS/Agent offline, no EXIT or retry. OfflineHAL fix1e3a74f9 host84/84 and builds passed, not deployed.",
       "recovery_followup": "20261105 controlledC7 reset restored fresh BMS; standard1e3 flash/readback/60held passed;20 readonlyQUERY and12 held/BMS/Agent samples passed, TX progressing/timeouts0/TCH correct; no upload this stage. Complete OTA remains pending.",
@@ -15487,14 +15497,16 @@
         "docs/ota/evidence/20261105-full1e3-lease/summary.json",
         "docs/ota/evidence/20261105-upload-budget300/summary.json",
         "docs/ota/evidence/20261105-budget300-target/summary.json",
-        "docs/ota/evidence/20261105-finish-IWDG-target/summary.json"
+        "docs/ota/evidence/20261105-finish-IWDG-target/summary.json",
+        "docs/ota/evidence/20261106-watchdog-localize/summary.json"
       ],
-      "execution_notes": "20261105 installedc7 flash/60held passed; full upload failed network TX; FAULT held, BMS/Agent offline, no EXIT or retry. OfflineHAL fix1e3a74f9 host84/84 and builds passed, not deployed.",
+      "execution_notes": "Parent suite is NOT passed: normal subcase OTA-TC17H-A passed once on20261106, prior IWDG failures retained; interrupted/illegal-header/CRC/wrong-sequence target subcases and full16H recovery prerequisites remain incomplete. Do not equate normal result with whole suite.",
       "recovery_followup": "20261105 controlledC7 reset restored fresh BMS; standard1e3 flash/readback/60held passed;20 readonlyQUERY and12 held/BMS/Agent samples passed, TX progressing/timeouts0/TCH correct; no upload this stage. Complete OTA remains pending.",
       "full_upload_followup": "20261105 actual1e3 full upload failed near120s: BEGIN29.961s/DATA87.317s/ACK274880B, noFINISH; lease expiry strongly supported, no exact cause frozen. Metadata/rollback unchanged; explicit EXIT reconciled to RECOVERY; final strict held and QUERY passed, query-only restored; no install/retry/motion.",
       "budget300_followup": "User approved300s lab lease. Implemented in new457b8e5d; host84/84, upload/query/Boot builds passed. Device90/control360/PC420s; safety/idle30s unchanged. Not deployed; target complete upload still failed on previous1e3, new build not_run.",
       "budget300_target_followup": "20261105 installed457b8e5d/readback/60held passed. Single full body350484B ACKed (BEGIN30.016s/DATA106.449s), FINISH90.087s timeout, no retry/STAGE/install/motion. SWD complete350548B package exact and fresh metadata/rollback unchanged. First-failure terminal RAM not captured before intervening NRST; trigger unconfirmed. Restored query-only, final ESTOP/permits0/NORMAL owner0/busy0/QUERY passed. Complete OTA remains failed.",
-      "IWDG_followup": "20261105 installed2bd/readback/60held passed. Single full body351508B ACK and package SWD match. FINISH CRC still active192768B, supervisor healthy->false, then reset flags10->18 PIN|IWDG and tickrestart captured; no FINISH return/emit. Exact missed task/trigger pending watchdog-slot capture. No retry/STAGE/install/motion; restored RO/query/3held, metadata/rollback intact; business/Agent2111728 unchanged."
+      "IWDG_followup": "20261105 installed2bd/readback/60held passed. Single full body351508B ACK and package SWD match. FINISH CRC still active192768B, supervisor healthy->false, then reset flags10->18 PIN|IWDG and tickrestart captured; no FINISH return/emit. Exact missed task/trigger pending watchdog-slot capture. No retry/STAGE/install/motion; restored RO/query/3held, metadata/rollback intact; business/Agent2111728 unchanged.",
+      "localize_20261106": "One actual2bd full upload/FINISH174.357s/readback/abort/EXIT passed; only DIAG late_count0->1 so realtime acceptance failed, no reset. Offline9709 duplicate-text mitigation host86/86/builds passed, not deployed; no deadline/watchdog changes."
     },
     {
       "id": "OTA-TC18",
@@ -15567,11 +15579,65 @@
       ],
       "evidence": [
         "docs/ota/evidence/20261105-finish-diagnostics/summary.json",
-        "docs/ota/evidence/20261105-finish-IWDG-target/summary.json"
+        "docs/ota/evidence/20261105-finish-IWDG-target/summary.json",
+        "docs/ota/evidence/20261106-watchdog-localize/summary.json"
       ],
       "completion_definition": "从精确身份核对、ENTER到控制端终态及尾窗有增量记录；异常首份记录保留FINISH阶段/进度/返回、emit与关闭状态、首因/复位与ETH；不自动重试或恢复。诊断链路通过不等于OTA-TC17H整包上传通过。",
       "IWDG_followup": "20261105 installed2bd/readback/60held passed. Single full body351508B ACK and package SWD match. FINISH CRC still active192768B, supervisor healthy->false, then reset flags10->18 PIN|IWDG and tickrestart captured; no FINISH return/emit. Exact missed task/trigger pending watchdog-slot capture. No retry/STAGE/install/motion; restored RO/query/3held, metadata/rollback intact; business/Agent2111728 unchanged.",
-      "execution_notes": "Evidence chain passed for one IWDG-interrupted attempt; task-level added reader fields not target-validated. Does not certify full OTA or formal ota_pc CLI real-target integration."
+      "execution_notes": "Evidence chain passed for one IWDG-interrupted attempt; task-level added reader fields not target-validated. Does not certify full OTA or formal ota_pc CLI real-target integration.",
+      "localize_20261106": "One actual2bd full upload/FINISH174.357s/readback/abort/EXIT passed; only DIAG late_count0->1 so realtime acceptance failed, no reset. Offline9709 duplicate-text mitigation host86/86/builds passed, not deployed; no deadline/watchdog changes."
+    },
+    {
+      "id": "OTA-TC21",
+      "name": "ROS诊断分支不执行重复周期文本且保留旧配置",
+      "requirements": [
+        "REQ-09",
+        "OTA-REQ17"
+      ],
+      "status": "passed",
+      "environment": "主机抽取实际task_tick诊断分支，真实头文件/输出计数桩，非UART耗时仿真",
+      "files": [
+        "tests/test_diag_dispatch.py",
+        "app/tasks.c"
+      ],
+      "evidence": [
+        "docs/ota/evidence/20261106-watchdog-localize/summary.json"
+      ]
+    },
+    {
+      "id": "OTA-TC21H",
+      "name": "上传维护期间各受监督周期任务不超期",
+      "requirements": [
+        "REQ-09",
+        "OTA-REQ17"
+      ],
+      "status": "failed",
+      "environment": "实板2bd/PC只读心跳/一次完整上传，基准和末尾计数差",
+      "files": [
+        "tools/ota_finish_capture.py",
+        "docs/ota/13-独立下载通道与坏包验证方案.md"
+      ],
+      "evidence": [
+        "docs/ota/evidence/20261106-watchdog-localize/summary.json"
+      ],
+      "execution_notes": "DIAG(id7) deadline500000us count0->1, other slots0, no reset; new9709 candidate not_run. Passing requires no new late/unhealthy counts during bounded test, not merely no reset."
+    },
+    {
+      "id": "OTA-TC17H-A",
+      "name": "静止准入下正常完整上传校验、读回、取消及退出子案例",
+      "requirements": [
+        "OTA-REQ17"
+      ],
+      "status": "passed",
+      "environment": "本轮2bd静止/急停/新鲜准入，真实包，独立服务+增强PC只读采集；不替代16H全部IN03恢复前置",
+      "files": [
+        "tools/ota_finish_capture.py",
+        "docs/ota/13-独立下载通道与坏包验证方案.md"
+      ],
+      "evidence": [
+        "docs/ota/evidence/20261106-watchdog-localize/summary.json"
+      ],
+      "execution_notes": "Single complete normal flow174.357s, FINISH ACK+physical package match, metadata/rollback unchanged, explicit EXIT RECOVERY; DIAG deadline failure tracked separately OTA-TC21H. Parent17H and production OTA not complete."
     }
   ],
   "packages": [
@@ -16816,7 +16882,7 @@
       "files": [
         "docs/ota/13-独立下载通道与坏包验证方案.md"
       ],
-      "status": "FINISH_IWDG_reset_confirmed_exact_task_root_cause_pending",
+      "status": "normal_upload_passed_DIAG_deadline_failed_mitigation_offline",
       "completion_definition": "主机与构建证据和实板证据分别记录；未烧录不算实板完成",
       "evidence": [
         "docs/ota/evidence/20261104-maintenance-upload/summary.json",
@@ -16827,21 +16893,23 @@
         "docs/ota/evidence/20261105-full1e3-lease/summary.json",
         "docs/ota/evidence/20261105-upload-budget300/summary.json",
         "docs/ota/evidence/20261105-budget300-target/summary.json",
-        "docs/ota/evidence/20261105-finish-IWDG-target/summary.json"
+        "docs/ota/evidence/20261105-finish-IWDG-target/summary.json",
+        "docs/ota/evidence/20261106-watchdog-localize/summary.json"
       ],
       "stage_status": {
         "design": "implemented",
         "code": "implemented",
-        "host": "84_of_84_passed",
+        "host": "86_of_86_passed",
         "target_build": "upload_and_QUERY_compat_passed",
-        "hardware": "2bd_flash_60held_full_body_readback_passed_FINISH_IWDG_failed_evidence_chain_passed"
+        "hardware": "2bd_one_normal_full_upload_passed_DIAG_late_once_9709_not_deployed"
       },
       "execution_notes": "20261105 installedc7 flash/60held passed; full upload failed network TX; FAULT held, BMS/Agent offline, no EXIT or retry. OfflineHAL fix1e3a74f9 host84/84 and builds passed, not deployed.",
       "recovery_followup": "20261105 controlledC7 reset restored fresh BMS; standard1e3 flash/readback/60held passed;20 readonlyQUERY and12 held/BMS/Agent samples passed, TX progressing/timeouts0/TCH correct; no upload this stage. Complete OTA remains pending.",
       "full_upload_followup": "20261105 actual1e3 full upload failed near120s: BEGIN29.961s/DATA87.317s/ACK274880B, noFINISH; lease expiry strongly supported, no exact cause frozen. Metadata/rollback unchanged; explicit EXIT reconciled to RECOVERY; final strict held and QUERY passed, query-only restored; no install/retry/motion.",
       "budget300_followup": "User approved300s lab lease. Implemented in new457b8e5d; host84/84, upload/query/Boot builds passed. Device90/control360/PC420s; safety/idle30s unchanged. Not deployed; target complete upload still failed on previous1e3, new build not_run.",
       "budget300_target_followup": "20261105 installed457b8e5d/readback/60held passed. Single full body350484B ACKed (BEGIN30.016s/DATA106.449s), FINISH90.087s timeout, no retry/STAGE/install/motion. SWD complete350548B package exact and fresh metadata/rollback unchanged. First-failure terminal RAM not captured before intervening NRST; trigger unconfirmed. Restored query-only, final ESTOP/permits0/NORMAL owner0/busy0/QUERY passed. Complete OTA remains failed.",
-      "IWDG_followup": "20261105 installed2bd/readback/60held passed. Single full body351508B ACK and package SWD match. FINISH CRC still active192768B, supervisor healthy->false, then reset flags10->18 PIN|IWDG and tickrestart captured; no FINISH return/emit. Exact missed task/trigger pending watchdog-slot capture. No retry/STAGE/install/motion; restored RO/query/3held, metadata/rollback intact; business/Agent2111728 unchanged."
+      "IWDG_followup": "20261105 installed2bd/readback/60held passed. Single full body351508B ACK and package SWD match. FINISH CRC still active192768B, supervisor healthy->false, then reset flags10->18 PIN|IWDG and tickrestart captured; no FINISH return/emit. Exact missed task/trigger pending watchdog-slot capture. No retry/STAGE/install/motion; restored RO/query/3held, metadata/rollback intact; business/Agent2111728 unchanged.",
+      "localize_20261106": "One actual2bd full upload/FINISH174.357s/readback/abort/EXIT passed; only DIAG late_count0->1 so realtime acceptance failed, no reset. Offline9709 duplicate-text mitigation host86/86/builds passed, not deployed; no deadline/watchdog changes."
     },
     {
       "id": "OTA-WP08B",
@@ -16854,7 +16922,8 @@
         "OTA-TC16",
         "OTA-TC16H",
         "OTA-TC17",
-        "OTA-TC17H"
+        "OTA-TC17H",
+        "OTA-TC17H-A"
       ],
       "packages": [
         "OTA-WP08A"
@@ -16862,7 +16931,7 @@
       "files": [
         "docs/ota/13-独立下载通道与坏包验证方案.md"
       ],
-      "status": "FINISH_IWDG_reset_confirmed_exact_task_root_cause_pending",
+      "status": "normal_upload_passed_DIAG_deadline_failed_mitigation_offline",
       "completion_definition": "主机与构建证据和实板证据分别记录；未烧录不算实板完成",
       "evidence": [
         "docs/ota/evidence/20261104-maintenance-upload/summary.json",
@@ -16874,14 +16943,15 @@
         "docs/ota/evidence/20261105-upload-budget300/summary.json",
         "docs/ota/evidence/20261105-budget300-target/summary.json",
         "docs/ota/evidence/20261105-finish-diagnostics/summary.json",
-        "docs/ota/evidence/20261105-finish-IWDG-target/summary.json"
+        "docs/ota/evidence/20261105-finish-IWDG-target/summary.json",
+        "docs/ota/evidence/20261106-watchdog-localize/summary.json"
       ],
       "stage_status": {
         "design": "implemented",
         "code": "implemented",
-        "host": "84_of_84_passed",
+        "host": "86_of_86_passed",
         "target_build": "upload_and_QUERY_compat_passed",
-        "hardware": "2bd_flash_60held_full_body_readback_passed_FINISH_IWDG_failed_evidence_chain_passed"
+        "hardware": "2bd_one_normal_full_upload_passed_DIAG_late_once_9709_not_deployed"
       },
       "execution_notes": "20261105 installedc7 flash/60held passed; full upload failed network TX; FAULT held, BMS/Agent offline, no EXIT or retry. OfflineHAL fix1e3a74f9 host84/84 and builds passed, not deployed.",
       "recovery_followup": "20261105 controlledC7 reset restored fresh BMS; standard1e3 flash/readback/60held passed;20 readonlyQUERY and12 held/BMS/Agent samples passed, TX progressing/timeouts0/TCH correct; no upload this stage. Complete OTA remains pending.",
@@ -16889,7 +16959,8 @@
       "budget300_followup": "User approved300s lab lease. Implemented in new457b8e5d; host84/84, upload/query/Boot builds passed. Device90/control360/PC420s; safety/idle30s unchanged. Not deployed; target complete upload still failed on previous1e3, new build not_run.",
       "budget300_target_followup": "20261105 installed457b8e5d/readback/60held passed. Single full body350484B ACKed (BEGIN30.016s/DATA106.449s), FINISH90.087s timeout, no retry/STAGE/install/motion. SWD complete350548B package exact and fresh metadata/rollback unchanged. First-failure terminal RAM not captured before intervening NRST; trigger unconfirmed. Restored query-only, final ESTOP/permits0/NORMAL owner0/busy0/QUERY passed. Complete OTA remains failed.",
       "finish_diagnostics": "Implemented passive trace and incremental PC evidence; host85/85 and builds passed; new2bd not deployed, timeout cause not established.",
-      "IWDG_followup": "20261105 installed2bd/readback/60held passed. Single full body351508B ACK and package SWD match. FINISH CRC still active192768B, supervisor healthy->false, then reset flags10->18 PIN|IWDG and tickrestart captured; no FINISH return/emit. Exact missed task/trigger pending watchdog-slot capture. No retry/STAGE/install/motion; restored RO/query/3held, metadata/rollback intact; business/Agent2111728 unchanged."
+      "IWDG_followup": "20261105 installed2bd/readback/60held passed. Single full body351508B ACK and package SWD match. FINISH CRC still active192768B, supervisor healthy->false, then reset flags10->18 PIN|IWDG and tickrestart captured; no FINISH return/emit. Exact missed task/trigger pending watchdog-slot capture. No retry/STAGE/install/motion; restored RO/query/3held, metadata/rollback intact; business/Agent2111728 unchanged.",
+      "localize_20261106": "One actual2bd full upload/FINISH174.357s/readback/abort/EXIT passed; only DIAG late_count0->1 so realtime acceptance failed, no reset. Offline9709 duplicate-text mitigation host86/86/builds passed, not deployed; no deadline/watchdog changes."
     },
     {
       "id": "OTA-WP08C",
@@ -16905,7 +16976,10 @@
         "OTA-TC17H",
         "OTA-TC18",
         "OTA-TC20",
-        "OTA-TC20H"
+        "OTA-TC20H",
+        "OTA-TC21",
+        "OTA-TC21H",
+        "OTA-TC17H-A"
       ],
       "packages": [
         "OTA-WP08B"
@@ -16913,7 +16987,7 @@
       "files": [
         "docs/ota/13-独立下载通道与坏包验证方案.md"
       ],
-      "status": "FINISH_IWDG_reset_confirmed_exact_task_root_cause_pending",
+      "status": "normal_upload_passed_DIAG_deadline_failed_mitigation_offline",
       "completion_definition": "主机与构建证据和实板证据分别记录；未烧录不算实板完成",
       "evidence": [
         "docs/ota/evidence/20261104-maintenance-upload/summary.json",
@@ -16926,14 +17000,15 @@
         "docs/ota/evidence/20261105-upload-budget300/summary.json",
         "docs/ota/evidence/20261105-budget300-target/summary.json",
         "docs/ota/evidence/20261105-finish-diagnostics/summary.json",
-        "docs/ota/evidence/20261105-finish-IWDG-target/summary.json"
+        "docs/ota/evidence/20261105-finish-IWDG-target/summary.json",
+        "docs/ota/evidence/20261106-watchdog-localize/summary.json"
       ],
       "stage_status": {
         "design": "implemented",
         "code": "implemented",
-        "host": "84_of_84_passed",
+        "host": "86_of_86_passed",
         "target_build": "upload_and_QUERY_compat_passed",
-        "hardware": "2bd_flash_60held_full_body_readback_passed_FINISH_IWDG_failed_evidence_chain_passed"
+        "hardware": "2bd_one_normal_full_upload_passed_DIAG_late_once_9709_not_deployed"
       },
       "execution_notes": "20261105 installedc7 flash/60held passed; full upload failed network TX; FAULT held, BMS/Agent offline, no EXIT or retry. OfflineHAL fix1e3a74f9 host84/84 and builds passed, not deployed.",
       "recovery_followup": "20261105 controlledC7 reset restored fresh BMS; standard1e3 flash/readback/60held passed;20 readonlyQUERY and12 held/BMS/Agent samples passed, TX progressing/timeouts0/TCH correct; no upload this stage. Complete OTA remains pending.",
@@ -16941,7 +17016,8 @@
       "budget300_followup": "User approved300s lab lease. Implemented in new457b8e5d; host84/84, upload/query/Boot builds passed. Device90/control360/PC420s; safety/idle30s unchanged. Not deployed; target complete upload still failed on previous1e3, new build not_run.",
       "budget300_target_followup": "20261105 installed457b8e5d/readback/60held passed. Single full body350484B ACKed (BEGIN30.016s/DATA106.449s), FINISH90.087s timeout, no retry/STAGE/install/motion. SWD complete350548B package exact and fresh metadata/rollback unchanged. First-failure terminal RAM not captured before intervening NRST; trigger unconfirmed. Restored query-only, final ESTOP/permits0/NORMAL owner0/busy0/QUERY passed. Complete OTA remains failed.",
       "finish_diagnostics": "Implemented passive trace and incremental PC evidence; host85/85 and builds passed; new2bd not deployed, timeout cause not established.",
-      "IWDG_followup": "20261105 installed2bd/readback/60held passed. Single full body351508B ACK and package SWD match. FINISH CRC still active192768B, supervisor healthy->false, then reset flags10->18 PIN|IWDG and tickrestart captured; no FINISH return/emit. Exact missed task/trigger pending watchdog-slot capture. No retry/STAGE/install/motion; restored RO/query/3held, metadata/rollback intact; business/Agent2111728 unchanged."
+      "IWDG_followup": "20261105 installed2bd/readback/60held passed. Single full body351508B ACK and package SWD match. FINISH CRC still active192768B, supervisor healthy->false, then reset flags10->18 PIN|IWDG and tickrestart captured; no FINISH return/emit. Exact missed task/trigger pending watchdog-slot capture. No retry/STAGE/install/motion; restored RO/query/3held, metadata/rollback intact; business/Agent2111728 unchanged.",
+      "localize_20261106": "One actual2bd full upload/FINISH174.357s/readback/abort/EXIT passed; only DIAG late_count0->1 so realtime acceptance failed, no reset. Offline9709 duplicate-text mitigation host86/86/builds passed, not deployed; no deadline/watchdog changes."
     }
   ],
   "planned_files": [
@@ -16986,5 +17062,5 @@
     "previous_query_bundle": "historical_not_current",
     "evidence": "docs/ota/evidence/20261030-merge-5551/summary.json"
   },
-  "current_ota_delivery_policy": "20261105 installed2bd/readback/60held passed. Single full body351508B ACK and package SWD match. FINISH CRC still active192768B, supervisor healthy->false, then reset flags10->18 PIN|IWDG and tickrestart captured; no FINISH return/emit. Exact missed task/trigger pending watchdog-slot capture. No retry/STAGE/install/motion; restored RO/query/3held, metadata/rollback intact; business/Agent2111728 unchanged. Additional PC watchdog/CPU/RTOS/HALms observer fields prepared offline, targeted1/1 and layout passed, no second upload or MCU change."
+  "current_ota_delivery_policy": "Actual2bd one real full upload FINISH174.357s +physical readback/abort/EXIT passed on20261106; DIAG late_count0->1, other slots0, no reset. RECOVERY/ESTOP/permits0, RO service restored, business/Agent unchanged; local IN03 remains required. New9709 diagnostic-text mitigation host86/86 and upload/query builds passed offline only, not a proven root fix or hardware-qualified. Independent stale-now watchdog counterexample recorded separately, not attributed as field cause."
 }

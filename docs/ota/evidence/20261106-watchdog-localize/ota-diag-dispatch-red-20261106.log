@@ -1,0 +1,18 @@
+F.
+======================================================================
+FAIL: test_ROS_diag_keeps_tick_without_periodic_text (__main__.DiagDispatchTests.test_ROS_diag_keeps_tick_without_periodic_text)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\200 project\45 AMR\firmware-ota\tests\test_diag_dispatch.py", line 49, in test_ROS_diag_keeps_tick_without_periodic_text
+    self.check_profile(1,0)
+    ~~~~~~~~~~~~~~~~~~^^^^^
+  File "E:\200 project\45 AMR\firmware-ota\tests\test_diag_dispatch.py", line 46, in check_profile
+    self.assertEqual(result.returncode,0,result.stderr)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : ticks=2 prints=3
+
+
+----------------------------------------------------------------------
+Ran 2 tests in 1.281s
+
+FAILED (failures=1)

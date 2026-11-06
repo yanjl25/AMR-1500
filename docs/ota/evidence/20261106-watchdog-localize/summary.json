@@ -1,0 +1,200 @@
+{
+  "date": "2026-11-06",
+  "actual_installed": "0x2bd6095c",
+  "actual_reader_source": "e90231f",
+  "reader_sha256": "96a79c94319968b1b0eb47d0827fca00c32a346b0a55787431079cec226574aa",
+  "flash_or_manual_reset": false,
+  "attempts": 1,
+  "normal_upload": "PASS_one_real_full_upload_FINISH_and_physical_readback_then_abort_and_explicit_EXIT",
+  "job": "73e828e2bffd4f5795754af8f896c132",
+  "transfer_metrics": {
+    "phases": {
+      "query": {
+        "requests": 1,
+        "elapsed_s": 0.01914891100022942,
+        "max_request_s": 0.01914891100022942
+      },
+      "maintenance_status": {
+        "requests": 1,
+        "elapsed_s": 0.0012172879942227155,
+        "max_request_s": 0.0012172879942227155
+      },
+      "begin": {
+        "requests": 1,
+        "elapsed_s": 28.01999088100274,
+        "max_request_s": 28.01999088100274
+      },
+      "data": {
+        "requests": 1374,
+        "elapsed_s": 106.97418973624008,
+        "max_request_s": 0.09725946899561677
+      },
+      "finish": {
+        "requests": 1,
+        "elapsed_s": 39.2680776490015,
+        "max_request_s": 39.2680776490015
+      }
+    },
+    "acknowledged_bytes": 351508,
+    "elapsed_s": 174.3567613119958
+  },
+  "complete_package_bytes": 351572,
+  "physical_readback": "full package exact; paddingFF; metadata8KiB and entire rollback1MiB unchanged to fresh pre baseline; resources restored",
+  "watchdog": "FAIL_existing500ms DIAG deadline; only id7 diag late_count0->1, unhealthy0->1; recovered, no reset this attempt, remaining slots0",
+  "first_late_PC_elapsed_s": 194.0142018001061,
+  "late_counts": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0
+  ],
+  "capture_samples": 375,
+  "capture_end": {
+    "event": "capture_ended",
+    "samples": 375,
+    "elapsed_s": 226.9169370001182,
+    "triggered": true,
+    "control_terminal_observed": true
+  },
+  "first_late_snapshot_note": "count increment retained but current healthy already1; non-atomic stream cannot pinpoint the failing check instruction. Heartbeat stop/resume and counts support DIAG missed deadline; not proof of exact blocking call.",
+  "CPU_RTOS_faults": "all samples CPU cfsr/hfsr0, RTOSkind0",
+  "direct_previous_IWDG_cause": "previous IWDG evidence preserved; current success does not prove recurrence fixed or that DIAG caused prior reset",
+  "static_analysis": "ROS diag_tick early-return is followed by unconditional startup/DMX periodic printf in task dispatcher. ROS net log redirects to blocking UART. Blocking risk identified, exact field call not frozen.",
+  "offline_candidate": {
+    "version": "0x9709b3e0",
+    "query_version": "0x5897ffff",
+    "app_bytes": 350852,
+    "app_crc32": "49bc1dc8",
+    "change": "guard duplicate dispatcher periodic text with !AMR_ENABLE_VELOCITY_TOPICS; diag_tick LED/button/fault behavior and legacy prints preserved",
+    "test_red_green": "actual extracted C case: ROS printed3 initially (red), after guard ROS0 and legacy3, tick called twice; full host86/86 and upload/query builds passed",
+    "deployed": false,
+    "hardware_verified": false,
+    "limits": "candidate reduces confirmed duplicate synchronous IO; not established as complete IWDG root fix; watchdog/timeouts untouched"
+  },
+  "independent_host_probe": "actual watchdog source misclassifies a later CANOPEN heartbeat against earlier now (before1/stale0/fresh1). Not matched to target late counts (CANOPEN0/DIAG1), do not substitute as current root cause or auto change watchdog semantics.",
+  "final": "explicit EXIT RECOVERY/owner0/busy0/local confirmation required; exactHEX+3held passed, ESTOP/permits0; QUERY active2bd/CONFIRMED generation1/no candidate; independent service RO",
+  "service": {
+    "id": "a0d727b83c646a9b9ec6e0152105b53fb20dfe1c863104039f6c0e721ce4d61a",
+    "business_unchanged_whole_window": true,
+    "Agent": "2111728"
+  },
+  "pending": "DIAG blocking location/zero late count on candidate and repeated/long-run latency acceptance; cancel/disconnect/bad package/installation scope still separate",
+  "raw_files": [
+    {
+      "file": "ota-wd-localize-capture-20261106.log",
+      "bytes": 234,
+      "sha256": "252082a1d9f535284f4c915d40d32802ac43d7617608468ffe03eef12a4a459f"
+    },
+    {
+      "file": "ota-wd-localize-deploy-20261106.json",
+      "bytes": 1092,
+      "sha256": "d9d442b41db36f2f1f49ee513d8c7c0a8af109a19fdd94c5afd5a280786c187c"
+    },
+    {
+      "file": "ota-wd-localize-final-health-20261106.json",
+      "bytes": 119358,
+      "sha256": "f16615b34171b6df21bdef1f386e5f5c9877e99adfb9bcae4f90e7c14f18af32"
+    },
+    {
+      "file": "ota-wd-localize-final-health-20261106.log",
+      "bytes": 147,
+      "sha256": "3ed01b887cf44386a1c290f165834b31afc42458900f31ef0c7f80ae5938c146"
+    },
+    {
+      "file": "ota-wd-localize-final-readonly-20261106.json",
+      "bytes": 1489,
+      "sha256": "557f66c2d629987b43b8dc289317950f194a78f23f12896162e77793f46cb412"
+    },
+    {
+      "file": "ota-wd-localize-job-stop-20261106.json",
+      "bytes": 2153,
+      "sha256": "de0633bf2b374da0b22dd009c7dbcd82a0b61f9c05f286e1e9bf0fc0526962dc"
+    },
+    {
+      "file": "ota-wd-localize-network-20261106.jsonl",
+      "bytes": 5650,
+      "sha256": "08cdcf9b1542498b9d869d34091f87bc25c094a06d919a07f16a92018f99629e"
+    },
+    {
+      "file": "ota-wd-localize-network-result-20261106.json",
+      "bytes": 36,
+      "sha256": "366e52e92a664e70b17be5bf99288ed70111d1a534534cf8161e8081a6fe96cb"
+    },
+    {
+      "file": "ota-wd-localize-nor-post-20261106.log",
+      "bytes": 2035,
+      "sha256": "8d81b2c5c9a16989750f5e4d7ec403e5351775e97bd37c320c7383016dd939a1"
+    },
+    {
+      "file": "ota-wd-localize-nor-pre-20261106.log",
+      "bytes": 2586,
+      "sha256": "99fdd6eb7ed3e652212ab2c93cc8fa88468a2f3fcb682af590376f35eae6e3bf"
+    },
+    {
+      "file": "ota-wd-localize-preflight-20261106.json",
+      "bytes": 118782,
+      "sha256": "61391d231e53362eb8d5d5609086dc30aabce2063b3e3750f8d438f93575722b"
+    },
+    {
+      "file": "ota-wd-localize-preflight-20261106.log",
+      "bytes": 144,
+      "sha256": "ab45a4204ac0d8e05a351e302d05fb603bd8e87491f6b73432aa3eafa499dda2"
+    },
+    {
+      "file": "ota-wd-localize-stop-before-20261106.json",
+      "bytes": 1119,
+      "sha256": "2a48c673e17bf68d64f20bff80fd478c74aff4bdd8420fe93f380e209a582748"
+    },
+    {
+      "file": "ota-wd-localize-target-20261106.first-event.json",
+      "bytes": 28002,
+      "sha256": "8657701020fb5dfae388ab6380f06b594c87998f1e6693108229766c6118242e"
+    },
+    {
+      "file": "ota-wd-localize-target-20261106.jsonl",
+      "bytes": 5823136,
+      "sha256": "4bb16e830b9c578db92ba66c8c6fc0f1ed00da402eb9975a0c80364277173dbf"
+    },
+    {
+      "file": "ota-diag-dispatch-host-20261106.log",
+      "bytes": 9485,
+      "sha256": "6d62003beb54c8b0965c99a3d7bd8fffcc72702e4046788ab367548e9b569c96"
+    },
+    {
+      "file": "ota-diag-dispatch-query-build-20261106.log",
+      "bytes": 12045,
+      "sha256": "48e1a957af9d7265d6ad3ae2a9c108cb3f1856fa9816caa7e0be5e4752271022"
+    },
+    {
+      "file": "ota-diag-dispatch-red-20261106.log",
+      "bytes": 884,
+      "sha256": "e767f6034c072bb86895b3f2bf0af0da8004bea32f2b1a743caeb7950cd6b6f2"
+    },
+    {
+      "file": "ota-diag-dispatch-upload-build-20261106.log",
+      "bytes": 12150,
+      "sha256": "6246aebced6ae5fb9af7861b43315e4dd7798b6df90aa1de0326a2b190f52d29"
+    },
+    {
+      "file": "watchdog_stale_now_probe_20261106.c",
+      "bytes": 684,
+      "sha256": "42784e660d68067c54901037e12816a158fcb2e55893b667299620dcdff08b5b"
+    },
+    {
+      "file": "watchdog-stale-now-probe-20261106.json",
+      "bytes": 82,
+      "sha256": "58bf74333638af89a902b5ecdd987a7e934b37c768be89b9ae9d04713e94e1a9"
+    },
+    {
+      "file": "maintenance_nor_read_wd_20261106.py",
+      "bytes": 3587,
+      "sha256": "3e618958e0645ac5bc44ee7f54099c574d5d2559d6f2e4aa605178b30447c52f"
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+{
+  "stdout": "{\"service_id\": \"758f595479bcf9ee0904d41bf83947d4b6e72608002f357a9d5c85e1d8f5fdd9\", \"business\": {\"/ros2_humble_arm64\": {\"id\": \"614b9d23f2ff0dc13b330bc159fdc8498e8021d11df5cbdc8c059736d4dc8f3d\", \"started\": \"2026-11-05T08:38:15.103558671Z\"}, \"/amr-navigation\": {\"id\": \"9b2fb7c6d08bf9c90e4d04adc8d7448ee1eee3406dbaaabbec9fc3e1adbdc1dd\", \"started\": \"2026-11-05T07:25:43.291024872Z\"}, \"/amr-manage\": {\"id\": \"709a3f027e7ce0cbec36bed88d5909f2ecc0b2a67aa2415801795abca66394f3\", \"started\": \"2026-11-05T07:27:01.209947466Z\"}, \"/amr-hmi\": {\"id\": \"df634213a8b9d70c12f50fa87e2b0571c7bb586510b59ca8de5b4e1517d986de\", \"started\": \"2026-11-05T06:18:08.550048751Z\"}, \"/amr-lidar\": {\"id\": \"9f8486cd1aa8d76e286794dd53a6977de257e66ac8e6ec0fb69e8320c399a6b3\", \"started\": \"2026-11-05T06:18:08.901419428Z\"}, \"/amr-slam\": {\"id\": \"ecffc0147a51f8bbf2804899b52a8e860dd3567a161353f850383c160075bcbc\", \"started\": \"2026-11-05T08:07:42.902302701Z\"}}, \"Agent\": \"2111728\", \"business_unchanged\": true}\n",
+  "stderr": "",
+  "exit": 0
+}

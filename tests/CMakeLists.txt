@@ -402,6 +402,8 @@ endforeach()
 # interpreter must fail configuration rather than silently omit these checks.
 find_package(Python3 COMPONENTS Interpreter REQUIRED)
 if(NOT MSVC)
+    add_test(NAME diag_dispatch COMMAND ${Python3_EXECUTABLE}
+        ${CMAKE_CURRENT_SOURCE_DIR}/test_diag_dispatch.py ${CMAKE_C_COMPILER})
     add_test(NAME ota_tcp_resources COMMAND ${Python3_EXECUTABLE}
         ${CMAKE_CURRENT_SOURCE_DIR}/test_ota_tcp_resources.py ${CMAKE_C_COMPILER})
 endif()

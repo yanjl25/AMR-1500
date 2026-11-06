@@ -3475,6 +3475,10 @@ static void task_tick(const amr_task_desc_t *d)
     switch (d->id) {
         case AMR_WD_DIAG:
             diag_tick();
+#if !AMR_ENABLE_VELOCITY_TOPICS
+            /* ROS profiles already publish numeric status in one place.
+             * Keep diag_tick's LED/button/fault handling, but do not re-add
+             * synchronous periodic UART output after its ROS early return. */
 #if defined(AMR_ENABLE_STARTUP_SUPERVISOR) && AMR_ENABLE_STARTUP_SUPERVISOR
             {
                 static amr_startup_status_t startup;
@@ -3538,6 +3542,7 @@ static void task_tick(const amr_task_desc_t *d)
                （EEPROM + W25Q128）。
                2026-09-30 更正：此处原为「TODO(P5): 环形缓冲、事件记录、掉电保护」，
                前两项其实早就做完了，标记却没销 —— 典型的"阶段号掩盖真实状态"。 */
+#endif
             break;
 
         case AMR_WD_SAFETY:
