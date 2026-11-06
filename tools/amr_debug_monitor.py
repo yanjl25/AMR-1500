@@ -54,6 +54,9 @@ def main(argv=None):
     qos = QoSProfile(depth=1, history=HistoryPolicy.KEEP_LAST,
                      reliability=ReliabilityPolicy.BEST_EFFORT,
                      durability=DurabilityPolicy.VOLATILE)
+    command_qos = QoSProfile(depth=64, history=HistoryPolicy.KEEP_LAST,
+                             reliability=ReliabilityPolicy.BEST_EFFORT,
+                             durability=DurabilityPolicy.VOLATILE)
     gate, subs, counts = VersionGate(args.build_id), {}, {}
     started = time.monotonic()
     good_diagnostics = 0
@@ -84,7 +87,8 @@ def main(argv=None):
                 def receive(msg, topic=topic):
                     if gate.fresh(time.monotonic()):
                         save(topic, msg)
-                subs[topic] = node.create_subscription(kind, topic, receive, qos)
+                subscription_qos = command_qos if topic in ('/cmd_vel', '/mechanism_cmd') else qos
+                subs[topic] = node.create_subscription(kind, topic, receive, subscription_qos)
 
         def diagnostic(msg):
             nonlocal good_diagnostics
