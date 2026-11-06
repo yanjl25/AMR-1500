@@ -1,0 +1,109 @@
+{
+  "incoming": "9ee2b53ffb4816091feca41d26d6dd7ad592ac64",
+  "merge": "8d0d7a4",
+  "date": "2026-11-06",
+  "installed": "0xc24a51ad",
+  "application_bytes": 350932,
+  "application_crc32": "0xacccccbd",
+  "host": "87/87 passed; initial traceability-only failure read unresolved JSON conflict, repaired and full suite repeated",
+  "target_build": "IntegrationUpload and offset layout PASS",
+  "flash": {
+    "plan": {
+      "new_version": "0xc24a51ad",
+      "old_version": "0x9709b3e0",
+      "internal_range": "0x08000000..0x0807ffff",
+      "nor_range": "0x700000..0x701fff",
+      "upper_internal_preserved": true,
+      "other_nor_written": false,
+      "options_written": false,
+      "fresh_backup_scope": "full internal 1MiB + overwritten NOR 8KiB only",
+      "new_application_policy": "integration-upload"
+    },
+    "execute": true,
+    "status": "PASS_flash_readback_and_60_samples_held_no_motion_test"
+  },
+  "query": {
+    "stdout": "{\"service_id\": \"968d0099b1a1b0a88dceeff7bb11c12af7dbb436d124a588558bd9f3e1484416\", \"query_only\": true, \"query\": {\"upload_state\": 0, \"received\": 0, \"next_sequence\": 0, \"persistent_state\": 1, \"generation\": 1, \"active_version\": 3259650477, \"active_crc32\": 2899102909, \"candidate_version\": 0, \"candidate_crc32\": 0, \"candidate_bytes\": 0, \"interface\": 401, \"app_base\": 134283264, \"boot_abi\": 2, \"board_class\": 4094099457, \"capabilities\": 27}}\n",
+    "stderr": "",
+    "exit": 0
+  },
+  "not_tested": [
+    "combined motion",
+    "OTA upload with new version",
+    "installation",
+    "DIAG deadline fix"
+  ],
+  "scope": "No motion/IN03; only independent OTA service stopped and restored, no business or Agent commands",
+  "raw_files": [
+    {
+      "file": ".gitattributes",
+      "bytes": 9,
+      "sha256": "8b9c3028d6467ff3be7c793141927841d70f47f52d0590677438f488ca154992"
+    },
+    {
+      "file": "flash-after.json",
+      "bytes": 2321576,
+      "sha256": "fbcb6907f358503ccb2b2a8ecdc3aa278fa1f5f7a93122ca6f34e186e5d8ec25"
+    },
+    {
+      "file": "flash-backup.json",
+      "bytes": 8169,
+      "sha256": "d1c10c0d46b8fbf1d29369900f6e234aacc2434598cfa02942ea1f1376068c33"
+    },
+    {
+      "file": "flash-before.json",
+      "bytes": 118839,
+      "sha256": "9d0856db5973e0216deb2c7135f0ad595e132635c4d779ce871b01e2a7c8c93b"
+    },
+    {
+      "file": "flash-internal-install.json",
+      "bytes": 595,
+      "sha256": "f1b5b076dc969549b4047b5f9eaf37696e2cb4c8d21de4686951255851b02397"
+    },
+    {
+      "file": "flash-metadata-install.json",
+      "bytes": 13723,
+      "sha256": "50f4e33f4060d6e5a7bff405232c18eb6dda9eb51a4da15b89a7c4f3d84d5256"
+    },
+    {
+      "file": "flash-result.json",
+      "bytes": 504,
+      "sha256": "9cb97f03734ec39f72b2937cc08d81bc76dc347eec43ad9286639bdc847b9b05"
+    },
+    {
+      "file": "flash-startup-resume.json",
+      "bytes": 2387,
+      "sha256": "0e29940aa6473541056c57609aadb23107c7f8e7e1906524f9d76b0e80fdbef1"
+    },
+    {
+      "file": "merge-9ee2b53-final-query.json",
+      "bytes": 527,
+      "sha256": "c7b8db34507f279f25c21623c4e0bceed95a41097b4d7bbe5b4499d8405f3da8"
+    },
+    {
+      "file": "merge-9ee2b53-flash-20261106.log",
+      "bytes": 593,
+      "sha256": "435512748087c76823bc3c11aa059ff583335eff1fee85afa228030cddffc664"
+    },
+    {
+      "file": "merge-9ee2b53-host-final.log",
+      "bytes": 9598,
+      "sha256": "5d6ddddc86d6ca1ffc35a5a300432e2363406a5d3aa231de3f7dc5abc1c47c5f"
+    },
+    {
+      "file": "merge-9ee2b53-host.log",
+      "bytes": 10647,
+      "sha256": "4757db24c1813526ddc839a864f03e25530fa489088f7ea8932cc78a1a675e1e"
+    },
+    {
+      "file": "merge-9ee2b53-service-stop.json",
+      "bytes": 243,
+      "sha256": "7d7ccd96951232d2aceeeb7bdc549df0e89924b982fdb4b39042fc79e6b6cb1b"
+    },
+    {
+      "file": "merge-9ee2b53-upload.log",
+      "bytes": 12150,
+      "sha256": "a26a0991436580059069aa34181f15f7980c25c58fd83d71a1a1d796fd25f294"
+    }
+  ]
+}

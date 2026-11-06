@@ -1,0 +1,5 @@
+{
+  "stdout": "{\"service_id\": \"968d0099b1a1b0a88dceeff7bb11c12af7dbb436d124a588558bd9f3e1484416\", \"query_only\": true, \"query\": {\"upload_state\": 0, \"received\": 0, \"next_sequence\": 0, \"persistent_state\": 1, \"generation\": 1, \"active_version\": 3259650477, \"active_crc32\": 2899102909, \"candidate_version\": 0, \"candidate_crc32\": 0, \"candidate_bytes\": 0, \"interface\": 401, \"app_base\": 134283264, \"boot_abi\": 2, \"board_class\": 4094099457, \"capabilities\": 27}}\n",
+  "stderr": "",
+  "exit": 0
+}

@@ -1,0 +1,5 @@
+{
+  "stdout": "{\"stopped\": \"968d0099b1a1b0a88dceeff7bb11c12af7dbb436d124a588558bd9f3e1484416\", \"command\": [\"serve\", \"--device\", \"192.168.58.100\", \"--device-port\", \"8890\", \"--query-only\"]}\n",
+  "stderr": "",
+  "exit": 0
+}

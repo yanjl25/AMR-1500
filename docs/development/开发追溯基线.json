@@ -17123,5 +17123,14 @@
     "evidence": "docs/ota/evidence/20261106-merge-d3ad7c3/summary.json",
     "notes": "Merged d3ad7c3: IN03/remote preserve trusted origins, neither initializes. OTA local exit-confirmation uses total accepted minus remote accepted, not HOME epoch. Host86/86 and ARM upload3c81dda1/query2f3f5aa5 layout pass, no target/flash. JUST_CONFIRMED without references needs a separate initialization entry; deployment recovery blocked.",
     "hardware_executed": false
+  },
+  "merge_9ee2b53_delivery": {
+    "incoming": "9ee2b53ffb4816091feca41d26d6dd7ad592ac64",
+    "merge": "8d0d7a4",
+    "installed": "0xc24a51ad",
+    "evidence": "docs/ota/evidence/20261106-merge-9ee2b53/summary.json",
+    "host": "87/87",
+    "hardware": "flash_readback_60held_QUERY_passed_no_motion",
+    "remaining": "reference initialization entry absent; DIAG deadline open; combined motion not_run"
   }
 }
