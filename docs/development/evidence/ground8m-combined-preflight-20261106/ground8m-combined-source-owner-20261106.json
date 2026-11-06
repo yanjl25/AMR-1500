@@ -1,0 +1,1 @@
+{"/cmd_vel": [{"node": "vision_cmd_vel_filter", "namespace": "/", "gid": "010f2641320020f100000000000012030000000000000000"}], "/mechanism_cmd": [{"node": "mechanism_controller", "namespace": "/", "gid": "010f26412d00504800000000000012030000000000000000"}]}

@@ -1,0 +1,31 @@
+{
+  "status": "ABORT_no_motion_no_publisher_created",
+  "reason": "mechanism_controller still publishes zeros at9.965Hz; GID matched",
+  "gid": "010f26412d00504800000000000012030000000000000000",
+  "user_report": "paused sending",
+  "commands_sent_by_test": 0,
+  "no_retry": true,
+  "original_stutter_cause": "not_established",
+  "raw_files": [
+    {
+      "file": ".gitattributes",
+      "sha256": "8b9c3028d6467ff3be7c793141927841d70f47f52d0590677438f488ca154992"
+    },
+    {
+      "file": "ground8m-combined-foreign-samples-20261106.json",
+      "sha256": "88b76335d28808ac41fcdf9b71f0f278d0b5266e773ca4377097a185c9d87512"
+    },
+    {
+      "file": "ground8m-combined-preflight-20261106-01.json",
+      "sha256": "89a7efef07d060fd1b52c7a4e103c1146f3e13bc89bf42d7589c2655a57825e1"
+    },
+    {
+      "file": "ground8m-combined-preflight-20261106-01.jsonl",
+      "sha256": "01187192349d46ad44040371f53a307653880433f7812b88fa986868ddc11eae"
+    },
+    {
+      "file": "ground8m-combined-source-owner-20261106.json",
+      "sha256": "989c4573c786805788025afea3e3cef126a23b098e30242ed86afd99eb484ba6"
+    }
+  ]
+}
