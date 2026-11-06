@@ -17132,5 +17132,12 @@
     "host": "87/87",
     "hardware": "flash_readback_60held_QUERY_passed_no_motion",
     "remaining": "reference initialization entry absent; DIAG deadline open; combined motion not_run"
+  },
+  "combined_motion_c24a51ad": {
+    "status": "failed_user_observed_stutter_cause_unconfirmed",
+    "condition": "straight chassis plus tray rotation",
+    "evidence": "docs/development/evidence/combined-motion-c24a51ad-20261106/summary.json",
+    "command_capture": "not_recorded_this_run; optional observer added syntax_checked_only",
+    "no_firmware_change": true
   }
 }

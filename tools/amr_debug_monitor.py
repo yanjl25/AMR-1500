@@ -32,6 +32,8 @@ def main(argv=None):
     parser.add_argument('--build-id', type=lambda value: int(value, 0), required=True,
                         help='交付清单build_id，例如0x1234abcd')
     parser.add_argument('--seconds', type=float, default=60)
+    parser.add_argument('--observe-commands', action='store_true',
+                        help='只读记录/cmd_vel与/mechanism_cmd，用于对照命令和实际反馈；不发布命令')
     parser.add_argument('--out', type=Path, required=True, help='新的JSONL记录文件')
     args = parser.parse_args(argv)
     if not 0 <= args.build_id <= 0xffffffff or not 1 <= args.seconds <= 86401:
@@ -71,9 +73,14 @@ def main(argv=None):
         def open_states():
             from amr_msgs.msg import MechanismState, SystemStatus, SafetyState, BatteryState
             from nav_msgs.msg import Odometry
-            for topic, kind in [('/mechanism_state', MechanismState), ('/system_status', SystemStatus),
+            topics = [('/mechanism_state', MechanismState), ('/system_status', SystemStatus),
                                 ('/safety_state', SafetyState), ('/battery_state', BatteryState),
-                                ('/wheel/odom', Odometry)]:
+                                ('/wheel/odom', Odometry)]
+            if args.observe_commands:
+                from geometry_msgs.msg import Twist
+                from amr_msgs.msg import MechanismCommand
+                topics += [('/cmd_vel', Twist), ('/mechanism_cmd', MechanismCommand)]
+            for topic, kind in topics:
                 def receive(msg, topic=topic):
                     if gate.fresh(time.monotonic()):
                         save(topic, msg)

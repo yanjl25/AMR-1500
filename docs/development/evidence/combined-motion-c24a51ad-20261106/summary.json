@@ -1,0 +1,118 @@
+{
+  "date": "2026-11-06",
+  "firmware": "0xc24a51ad",
+  "user_observation": "底盘直行时叠加托盘旋转，底盘卡顿、托盘旋转不干脆；判定组合动作不通过",
+  "duration_s": 175.15221208700677,
+  "counts": {
+    "/wheel/odom": 8730,
+    "/mechanism_state": 3502,
+    "/firmware_diagnostics": 176,
+    "/system_status": 876,
+    "/safety_state": 876,
+    "/battery_state": 876
+  },
+  "mechanism_transitions": [
+    {
+      "t": 0.044,
+      "m": {
+        "init_state": 4,
+        "init_reason": 0,
+        "motion_allowed": true,
+        "lift_velocity_valid": true,
+        "rotate_velocity_valid": true,
+        "lift_position_valid": true,
+        "rotate_position_valid": true,
+        "lift_fault_code": 0,
+        "rotate_fault_code": 0
+      }
+    }
+  ],
+  "system_transitions": [
+    {
+      "t": 0.093,
+      "m": {
+        "fsm": 3,
+        "agent_online": true,
+        "reset_cause_bits": 2
+      }
+    },
+    {
+      "t": 1.297,
+      "m": {
+        "fsm": 4,
+        "agent_online": true,
+        "reset_cause_bits": 2
+      }
+    },
+    {
+      "t": 10.885,
+      "m": {
+        "fsm": 3,
+        "agent_online": true,
+        "reset_cause_bits": 2
+      }
+    },
+    {
+      "t": 14.284,
+      "m": {
+        "fsm": 4,
+        "agent_online": true,
+        "reset_cause_bits": 2
+      }
+    },
+    {
+      "t": 68.682,
+      "m": {
+        "fsm": 3,
+        "agent_online": true,
+        "reset_cause_bits": 2
+      }
+    },
+    {
+      "t": 88.304,
+      "m": {
+        "fsm": 4,
+        "agent_online": true,
+        "reset_cause_bits": 2
+      }
+    },
+    {
+      "t": 92.885,
+      "m": {
+        "fsm": 3,
+        "agent_online": true,
+        "reset_cause_bits": 2
+      }
+    }
+  ],
+  "diagnostic_findings": "176个1Hz诊断样本中许可始终31/blocks0，拒绝计数未增长；CAN drop/busoff/txfailed、watchdog始终0。两轴状态有效标志始终true，无机构故障。低频诊断不能排除瞬态。",
+  "limitations": [
+    "未记录/cmd_vel和/mechanism_cmd，无法区分上游目标波动与执行停顿",
+    "无SWD/CAN总线抓包；不能凭ROS接收时间推断CAN提交时序",
+    "记录到的正确信号不覆盖现场机械运行质量"
+  ],
+  "status": "failed_user_observed_stutter_cause_unconfirmed",
+  "next": "只读工具增加--observe-commands。下一次需直行单独、旋转单独、同参数组合对照；先对齐命令/反馈和发布者，再决定是否需CAN提交时序采集，不修改保护或盲目调参。",
+  "raw_files": [
+    {
+      "file": "analysis.json",
+      "bytes": 100861,
+      "sha256": "d071dd7d8fcf7d32e70ed1321945611df3d5b9518b29902b7be645b7065fb09a"
+    },
+    {
+      "file": "c24a51ad-observation-20261106-markers.jsonl",
+      "bytes": 290,
+      "sha256": "32f7284b0f9b97d347566071f6c53ec594a3f3ae12877ed2830794b29747beb6"
+    },
+    {
+      "file": "c24a51ad-observation-20261106.jsonl",
+      "bytes": 21866122,
+      "sha256": "f3495c23ee8555559bfd6dbcc1dfae40c52486c164bdd9cb19cdb138a3c01200"
+    },
+    {
+      "file": "c24a51ad-observation-20261106.log",
+      "bytes": 2081,
+      "sha256": "0ddb33b40ffe230468c5b99101f05895d28071327637a365e0d5368f8f857ca0"
+    }
+  ]
+}
