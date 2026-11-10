@@ -25,6 +25,33 @@
 
 #include "watchdog_if.h"
 
+typedef enum {
+    AMR_WD_DIAG_IDLE, AMR_WD_DIAG_BEGIN, AMR_WD_DIAG_LED,
+    AMR_WD_DIAG_BUTTON, AMR_WD_DIAG_LOG_DUMP, AMR_WD_DIAG_FAULT_LOG,
+    AMR_WD_DIAG_TEXT, AMR_WD_DIAG_END
+} amr_wd_diag_phase_t;
+typedef struct {
+    uint32_t phase, phase_at_us, begin_us, end_us;
+    uint32_t last_duration_us, max_duration_us, max_start_interval_us, cycles;
+    bool running, seen;
+} amr_wd_diag_trace_t;
+typedef struct {
+    uint32_t last_alive_us, reports, late_count, deadline_us;
+    bool ever_alive;
+} amr_wd_frozen_slot_t;
+typedef struct {
+    uint32_t version, check_now_us, late_mask, never_started_mask, unhealthy_count;
+    amr_wd_frozen_slot_t slots[AMR_WD_COUNT];
+    amr_wd_diag_trace_t diag;
+    bool valid;
+} amr_wd_first_late_t;
+
+/* Task-context bounded RAM evidence only; never feeds or changes health.
+ * First counted deadline failure is immutable until boot-only init. Ordinary
+ * not-yet-started boot checks do not consume it. Readers copy under the lock. */
+void watchdog_service_first_late_read(amr_wd_first_late_t *out);
+void watchdog_service_diag_phase(amr_wd_diag_phase_t phase, amr_time_us_t now);
+
 /**
  * @brief 初始化健康位表。必须在启动受监督任务之前调用。
  */

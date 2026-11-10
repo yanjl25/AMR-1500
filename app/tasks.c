@@ -2501,6 +2501,7 @@ static void log_dump(void)
 
 static void diag_tick(void)
 {
+    watchdog_service_diag_phase(AMR_WD_DIAG_LED,now_us());
     const amr_eth_stats_t *eth = amr_ethernetif_stats();
     TickType_t now = xTaskGetTickCount();
     uint32_t   log_sent = 0u;
@@ -2535,16 +2536,19 @@ static void diag_tick(void)
        ⚠️ 必须**每拍**调用、放在 1 秒限流之前 —— 漏看一次"松开"就会
        让长按计时断掉（见 app/shutdown.h）。它内部用时刻差判断，
        所以这里的调用周期抖动不影响结果。 */
+    watchdog_service_diag_phase(AMR_WD_DIAG_BUTTON,now_us());
     amr_shutdown_tick(amr_safety_channel_di(AMR_DI_IN12), (uint32_t)now);
 
     /* 事件日志：启动后满 3 秒 dump 一次，此后不再打。
        放在 1 秒限流之前 —— 它是一次性的，不该被限流吞掉。 */
     if (!s_log_dumped && (now >= pdMS_TO_TICKS(AMR_LOG_DUMP_DELAY_MS))) {
         s_log_dumped = true;
+        watchdog_service_diag_phase(AMR_WD_DIAG_LOG_DUMP,now_us());
         log_dump();
     }
 #if AMR_ENABLE_VELOCITY_TOPICS
     {
+        watchdog_service_diag_phase(AMR_WD_DIAG_FAULT_LOG,now_us());
         static fault_bitmap_t last_faults;
         const fault_bitmap_t faults=amr_safety_faults();
         if(faults!=last_faults){printf("[fault] local_latches=%08lX\r\n",(unsigned long)faults);last_faults=faults;}
@@ -2552,6 +2556,7 @@ static void diag_tick(void)
     return; /* periodic numeric diagnostics now have one ROS publication owner */
 #endif
 
+    watchdog_service_diag_phase(AMR_WD_DIAG_TEXT,now_us());
     if ((now - s_diag_last_print) < pdMS_TO_TICKS(1000)) {
         return;
     }
@@ -4488,8 +4493,10 @@ static void periodic_task_body(void *argument)
 
     for (;;) {
         (void)watchdog_service_alive(d->id, now_us());
+        if(d->id==AMR_WD_DIAG){watchdog_service_diag_phase(AMR_WD_DIAG_BEGIN,now_us());}
 
         task_tick(d);
+        if(d->id==AMR_WD_DIAG){watchdog_service_diag_phase(AMR_WD_DIAG_END,now_us());}
 
         vTaskDelayUntil(&last_wake, pdMS_TO_TICKS(d->period_ms));
     }

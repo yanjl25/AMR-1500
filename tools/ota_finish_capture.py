@@ -27,6 +27,8 @@ WANTED.update({('ota_tcp_board.c', 'amr_ota_tcp_diagnostics'): 'tcp_diagnostics'
                ('ethernetif.c', 's_stats'): 'ethernet',
                ('watchdog_service.c', 's_slot'): 'watchdog_slots',
                ('watchdog_service.c', 's_unhealthy_count'): 'watchdog_unhealthy_count',
+               ('watchdog_service.c', 's_first_late_record'): 'watchdog_first_late',
+               ('watchdog_service.c', 's_diag_trace'): 'diag_phase_trace',
                ('freertos_hooks.c', 'g_amr_rtos_fault'): 'rtos_fault',
                ('stm32f4xx_it.c', 'g_amr_cpu_fault'): 'cpu_fault',
                ('hal_timebase.c', 's_milliseconds'): 'hal_ms',
@@ -96,6 +98,8 @@ class EventTail:
 def signals(row, previous):
     values = row['values']
     result = []
+    if values.get('watchdog_first_late',{}).get('valid'):
+        result.append('watchdog_first_late_frozen')
     if row.get('running') is False:
         result.append('core_not_running_no_resume')
     if ((row.get('tick_after_ms',row['tick_ms'])-row['tick_ms']) & 0xffffffff) >= 0x80000000:

@@ -1,0 +1,58 @@
+{
+  "date": "2026-11-10",
+  "scope": "offline_instrumentation_no_protection_semantics_change",
+  "host": "87/87 passed",
+  "upload_build": "507b2fa3",
+  "query_build": "421a42c3",
+  "flash_bytes": 351708,
+  "static_RAM_bytes": 116616,
+  "CCM_bytes": 49244,
+  "added_RAM_bytes": 296,
+  "first_record_bytes": 260,
+  "live_diag_trace_bytes": 36,
+  "actual_target": "not_run",
+  "flashed": false,
+  "RK_changed": false,
+  "tests": [
+    "boot not-started does not consume first evidence",
+    "single DIAG deadline/phase freeze, unchanged health outcome",
+    "recovery/second task failure cannot overwrite first",
+    "old now/new heartbeat still rejected and exact input retained",
+    "wrap-safe duration/interval; never-started mask excludes event tasks",
+    "capture signal only when frozen valid"
+  ],
+  "limits": [
+    "critical section overhead not yet measured on target",
+    "phase is last checkpoint not exact blocked instruction",
+    "RAM reset clears evidence; SWD capture must precede attempt",
+    "time unit us but current app clock resolution1ms; no jitter qualification",
+    "normal upload realtime acceptance OTA-TC21H still failed on prior firmware"
+  ],
+  "raw_files": [
+    {
+      "file": ".gitattributes",
+      "bytes": 9,
+      "sha256": "8b9c3028d6467ff3be7c793141927841d70f47f52d0590677438f488ca154992"
+    },
+    {
+      "file": "ota-first-deadline-host-20261110.log",
+      "bytes": 12341,
+      "sha256": "991f1978bd68d46563ef3095b468adb621706c03e196ed8c8834926819ad1e1a"
+    },
+    {
+      "file": "ota-first-deadline-layout-20261110.json",
+      "bytes": 1279,
+      "sha256": "b46d3f07250661839955d8221590c9322c9a38f4eeed5d4e56ae39e1ada4cfa3"
+    },
+    {
+      "file": "ota-first-deadline-target-0-20261110.log",
+      "bytes": 12294,
+      "sha256": "d193d161cc9281f3b38845e7f6f3eabea33886e5a26ce7bcf4450a7313b2b62d"
+    },
+    {
+      "file": "ota-first-deadline-target-1-20261110.log",
+      "bytes": 12189,
+      "sha256": "fcdb7ada3f69a3d47215fe1f76ab5804a906dd13c47fad8f55074f1c88b4ee72"
+    }
+  ]
+}

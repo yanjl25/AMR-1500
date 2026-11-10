@@ -34,6 +34,8 @@ class CaptureTests(unittest.TestCase):
         self.assertIn('watchdog_unhealthy_count_increased',found)
         self.assertIn('rtos_fault_latched',found)
         self.assertIn('CPU_fault_latched',found)
+        self.assertIn('watchdog_first_late_frozen',signals(self.row(100,watchdog_first_late={'valid':True}),None))
+        self.assertNotIn('watchdog_first_late_frozen',signals(self.row(100,watchdog_first_late={'valid':False}),None))
 
     def test_partial_control_record_waits_for_newline(self):
         with tempfile.TemporaryDirectory() as d:

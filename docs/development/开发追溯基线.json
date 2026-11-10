@@ -401,7 +401,8 @@
       "test": "主机聚合/目标板；见模块对应TC",
       "action": "保留；变更随工作包登记",
       "kind": "模块实现/私有声明",
-      "OTA_diag_dispatch": "§40: ROS config keeps diag_tick, skips duplicated periodic UART dispatcher text; legacy unchanged; tests/test_diag_dispatch.py red/green"
+      "OTA_diag_dispatch": "§40: ROS config keeps diag_tick, skips duplicated periodic UART dispatcher text; legacy unchanged; tests/test_diag_dispatch.py red/green",
+      "ota_deadline_evidence_design": "OTA方案第45节；OTA-TC22/22H；固定RAM记录，不改变喂狗或判定"
     },
     {
       "path": "app/tasks.h",
@@ -844,7 +845,8 @@
       ],
       "test": "主机聚合/目标板；见模块对应TC",
       "action": "保留；变更随工作包登记",
-      "kind": "模块实现/私有声明"
+      "kind": "模块实现/私有声明",
+      "ota_deadline_evidence_design": "OTA方案第45节；OTA-TC22/22H；固定RAM记录，不改变喂狗或判定"
     },
     {
       "path": "drivers/bms/bms_client.c",
@@ -2341,7 +2343,8 @@
       ],
       "test": "主机聚合/目标板；见模块对应TC",
       "action": "保留；变更随工作包登记",
-      "kind": "公共契约"
+      "kind": "公共契约",
+      "ota_deadline_evidence_design": "OTA方案第45节；OTA-TC22/22H；固定RAM记录，不改变喂狗或判定"
     },
     {
       "path": "interfaces/zero_retry.h",
@@ -3169,7 +3172,8 @@
       ],
       "test": "主机聚合/目标板；见模块对应TC",
       "action": "保留；变更随工作包登记",
-      "kind": "测试"
+      "kind": "测试",
+      "ota_deadline_evidence_design": "OTA方案第45节；OTA-TC22/22H；固定RAM记录，不改变喂狗或判定"
     },
     {
       "path": "tests/unit/test_wheel_trace_standalone.c",
@@ -8123,7 +8127,8 @@
       "packages": [
         "WP-01",
         "WP-09",
-        "WP-10"
+        "WP-10",
+        "OTA-WP08D"
       ],
       "tests": [
         "TC-01",
@@ -8131,7 +8136,9 @@
         "TC-09",
         "OTA-TC19",
         "OTA-TC21",
-        "OTA-TC21H"
+        "OTA-TC21H",
+        "OTA-TC22",
+        "OTA-TC22H"
       ],
       "evidence": [
         "docs/ota/evidence/20261106-watchdog-localize/summary.json"
@@ -9708,11 +9715,14 @@
         "OTA-TC20H",
         "OTA-TC21",
         "OTA-TC21H",
-        "OTA-TC17H-A"
+        "OTA-TC17H-A",
+        "OTA-TC22",
+        "OTA-TC22H"
       ],
       "packages": [
         "OTA-WP08B",
-        "OTA-WP08C"
+        "OTA-WP08C",
+        "OTA-WP08D"
       ],
       "files": [
         "docs/ota/13-独立下载通道与坏包验证方案.md"
@@ -15681,6 +15691,42 @@
       ],
       "execution_notes": "20261106 actual9709 flash/readback/60held passed; one full upload169.847s FINISH38.392s/physical exact/abort/EXIT RECOVERY passed. DIAG(id7) late0->1 and unhealthy0->1 recur; no reset/CPU/RTOS fault. Duplicate text mitigation insufficient, root cause pending. RO/query/3integration-held and business/Agent unchanged; no retry/registration/install/motion.",
       "diag9709_target_followup": "20261106 actual9709 flash/readback/60held passed; one full upload169.847s FINISH38.392s/physical exact/abort/EXIT RECOVERY passed. DIAG(id7) late0->1 and unhealthy0->1 recur; no reset/CPU/RTOS fault. Duplicate text mitigation insufficient, root cause pending. RO/query/3integration-held and business/Agent unchanged; no retry/registration/install/motion."
+    },
+    {
+      "id": "OTA-TC22",
+      "name": "首次超期冻结与诊断阶段计时离线验证",
+      "requirements": [
+        "REQ-09",
+        "OTA-REQ17"
+      ],
+      "status": "passed",
+      "environment": "主机实际watchdog C模块/PC读取器/ELF静态解析；非实板",
+      "files": [
+        "tests/unit/test_watchdog.c",
+        "tests/test_ota_finish_capture.py",
+        "tools/ota_finish_capture.py"
+      ],
+      "evidence": [
+        "docs/ota/evidence/20261110-first-deadline-evidence/summary.json"
+      ]
+    },
+    {
+      "id": "OTA-TC22H",
+      "name": "实板首次超期冻结与有界采集链路",
+      "requirements": [
+        "REQ-09",
+        "OTA-REQ17"
+      ],
+      "status": "not_run",
+      "environment": "新维护窗口、匹配封存固件、SWD预先采集，单次实验上传，不登记安装；不以日志生成视作实时性通过",
+      "files": [
+        "services/watchdog/watchdog_service.c",
+        "app/tasks.c",
+        "tools/ota_finish_capture.py"
+      ],
+      "evidence": [
+        "docs/ota/evidence/20261110-first-deadline-evidence/summary.json"
+      ]
     }
   ],
   "packages": [
@@ -17073,6 +17119,42 @@
       "localize_20261106": "One actual2bd full upload/FINISH174.357s/readback/abort/EXIT passed; only DIAG late_count0->1 so realtime acceptance failed, no reset. Offline9709 duplicate-text mitigation host86/86/builds passed, not deployed; no deadline/watchdog changes.",
       "diag9709_target_followup": "20261106 actual9709 flash/readback/60held passed; one full upload169.847s FINISH38.392s/physical exact/abort/EXIT RECOVERY passed. DIAG(id7) late0->1 and unhealthy0->1 recur; no reset/CPU/RTOS fault. Duplicate text mitigation insufficient, root cause pending. RO/query/3integration-held and business/Agent unchanged; no retry/registration/install/motion.",
       "merge_d3ad7c3": "Merged d3ad7c3: IN03/remote preserve trusted origins, neither initializes. OTA local exit-confirmation uses total accepted minus remote accepted, not HOME epoch. Host86/86 and ARM upload3c81dda1/query2f3f5aa5 layout pass, no target/flash. JUST_CONFIRMED without references needs a separate initialization entry; deployment recovery blocked."
+    },
+    {
+      "id": "OTA-WP08D",
+      "name": "上传超期首因冻结与诊断阶段观测",
+      "requirements": [
+        "REQ-09",
+        "OTA-REQ17"
+      ],
+      "tests": [
+        "OTA-TC22",
+        "OTA-TC22H",
+        "OTA-TC21H"
+      ],
+      "packages": [
+        "OTA-WP08C"
+      ],
+      "files": [
+        "interfaces/watchdog_service.h",
+        "services/watchdog/watchdog_service.c",
+        "app/tasks.c",
+        "tools/ota_finish_capture.py",
+        "docs/ota/13-独立下载通道与坏包验证方案.md"
+      ],
+      "status": "offline_complete_target_pending",
+      "completion_definition": "离线保持原判定、阶段与冻结测试通过；实板需验证首次冻结/采集确实工作，不代表DIAG时限已修复",
+      "evidence": [
+        "docs/ota/evidence/20261110-first-deadline-evidence/summary.json"
+      ],
+      "stage_status": {
+        "design": "complete",
+        "code": "implemented",
+        "host": "87/87_passed",
+        "target_build": "upload_QUERY_layout_passed",
+        "hardware": "not_run"
+      },
+      "risk": "诊断临界区耗时未实测；需独占SWD及维护窗口，不扩大门限"
     }
   ],
   "planned_files": [
@@ -17178,5 +17260,12 @@
     "remote_ack": "requires trusted reference; maintenance recovery cannot be acknowledged remotely",
     "flashed": false,
     "RK_deployed": false
+  },
+  "ota_first_deadline_evidence_delivery": {
+    "evidence": "docs/ota/evidence/20261110-first-deadline-evidence/summary.json",
+    "build": "507b2fa3",
+    "host": "87/87",
+    "target": "not_run",
+    "unchanged_protection": true
   }
 }

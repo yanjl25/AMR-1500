@@ -14,6 +14,8 @@
 
 #include "amr_test.h"
 
+static void first_late_evidence_cases(void);
+
 /* 便捷：把除 mech/diag 之外的常用任务全部报到同一时刻。
    注意 supervisor 也在其中 —— 实际运行时它由 SupervisorTask 自己上报。 */
 static void report_all(amr_time_us_t now)
@@ -162,4 +164,61 @@ void test_watchdog(void)
     TEST_EQ(watchdog_service_late_count(AMR_WD_SAFETY), 0u);
     TEST_EQ(watchdog_service_unhealthy_count(), 0u);
     TEST_CHECK(!watchdog_service_check(0u));
+    first_late_evidence_cases();
+}
+
+static void first_late_evidence_cases(void)
+{
+    amr_wd_first_late_t first,again;
+    TEST_BEGIN("首次超期冻结：启动不消费、现场阶段、恢复后不覆盖");
+    watchdog_service_init();watchdog_service_first_late_read(NULL);
+    TEST_CHECK(!watchdog_service_check(0u));
+    watchdog_service_first_late_read(&first);TEST_CHECK(!first.valid);
+    const uint32_t t=1000000u,late=t+amr_wd_deadline_us(AMR_WD_DIAG)+1u;
+    report_all(t);
+    watchdog_service_diag_phase(AMR_WD_DIAG_BEGIN,t);
+    watchdog_service_diag_phase(AMR_WD_DIAG_BUTTON,t+100u);
+    report_all_but(AMR_WD_DIAG,late);
+    TEST_CHECK(!watchdog_service_check(late));
+    watchdog_service_first_late_read(&first);
+    TEST_CHECK(first.valid);TEST_EQ(first.version,1u);
+    TEST_EQ(first.late_mask,1u<<AMR_WD_DIAG);TEST_EQ(first.never_started_mask,0u);
+    TEST_EQ(first.check_now_us,late);TEST_EQ(first.unhealthy_count,1u);
+    TEST_EQ(first.slots[AMR_WD_DIAG].last_alive_us,t);
+    TEST_EQ(first.slots[AMR_WD_DIAG].deadline_us,amr_wd_deadline_us(AMR_WD_DIAG));
+    TEST_EQ(first.slots[AMR_WD_DIAG].late_count,1u);
+    TEST_CHECK(first.diag.running);TEST_EQ(first.diag.phase,AMR_WD_DIAG_BUTTON);
+    watchdog_service_diag_phase(AMR_WD_DIAG_END,late+1u);
+    report_all(late+2u);TEST_CHECK(watchdog_service_check(late+2u));
+    report_all_but(AMR_WD_CANOPEN,late+10003u);
+    TEST_CHECK(!watchdog_service_check(late+10003u));
+    watchdog_service_first_late_read(&again);
+    TEST_EQ(again.check_now_us,first.check_now_us);TEST_EQ(again.late_mask,first.late_mask);
+    TEST_EQ(again.diag.phase,first.diag.phase);
+    for(unsigned i=0;i<AMR_WD_COUNT;i++)TEST_EQ(again.slots[i].reports,first.slots[i].reports);
+
+    TEST_BEGIN("旧now与新心跳反例保留原判断及输入证据");
+    watchdog_service_init();report_all(t);
+    TEST_EQ(watchdog_service_alive(AMR_WD_DIAG,t+1000u),AMR_OK);
+    TEST_CHECK(!watchdog_service_check(t));
+    watchdog_service_first_late_read(&first);
+    TEST_EQ(first.late_mask,1u<<AMR_WD_DIAG);
+    TEST_CHECK(first.slots[AMR_WD_DIAG].last_alive_us>first.check_now_us);
+    TEST_CHECK(watchdog_service_check(t+1000u));
+
+    TEST_BEGIN("诊断阶段计时回绕及未启动位图区分");
+    watchdog_service_init();
+    watchdog_service_diag_phase(AMR_WD_DIAG_BEGIN,UINT32_MAX-9u);
+    watchdog_service_diag_phase(AMR_WD_DIAG_END,10u);
+    watchdog_service_diag_phase(AMR_WD_DIAG_BEGIN,100u);
+    watchdog_service_diag_phase(AMR_WD_DIAG_END,120u);
+    TEST_EQ(watchdog_service_alive(AMR_WD_DIAG,t),AMR_OK);
+    TEST_CHECK(!watchdog_service_check(late));
+    watchdog_service_first_late_read(&first);
+    TEST_CHECK(first.valid && !first.diag.running);
+    TEST_EQ(first.diag.cycles,2u);TEST_EQ(first.diag.last_duration_us,20u);
+    TEST_EQ(first.diag.max_duration_us,20u);TEST_EQ(first.diag.max_start_interval_us,110u);
+    TEST_CHECK(first.never_started_mask&(1u<<AMR_WD_SAFETY));
+    TEST_CHECK(!(first.never_started_mask&(1u<<AMR_WD_MICROROS)));
+    watchdog_service_init();watchdog_service_first_late_read(&first);TEST_CHECK(!first.valid);
 }

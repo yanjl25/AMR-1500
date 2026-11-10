@@ -14,6 +14,7 @@
 
 #include "critical.h"
 #include "task_table.h"
+#include <string.h>
 
 /* ------------------------------------------------------------------ */
 /* 健康位表                                                            */
@@ -28,6 +29,35 @@ typedef struct {
 
 static wd_slot_t s_slot[AMR_WD_COUNT];
 static uint32_t  s_unhealthy_count;
+static volatile amr_wd_first_late_t s_first_late_record;
+static amr_wd_diag_trace_t s_diag_trace;
+_Static_assert(AMR_WD_COUNT<=32,"deadline evidence mask capacity");
+
+void watchdog_service_first_late_read(amr_wd_first_late_t *out)
+{
+    if(out==NULL)return;
+    amr_critical_enter();*out=s_first_late_record;amr_critical_exit();
+}
+void watchdog_service_diag_phase(amr_wd_diag_phase_t phase,amr_time_us_t now)
+{
+    if((unsigned)phase>(unsigned)AMR_WD_DIAG_END)return;
+    amr_critical_enter();
+    if(phase==AMR_WD_DIAG_BEGIN){
+        if(s_diag_trace.seen){
+            const uint32_t interval=amr_time_diff(now,s_diag_trace.begin_us);
+            if(interval>s_diag_trace.max_start_interval_us)s_diag_trace.max_start_interval_us=interval;
+        }
+        s_diag_trace.begin_us=now;s_diag_trace.running=s_diag_trace.seen=true;
+        if(s_diag_trace.cycles<UINT32_MAX)++s_diag_trace.cycles;
+    }else if(phase==AMR_WD_DIAG_END && s_diag_trace.running){
+        s_diag_trace.end_us=now;s_diag_trace.running=false;
+        s_diag_trace.last_duration_us=amr_time_diff(now,s_diag_trace.begin_us);
+        if(s_diag_trace.last_duration_us>s_diag_trace.max_duration_us)
+            s_diag_trace.max_duration_us=s_diag_trace.last_duration_us;
+    }
+    s_diag_trace.phase=(uint32_t)phase;s_diag_trace.phase_at_us=now;
+    amr_critical_exit();
+}
 
 /* ------------------------------------------------------------------ */
 /* 内部判定                                                            */
@@ -69,6 +99,8 @@ void watchdog_service_init(void)
         s_slot[i].late_count    = 0u;
     }
     s_unhealthy_count = 0u;
+    s_first_late_record.valid=false;
+    memset(&s_diag_trace,0,sizeof s_diag_trace);
     amr_critical_exit();
 }
 
@@ -99,6 +131,7 @@ bool watchdog_service_check(amr_time_us_t now)
     unsigned i;
     bool all_started = true;   /**< 受监督任务是否都已完成首次上报 */
     bool any_late    = false;  /**< 是否有任务**真的**超期            */
+    uint32_t late_mask=0u,never_mask=0u;
 
     amr_critical_enter();
 
@@ -117,12 +150,14 @@ bool watchdog_service_check(amr_time_us_t now)
                于是一个本该最灵敏的告警被启动瞬态永久污染、彻底失效。
                实测依据：首次上板后 wd_bad 恒为 1。 */
             all_started = false;
+            never_mask|=UINT32_C(1)<<i;
             continue;
         }
 
         /* 走到这里说明已上报过，因此 slot_ok 为假就等价于"超期"。 */
         if (!slot_ok(&s_slot[i], deadline, now)) {
             any_late = true;
+            late_mask|=UINT32_C(1)<<i;
             if (s_slot[i].late_count < UINT32_MAX) {
                 s_slot[i].late_count++;
             }
@@ -132,6 +167,22 @@ bool watchdog_service_check(amr_time_us_t now)
     /* 只有真正的超期才算"濒临复位"。 */
     if (any_late && s_unhealthy_count < UINT32_MAX) {
         s_unhealthy_count++;
+    }
+    if(any_late && !s_first_late_record.valid){
+        s_first_late_record.version=1;
+        s_first_late_record.check_now_us=now;
+        s_first_late_record.late_mask=late_mask;
+        s_first_late_record.never_started_mask=never_mask;
+        s_first_late_record.unhealthy_count=s_unhealthy_count;
+        for(i=0u;i<(unsigned)AMR_WD_COUNT;++i){
+            s_first_late_record.slots[i].last_alive_us=s_slot[i].last_alive_us;
+            s_first_late_record.slots[i].reports=s_slot[i].reports;
+            s_first_late_record.slots[i].late_count=s_slot[i].late_count;
+            s_first_late_record.slots[i].ever_alive=s_slot[i].ever_alive;
+            s_first_late_record.slots[i].deadline_us=amr_wd_deadline_us((amr_wd_task_t)i);
+        }
+        s_first_late_record.diag=s_diag_trace;
+        s_first_late_record.valid=true;
     }
 
     amr_critical_exit();
