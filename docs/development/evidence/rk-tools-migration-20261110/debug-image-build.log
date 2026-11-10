@@ -1,0 +1,94 @@
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 2.24kB 0.0s done
+#1 DONE 0.1s
+
+#2 [internal] load metadata for docker.io/library/my-ros2-humble-arm64:latest
+#2 DONE 0.1s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [internal] load build context
+#4 DONE 0.0s
+
+#5 [sdk 1/5] FROM docker.io/library/my-ros2-humble-arm64:latest@sha256:9a5c538db53279251220f7ec3767285b9eac4d75f11d5756a6071956da536566
+#5 resolve docker.io/library/my-ros2-humble-arm64:latest@sha256:9a5c538db53279251220f7ec3767285b9eac4d75f11d5756a6071956da536566 0.1s done
+#5 ...
+
+#4 [internal] load build context
+#4 transferring context: 75.97kB 0.0s done
+#4 DONE 0.2s
+
+#5 [sdk 1/5] FROM docker.io/library/my-ros2-humble-arm64:latest@sha256:9a5c538db53279251220f7ec3767285b9eac4d75f11d5756a6071956da536566
+#5 DONE 3.1s
+
+#6 [sdk 2/5] RUN if ! command -v colcon >/dev/null || [ ! -d /opt/ros/humble/share/rosidl_default_generators ]; then     apt-get update && apt-get install -y --no-install-recommends     python3-colcon-common-extensions ros-humble-rosidl-default-generators     ros-humble-geometry-msgs ros-humble-nav-msgs && rm -rf /var/lib/apt/lists/*; fi
+#6 DONE 0.3s
+
+#7 [stage-1  2/11] RUN source /opt/ros/humble/setup.bash &&     if ! python3 -c 'import rclpy; from nav_msgs.msg import Odometry; from geometry_msgs.msg import Twist; import rosidl_runtime_py'; then     apt-get update && apt-get install -y --no-install-recommends     ros-humble-rclpy ros-humble-nav-msgs ros-humble-geometry-msgs ros-humble-rosidl-runtime-py     && rm -rf /var/lib/apt/lists/*; fi
+#7 ...
+
+#8 [sdk 3/5] WORKDIR /opt/amr_sdk
+#8 DONE 0.1s
+
+#9 [sdk 4/5] COPY ros_msgs/amr_msgs src/amr_msgs
+#9 DONE 0.1s
+
+#7 [stage-1  2/11] RUN source /opt/ros/humble/setup.bash &&     if ! python3 -c 'import rclpy; from nav_msgs.msg import Odometry; from geometry_msgs.msg import Twist; import rosidl_runtime_py'; then     apt-get update && apt-get install -y --no-install-recommends     ros-humble-rclpy ros-humble-nav-msgs ros-humble-geometry-msgs ros-humble-rosidl-runtime-py     && rm -rf /var/lib/apt/lists/*; fi
+#7 DONE 2.6s
+
+#10 [sdk 5/5] RUN source /opt/ros/humble/setup.bash && colcon build --packages-select amr_msgs     --cmake-args -DBUILD_TESTING=OFF
+#10 5.705 Starting >>> amr_msgs
+#10 192.2 [Processing: amr_msgs]
+#10 192.2 [Processing: amr_msgs]
+#10 192.2 [Processing: amr_msgs]
+#10 192.2 [Processing: amr_msgs]
+#10 192.2 [Processing: amr_msgs]
+#10 192.2 [Processing: amr_msgs]
+#10 192.2 Finished <<< amr_msgs [3min 6s]
+#10 192.4 
+#10 192.4 Summary: 1 package finished [3min 9s]
+#10 DONE 192.8s
+
+#11 [stage-1  3/11] COPY --from=sdk /opt/amr_sdk/install /opt/amr_sdk/install
+#11 DONE 0.5s
+
+#12 [stage-1  4/11] COPY tools/amr_debug_monitor.py /opt/amr_debug/amr_debug_monitor.py
+#12 DONE 0.3s
+
+#13 [stage-1  5/11] COPY tools/fastdds_udp_only.xml /opt/amr_debug/fastdds_udp_only.xml
+#13 DONE 0.3s
+
+#14 [stage-1  6/11] COPY rk3576/debug/entrypoint.sh /opt/amr_debug/entrypoint.sh
+#14 DONE 0.2s
+
+#15 [stage-1  7/11] COPY rk3576/debug/ros-env.sh /opt/amr_debug/ros-env.sh
+#15 DONE 0.3s
+
+#16 [stage-1  8/11] RUN getent group "1000" >/dev/null || groupadd --gid "1000" amr_debug
+#16 DONE 0.6s
+
+#17 [stage-1  9/11] RUN getent passwd "1000" >/dev/null ||     useradd --uid "1000" --gid "1000" --create-home     --home-dir /home/amr_debug --shell /bin/bash amr_debug
+#17 DONE 0.7s
+
+#18 [stage-1 10/11] RUN mkdir -p /home/amr_debug &&     printf '\nsource /opt/amr_debug/ros-env.sh\n' >> /etc/bash.bashrc &&     printf 'source /opt/amr_debug/ros-env.sh\n' > /etc/profile.d/amr-debug.sh &&     printf 'source /opt/amr_debug/ros-env.sh\n' > /home/amr_debug/.bashrc &&     chown -R "1000:1000" /home/amr_debug
+#18 DONE 0.5s
+
+#19 [stage-1 11/11] WORKDIR /opt/amr_debug
+#19 DONE 0.2s
+
+#20 exporting to image
+#20 exporting layers
+#20 exporting layers 1.2s done
+#20 exporting manifest sha256:f8a1dc4fa1f9623c10a97f1434bab02dee845a8411824a5ab9154c5181cafe0a 0.0s done
+#20 exporting config sha256:9d45741c84afb716d19c8b2d56fab69ccbc75e446bb0a2c2db34003c253d3b61 0.0s done
+#20 exporting attestation manifest sha256:df7938630a044d754e0e89b36bd2618dfc419e74b777ca14c219dd5be8bd3f91
+#20 exporting attestation manifest sha256:df7938630a044d754e0e89b36bd2618dfc419e74b777ca14c219dd5be8bd3f91 0.1s done
+#20 exporting manifest list sha256:c5772917e81fbf52547cc6a481d95171742a41775654fdac86fb8b5981b12479 0.0s done
+#20 naming to docker.io/library/amr-debug:migration-20261110-62d9257 done
+#20 unpacking to docker.io/library/amr-debug:migration-20261110-62d9257
+#20 unpacking to docker.io/library/amr-debug:migration-20261110-62d9257 1.0s done
+#20 DONE 2.9s

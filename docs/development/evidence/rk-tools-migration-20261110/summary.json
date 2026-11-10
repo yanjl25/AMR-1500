@@ -1,0 +1,184 @@
+{
+  "date": "2026-11-10",
+  "wifi": "192.168.1.4",
+  "ethernet": "192.168.58.2",
+  "username": "cat",
+  "source_commit": "62d9257",
+  "scope": [
+    "amr_debug",
+    "amr_ota"
+  ],
+  "status": "PASS_capability_deployment_and_readonly_checks",
+  "target_firmware": "0xc24a51ad",
+  "agent": "existing business Agent only; no Agent lifecycle command from this task",
+  "checks": {
+    "package_files_sha256": 41,
+    "debug_environment": "ROS and SDK import passed, default ground plan only",
+    "source_observer": "native ARM64 compile passed; no source/motion trial",
+    "readonly_ROS_counts": {
+      "/firmware_diagnostics": 8,
+      "/safety_state": 35,
+      "/mechanism_state": 141,
+      "/wheel/odom": 336
+    },
+    "query": "CONFIRMED generation1/no candidate",
+    "rootfs": "both read_only/nonprivileged/no devices",
+    "OTA_control": "127.0.0.1:8891 token0600"
+  },
+  "containers": [
+    {
+      "name": "/amr_debug",
+      "id": "410c67a245a645cc216633c5e335bfd4a3b166216df89c12745ee6a6206122c3",
+      "image": "sha256:c5772917e81fbf52547cc6a481d95171742a41775654fdac86fb8b5981b12479",
+      "started": "2026-11-10T02:42:40.79344101Z"
+    },
+    {
+      "name": "/amr_ota",
+      "id": "a1ce2660d6fee4d0cb789841ca2c3fbba09edc78d413da7192c040298763a528",
+      "image": "sha256:9a5c538db53279251220f7ec3767285b9eac4d75f11d5756a6071956da536566",
+      "started": "2026-11-10T02:42:42.664592644Z"
+    }
+  ],
+  "business_changes_during_window": {
+    "/ros2_humble_arm64": {
+      "before": {
+        "id": "e599c97bec861eefd3f9236d61ce9313a69a20c2a7c1a9ee453d7f2a8d5546f6",
+        "started": "2026-11-10T02:25:20.95803788Z"
+      },
+      "after": {
+        "id": "834fb0359fe8764ba9b9f6790003c3263398d8109965f9e5057202cee497ab03",
+        "started": "2026-11-10T02:43:42.829974004Z"
+      }
+    },
+    "/amr-slam": {
+      "before": {
+        "id": "bb92e94c3b30b9dbfda048d77a14bef8edb2be89d5e5578367ea6594213ce6f3",
+        "started": "2026-11-10T02:35:09.795149343Z"
+      },
+      "after": {
+        "id": "eb076e4ba17bed37ca079ce368be263db0cdb97d300c03a7a402b48f5b63b13a",
+        "started": "2026-11-10T02:43:42.83560168Z"
+      }
+    },
+    "/amr-hmi": {
+      "before": {
+        "id": "62cc7946fc82d46acca7620a042daa43f9c70d7609b0e948da40fa637bfb2ad9",
+        "started": "2026-11-10T02:28:11.888488655Z"
+      },
+      "after": {
+        "id": "3c5050055cc9447bc5742d4d17eb9a0681ff979ea018b30b0634dbf75ab38aa0",
+        "started": "2026-11-10T02:43:42.810524216Z"
+      }
+    },
+    "/amr-lidar": {
+      "before": {
+        "id": "fb60ded2db258e8d4f4e341ef44fb23c2f5924a8dc1ae86a8167a66a73d4ab6a",
+        "started": "2026-11-10T02:16:10.350575088Z"
+      },
+      "after": {
+        "id": "ec877e5491585c61d5dffce5d2c4ac0fd0a76bd570b6d726cea817facc422769",
+        "started": "2026-11-10T02:43:42.833339646Z"
+      }
+    },
+    "/amr-navigation": {
+      "before": {
+        "id": "6ee749fa262d7f93306bdfecb9b7c668d296a8a2870a60145f13c51c0fa95c4f",
+        "started": "2026-11-10T02:16:10.342967973Z"
+      },
+      "after": {
+        "id": "4e05d1d5be27aac96d474f11202b96b2fd4d72ce10f82961e5da360568a0d636",
+        "started": "2026-11-10T02:43:42.831733385Z"
+      }
+    },
+    "/amr-manage": {
+      "before": {
+        "id": "6c6a217a0ed457d22a50f266a548847de43c2f4193ed94ef66ca67fbea5fcebc",
+        "started": "2026-11-10T02:16:10.349064614Z"
+      },
+      "after": {
+        "id": "9b2363d4e7c0ca3cae7a0c914dfa9d058a1a564135035b5bd1606baf9637588a",
+        "started": "2026-11-10T02:43:42.838214854Z"
+      }
+    }
+  },
+  "no_business_lifecycle_commands": true,
+  "old_live_data_imported": false,
+  "history_note": "New independent records/OTA data; old board live records, task history and token not available or imported. Existing local evidence preserved.",
+  "target_state_note": "ESTOP true/permits0, rotate init FAULT3 and reference false; no reset/HOME/recovery attempted",
+  "not_executed": [
+    "movement",
+    "firmware flash",
+    "OTA ENTER/upload/STAGE/install",
+    "business migration",
+    "Agent restart"
+  ],
+  "remote_root": "/home/cat/amr-firmware-tools",
+  "remote_release": "/home/cat/amr-firmware-tools/releases/20261110-62d9257",
+  "raw_files": [
+    {
+      "file": ".gitattributes",
+      "bytes": 9,
+      "sha256": "8b9c3028d6467ff3be7c793141927841d70f47f52d0590677438f488ca154992"
+    },
+    {
+      "file": "baseline.json",
+      "bytes": 3984,
+      "sha256": "baa3e2ed0d119d53e2e89dce8567d0daf6fb297be7b79e81117a82198558eee5"
+    },
+    {
+      "file": "debug-image-build-result.json",
+      "bytes": 11,
+      "sha256": "bfdedf06596faa2042b0fedd9653ec1023d2e96ed56dc40b607985bc8438c1d5"
+    },
+    {
+      "file": "debug-image-build.log",
+      "bytes": 4704,
+      "sha256": "067cccc8d8dd0a74464bcbc38faa8e7f6e250ceec132c3de0d1a4372d0c17ebd"
+    },
+    {
+      "file": "environment-check.json",
+      "bytes": 313,
+      "sha256": "4d52da9a255eed5f1593986bb22ba1eafb3b389f6cde9b9c5ddce0a6b55d0749"
+    },
+    {
+      "file": "final-inventory.json",
+      "bytes": 4209,
+      "sha256": "866c7f825ac44092970a56207ad0ef440eda91ccaa5b111c4dc6f49afcf45c25"
+    },
+    {
+      "file": "initial-inventory.txt",
+      "bytes": 692,
+      "sha256": "cdb0a55fc581da82daf9e79dddc6b5cc1661aa22eda1e640d9b45c917d0edd86"
+    },
+    {
+      "file": "readonly-query.json",
+      "bytes": 454,
+      "sha256": "77f748080fa7a97b61415455096865e4c5887a32376e6b640698e3b12cd9c8e1"
+    },
+    {
+      "file": "readonly-ROS-check.json",
+      "bytes": 4139,
+      "sha256": "c808cdabd6bc91c9f034fe86b49f498749dce21d5628da9bc492943dbbd967d4"
+    },
+    {
+      "file": "source-observer-build.json",
+      "bytes": 2292,
+      "sha256": "ca3c86d1a10c588b25047c7095286ada34a7c3bbc21968991bf5a3f8e205dc6e"
+    },
+    {
+      "file": "ssh-first-use.json",
+      "bytes": 188,
+      "sha256": "173e510d991b48cc23ff3a66803faaff2475703d53567d097182bb349de95e6e"
+    },
+    {
+      "file": "stage-build-result.json",
+      "bytes": 196,
+      "sha256": "2c778bc1cd623dee346d4f9e6798bdb0a66e4aeb7b79ba24a7d613f328945102"
+    },
+    {
+      "file": "start-result.json",
+      "bytes": 1244,
+      "sha256": "a2d42bea6d931eade3776e219fb1b13f0a066364733e0c54ef2360f1cd76450c"
+    }
+  ]
+}

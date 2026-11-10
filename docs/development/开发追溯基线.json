@@ -17156,5 +17156,18 @@
     "offline_motion_flag_fix": "host87/87 and ARM98bc67d2 passed; not_deployed",
     "field_names_from_RK": "pending",
     "on_target_causality": "unconfirmed"
+  },
+  "rk_tools_migration_20261110": {
+    "wifi": "192.168.1.4",
+    "ethernet": "192.168.58.2",
+    "user": "cat",
+    "containers": [
+      "amr_debug",
+      "amr_ota"
+    ],
+    "status": "deployed_readonly_ROS_and_QUERY_passed",
+    "evidence": "docs/development/evidence/rk-tools-migration-20261110/summary.json",
+    "history": "old_board_live_data_not_imported",
+    "business": "no_lifecycle_commands_from_this_task; externally_changed_during_window"
   }
 }

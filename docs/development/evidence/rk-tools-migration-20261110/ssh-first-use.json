@@ -1,0 +1,6 @@
+{
+  "host": "192.168.1.4",
+  "key_type": "ssh-ed25519",
+  "fingerprint": "SHA256:XIN5KVFAwNkKgi2A2uZ2reFncd0ka30s/1FoXEycj28",
+  "trust": "first_connection_to_user_specified_new_RK"
+}

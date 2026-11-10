@@ -1,0 +1,28 @@
+services:
+  amr-debug:
+    image: amr-debug:migration-20261110-62d9257
+    container_name: amr_debug
+    network_mode: host
+    init: true
+    user: "1000:1000"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    restart: "no"
+    environment:
+      ROS_DOMAIN_ID: "0"
+      ROS_LOCALHOST_ONLY: "0"
+      RMW_IMPLEMENTATION: rmw_fastrtps_cpp
+      PYTHONDONTWRITEBYTECODE: "1"
+    tmpfs:
+      - /tmp:size=64m
+    volumes:
+      - /home/cat/amr-firmware-tools/records:/records:rw
+      - /home/cat/amr-firmware-tools/releases/20261110-62d9257/tools:/opt/amr_tools:ro
+    working_dir: /opt/amr_tools
+    entrypoint: [/bin/bash, --noprofile, --norc, -c]
+    command: ["source /opt/amr_debug/ros-env.sh && exec sleep infinity"]
+    stdin_open: true
+    tty: true
+    labels:
+      amr.tools.release: "20261110-62d9257"

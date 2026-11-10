@@ -1,0 +1,14 @@
+aarch64
+uid=1000(cat) gid=1000(cat) groups=1000(cat),27(sudo),29(audio),44(video),999(docker)
+amr-slam my-ros2-humble-arm64:latest Up 18 minutes
+amr-hmi my-ros2-humble-arm64:latest Up 6 minutes
+amr-lidar my-ros2-humble-arm64:latest Up 18 minutes
+amr-navigation my-ros2-humble-arm64:latest Up 18 minutes
+ros2_humble_arm64 my-ros2-humble-arm64:latest Up 9 minutes
+amr-manage my-ros2-humble-arm64:latest Up 18 minutes
+my-ros2-humble-arm64:latest 9a5c538db532
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/mmcblk0p3   58G   20G   36G  35% /
+
+ls: cannot access '/home/cat/amr-debug': No such file or directory
+ls: cannot access '/home/cat/amr_ota': No such file or directory

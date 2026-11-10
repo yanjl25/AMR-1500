@@ -1,0 +1,5 @@
+{
+  "stdout": "/opt/ros/humble/bin/ros2\nuid=1000(amr_debug) gid=1000(amr_debug) groups=1000(amr_debug)\nROS_SDK_IMPORT_PASS\n{\"plan_only\": true, \"peak_m_s\": 1, \"distance_m\": 8, \"tray_deg_s\": 10, \"tray_absolute_target_deg\": 90, \"no_automatic_repositioning\": true}\n",
+  "stderr": "",
+  "exit": 0
+}
