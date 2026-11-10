@@ -1,0 +1,25 @@
+{
+  "release": {
+    "source_commit": "ec08ff402816019e39b5205a5ce6b6c8f07e0588",
+    "firmware": "0x507b2fa3",
+    "app_bytes": 351708,
+    "app_crc32": "a99b41fb",
+    "package_bytes": 351772,
+    "package_sha256": "1d3bdfa743c91ad7e1b48c4040cef77925387ce428d6a69c64c894dff481b06a",
+    "sdk": "unchanged pinned 0.4.1; full copy in migration draft",
+    "Boot": "unchanged previously verified unsigned-lab ABI2 Boot; not newly target-tested",
+    "host": "87/87 passed",
+    "layout": "upload/query and new evidence symbols PASS",
+    "deployed": false,
+    "hardware": "not_run",
+    "helper": "offline syntax checked only; full upload phase only; no auto retry",
+    "planned_write_ranges": [
+      "internal0x08000000..0x0807ffff",
+      "NOR metadata0x700000..0x701fff",
+      "candidate0x702000..0x757fff"
+    ],
+    "no_STAGE_install_or_motion": true
+  },
+  "outer_files_verified": 2259,
+  "migration_files_verified": 2144
+}
