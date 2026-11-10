@@ -139,8 +139,8 @@ static void gate_key(void)
 static void startup_chain(void)
 {
     board_init(AMR_OTA_HANDOFF_TRIAL);gate_begin();gate_key();
-    CHECK(status.readonly&&status.decision.permits==0&&status.reset_accepted==0);
-    CHECK(status.last_reset_blocks&SS_B_REFERENCE);
+    CHECK(status.readonly&&status.decision.permits==0&&status.reset_accepted==1);
+    CHECK(status.decision.blocks&SS_B_MANUAL);
     mechanism_boot_t boot;amr_mechanism_boot_init(&boot);
     mechanism_boot_input_t in={.online=true,.rearmed=true,.recovery_epoch=1,
         .lift={.boot_generation=1,.phase=MECHANISM_UNHOMED},.rotate={.boot_generation=1,.phase=MECHANISM_UNHOMED},
@@ -149,8 +149,8 @@ static void startup_chain(void)
     in.permitted=amr_startup_permitted(SS_P_LIFT_HOME|SS_P_ROTATE_HOME,stamp);
     amr_mechanism_boot_step(&boot,&in,stamp);CHECK(boot.phase==MB_WAITING&&!boot.send_lift&&!boot.send_rotate);
     board_init(AMR_OTA_HANDOFF_JUST_CONFIRMED);gate_begin();CHECK(status.decision.permits==0);
-    gate_key();CHECK(status.reset_accepted==0);
-    CHECK(status.last_reset_blocks&SS_B_REFERENCE);
+    gate_key();CHECK(status.reset_accepted==1);
+    CHECK(status.decision.blocks&SS_B_MANUAL);
     CHECK(!amr_startup_permitted(SS_P_LIFT_HOME|SS_P_ROTATE_HOME,stamp));
     in.permitted=false;amr_mechanism_boot_step(&boot,&in,stamp);
     CHECK(!boot.send_lift&&!boot.send_rotate);
@@ -160,7 +160,7 @@ static void startup_chain(void)
     input.lift_homed=input.lift_position_valid=true;
     input.rotate_homed=input.rotate_position_valid=true;
     const uint32_t epoch=amr_startup_recovery_epoch();
-    gate_key();CHECK(status.reset_accepted==1);
+    gate_key();CHECK(status.reset_accepted==2);
     CHECK(amr_startup_recovery_epoch()==epoch);
     CHECK(amr_startup_permitted(SS_P_LIFT_POSITION|SS_P_ROTATE_POSITION,stamp)==
           (AMR_OTA_MIGRATION_READONLY==0));

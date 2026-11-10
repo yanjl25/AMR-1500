@@ -221,7 +221,7 @@ static void actual_runtime_low_soc_keeps_goals_but_estop_aborts(void)
     in.remote_references_valid=false;
     const uint32_t epoch=amr_startup_recovery_epoch();
     key();tick(10000);
-    CHECK(view.reset_accepted==0 && (view.last_reset_blocks&SS_B_REFERENCE));
+    CHECK(view.reset_accepted==1 && view.decision.permits==0);
     for(unsigned n=0;n<610;n++){actuator_tick();}
     CHECK(amr_startup_recovery_epoch()==epoch);
     CHECK(lift_runtime.drive_target==0 && rotate_runtime.drive_target==0);
@@ -313,11 +313,13 @@ int main(void)
     const uint32_t home_epoch=amr_startup_recovery_epoch();
     in.remote_references_valid=false;
     key();tick(10000);
-    CHECK(view.reset_accepted==0 && (view.last_reset_blocks&SS_B_REFERENCE));
-    CHECK(view.reset_accepted-view.remote_reset_accepted==0 && view.decision.permits==0);
-    in.remote_references_valid=true;
-    key();tick(10000);CHECK(view.reset_accepted==1);
+    CHECK(view.reset_accepted==1 && view.decision.permits==0);
     CHECK(view.reset_accepted-view.remote_reset_accepted==1);
+    CHECK(view.decision.blocks&SS_B_MANUAL);
+    CHECK(amr_startup_recovery_epoch()==home_epoch);
+    in.remote_references_valid=true;
+    key();tick(10000);CHECK(view.reset_accepted==2);
+    CHECK(view.reset_accepted-view.remote_reset_accepted==2);
     CHECK(amr_startup_recovery_epoch()==home_epoch); /* local confirmation is not HOME */
     in.maintenance_recovery_required=false;tick(10000);ready();
     remote_reset_transaction();

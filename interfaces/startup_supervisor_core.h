@@ -40,7 +40,8 @@ typedef struct {
     bool io_valid; uint32_t io_stamp_us;
     bool reset_pressed; /* normalized after confirmed IN03 electrical mapping */
     bool remote_reset, remote_references_valid;
-    /* remote_references_valid is the shared IN03/ROS reference trust guard. */
+    /* Trusted references gate ROS reset and post-ack motion admission.
+     * IN03 may acknowledge without them, but manual inhibition remains. */
     bool maintenance_active, maintenance_recovery_required;
     uint32_t active_causes, external_latches, fault_generation;
     bool drives_valid, drives_healthy; uint32_t drive_stamp_us;

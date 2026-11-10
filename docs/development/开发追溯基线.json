@@ -17169,5 +17169,14 @@
     "evidence": "docs/development/evidence/rk-tools-migration-20261110/summary.json",
     "history": "old_board_live_data_not_imported",
     "business": "no_lifecycle_commands_from_this_task; externally_changed_during_window"
+  },
+  "merge_f93bfbf_delivery": {
+    "incoming": "f93bfbf73ea3f2e811e281f1416d58263965d076",
+    "evidence": "docs/development/evidence/merge-f93bfbf-20261110/summary.json",
+    "status": "merged_offline_host87_and_both_ARM_layout_passed",
+    "local_ack": "may clear faults unreferenced but retains manual inhibit/no HOME/no motion",
+    "remote_ack": "requires trusted reference; maintenance recovery cannot be acknowledged remotely",
+    "flashed": false,
+    "RK_deployed": false
   }
 }

@@ -1,0 +1,81 @@
+{
+  "date": "2026-11-10",
+  "incoming": "f93bfbf73ea3f2e811e281f1416d58263965d076",
+  "ota_parent": "54bacdb",
+  "conflicts": [
+    "services/startup/startup_supervisor_core.c",
+    "docs/development/RK远程故障恢复-2026-11-03.md"
+  ],
+  "resolution": "Keep new local acknowledgement without reference requirement and manual inhibit when references invalid; preserve OTA ACTIVE and remote RECOVERY guards; retain both dated design records.",
+  "adaptations": [
+    "OTA trial/just-confirmed: local acknowledgement succeeds unreferenced but no motion or HOME, later trusted references require new confirmation",
+    "Maintenance recovery: local-only success count may advance unreferenced, mechanism HOME epoch stays unchanged; motion blocked",
+    "Interface comment updated; existing motion_allowed snapshot fix retained"
+  ],
+  "host": "87/87 passed",
+  "flashed": false,
+  "RK_deployed": false,
+  "remaining": "No separate trusted initialization entrance; OTA installation-to-motion and target recovery still unverified; previous DIAG deadline issue not closed",
+  "builds": {
+    "integrationupload-lab": {
+      "build_id": "97f6057a",
+      "layout": "PASS",
+      "artifacts": [
+        {
+          "path": "build/ota-integrationupload-lab/amr_firmware.elf",
+          "bytes": 1513688,
+          "sha256": "372fdba6c56f1c1218849107068fa420c2e5ff4007038b3c0b9563008895c1a0"
+        },
+        {
+          "path": "build/ota-integrationupload-lab/amr_firmware.hex",
+          "bytes": 987504,
+          "sha256": "ae6a99ece5fa76e6f81dfd473166c7a709e771d504e181d87e9d5f6584f5d21e"
+        },
+        {
+          "path": "build/ota-integrationupload-lab/amr_firmware.bin",
+          "bytes": 351060,
+          "sha256": "e0bfb540164a2f0b03212bd4cd3fea68d72b8738ed6439f8e1abc7311462152c"
+        }
+      ]
+    },
+    "integrationquery": {
+      "build_id": "0609e5f5",
+      "layout": "PASS",
+      "artifacts": [
+        {
+          "path": "build/ota-integrationquery/amr_firmware.elf",
+          "bytes": 1480208,
+          "sha256": "b478a840f2dae566c08f863dedfdc95e1b626f4831741cfabff372c50509453e"
+        },
+        {
+          "path": "build/ota-integrationquery/amr_firmware.hex",
+          "bytes": 964043,
+          "sha256": "f5e047e414cea888ad90a067f2c5ad87e5ab23825be86ab5a9aa57ed6a6ea099"
+        },
+        {
+          "path": "build/ota-integrationquery/amr_firmware.bin",
+          "bytes": 342716,
+          "sha256": "7326ea6e07d0f7e8ac961be0108a8501c1a16597ef00d21879c059b9dab52dfb"
+        }
+      ]
+    }
+  },
+  "raw_files": [
+    {
+      "file": ".gitattributes",
+      "sha256": "8b9c3028d6467ff3be7c793141927841d70f47f52d0590677438f488ca154992"
+    },
+    {
+      "file": "final-build-0.log",
+      "sha256": "16c6ead8aca2ba51cb754594e7f95721134b8306329c54c791ddae35a71a4356"
+    },
+    {
+      "file": "final-build-1.log",
+      "sha256": "3482e5e20f470d9d90d82cc2d8fc5202d8381b3ee562a693a5e7d69160f663c9"
+    },
+    {
+      "file": "final-build-2.log",
+      "sha256": "5558e823d1800dd3275556be992e79fa8ad4d36c159d787456b993b029c0a27c"
+    }
+  ]
+}
