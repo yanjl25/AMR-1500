@@ -1,0 +1,49 @@
+{
+  "task": "042ee5dd6ee34cb89bc3a241b9425131",
+  "sha256": "6b56cb4c2cb9792ed17e4cf6534c0dbb912d417f0ec44ef8b4a33dfaf949e708",
+  "package": {
+    "format": 1,
+    "board_class": "0xf4070001",
+    "boot_abi": 2,
+    "interface_version": 401,
+    "load_address": "0x8010000",
+    "image_bytes": 352852,
+    "image_crc32": "c05bb63b",
+    "release_version": 2176310817,
+    "authentication": "UNSIGNED_LAB_ONLY"
+  },
+  "state": "transfer_failed_no_resume",
+  "updated_at_ns": 1794301647221572773,
+  "transfer_metrics": {
+    "phases": {
+      "query": {
+        "requests": 1,
+        "elapsed_s": 0.019076073999713117,
+        "max_request_s": 0.019076073999713117
+      },
+      "maintenance_status": {
+        "requests": 1,
+        "elapsed_s": 0.0009750960007295362,
+        "max_request_s": 0.0009750960007295362
+      },
+      "begin": {
+        "requests": 1,
+        "elapsed_s": 27.33216971999991,
+        "max_request_s": 27.33216971999991
+      },
+      "data": {
+        "requests": 1379,
+        "elapsed_s": 106.11049296900183,
+        "max_request_s": 0.0925421699994331
+      },
+      "finish": {
+        "requests": 1,
+        "elapsed_s": 90.08947614299996,
+        "max_request_s": 90.08947614299996
+      }
+    },
+    "acknowledged_bytes": 352852,
+    "elapsed_s": 223.63962369899946
+  },
+  "error": "timed out"
+}

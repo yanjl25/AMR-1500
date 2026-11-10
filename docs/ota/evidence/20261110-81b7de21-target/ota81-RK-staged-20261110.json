@@ -1,0 +1,17 @@
+{
+  "staged": [
+    {
+      "path": "/home/cat/amr-firmware-tools/ota-checks/maintenance-81b7de21.pkg",
+      "bytes": 352916,
+      "sha256": "6b56cb4c2cb9792ed17e4cf6534c0dbb912d417f0ec44ef8b4a33dfaf949e708"
+    },
+    {
+      "path": "/home/cat/amr-firmware-tools/ota-checks/maintenance-81b7de21.py",
+      "bytes": 3712,
+      "sha256": "702e0ffa3d8e5133d99cab0c51cfd8466a2e7b3fc4f36b7738ed3669a96c346f"
+    }
+  ],
+  "stdout": "amr-manage 9b2363d4e7c0 Up About an hour\namr-slam eb076e4ba17b Up About an hour\namr-hmi 3c5050055cc9 Up About an hour\namr-lidar ec877e549158 Up About an hour\nros2_humble_arm64 834fb0359fe8 Up About an hour\namr-navigation 4e05d1d5be27 Up About an hour\n[\"serve\",\"--device\",\"192.168.58.100\",\"--device-port\",\"8890\",\"--query-only\"]\n   4406 Tue Nov 10 15:26:22 2026 /amr_ws/chassis_ws/install/micro_ros_agent/lib/micro_ros_agent/micro_ros_agent udp4 --port 8888 --ros-args -r __node:=micro_ros_agent\n",
+  "stderr": "",
+  "exit": 0
+}

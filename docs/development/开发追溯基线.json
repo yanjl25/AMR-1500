@@ -15681,10 +15681,12 @@
       ],
       "evidence": [
         "docs/ota/evidence/20261106-watchdog-localize/summary.json",
-        "docs/ota/evidence/20261106-diag9709-target/summary.json"
+        "docs/ota/evidence/20261106-diag9709-target/summary.json",
+        "docs/ota/evidence/20261110-81b7de21-target/summary.json"
       ],
       "execution_notes": "20261106 actual9709 flash/readback/60held passed; one full upload169.847s FINISH38.392s/physical exact/abort/EXIT RECOVERY passed. DIAG(id7) late0->1 and unhealthy0->1 recur; no reset/CPU/RTOS fault. Duplicate text mitigation insufficient, root cause pending. RO/query/3integration-held and business/Agent unchanged; no retry/registration/install/motion.",
-      "diag9709_target_followup": "20261106 actual9709 flash/readback/60held passed; one full upload169.847s FINISH38.392s/physical exact/abort/EXIT RECOVERY passed. DIAG(id7) late0->1 and unhealthy0->1 recur; no reset/CPU/RTOS fault. Duplicate text mitigation insufficient, root cause pending. RO/query/3integration-held and business/Agent unchanged; no retry/registration/install/motion."
+      "diag9709_target_followup": "20261106 actual9709 flash/readback/60held passed; one full upload169.847s FINISH38.392s/physical exact/abort/EXIT RECOVERY passed. DIAG(id7) late0->1 and unhealthy0->1 recur; no reset/CPU/RTOS fault. Duplicate text mitigation insufficient, root cause pending. RO/query/3integration-held and business/Agent unchanged; no retry/registration/install/motion.",
+      "latest_81_target": "First frozen DIAG age506000us >=500000us, phaseEND/running0, mask128, all other periodic slots fresh; true past timestamp, later IWDG reset10->18. DIAG configuredprio2 > OTA1, exact scheduler/blocking cause still pending."
     },
     {
       "id": "OTA-TC17H-A",
@@ -15701,11 +15703,13 @@
       "evidence": [
         "docs/ota/evidence/20261106-watchdog-localize/summary.json",
         "docs/ota/evidence/20261106-diag9709-target/summary.json",
-        "docs/ota/evidence/20261110-507b2fa3-target/summary.json"
+        "docs/ota/evidence/20261110-507b2fa3-target/summary.json",
+        "docs/ota/evidence/20261110-81b7de21-target/summary.json"
       ],
       "execution_notes": "20261106 actual9709 flash/readback/60held passed; one full upload169.847s FINISH38.392s/physical exact/abort/EXIT RECOVERY passed. DIAG(id7) late0->1 and unhealthy0->1 recur; no reset/CPU/RTOS fault. Duplicate text mitigation insufficient, root cause pending. RO/query/3integration-held and business/Agent unchanged; no retry/registration/install/motion.",
       "diag9709_target_followup": "20261106 actual9709 flash/readback/60held passed; one full upload169.847s FINISH38.392s/physical exact/abort/EXIT RECOVERY passed. DIAG(id7) late0->1 and unhealthy0->1 recur; no reset/CPU/RTOS fault. Duplicate text mitigation insufficient, root cause pending. RO/query/3integration-held and business/Agent unchanged; no retry/registration/install/motion.",
-      "latest_507_target": "507b2fa3: one BEGIN8.026s rejected IO5; ACK0, no DATA/FINISH. Physical first26 candidate sectors erased, no program. Prior2bd/9709 full-upload passes remain historical evidence."
+      "latest_507_target": "507b2fa3: one BEGIN8.026s rejected IO5; ACK0, no DATA/FINISH. Physical first26 candidate sectors erased, no program. Prior2bd/9709 full-upload passes remain historical evidence.",
+      "latest_81_target": "Full352852B ACK; FINISH90.089s timeout after DIAG true deadline/IWDG reset; physical352916B package exact, metadata/rollback unchanged, no retry/stage/install/motion."
     },
     {
       "id": "OTA-TC22",
@@ -15732,7 +15736,7 @@
         "REQ-09",
         "OTA-REQ17"
       ],
-      "status": "not_run",
+      "status": "passed",
       "environment": "新维护窗口、匹配封存固件、SWD预先采集，单次实验上传，不登记安装；不以日志生成视作实时性通过",
       "files": [
         "services/watchdog/watchdog_service.c",
@@ -15741,9 +15745,10 @@
       ],
       "evidence": [
         "docs/ota/evidence/20261110-first-deadline-evidence/summary.json",
-        "docs/ota/evidence/20261110-507b2fa3-target/summary.json"
+        "docs/ota/evidence/20261110-507b2fa3-target/summary.json",
+        "docs/ota/evidence/20261110-81b7de21-target/summary.json"
       ],
-      "execution_notes": "Partial target exercise: 507 flash/readback/60held passed; first-late/live-phase symbols read, empty baseline and bounded90sample capture passed. No late occurred before BEGIN IO failure, so positive freeze-on-fault remains NOT RUN; no complete target acceptance."
+      "execution_notes": "81 target functional evidence: exact flash/60held, baseline empty; true DIAG first-late freeze,5 identical valid reads despite live unhealthy rising to45, reset invalidatesRAM while PCfsync survives. Timing/copy overhead not measured; not a complete-upload or realtime pass."
     },
     {
       "id": "OTA-TC23",
@@ -15797,8 +15802,10 @@
         "tools/ota_finish_capture.py"
       ],
       "evidence": [
-        "docs/ota/evidence/20261110-gate-first-rejection/summary.json"
-      ]
+        "docs/ota/evidence/20261110-gate-first-rejection/summary.json",
+        "docs/ota/evidence/20261110-81b7de21-target/summary.json"
+      ],
+      "execution_notes": "81 flashed and784B object read; all first_gate.valid0 throughout complete body and FINISH watchdog failure. Positive refusal freeze not exercised, status remains not_run; original507 BEGIN rejection still open."
     }
   ],
   "packages": [
@@ -17219,21 +17226,22 @@
         "tools/ota_finish_capture.py",
         "docs/ota/13-独立下载通道与坏包验证方案.md"
       ],
-      "status": "target_observability_partial_upload_failed_BEGIN_gate",
+      "status": "completed_observability_only_DIAG_deadline_open",
       "completion_definition": "离线保持原判定、阶段与冻结测试通过；实板需验证首次冻结/采集确实工作，不代表DIAG时限已修复",
       "evidence": [
         "docs/ota/evidence/20261110-first-deadline-evidence/summary.json",
-        "docs/ota/evidence/20261110-507b2fa3-target/summary.json"
+        "docs/ota/evidence/20261110-507b2fa3-target/summary.json",
+        "docs/ota/evidence/20261110-81b7de21-target/summary.json"
       ],
       "stage_status": {
         "design": "complete",
         "code": "implemented",
         "host": "87/87_passed",
         "target_build": "upload_QUERY_layout_passed",
-        "hardware": "partial_symbols_capture_passed_positive_freeze_not_run"
+        "hardware": "first_late_positive_capture_passed_on81; realtime_TC21H_failed"
       },
       "risk": "诊断临界区耗时未实测；需独占SWD及维护窗口，不扩大门限",
-      "target_followup": "Single507 upload failed BEGIN with first_byte_failure cause3(readonly_gate), no HAL transfer failure. No deadline/CPU/RTOS/reset during55s but no FINISH. Need exact TCP gate decision freeze offline; no retry."
+      "target_followup": "True DIAG past age506ms, phaseEND, first mask128 immutable5samples, IWDGreset. Observability proved; no scheduling root fix or realtime acceptance. Next inspect existing ELF TCB/delayed lists without another flash if possible."
     },
     {
       "id": "OTA-WP08E",
@@ -17267,11 +17275,13 @@
         "code": "implemented",
         "host": "89/89 passed",
         "target_build": "upload_QUERY_layout_passed",
-        "hardware": "not_run"
+        "hardware": "81_flash_symbols_passed_refusal_positive_not_run"
       },
       "evidence": [
-        "docs/ota/evidence/20261110-gate-first-rejection/summary.json"
-      ]
+        "docs/ota/evidence/20261110-gate-first-rejection/summary.json",
+        "docs/ota/evidence/20261110-81b7de21-target/summary.json"
+      ],
+      "target_followup": "507 rejection not reproduced; full upload hit true DIAG deadline and IWDG inFINISH. Do not mark positive gate freezing or root fix passed."
     }
   ],
   "planned_files": [
@@ -17382,21 +17392,24 @@
     "evidence": "docs/ota/evidence/20261110-first-deadline-evidence/summary.json",
     "build": "507b2fa3",
     "host": "87/87",
-    "target": "partial: flash/readback/held/capture passed; single BEGIN IO failure; first late not triggered",
+    "target": "inherited instrumentation positive freeze verified on81; original507 did not trigger it",
     "unchanged_protection": true,
-    "target_evidence": "docs/ota/evidence/20261110-507b2fa3-target/summary.json"
+    "target_evidence": "docs/ota/evidence/20261110-507b2fa3-target/summary.json",
+    "positive_tested_build": "81b7de21",
+    "positive_evidence": "docs/ota/evidence/20261110-81b7de21-target/summary.json"
   },
   "ota_gate_rejection_delivery": {
     "evidence": "docs/ota/evidence/20261110-gate-first-rejection/summary.json",
     "upload": "81b7de21",
     "query": "9dc070d0",
     "host": "89/89",
-    "target": "not_run",
+    "target": "81 flashed; object readable, positive refusal not_run; complete body but FINISH IWDG failure",
     "policy": "unchanged gates and limits",
     "root_cause": "507 BEGIN gate failure not fixed or definitively classified",
     "sealed": true,
     "source_commit": "b72625835617d0368da2c9136010dd120c714bd4",
     "seal_evidence": "docs/ota/evidence/20261110-gate-first-rejection/封存结果.json",
-    "candidate_range": "0x702000..0x758fff (87 sectors); new scope, not old507 86 sectors"
+    "candidate_range": "0x702000..0x758fff (87 sectors); new scope, not old507 86 sectors",
+    "target_evidence": "docs/ota/evidence/20261110-81b7de21-target/summary.json"
   }
 }

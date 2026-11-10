@@ -1,0 +1,255 @@
+{
+  "samples": 364,
+  "capture_end": {
+    "event": "capture_ended",
+    "samples": 364,
+    "elapsed_s": 256.99862199999916,
+    "triggered": true,
+    "control_terminal_observed": true
+  },
+  "first_freeze": {
+    "version": 1,
+    "check_now_us": 416810000,
+    "late_mask": 128,
+    "never_started_mask": 0,
+    "unhealthy_count": 1,
+    "slots": [
+      {
+        "last_alive_us": 416810000,
+        "reports": 416811,
+        "late_count": 0,
+        "deadline_us": 10000,
+        "ever_alive": 1
+      },
+      {
+        "last_alive_us": 416810000,
+        "reports": 416811,
+        "late_count": 0,
+        "deadline_us": 10000,
+        "ever_alive": 1
+      },
+      {
+        "last_alive_us": 416810000,
+        "reports": 83363,
+        "late_count": 0,
+        "deadline_us": 25000,
+        "ever_alive": 1
+      },
+      {
+        "last_alive_us": 416800000,
+        "reports": 41681,
+        "late_count": 0,
+        "deadline_us": 50000,
+        "ever_alive": 1
+      },
+      {
+        "last_alive_us": 416810000,
+        "reports": 41682,
+        "late_count": 0,
+        "deadline_us": 50000,
+        "ever_alive": 1
+      },
+      {
+        "last_alive_us": 416800000,
+        "reports": 4169,
+        "late_count": 0,
+        "deadline_us": 500000,
+        "ever_alive": 1
+      },
+      {
+        "last_alive_us": 416800000,
+        "reports": 20841,
+        "late_count": 0,
+        "deadline_us": 100000,
+        "ever_alive": 1
+      },
+      {
+        "last_alive_us": 416304000,
+        "reports": 4164,
+        "late_count": 1,
+        "deadline_us": 500000,
+        "ever_alive": 1
+      },
+      {
+        "last_alive_us": 0,
+        "reports": 0,
+        "late_count": 0,
+        "deadline_us": 0,
+        "ever_alive": 0
+      },
+      {
+        "last_alive_us": 0,
+        "reports": 0,
+        "late_count": 0,
+        "deadline_us": 0,
+        "ever_alive": 0
+      }
+    ],
+    "diag": {
+      "phase": 7,
+      "phase_at_us": 416304000,
+      "begin_us": 416304000,
+      "end_us": 416304000,
+      "last_duration_us": 0,
+      "max_duration_us": 16000,
+      "max_start_interval_us": 128000,
+      "cycles": 4164,
+      "running": 0,
+      "seen": 1
+    },
+    "valid": 1
+  },
+  "slot_ages_us": [
+    0,
+    0,
+    0,
+    10000,
+    0,
+    10000,
+    10000,
+    506000,
+    416810000,
+    416810000
+  ],
+  "recomputed_late_mask": 128,
+  "valid_samples": 5,
+  "frozen_immutable": true,
+  "max_received": 352852,
+  "max_finish_bytes": 49152,
+  "reset_causes": [
+    10,
+    18
+  ],
+  "gate_positive_samples": 0,
+  "CPU_Rtos_fault_samples": 0,
+  "supervisor_permits": [
+    0
+  ],
+  "date": "2026-11-10",
+  "firmware": "81b7de21",
+  "app_crc32": "c05bb63b",
+  "source_commit": "b72625835617d0368da2c9136010dd120c714bd4",
+  "attempts": 1,
+  "upload_result": "FAILED_FINISH_IWDG_reset_then_client_timeout_no_retry",
+  "acknowledged_body_bytes": 352852,
+  "physical_package_bytes": 352916,
+  "physical_package_exact": true,
+  "flash": "PASS full readback/upper and options preserved/60 held",
+  "final_held": "PASS3 exact image/ESTOP/zero/holding/permits0",
+  "SWD": "Initial full-read FAULT_ACK preserved, small500kHz diagnostic and full500kHz identity passed; independent local pyocd config, no global/source changes",
+  "QUERY": "PASS active81/c05bb63b CONFIRMED gen1 candidate0 cap27",
+  "RK_service": "query-only restored",
+  "Agent": "PID4406 unchanged within this window; differs from prior window historicalPID4489, not restarted by this task",
+  "business": "same6 container IDs before/after; no lifecycle commands",
+  "candidate_registered": false,
+  "installation_requested": false,
+  "motion_requested": false,
+  "post_failure_no_abort_exit_IN03_reset_or_retry": true,
+  "maintenance_final": "NORMAL after IWDG reinitialization, not remote EXIT; startup remains inhibited with permits0",
+  "metadata_rollback": "physical metadata8KiB and rollback1MiB unchanged",
+  "functional_first_late_capture": "PASS true freeze/5 identical valid samples/later unhealthy count growth cannot overwrite/reset invalidatesRAM but PCfsync survives",
+  "gate_first_rejection": "NOT exercised: valid0 throughout, 507 rejection not reproduced, still open",
+  "causal_facts": "DIAG(id7) last_alive416304000, check416810000 ->506000us >=500000us; all other periodic slots fresh, never_started0; phase7 END/running0; FINISH CRC in progress, last observed49152B; reset cause10->18 and tick rollback; no CPU/RTOS fault hook",
+  "priority_caution": "Configured DIAG2 > OTA1, preemption enabled; no TCB/delayed-list/last_wake captured. Do not call it direct lower-priority starvation or a proven print/blocking root cause",
+  "time_caution": "RTOS tick-derived us/1ms resolution; non-atomic PC rows, reset interval includes exact-image recheck, not precise reset timing or CPU duty proof",
+  "next": "Offline extend PC observation from existing81 ELF with DIAG TCB priority/state, delayed-list item/wake value and scheduler/tick state; compare actual blocked/suspended/ready state before changing scheduling or thresholds",
+  "artifact_directory": "..\\deliverables\\OTA实板复测-2026-11-10-81b7de21",
+  "evidence_files": {
+    ".gitattributes": {
+      "bytes": 8,
+      "sha256": "705fd4d6451a31d36b3df7de96f83f30ac976c9b4a6d1e51671d8e2f33e2d0da"
+    },
+    "flash-backup.json": {
+      "bytes": 8169,
+      "sha256": "d0a9f44c1c34a3c278c062ea934ac0caa229f89bcf5650c8a1639b39dd03ea40"
+    },
+    "flash-internal-install.json": {
+      "bytes": 595,
+      "sha256": "f548a06f9b97192fdd530976bbe377929c024bdfff6c4b0d1d4c06d7b52d0a9f"
+    },
+    "flash-metadata-install.json": {
+      "bytes": 13668,
+      "sha256": "73cb6bbf7e2892962b294dd62945a8f2ebb255e8beb078814e6237d80f6c2e50"
+    },
+    "flash-result.json": {
+      "bytes": 504,
+      "sha256": "69fd7fae9d1bfbb0f8f7c4fa076dd4f539bfcb1444c572a7329af88c0970c631"
+    },
+    "flash-startup-resume.json": {
+      "bytes": 2387,
+      "sha256": "9a5891a2eb41c279ed4d00c7f3531c32864a8a0f1eb75318f11c919eccc5f413"
+    },
+    "nor-post-result.json": {
+      "bytes": 53326,
+      "sha256": "e2d62d9dbd0c5310f730cd4680e047be5735ccd826c5cb37dd21e6e59df570e8"
+    },
+    "nor-pre-result.json": {
+      "bytes": 66055,
+      "sha256": "a52830c6abfcaeb4f229223ba750ce1947290b2440eed97db8472c8db11ce08a"
+    },
+    "ota81-analysis-20261110.json": {
+      "bytes": 2743,
+      "sha256": "b552ce25927cd0da7bba8680644fc1bb4035245a29b09e2a12721260f4e3e358"
+    },
+    "ota81-baseline-20261110.jsonl": {
+      "bytes": 200265,
+      "sha256": "dfdc03964323cfa625788c537a6623cce75d06edb87145d97f39f69b719a5a2d"
+    },
+    "ota81-final-held-20261110.json": {
+      "bytes": 121599,
+      "sha256": "7797c5a816f9a661e0fbeabc5b339626c9429aaf5ad9e772e04d8dddf30b8082"
+    },
+    "ota81-final-RK-20261110.json": {
+      "bytes": 967,
+      "sha256": "c5f78930902d012bef347054f112f3451064d5fd8253aa8a1da77f175b923137"
+    },
+    "ota81-job-042ee5dd6ee34cb89bc3a241b9425131.json": {
+      "bytes": 1332,
+      "sha256": "106a7353c9a24fb270978170f44e9091b4541f96e14af3b61535407f2f587cae"
+    },
+    "ota81-link-diagnostic-20261110.json": {
+      "bytes": 1168,
+      "sha256": "575ab4dabeb6310be341449ef6610f2d2a8ded051cb69a25b80ad6a9a6597839"
+    },
+    "ota81-network-20261110.jsonl": {
+      "bytes": 1951,
+      "sha256": "7a3306b49067adf3b3298fa4bcc927d25f5bd7b7325e2a82c2e1710c200ee2ce"
+    },
+    "ota81-network-result-20261110.json": {
+      "bytes": 491,
+      "sha256": "b595deee252c714c4d94d5f275aeaf2f5244dba140e4e175298fd08e68cbca9a"
+    },
+    "ota81-preflight-20261110.log": {
+      "bytes": 4264,
+      "sha256": "c6c0a81e2da8fc4f0044b486b193fe278a998fa433a84a02824653b11615b884"
+    },
+    "ota81-preflight-lowclock-20261110.json": {
+      "bytes": 121867,
+      "sha256": "976b71896818074b8488efee6a669adf0b23538300c134f1c9790a31ee6080b8"
+    },
+    "ota81-restore-readonly-20261110.json": {
+      "bytes": 377,
+      "sha256": "96a731f1c5052103a9479847a029e57d8c13daa3c212855a158ed60a32230619"
+    },
+    "ota81-RK-staged-20261110.json": {
+      "bytes": 994,
+      "sha256": "29d8e50d6883ff789d995f1af984a1d17134ef99c68de1c048ad32efa695a439"
+    },
+    "ota81-swd-config-proof-20261110.json": {
+      "bytes": 149,
+      "sha256": "d892fb883f7543110678937168d720f9dfbad28df6fa51f875eef0334798899c"
+    },
+    "ota81-target-20261110.first-event.json": {
+      "bytes": 39556,
+      "sha256": "f34564a855f2cdba65507306eb816d719bc54dc6bc9ed3f9c4798a0958ffbd8a"
+    },
+    "ota81-target-20261110.jsonl": {
+      "bytes": 8206802,
+      "sha256": "d480ddb876a5d0baf2e622cd262d73a9a6eebf952a5009138b68a1badcfb188e"
+    },
+    "ota81-watchdog-first-freeze-20261110.json": {
+      "bytes": 1912,
+      "sha256": "358fdb28f8e592d2967c9902086b324cbc32a51f6d42d1c1cd0f5873c9426ed3"
+    }
+  }
+}

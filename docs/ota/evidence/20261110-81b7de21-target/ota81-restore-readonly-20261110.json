@@ -1,0 +1,5 @@
+{
+  "stdout": "\u53ea\u542f\u52a8\u72ec\u7acbamr_ota\u53ea\u8bfb\u670d\u52a1\uff08query/status\uff09\uff1b\u62d2\u7edd\u4e0a\u4f20\u3001\u767b\u8bb0\u3001\u53d6\u6d88\u548c\u91cd\u542f\uff0c\u4e0d\u542f\u52a8Agent\u3002\n",
+  "stderr": " Container amr_ota Recreate \n Container amr_ota Recreated \n Container amr_ota Starting \n Container amr_ota Started \n",
+  "exit": 0
+}

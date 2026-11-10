@@ -1,0 +1,5 @@
+{
+  "exit": 1,
+  "stderr": "Traceback (most recent call last):\n  File \"/home/cat/amr-firmware-tools/ota-checks/maintenance-81b7de21.py\", line 35, in <module>\n    job=cli('transfer','--stdin','--unsigned-lab',data=package);assert job['state']=='verified'\n  File \"/home/cat/amr-firmware-tools/ota-checks/maintenance-81b7de21.py\", line 18, in cli\n    raise RuntimeError('No retry: '+command+' failed')\nRuntimeError: No retry: transfer failed\n",
+  "elapsed_s": 227.63064510000186
+}

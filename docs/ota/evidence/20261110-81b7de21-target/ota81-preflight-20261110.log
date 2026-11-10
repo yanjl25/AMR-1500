@@ -1,0 +1,60 @@
+Board ID 48FE is not recognized
+Probe error during disconnect:
+Traceback (most recent call last):
+  File "D:\python\Lib\site-packages\pyocd\probe\cmsis_dap_probe.py", line 651, in read_ap_multiple
+    result = self._link.reg_read_repeat(count, ap_reg, dap_index=0, now=now)
+  File "D:\python\Lib\site-packages\pyocd\probe\pydapaccess\dap_access_cmsis_dap.py", line 1119, in reg_read_repeat
+    transfer = self._write(dap_index, num_repeats, request, None)
+  File "D:\python\Lib\site-packages\pyocd\utility\concurrency.py", line 29, in _locking
+    return func(self, *args, **kwargs)
+  File "D:\python\Lib\site-packages\pyocd\probe\pydapaccess\dap_access_cmsis_dap.py", line 1271, in _write
+    self._send_packet()
+    ~~~~~~~~~~~~~~~~~^^
+  File "D:\python\Lib\site-packages\pyocd\utility\concurrency.py", line 29, in _locking
+    return func(self, *args, **kwargs)
+  File "D:\python\Lib\site-packages\pyocd\probe\pydapaccess\dap_access_cmsis_dap.py", line 1216, in _send_packet
+    self._read_packet()
+    ~~~~~~~~~~~~~~~~~^^
+  File "D:\python\Lib\site-packages\pyocd\utility\concurrency.py", line 29, in _locking
+    return func(self, *args, **kwargs)
+  File "D:\python\Lib\site-packages\pyocd\probe\pydapaccess\dap_access_cmsis_dap.py", line 1168, in _read_packet
+    decoded_data = cmd.decode_data(raw_data)
+  File "D:\python\Lib\site-packages\pyocd\probe\pydapaccess\dap_access_cmsis_dap.py", line 484, in decode_data
+    data = self._decode_transfer_block_data(data)
+  File "D:\python\Lib\site-packages\pyocd\probe\pydapaccess\dap_access_cmsis_dap.py", line 453, in _decode_transfer_block_data
+    self._check_response(data[3])
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "D:\python\Lib\site-packages\pyocd\probe\pydapaccess\dap_access_cmsis_dap.py", line 368, in _check_response
+    raise DAPAccessIntf.TransferFaultError("SWD/JTAG communication failure (FAULT ACK)")
+pyocd.probe.pydapaccess.dap_access_api.DAPAccessIntf.TransferFaultError: SWD/JTAG communication failure (FAULT ACK)
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "E:\200 project\45 AMR\firmware-ota\tools\startup_read.py", line 222, in <module>
+    raise SystemExit(main())
+                     ~~~~^^
+  File "E:\200 project\45 AMR\firmware-ota\tools\startup_read.py", line 214, in main
+    result = capture(args.elf, args.expected_hex, args.rounds, args.interval, args.layout_only, args.expect)
+  File "E:\200 project\45 AMR\firmware-ota\tools\startup_read.py", line 176, in capture
+    assert bytes(target.read_memory_block8(start, end-start)) == bytes(planned.tobinarray(start=start, end=end-1)), "Board HEX mismatch"
+                 ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "D:\python\Lib\site-packages\pyocd\core\soc_target.py", line 241, in read_memory_block8
+    return self.selected_core_or_raise.read_memory_block8(addr, size)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "D:\python\Lib\site-packages\pyocd\coresight\cortex_m.py", line 635, in read_memory_block8
+    data = self.ap.read_memory_block8(addr, size)
+  File "D:\python\Lib\site-packages\pyocd\core\memory_interface.py", line 181, in read_memory_block8
+    data32 = self.read_memory_block32(addr, size // 4)
+  File "D:\python\Lib\site-packages\pyocd\utility\concurrency.py", line 29, in _locking
+    return func(self, *args, **kwargs)
+  File "D:\python\Lib\site-packages\pyocd\coresight\ap.py", line 1292, in _read_memory_block32
+    resp += self._read_block32_page(addr, n//4)
+            ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "D:\python\Lib\site-packages\pyocd\coresight\ap.py", line 1250, in _read_block32_page
+    resp = self.dp.read_ap_multiple(self.address.address + self._reg_offset + MEM_AP_DRW, size)
+  File "D:\python\Lib\site-packages\pyocd\coresight\dap.py", line 981, in read_ap_multiple
+    result_cb = self.probe.read_ap_multiple(addr, count, now=False)
+  File "D:\python\Lib\site-packages\pyocd\probe\cmsis_dap_probe.py", line 653, in read_ap_multiple
+    raise self._convert_exception(exc) from exc
+pyocd.core.exceptions.TransferFaultError: Memory transfer fault (SWD/JTAG communication failure (FAULT ACK)) @ 0x08036000-0x08036fff

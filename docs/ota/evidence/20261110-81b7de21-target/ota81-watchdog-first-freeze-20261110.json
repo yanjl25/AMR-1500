@@ -1,0 +1,92 @@
+{
+  "version": 1,
+  "check_now_us": 416810000,
+  "late_mask": 128,
+  "never_started_mask": 0,
+  "unhealthy_count": 1,
+  "slots": [
+    {
+      "last_alive_us": 416810000,
+      "reports": 416811,
+      "late_count": 0,
+      "deadline_us": 10000,
+      "ever_alive": 1
+    },
+    {
+      "last_alive_us": 416810000,
+      "reports": 416811,
+      "late_count": 0,
+      "deadline_us": 10000,
+      "ever_alive": 1
+    },
+    {
+      "last_alive_us": 416810000,
+      "reports": 83363,
+      "late_count": 0,
+      "deadline_us": 25000,
+      "ever_alive": 1
+    },
+    {
+      "last_alive_us": 416800000,
+      "reports": 41681,
+      "late_count": 0,
+      "deadline_us": 50000,
+      "ever_alive": 1
+    },
+    {
+      "last_alive_us": 416810000,
+      "reports": 41682,
+      "late_count": 0,
+      "deadline_us": 50000,
+      "ever_alive": 1
+    },
+    {
+      "last_alive_us": 416800000,
+      "reports": 4169,
+      "late_count": 0,
+      "deadline_us": 500000,
+      "ever_alive": 1
+    },
+    {
+      "last_alive_us": 416800000,
+      "reports": 20841,
+      "late_count": 0,
+      "deadline_us": 100000,
+      "ever_alive": 1
+    },
+    {
+      "last_alive_us": 416304000,
+      "reports": 4164,
+      "late_count": 1,
+      "deadline_us": 500000,
+      "ever_alive": 1
+    },
+    {
+      "last_alive_us": 0,
+      "reports": 0,
+      "late_count": 0,
+      "deadline_us": 0,
+      "ever_alive": 0
+    },
+    {
+      "last_alive_us": 0,
+      "reports": 0,
+      "late_count": 0,
+      "deadline_us": 0,
+      "ever_alive": 0
+    }
+  ],
+  "diag": {
+    "phase": 7,
+    "phase_at_us": 416304000,
+    "begin_us": 416304000,
+    "end_us": 416304000,
+    "last_duration_us": 0,
+    "max_duration_us": 16000,
+    "max_start_interval_us": 128000,
+    "cycles": 4164,
+    "running": 0,
+    "seen": 1
+  },
+  "valid": 1
+}
