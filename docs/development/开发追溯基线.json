@@ -17411,5 +17411,17 @@
     "seal_evidence": "docs/ota/evidence/20261110-gate-first-rejection/封存结果.json",
     "candidate_range": "0x702000..0x758fff (87 sectors); new scope, not old507 86 sectors",
     "target_evidence": "docs/ota/evidence/20261110-81b7de21-target/summary.json"
+  },
+  "ota_near_zero_request_20261110": {
+    "scope": "OTA admission only; runtime unchanged",
+    "left_mm_s": 10,
+    "right_mm_s": 10,
+    "lift_mm_s": 10,
+    "rotate_deg_s": 2,
+    "lift_status": "awaiting reconfirmation: same as maximum commanded lift speed10mm/s",
+    "holding_contract": "review strict raw-zero dependencies without automatically weakening global stop/holding proof",
+    "watchdog": "unchanged; first506ms, later observed947ms and45 late checks, not just6ms jitter",
+    "design": "OTA方案§50",
+    "tests": "not_run; implementation pending lift clarification"
   }
 }
