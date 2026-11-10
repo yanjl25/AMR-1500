@@ -1,0 +1,33 @@
+{
+  "release": {
+    "source_commit": "b72625835617d0368da2c9136010dd120c714bd4",
+    "firmware": "0x81b7de21",
+    "app_bytes": 352852,
+    "app_crc32": "c05bb63b",
+    "package_bytes": 352916,
+    "package_sha256": "6b56cb4c2cb9792ed17e4cf6534c0dbb912d417f0ec44ef8b4a33dfaf949e708",
+    "sdk": "unchanged pinned0.4.1/full2144-file migration bundle",
+    "Boot": "exact byte match to sealed507 previously tested unsigned-lab ABI2 Boot; no new target test",
+    "host": "89/89 passed",
+    "layout": "upload/query/new784B record PASS",
+    "deployed": false,
+    "hardware": "not_run",
+    "helper": "only full phase; offline syntax checked, no target execution",
+    "planned_write_ranges": [
+      "internal0x08000000..0x0807ffff",
+      "NOR metadata0x700000..0x701fff",
+      "candidate0x702000..0x758fff"
+    ],
+    "no_STAGE_install_or_motion": true,
+    "gate_thresholds_unchanged": true,
+    "known_open": "507 BEGIN read/lease/safety gate rejection; historical DIAG deadline; separate initialization/recovery entry"
+  },
+  "outer_files_verified": 2263,
+  "migration_verify": {
+    "result": "PASS",
+    "kind": "migration_draft",
+    "files_verified": 2144,
+    "deployment_ready": false
+  },
+  "target": "not_run"
+}

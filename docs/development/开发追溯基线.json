@@ -17393,6 +17393,10 @@
     "host": "89/89",
     "target": "not_run",
     "policy": "unchanged gates and limits",
-    "root_cause": "507 BEGIN gate failure not fixed or definitively classified"
+    "root_cause": "507 BEGIN gate failure not fixed or definitively classified",
+    "sealed": true,
+    "source_commit": "b72625835617d0368da2c9136010dd120c714bd4",
+    "seal_evidence": "docs/ota/evidence/20261110-gate-first-rejection/封存结果.json",
+    "candidate_range": "0x702000..0x758fff (87 sectors); new scope, not old507 86 sectors"
   }
 }
