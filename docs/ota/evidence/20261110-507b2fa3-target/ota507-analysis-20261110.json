@@ -1,0 +1,115 @@
+{
+  "samples": 90,
+  "elapsed_last_s": 55.18940179999845,
+  "watchdog_base": 0,
+  "watchdog_end": 0,
+  "late_max": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "first_late_valid_samples": 0,
+  "first_byte_failure": {
+    "cause": 3,
+    "stamp_ms": 280724,
+    "lease_started_ms": 270132,
+    "spi_sr": 2,
+    "hal_status": 0,
+    "maintenance": [
+      1,
+      0,
+      2,
+      3804936242,
+      1,
+      1,
+      0,
+      0,
+      1,
+      0,
+      280690,
+      0
+    ],
+    "valid": 1,
+    "writing": 1
+  },
+  "storage_profile": {
+    "read_calls": 62,
+    "read_bytes": 7936,
+    "read_ms": 501,
+    "metadata_read_calls": 62,
+    "metadata_read_bytes": 7936,
+    "metadata_read_ms": 501,
+    "erase_calls": 26,
+    "erase_ms": 7583,
+    "erase_max_ms": 301,
+    "program_calls": 0,
+    "program_bytes": 0,
+    "program_ms": 0,
+    "program_max_ms": 0,
+    "permit_calls": 27,
+    "permit_ms": 436,
+    "prepare_calls": 1,
+    "prepare_ms": 1730,
+    "active_crc_ms": 1714,
+    "delay_calls": 723,
+    "yield_calls": 8253
+  },
+  "first_maintenance_fault": {
+    "input": {
+      "now_ms": 280690,
+      "local_recovery_epoch": 0,
+      "fresh": 1,
+      "physical_estop": 1,
+      "stationary": 1,
+      "holding": 1,
+      "zero_targets": 1,
+      "charging_known": 1,
+      "charging": 0,
+      "confirmed_application": 1
+    },
+    "reason": 4096,
+    "owner_session": 3804936242,
+    "epoch": 2,
+    "source": 2,
+    "valid": 1
+  },
+  "first_fault_valid": 1,
+  "maintenance_final": 2,
+  "cpu_rtos_fault_samples": 0,
+  "reset_causes": [
+    10
+  ],
+  "eth_DMA_delta": 0,
+  "diag_end": {
+    "phase": 7,
+    "phase_at_us": 291802000,
+    "begin_us": 291802000,
+    "end_us": 291802000,
+    "last_duration_us": 0,
+    "max_duration_us": 10000,
+    "max_start_interval_us": 100000,
+    "cycles": 2919,
+    "running": 0,
+    "seen": 1
+  },
+  "reply": {
+    "opcode": 1,
+    "session": 3804936242,
+    "started_ms": 272700,
+    "dispatch_done_ms": 280724,
+    "ended_ms": 280724,
+    "result": 5,
+    "phase": 4,
+    "emitted": 1
+  },
+  "permits": [
+    0
+  ]
+}

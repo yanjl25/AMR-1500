@@ -1,0 +1,2899 @@
+{
+  "status": "PASS_read_capture_metadata_rollback_unchanged_resources_restored_candidate_result_separate",
+  "flash_written": false,
+  "phase": "pre-upload",
+  "ranges": {
+    "metadata": {
+      "base": "0x700000",
+      "bytes": 8192,
+      "sha256": "583d77edc32a074efdf73d7204905cc714234d563ee8a8f68c067a222bf307fd",
+      "elapsed_s": 0.27005709999866667
+    },
+    "candidate": {
+      "base": "0x702000",
+      "bytes": 352256,
+      "sha256": "916b0e87571ee0f0ecf0b14c4d196abd9feb21d08534c341eba47f0aafdfc41f",
+      "elapsed_s": 9.716665399999329
+    },
+    "rollback": {
+      "base": "0x800000",
+      "bytes": 1048576,
+      "sha256": "0cfcc528ae564d755a298b17f3e8050aff63eb5463c82eaadcc80db23d916f8b",
+      "elapsed_s": 28.933030500000314
+    },
+    "candidate-repeat": {
+      "base": "0x702000",
+      "bytes": 352256,
+      "sha256": "916b0e87571ee0f0ecf0b14c4d196abd9feb21d08534c341eba47f0aafdfc41f",
+      "elapsed_s": 9.740867900000012
+    }
+  },
+  "transactions": [
+    {
+      "opcode": "0x5",
+      "address": null,
+      "length": 1
+    },
+    {
+      "opcode": "0x9f",
+      "address": null,
+      "length": 3
+    },
+    {
+      "opcode": "0x9f",
+      "address": null,
+      "length": 3
+    },
+    {
+      "opcode": "0x9f",
+      "address": null,
+      "length": 3
+    },
+    {
+      "opcode": "0x35",
+      "address": null,
+      "length": 1
+    },
+    {
+      "opcode": "0x15",
+      "address": null,
+      "length": 1
+    },
+    {
+      "opcode": "0x3",
+      "address": 7348224,
+      "length": 256
+    },
+    {
+      "opcode": "0x03",
+      "address": 7348224,
+      "length": 256,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 7340032,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 7344112,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 7348192,
+      "length": 32,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 7348224,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 7352304,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 7356384,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 7360464,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 7364544,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 7368624,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 7372704,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 7376784,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 7380864,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 7384944,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 7389024,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 7393104,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 7397184,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 7401264,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 7405344,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 7409424,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 7413504,
+      "length": 256,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 7413760,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 7417840,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 7421920,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 7426000,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 7430080,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 7434160,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 7438240,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 7442320,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 7446400,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 7450480,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 7454560,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 7458640,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 7462720,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 7466800,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 7470880,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 7474960,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 7479040,
+      "length": 256,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 7479296,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 7483376,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 7487456,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 7491536,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 7495616,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 7499696,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 7503776,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 7507856,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 7511936,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 7516016,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 7520096,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 7524176,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 7528256,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 7532336,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 7536416,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 7540496,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 7544576,
+      "length": 256,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 7544832,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 7548912,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 7552992,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 7557072,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 7561152,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 7565232,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 7569312,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 7573392,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 7577472,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 7581552,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 7585632,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 7589712,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 7593792,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 7597872,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 7601952,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 7606032,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 7610112,
+      "length": 256,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 7610368,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 7614448,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 7618528,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 7622608,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 7626688,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 7630768,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 7634848,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 7638928,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 7643008,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 7647088,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 7651168,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 7655248,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 7659328,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 7663408,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 7667488,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 7671568,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 7675648,
+      "length": 256,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 7675904,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 7679984,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 7684064,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 7688144,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 7692224,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 7696304,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 7700384,
+      "length": 96,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 8388608,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 8392688,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 8396768,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 8400848,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 8404928,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 8409008,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 8413088,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 8417168,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 8421248,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 8425328,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 8429408,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 8433488,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 8437568,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 8441648,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 8445728,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 8449808,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 8453888,
+      "length": 256,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 8454144,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 8458224,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 8462304,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 8466384,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 8470464,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 8474544,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 8478624,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 8482704,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 8486784,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 8490864,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 8494944,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 8499024,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 8503104,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 8507184,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 8511264,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 8515344,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 8519424,
+      "length": 256,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 8519680,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 8523760,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 8527840,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 8531920,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 8536000,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 8540080,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 8544160,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 8548240,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 8552320,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 8556400,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 8560480,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 8564560,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 8568640,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 8572720,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 8576800,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 8580880,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 8584960,
+      "length": 256,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 8585216,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 8589296,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 8593376,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 8597456,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 8601536,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 8605616,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 8609696,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 8613776,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 8617856,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 8621936,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 8626016,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 8630096,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 8634176,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 8638256,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 8642336,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 8646416,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 8650496,
+      "length": 256,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 8650752,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 8654832,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 8658912,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 8662992,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 8667072,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 8671152,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 8675232,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 8679312,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 8683392,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 8687472,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 8691552,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 8695632,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 8699712,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 8703792,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 8707872,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 8711952,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 8716032,
+      "length": 256,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 8716288,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 8720368,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 8724448,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 8728528,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 8732608,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 8736688,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 8740768,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 8744848,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 8748928,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 8753008,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 8757088,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 8761168,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 8765248,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 8769328,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 8773408,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 8777488,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 8781568,
+      "length": 256,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 8781824,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 8785904,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 8789984,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 8794064,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 8798144,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 8802224,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 8806304,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 8810384,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 8814464,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 8818544,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 8822624,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 8826704,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 8830784,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 8834864,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 8838944,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 8843024,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 8847104,
+      "length": 256,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 8847360,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 8851440,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 8855520,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 8859600,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 8863680,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 8867760,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 8871840,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 8875920,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 8880000,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 8884080,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 8888160,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 8892240,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 8896320,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 8900400,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 8904480,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 8908560,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 8912640,
+      "length": 256,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 8912896,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 8916976,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 8921056,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 8925136,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 8929216,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 8933296,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 8937376,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 8941456,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 8945536,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 8949616,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 8953696,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 8957776,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 8961856,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 8965936,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 8970016,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 8974096,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 8978176,
+      "length": 256,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 8978432,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 8982512,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 8986592,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 8990672,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 8994752,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 8998832,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 9002912,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 9006992,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 9011072,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 9015152,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 9019232,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 9023312,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 9027392,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 9031472,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 9035552,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 9039632,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 9043712,
+      "length": 256,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 9043968,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 9048048,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 9052128,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 9056208,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 9060288,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 9064368,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 9068448,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 9072528,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 9076608,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 9080688,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 9084768,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 9088848,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 9092928,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 9097008,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 9101088,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 9105168,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 9109248,
+      "length": 256,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 9109504,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 9113584,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 9117664,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 9121744,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 9125824,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 9129904,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 9133984,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 9138064,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 9142144,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 9146224,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 9150304,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 9154384,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 9158464,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 9162544,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 9166624,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 9170704,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 9174784,
+      "length": 256,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 9175040,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 9179120,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 9183200,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 9187280,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 9191360,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 9195440,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 9199520,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 9203600,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 9207680,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 9211760,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 9215840,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 9219920,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 9224000,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 9228080,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 9232160,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 9236240,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 9240320,
+      "length": 256,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 9240576,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 9244656,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 9248736,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 9252816,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 9256896,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 9260976,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 9265056,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 9269136,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 9273216,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 9277296,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 9281376,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 9285456,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 9289536,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 9293616,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 9297696,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 9301776,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 9305856,
+      "length": 256,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 9306112,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 9310192,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 9314272,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 9318352,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 9322432,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 9326512,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 9330592,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 9334672,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 9338752,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 9342832,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 9346912,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 9350992,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 9355072,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 9359152,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 9363232,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 9367312,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 9371392,
+      "length": 256,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 9371648,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 9375728,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 9379808,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 9383888,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 9387968,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 9392048,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 9396128,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 9400208,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 9404288,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 9408368,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 9412448,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 9416528,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 9420608,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 9424688,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 9428768,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 9432848,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 9436928,
+      "length": 256,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 7348224,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 7352304,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 7356384,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 7360464,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 7364544,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 7368624,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 7372704,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 7376784,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 7380864,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 7384944,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 7389024,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 7393104,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 7397184,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 7401264,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 7405344,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 7409424,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 7413504,
+      "length": 256,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 7413760,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 7417840,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 7421920,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 7426000,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 7430080,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 7434160,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 7438240,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 7442320,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 7446400,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 7450480,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 7454560,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 7458640,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 7462720,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 7466800,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 7470880,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 7474960,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 7479040,
+      "length": 256,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 7479296,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 7483376,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 7487456,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 7491536,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 7495616,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 7499696,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 7503776,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 7507856,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 7511936,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 7516016,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 7520096,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 7524176,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 7528256,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 7532336,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 7536416,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 7540496,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 7544576,
+      "length": 256,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 7544832,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 7548912,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 7552992,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 7557072,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 7561152,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 7565232,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 7569312,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 7573392,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 7577472,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 7581552,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 7585632,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 7589712,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 7593792,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 7597872,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 7601952,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 7606032,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 7610112,
+      "length": 256,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 7610368,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 7614448,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 7618528,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 7622608,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 7626688,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 7630768,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 7634848,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 7638928,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 7643008,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 7647088,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 7651168,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 7655248,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 7659328,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 7663408,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 7667488,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 7671568,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 7675648,
+      "length": 256,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 7675904,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 7679984,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 7684064,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 7688144,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 7692224,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 7696304,
+      "length": 4080,
+      "transport": "DMA2->saved backup SRAM"
+    },
+    {
+      "opcode": "0x03",
+      "address": 7700384,
+      "length": 96,
+      "transport": "DMA2->saved backup SRAM"
+    }
+  ],
+  "scratch_backup_file": "E:\\200 project\\45 AMR\\firmware-ota\\build\\ota507-nor-pre-upload-20261110\\backup-SRAM-original.bin",
+  "debug_apb1_fz_before": 115350015,
+  "maintenance_halted": true,
+  "gpio_before": [
+    {
+      "port": "0x40020000",
+      "pin": 5,
+      "registers": {
+        "0x0": "0xa8008869",
+        "0x4": "0x0",
+        "0x8": "0xc00c43c",
+        "0xc": "0x64000000",
+        "0x14": "0x8",
+        "0x20": "0xb0500bb0"
+      }
+    },
+    {
+      "port": "0x40020400",
+      "pin": 4,
+      "registers": {
+        "0x0": "0x1a0a90",
+        "0x4": "0x0",
+        "0x8": "0x3f05e0",
+        "0xc": "0x0",
+        "0x14": "0x404",
+        "0x20": "0x550000"
+      }
+    },
+    {
+      "port": "0x40020400",
+      "pin": 5,
+      "registers": {
+        "0x0": "0x1a0a90",
+        "0x4": "0x0",
+        "0x8": "0x3f05e0",
+        "0xc": "0x0",
+        "0x14": "0x404",
+        "0x20": "0x550000"
+      }
+    },
+    {
+      "port": "0x40020c00",
+      "pin": 3,
+      "registers": {
+        "0x0": "0x40",
+        "0x4": "0x0",
+        "0x8": "0x40",
+        "0xc": "0x0",
+        "0x14": "0x8",
+        "0x20": "0x0"
+      }
+    }
+  ],
+  "configuration_restored": true,
+  "identity": {
+    "jedec": [
+      "ef4018",
+      "ef4018",
+      "ef4018"
+    ],
+    "status": [
+      0,
+      2,
+      96
+    ]
+  },
+  "backup_SRAM_restored": true,
+  "backup_SRAM_sha256_before": "d09826324baa82ff4fd3480c7bb121c413ee15d2d0080be8e966fc67bff1bdda",
+  "temporary_backup_SRAM_writes": true,
+  "borrowed_clocks_restored": true,
+  "resumed_debug_restored": true
+}

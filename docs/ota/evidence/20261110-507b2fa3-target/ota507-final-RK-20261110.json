@@ -1,0 +1,5 @@
+{
+  "stdout": "{\n  \"upload_state\": 0,\n  \"received\": 0,\n  \"next_sequence\": 0,\n  \"persistent_state\": 1,\n  \"generation\": 1,\n  \"active_version\": 1350250403,\n  \"active_crc32\": 2845524475,\n  \"candidate_version\": 0,\n  \"candidate_crc32\": 0,\n  \"candidate_bytes\": 0,\n  \"interface\": 401,\n  \"app_base\": 134283264,\n  \"boot_abi\": 2,\n  \"board_class\": 4094099457,\n  \"capabilities\": 27\n}\n[\"serve\",\"--device\",\"192.168.58.100\",\"--device-port\",\"8890\",\"--query-only\"]\n   4489 Tue Nov 10 11:00:06 2026 /amr_ws/chassis_ws/install/micro_ros_agent/lib/micro_ros_agent/micro_ros_agent udp4 --port 8888 --ros-args -r __node:=micro_ros_agent\namr_ota 1d95d9a71de4 Up 2 minutes\namr-manage 9b2363d4e7c0 Up 7 months\namr-slam eb076e4ba17b Up 29 minutes\namr-hmi 3c5050055cc9 Up 7 months\namr-lidar ec877e549158 Up 7 months\nros2_humble_arm64 834fb0359fe8 Up 7 months\namr-navigation 4e05d1d5be27 Up About an hour\n",
+  "stderr": "",
+  "exit": 0
+}

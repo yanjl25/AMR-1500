@@ -1,0 +1,5 @@
+{
+  "stdout": "amr-manage 9b2363d4e7c0 Up 7 months\namr-slam eb076e4ba17b Up 10 minutes\namr-hmi 3c5050055cc9 Up 7 months\namr-lidar ec877e549158 Up 7 months\nros2_humble_arm64 834fb0359fe8 Up 7 months\namr-navigation 4e05d1d5be27 Up 50 minutes\n[\"serve\",\"--device\",\"192.168.58.100\",\"--device-port\",\"8890\",\"--query-only\"]\n   4489 Tue Nov 10 11:00:06 2026 /amr_ws/chassis_ws/install/micro_ros_agent/lib/micro_ros_agent/micro_ros_agent udp4 --port 8888 --ros-args -r __node:=micro_ros_agent\n",
+  "stderr": "",
+  "exit": 0
+}

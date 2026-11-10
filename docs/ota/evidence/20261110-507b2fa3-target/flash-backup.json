@@ -1,0 +1,397 @@
+{
+  "options_raw": "ffaa0055ffaa0055ffff0000ffff0000",
+  "spi": {
+    "transactions": [
+      {
+        "opcode": "0x9f",
+        "address": null,
+        "length": 3
+      },
+      {
+        "opcode": "0x5",
+        "address": null,
+        "length": 1
+      },
+      {
+        "opcode": "0x3",
+        "address": 7340032,
+        "length": 256
+      },
+      {
+        "opcode": "0x3",
+        "address": 7340288,
+        "length": 256
+      },
+      {
+        "opcode": "0x3",
+        "address": 7340544,
+        "length": 256
+      },
+      {
+        "opcode": "0x3",
+        "address": 7340800,
+        "length": 256
+      },
+      {
+        "opcode": "0x3",
+        "address": 7341056,
+        "length": 256
+      },
+      {
+        "opcode": "0x3",
+        "address": 7341312,
+        "length": 256
+      },
+      {
+        "opcode": "0x3",
+        "address": 7341568,
+        "length": 256
+      },
+      {
+        "opcode": "0x3",
+        "address": 7341824,
+        "length": 256
+      },
+      {
+        "opcode": "0x3",
+        "address": 7342080,
+        "length": 256
+      },
+      {
+        "opcode": "0x3",
+        "address": 7342336,
+        "length": 256
+      },
+      {
+        "opcode": "0x3",
+        "address": 7342592,
+        "length": 256
+      },
+      {
+        "opcode": "0x3",
+        "address": 7342848,
+        "length": 256
+      },
+      {
+        "opcode": "0x3",
+        "address": 7343104,
+        "length": 256
+      },
+      {
+        "opcode": "0x3",
+        "address": 7343360,
+        "length": 256
+      },
+      {
+        "opcode": "0x3",
+        "address": 7343616,
+        "length": 256
+      },
+      {
+        "opcode": "0x3",
+        "address": 7343872,
+        "length": 256
+      },
+      {
+        "opcode": "0x3",
+        "address": 7344128,
+        "length": 256
+      },
+      {
+        "opcode": "0x3",
+        "address": 7344384,
+        "length": 256
+      },
+      {
+        "opcode": "0x3",
+        "address": 7344640,
+        "length": 256
+      },
+      {
+        "opcode": "0x3",
+        "address": 7344896,
+        "length": 256
+      },
+      {
+        "opcode": "0x3",
+        "address": 7345152,
+        "length": 256
+      },
+      {
+        "opcode": "0x3",
+        "address": 7345408,
+        "length": 256
+      },
+      {
+        "opcode": "0x3",
+        "address": 7345664,
+        "length": 256
+      },
+      {
+        "opcode": "0x3",
+        "address": 7345920,
+        "length": 256
+      },
+      {
+        "opcode": "0x3",
+        "address": 7346176,
+        "length": 256
+      },
+      {
+        "opcode": "0x3",
+        "address": 7346432,
+        "length": 256
+      },
+      {
+        "opcode": "0x3",
+        "address": 7346688,
+        "length": 256
+      },
+      {
+        "opcode": "0x3",
+        "address": 7346944,
+        "length": 256
+      },
+      {
+        "opcode": "0x3",
+        "address": 7347200,
+        "length": 256
+      },
+      {
+        "opcode": "0x3",
+        "address": 7347456,
+        "length": 256
+      },
+      {
+        "opcode": "0x3",
+        "address": 7347712,
+        "length": 256
+      },
+      {
+        "opcode": "0x3",
+        "address": 7347968,
+        "length": 256
+      },
+      {
+        "opcode": "0x3",
+        "address": 7340032,
+        "length": 256
+      },
+      {
+        "opcode": "0x3",
+        "address": 7340288,
+        "length": 256
+      },
+      {
+        "opcode": "0x3",
+        "address": 7340544,
+        "length": 256
+      },
+      {
+        "opcode": "0x3",
+        "address": 7340800,
+        "length": 256
+      },
+      {
+        "opcode": "0x3",
+        "address": 7341056,
+        "length": 256
+      },
+      {
+        "opcode": "0x3",
+        "address": 7341312,
+        "length": 256
+      },
+      {
+        "opcode": "0x3",
+        "address": 7341568,
+        "length": 256
+      },
+      {
+        "opcode": "0x3",
+        "address": 7341824,
+        "length": 256
+      },
+      {
+        "opcode": "0x3",
+        "address": 7342080,
+        "length": 256
+      },
+      {
+        "opcode": "0x3",
+        "address": 7342336,
+        "length": 256
+      },
+      {
+        "opcode": "0x3",
+        "address": 7342592,
+        "length": 256
+      },
+      {
+        "opcode": "0x3",
+        "address": 7342848,
+        "length": 256
+      },
+      {
+        "opcode": "0x3",
+        "address": 7343104,
+        "length": 256
+      },
+      {
+        "opcode": "0x3",
+        "address": 7343360,
+        "length": 256
+      },
+      {
+        "opcode": "0x3",
+        "address": 7343616,
+        "length": 256
+      },
+      {
+        "opcode": "0x3",
+        "address": 7343872,
+        "length": 256
+      },
+      {
+        "opcode": "0x3",
+        "address": 7344128,
+        "length": 256
+      },
+      {
+        "opcode": "0x3",
+        "address": 7344384,
+        "length": 256
+      },
+      {
+        "opcode": "0x3",
+        "address": 7344640,
+        "length": 256
+      },
+      {
+        "opcode": "0x3",
+        "address": 7344896,
+        "length": 256
+      },
+      {
+        "opcode": "0x3",
+        "address": 7345152,
+        "length": 256
+      },
+      {
+        "opcode": "0x3",
+        "address": 7345408,
+        "length": 256
+      },
+      {
+        "opcode": "0x3",
+        "address": 7345664,
+        "length": 256
+      },
+      {
+        "opcode": "0x3",
+        "address": 7345920,
+        "length": 256
+      },
+      {
+        "opcode": "0x3",
+        "address": 7346176,
+        "length": 256
+      },
+      {
+        "opcode": "0x3",
+        "address": 7346432,
+        "length": 256
+      },
+      {
+        "opcode": "0x3",
+        "address": 7346688,
+        "length": 256
+      },
+      {
+        "opcode": "0x3",
+        "address": 7346944,
+        "length": 256
+      },
+      {
+        "opcode": "0x3",
+        "address": 7347200,
+        "length": 256
+      },
+      {
+        "opcode": "0x3",
+        "address": 7347456,
+        "length": 256
+      },
+      {
+        "opcode": "0x3",
+        "address": 7347712,
+        "length": 256
+      },
+      {
+        "opcode": "0x3",
+        "address": 7347968,
+        "length": 256
+      }
+    ],
+    "debug_apb1_fz_before": 115350015,
+    "maintenance_halted": true,
+    "gpio_before": [
+      {
+        "port": "0x40020000",
+        "pin": 5,
+        "registers": {
+          "0x0": "0xa8008869",
+          "0x4": "0x0",
+          "0x8": "0xc00c43c",
+          "0xc": "0x64000000",
+          "0x14": "0x8",
+          "0x20": "0xb0500bb0"
+        }
+      },
+      {
+        "port": "0x40020400",
+        "pin": 4,
+        "registers": {
+          "0x0": "0x1a0a90",
+          "0x4": "0x0",
+          "0x8": "0x3f05e0",
+          "0xc": "0x0",
+          "0x14": "0x404",
+          "0x20": "0x550000"
+        }
+      },
+      {
+        "port": "0x40020400",
+        "pin": 5,
+        "registers": {
+          "0x0": "0x1a0a90",
+          "0x4": "0x0",
+          "0x8": "0x3f05e0",
+          "0xc": "0x0",
+          "0x14": "0x404",
+          "0x20": "0x550000"
+        }
+      },
+      {
+        "port": "0x40020c00",
+        "pin": 3,
+        "registers": {
+          "0x0": "0x40",
+          "0x4": "0x0",
+          "0x8": "0x40",
+          "0xc": "0x0",
+          "0x14": "0x8",
+          "0x20": "0x0"
+        }
+      }
+    ],
+    "configuration_restored": true,
+    "resumed_debug_restored": true
+  },
+  "files": {
+    "internal-read-1.bin": "f3f9f3c64001186e21a3d3d2f1b9c790edb72231227cc81bc11485c0a6be0fc7",
+    "internal-read-2.bin": "f3f9f3c64001186e21a3d3d2f1b9c790edb72231227cc81bc11485c0a6be0fc7",
+    "nor-metadata-read-1.bin": "512ef00810bff9c7ba3cbb65263671a86c4017684970625383fa705f0f6e4263",
+    "nor-metadata-read-2.bin": "512ef00810bff9c7ba3cbb65263671a86c4017684970625383fa705f0f6e4263"
+  }
+}

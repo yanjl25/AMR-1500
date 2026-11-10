@@ -1,0 +1,222 @@
+{
+  "samples": 90,
+  "elapsed_last_s": 55.18940179999845,
+  "watchdog_base": 0,
+  "watchdog_end": 0,
+  "late_max": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "first_late_valid_samples": 0,
+  "first_byte_failure": {
+    "cause": 3,
+    "stamp_ms": 280724,
+    "lease_started_ms": 270132,
+    "spi_sr": 2,
+    "hal_status": 0,
+    "maintenance": [
+      1,
+      0,
+      2,
+      3804936242,
+      1,
+      1,
+      0,
+      0,
+      1,
+      0,
+      280690,
+      0
+    ],
+    "valid": 1,
+    "writing": 1
+  },
+  "storage_profile": {
+    "read_calls": 62,
+    "read_bytes": 7936,
+    "read_ms": 501,
+    "metadata_read_calls": 62,
+    "metadata_read_bytes": 7936,
+    "metadata_read_ms": 501,
+    "erase_calls": 26,
+    "erase_ms": 7583,
+    "erase_max_ms": 301,
+    "program_calls": 0,
+    "program_bytes": 0,
+    "program_ms": 0,
+    "program_max_ms": 0,
+    "permit_calls": 27,
+    "permit_ms": 436,
+    "prepare_calls": 1,
+    "prepare_ms": 1730,
+    "active_crc_ms": 1714,
+    "delay_calls": 723,
+    "yield_calls": 8253
+  },
+  "first_maintenance_fault": {
+    "input": {
+      "now_ms": 280690,
+      "local_recovery_epoch": 0,
+      "fresh": 1,
+      "physical_estop": 1,
+      "stationary": 1,
+      "holding": 1,
+      "zero_targets": 1,
+      "charging_known": 1,
+      "charging": 0,
+      "confirmed_application": 1
+    },
+    "reason": 4096,
+    "owner_session": 3804936242,
+    "epoch": 2,
+    "source": 2,
+    "valid": 1
+  },
+  "first_fault_valid": 1,
+  "maintenance_final": 2,
+  "cpu_rtos_fault_samples": 0,
+  "reset_causes": [
+    10
+  ],
+  "eth_DMA_delta": 0,
+  "diag_end": {
+    "phase": 7,
+    "phase_at_us": 291802000,
+    "begin_us": 291802000,
+    "end_us": 291802000,
+    "last_duration_us": 0,
+    "max_duration_us": 10000,
+    "max_start_interval_us": 100000,
+    "cycles": 2919,
+    "running": 0,
+    "seen": 1
+  },
+  "reply": {
+    "opcode": 1,
+    "session": 3804936242,
+    "started_ms": 272700,
+    "dispatch_done_ms": 280724,
+    "ended_ms": 280724,
+    "result": 5,
+    "phase": 4,
+    "emitted": 1
+  },
+  "permits": [
+    0
+  ],
+  "date": "2026-11-10",
+  "firmware": "507b2fa3",
+  "source": "ec08ff402816019e39b5205a5ce6b6c8f07e0588",
+  "attempts": 1,
+  "upload_result": "FAILED_BEGIN_IO_status5_no_retry",
+  "acknowledged_body_bytes": 0,
+  "FINISH_executed": false,
+  "candidate_registered": false,
+  "installation_requested": false,
+  "motion_requested": false,
+  "flash_result": "PASS full readback/upper preserved/options preserved/60 held",
+  "final_held": "PASS 3 fresh stationary/holding samples, permits0",
+  "QUERY": "PASS 507/a99b41fb CONFIRMED generation1 candidate0 cap27",
+  "RK_service": "query-only restored",
+  "maintenance": "FAULT retained; no EXIT/IN03/reset after failure",
+  "Agent": "PID4489 unchanged; no lifecycle commands",
+  "business": "all 6 container IDs unchanged; no lifecycle commands",
+  "metadata_rollback": "physical reads unchanged; candidate first26 sectors erased, remainder unchanged; program_calls0",
+  "cause": "SPI byte rejection cause3 = readonly_gate false; not HAL SPI failure. Exact safety predicate not captured; do not claim hardware corruption or specific stale field",
+  "timing_caution": "failure record HAL stamp280724 vs recorded maintenance stamp280690 is non-atomic; maintenance write gate passed before cause3, not proof that maintenance TTL caused this failure",
+  "first_late_validation": "objects readable, DIAG cycles advance, valid0 throughout; positive freeze-on-fault not exercised",
+  "prior_DIAG_issue": "OPEN; no FINISH reached, not comparable full-upload coverage",
+  "preflight_note": "legacy startup_read --expect held assumed readonly firmware and failed; exact image matched and ota_flash.held integration rules passed. Original failed observations retained.",
+  "artifact_directory": "..\\deliverables\\OTA实板复测-2026-11-10-507b2fa3",
+  "next": "Freeze exact TCP safety-gate decision input/reason, including stable-cache paths; retain existing gates/deadlines. Build/test offline before another target authorization.",
+  "evidence_files": {
+    ".gitattributes": {
+      "bytes": 8,
+      "sha256": "705fd4d6451a31d36b3df7de96f83f30ac976c9b4a6d1e51671d8e2f33e2d0da"
+    },
+    "flash-backup.json": {
+      "bytes": 8169,
+      "sha256": "2a2473f8540d475f1a36a510f1b0e8ff189778475fa44dc7debd9051caf16165"
+    },
+    "flash-internal-install.json": {
+      "bytes": 595,
+      "sha256": "5a4adf37aeff08293ce31595ec82e21a3f6954d2a1b5014648c87d7cd54ab150"
+    },
+    "flash-metadata-install.json": {
+      "bytes": 13711,
+      "sha256": "38ee8855bae73afdbda23e89ca6f13928e38fb66b066538a318054decf236d8f"
+    },
+    "flash-result.json": {
+      "bytes": 504,
+      "sha256": "bfaec2f838e0d3eee1bb48da4faa05ee2eae89dfc3a77b991305b2a7e391b725"
+    },
+    "flash-startup-resume.json": {
+      "bytes": 2387,
+      "sha256": "adf9b06e6e3a7e8023d30cf31f2f310a6df483e3881c7a5950e958faed941b5d"
+    },
+    "nor-post-result.json": {
+      "bytes": 53284,
+      "sha256": "1593c52b84e1a389712bb854da9ec634643694f155b0d528b4f51378d94d9475"
+    },
+    "nor-pre-result.json": {
+      "bytes": 65782,
+      "sha256": "50b532e89887bb9a3851ed949ef01ce505fc95c7fe73d4783c08424b81dc411d"
+    },
+    "ota507-analysis-20261110.json": {
+      "bytes": 2215,
+      "sha256": "b6db623603937f488c0507d5787b4ee92e1b71817458bfbfe0c9437368a825ed"
+    },
+    "ota507-baseline-20261110.jsonl": {
+      "bytes": 156944,
+      "sha256": "2441ed81cf156fbc93e739a6d13b8309f4f94adf91002c0d7050d77f69c82ebc"
+    },
+    "ota507-candidate-diff-20261110.json": {
+      "bytes": 364,
+      "sha256": "a413c44b569484120a4e94bed10822cec7ef543e9dede2fd414d1a272d2c7b78"
+    },
+    "ota507-final-held-20261110.json": {
+      "bytes": 119011,
+      "sha256": "448c1e7286cfcf64d4dbd919a33c016485823d61800dca366fe07a9409908002"
+    },
+    "ota507-final-RK-20261110.json": {
+      "bytes": 980,
+      "sha256": "bee0aa77583f3809de38193e34c85710487e4ded05dcbfd748d30fa0c4d65dde"
+    },
+    "ota507-job-c7bfad307638421a8482372bfa12dc39.json": {
+      "bytes": 1088,
+      "sha256": "550acb1ff4992f0c49c187dc95db151f47653395a0ae0bb75518ef468f87e350"
+    },
+    "ota507-network-20261110.jsonl": {
+      "bytes": 1992,
+      "sha256": "f84ac7603c929f16cf4f1b32398d895c853b3552f223fe0cd840eb49f3254b25"
+    },
+    "ota507-network-result-20261110.json": {
+      "bytes": 491,
+      "sha256": "e4915c576399176a296861e3d849a1e79771a581caa9a3b44f9693394b60f68f"
+    },
+    "ota507-preflight-20261110.json": {
+      "bytes": 122112,
+      "sha256": "6cc7c999e8f5104c6ed49855aec69ab64afa2ba4c3212c779542b3aacdba8bda"
+    },
+    "ota507-restore-readonly-20261110.json": {
+      "bytes": 377,
+      "sha256": "96a731f1c5052103a9479847a029e57d8c13daa3c212855a158ed60a32230619"
+    },
+    "ota507-RK-inventory-20261110.json": {
+      "bytes": 539,
+      "sha256": "54bb6f414f7a4ba9736ff5af4dc759bff38a3b9dcd03cf8907886f4c0d0dabdd"
+    },
+    "ota507-target-20261110.jsonl": {
+      "bytes": 1555262,
+      "sha256": "67218f57685d77b72d2399855022b531403758e65db97ac766f10c17c2165bbb"
+    }
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "task": "c7bfad307638421a8482372bfa12dc39",
+  "sha256": "1d3bdfa743c91ad7e1b48c4040cef77925387ce428d6a69c64c894dff481b06a",
+  "package": {
+    "format": 1,
+    "board_class": "0xf4070001",
+    "boot_abi": 2,
+    "interface_version": 401,
+    "load_address": "0x8010000",
+    "image_bytes": 351708,
+    "image_crc32": "a99b41fb",
+    "release_version": 1350250403,
+    "authentication": "UNSIGNED_LAB_ONLY"
+  },
+  "state": "transfer_failed_no_resume",
+  "updated_at_ns": 1794294320412340396,
+  "transfer_metrics": {
+    "phases": {
+      "query": {
+        "requests": 1,
+        "elapsed_s": 0.0192153000007238,
+        "max_request_s": 0.0192153000007238
+      },
+      "maintenance_status": {
+        "requests": 1,
+        "elapsed_s": 0.0008413070008828072,
+        "max_request_s": 0.0008413070008828072
+      },
+      "begin": {
+        "requests": 1,
+        "elapsed_s": 8.02570331700008,
+        "max_request_s": 8.02570331700008
+      }
+    },
+    "acknowledged_bytes": 0,
+    "elapsed_s": 8.045867304001149
+  },
+  "error": "Device rejected operation 1: status=5, state=4"
+}

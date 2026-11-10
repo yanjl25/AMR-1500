@@ -15680,7 +15680,7 @@
       "requirements": [
         "OTA-REQ17"
       ],
-      "status": "passed",
+      "status": "failed",
       "environment": "实板2bd及9709；各单次正常链路和物理读回通过，不替代父案例",
       "files": [
         "tools/ota_finish_capture.py",
@@ -15688,10 +15688,12 @@
       ],
       "evidence": [
         "docs/ota/evidence/20261106-watchdog-localize/summary.json",
-        "docs/ota/evidence/20261106-diag9709-target/summary.json"
+        "docs/ota/evidence/20261106-diag9709-target/summary.json",
+        "docs/ota/evidence/20261110-507b2fa3-target/summary.json"
       ],
       "execution_notes": "20261106 actual9709 flash/readback/60held passed; one full upload169.847s FINISH38.392s/physical exact/abort/EXIT RECOVERY passed. DIAG(id7) late0->1 and unhealthy0->1 recur; no reset/CPU/RTOS fault. Duplicate text mitigation insufficient, root cause pending. RO/query/3integration-held and business/Agent unchanged; no retry/registration/install/motion.",
-      "diag9709_target_followup": "20261106 actual9709 flash/readback/60held passed; one full upload169.847s FINISH38.392s/physical exact/abort/EXIT RECOVERY passed. DIAG(id7) late0->1 and unhealthy0->1 recur; no reset/CPU/RTOS fault. Duplicate text mitigation insufficient, root cause pending. RO/query/3integration-held and business/Agent unchanged; no retry/registration/install/motion."
+      "diag9709_target_followup": "20261106 actual9709 flash/readback/60held passed; one full upload169.847s FINISH38.392s/physical exact/abort/EXIT RECOVERY passed. DIAG(id7) late0->1 and unhealthy0->1 recur; no reset/CPU/RTOS fault. Duplicate text mitigation insufficient, root cause pending. RO/query/3integration-held and business/Agent unchanged; no retry/registration/install/motion.",
+      "latest_507_target": "507b2fa3: one BEGIN8.026s rejected IO5; ACK0, no DATA/FINISH. Physical first26 candidate sectors erased, no program. Prior2bd/9709 full-upload passes remain historical evidence."
     },
     {
       "id": "OTA-TC22",
@@ -15726,8 +15728,10 @@
         "tools/ota_finish_capture.py"
       ],
       "evidence": [
-        "docs/ota/evidence/20261110-first-deadline-evidence/summary.json"
-      ]
+        "docs/ota/evidence/20261110-first-deadline-evidence/summary.json",
+        "docs/ota/evidence/20261110-507b2fa3-target/summary.json"
+      ],
+      "execution_notes": "Partial target exercise: 507 flash/readback/60held passed; first-late/live-phase symbols read, empty baseline and bounded90sample capture passed. No late occurred before BEGIN IO failure, so positive freeze-on-fault remains NOT RUN; no complete target acceptance."
     },
     {
       "id": "OTA-TC23",
@@ -17165,19 +17169,21 @@
         "tools/ota_finish_capture.py",
         "docs/ota/13-独立下载通道与坏包验证方案.md"
       ],
-      "status": "offline_complete_target_pending",
+      "status": "target_observability_partial_upload_failed_BEGIN_gate",
       "completion_definition": "离线保持原判定、阶段与冻结测试通过；实板需验证首次冻结/采集确实工作，不代表DIAG时限已修复",
       "evidence": [
-        "docs/ota/evidence/20261110-first-deadline-evidence/summary.json"
+        "docs/ota/evidence/20261110-first-deadline-evidence/summary.json",
+        "docs/ota/evidence/20261110-507b2fa3-target/summary.json"
       ],
       "stage_status": {
         "design": "complete",
         "code": "implemented",
         "host": "87/87_passed",
         "target_build": "upload_QUERY_layout_passed",
-        "hardware": "not_run"
+        "hardware": "partial_symbols_capture_passed_positive_freeze_not_run"
       },
-      "risk": "诊断临界区耗时未实测；需独占SWD及维护窗口，不扩大门限"
+      "risk": "诊断临界区耗时未实测；需独占SWD及维护窗口，不扩大门限",
+      "target_followup": "Single507 upload failed BEGIN with first_byte_failure cause3(readonly_gate), no HAL transfer failure. No deadline/CPU/RTOS/reset during55s but no FINISH. Need exact TCP gate decision freeze offline; no retry."
     }
   ],
   "planned_files": [
@@ -17288,7 +17294,8 @@
     "evidence": "docs/ota/evidence/20261110-first-deadline-evidence/summary.json",
     "build": "507b2fa3",
     "host": "87/87",
-    "target": "not_run",
-    "unchanged_protection": true
+    "target": "partial: flash/readback/held/capture passed; single BEGIN IO failure; first late not triggered",
+    "unchanged_protection": true,
+    "target_evidence": "docs/ota/evidence/20261110-507b2fa3-target/summary.json"
   }
 }
