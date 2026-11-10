@@ -141,6 +141,8 @@ static bool spi_byte(void *context,uint8_t tx,uint8_t *rx)
         s->first_byte_failure.lease_started_ms=s->lease_started_ms;
         s->first_byte_failure.spi_sr=SPI1->SR;s->first_byte_failure.hal_status=(uint32_t)status;
         s->first_byte_failure.writing=s->writing;
+        s->first_byte_failure.app_phase_at_capture=(uint32_t)amr_ota_app_phase;
+        s->first_byte_failure.lease_limit_ms=s->lease_limit_ms;
         amr_ota_maintenance_board_status(s->first_byte_failure.maintenance);
         s->first_byte_failure.valid=true;
     }

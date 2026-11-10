@@ -26,6 +26,33 @@ static amr_startup_status_t startup;
 static amr_motor_status_t motors[4];
 static bool started,tracking,cached,have_cache;
 static uint32_t cache_ms,previous_ms,healthy_ms;
+#if AMR_OTA_UPLOAD_INTEGRATION
+/* OTA-GATE diagnostic region: consumed unchanged by the host gate harness.
+ * This task is the only writer. Live snapshots remain private to safety_gate.
+ * Freeze only a refusal while storage is owned, not normal boot qualification.
+ * CCM is NOLOAD: clear valid explicitly before the task's first gate call. */
+static struct {
+    uint32_t sample_ms,now_us,previous_ms,healthy_ms;
+    amr_ota_stationary_result_t result;
+    bool tracking;
+} gate_evaluation;
+static volatile struct {
+    uint32_t version,branch,called_ms,captured_ms,cache_ms,previous_ms,healthy_ms;
+    uintptr_t owner;
+    uint32_t connection,opened_ms,lease_started_ms,lease_limit_ms;
+    bool tracking,cached;
+    struct {
+        uint32_t sample_ms,now_us,previous_ms,healthy_ms;
+        amr_ota_stationary_result_t result;
+        bool tracking;
+    } evaluation;
+    amr_startup_status_t startup;
+    state_safety_t safety;
+    amr_motor_status_t motors[4];
+    bool valid;
+} first_gate_rejection __attribute__((section(".ccmram"),aligned(8)));
+/* End OTA-GATE diagnostic region. branch:1 sources,2 qualification,3 cache. */
+#endif
 /* Read-only SWD observability; not part of the existing task-table minimum. */
 volatile uint32_t amr_ota_tcp_stack_free_bytes;
 #if AMR_OTA_UPLOAD_INTEGRATION
@@ -57,11 +84,40 @@ static void save_finish(void)
     amr_ota_tcp_diagnostics.reply=worker.protocol.reply_trace;
 }
 #endif
+#if AMR_OTA_UPLOAD_INTEGRATION
+static void freeze_gate_rejection(uint32_t branch,uint32_t ms)
+{
+    if(!storage.owner || first_gate_rejection.valid)return;
+    first_gate_rejection.version=1;first_gate_rejection.branch=branch;
+    first_gate_rejection.called_ms=ms;first_gate_rejection.captured_ms=(uint32_t)xTaskGetTickCount();
+    first_gate_rejection.cache_ms=cache_ms;first_gate_rejection.previous_ms=previous_ms;
+    first_gate_rejection.healthy_ms=healthy_ms;first_gate_rejection.owner=(uintptr_t)storage.owner;
+    first_gate_rejection.connection=amr_ota_tcp_diagnostics.connection;
+    first_gate_rejection.opened_ms=worker.opened_ms;
+    first_gate_rejection.lease_started_ms=storage.lease_started_ms;
+    first_gate_rejection.lease_limit_ms=storage.lease_limit_ms;
+    first_gate_rejection.tracking=tracking;first_gate_rejection.cached=cached;
+    first_gate_rejection.evaluation.sample_ms=gate_evaluation.sample_ms;
+    first_gate_rejection.evaluation.now_us=gate_evaluation.now_us;
+    first_gate_rejection.evaluation.previous_ms=gate_evaluation.previous_ms;
+    first_gate_rejection.evaluation.healthy_ms=gate_evaluation.healthy_ms;
+    first_gate_rejection.evaluation.result=gate_evaluation.result;
+    first_gate_rejection.evaluation.tracking=gate_evaluation.tracking;
+    first_gate_rejection.startup=startup;first_gate_rejection.safety=state.safety;
+    for(unsigned i=0;i<4;i++)first_gate_rejection.motors[i]=motors[i];
+    first_gate_rejection.valid=true; /* immutable publication, always last */
+}
+#endif
 static bool safety_gate(void *context)
 {
     (void)context;
     uint32_t ms=(uint32_t)xTaskGetTickCount();
-    if(have_cache && ms==cache_ms)return cached;
+    if(have_cache && ms==cache_ms){
+#if AMR_OTA_UPLOAD_INTEGRATION
+        if(!cached)freeze_gate_rejection(3,ms);
+#endif
+        return cached;
+    }
     have_cache=true;cache_ms=ms;
     amr_startup_read(&startup);state_snapshot_read(&state);
     amr_critical_enter();
@@ -69,16 +125,30 @@ static bool safety_gate(void *context)
     amr_critical_exit();
     amr_time_us_t now=(uint32_t)xTaskGetTickCount()*1000u;
     const bool safe=
-#if AMR_OTA_QUERY_INTEGRATION || AMR_OTA_UPLOAD_INTEGRATION
+#if AMR_OTA_UPLOAD_INTEGRATION
+        amr_ota_query_stationary_reason(&startup,&state.safety,motors,now,&gate_evaluation.result);
+#elif AMR_OTA_QUERY_INTEGRATION
         amr_ota_query_stationary(&startup,&state.safety,motors,now);
 #else
         amr_ota_stationary(&startup,&state.safety,motors,now);
 #endif
+#if AMR_OTA_UPLOAD_INTEGRATION
+    gate_evaluation.sample_ms=ms;gate_evaluation.now_us=now;
+    gate_evaluation.previous_ms=previous_ms;gate_evaluation.healthy_ms=healthy_ms;
+    gate_evaluation.tracking=tracking;
+#endif
     if(!safe){
-        tracking=false;cached=false;return false;
+        tracking=false;cached=false;
+#if AMR_OTA_UPLOAD_INTEGRATION
+        freeze_gate_rejection(1,ms);
+#endif
+        return false;
     }
     if(!tracking || (uint32_t)(ms-previous_ms)>100u){tracking=true;healthy_ms=ms;}
     previous_ms=ms;cached=(uint32_t)(ms-healthy_ms)>=1000u;
+#if AMR_OTA_UPLOAD_INTEGRATION
+    if(!cached)freeze_gate_rejection(2,ms);
+#endif
     return cached;
 }
 static bool emit(void *context,const uint8_t *p,size_t size)
@@ -118,6 +188,9 @@ static bool emit(void *context,const uint8_t *p,size_t size)
 static void task(void *unused)
 {
     (void)unused;amr_ota_worker_io_t io;
+#if AMR_OTA_UPLOAD_INTEGRATION
+    first_gate_rejection.valid=false;
+#endif
     /* The explicit lab profile has a longer bounded connection lease; query
      * profiles retain their existing budget. Neither binds a reset callback. */
     const uint32_t lease_ms=AMR_OTA_UPLOAD_INTEGRATION ?

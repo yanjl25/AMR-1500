@@ -19,6 +19,7 @@ REQUIRED = {('ota_tcp_board.c', 'worker'): 'worker',
             ('ota_maintenance_board.c', 'maintenance'): 'maintenance'}
 WANTED = dict(REQUIRED)
 WANTED.update({('ota_tcp_board.c', 'amr_ota_tcp_diagnostics'): 'tcp_diagnostics',
+               ('ota_tcp_board.c', 'first_gate_rejection'): 'first_gate_rejection',
                ('ota_tcp_board.c', 'amr_ota_tcp_stack_free_bytes'): 'stack_free_bytes',
                ('ota_tcp_board.c', 'amr_ota_tcp_profile'): 'tcp_profile',
                ('ota_maintenance_board.c', 'first_fault'): 'first_fault',
@@ -98,6 +99,8 @@ class EventTail:
 def signals(row, previous):
     values = row['values']
     result = []
+    if values.get('first_gate_rejection',{}).get('valid'):
+        result.append('tcp_safety_gate_first_rejection')
     if values.get('watchdog_first_late',{}).get('valid'):
         result.append('watchdog_first_late_frozen')
     if row.get('running') is False:

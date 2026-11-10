@@ -6342,7 +6342,8 @@
       "test": "tools/check_ota_layout.py",
       "action": "新增",
       "kind": "平台私有声明/实现",
-      "throughput_design": "§32: passive upload-only RAM timing; nested HAL-ms spans, no new wire or safety policy"
+      "throughput_design": "§32: passive upload-only RAM timing; nested HAL-ms spans, no new wire or safety policy",
+      "gate_rejection_design": "§48 OTA-WP08E/OTA-TC24,24H; first owned refusal freezes actual evaluation/cache inputs, no threshold changes"
     },
     {
       "path": "app/ota_storage_board.c",
@@ -6363,7 +6364,8 @@
       "action": "新增",
       "kind": "平台私有声明/实现",
       "diagnostic_design": "docs/ota/13-独立下载通道与坏包验证方案.md §30; first failed SPI byte guard/context/HAL evidence; candidate scope unchanged",
-      "throughput_design": "§32: passive upload-only RAM timing; nested HAL-ms spans, no new wire or safety policy"
+      "throughput_design": "§32: passive upload-only RAM timing; nested HAL-ms spans, no new wire or safety policy",
+      "gate_rejection_design": "§48 OTA-WP08E/OTA-TC24,24H; first owned refusal freezes actual evaluation/cache inputs, no threshold changes"
     },
     {
       "path": "interfaces/ota_stationary.h",
@@ -6382,7 +6384,8 @@
       ],
       "test": "tests/unit/test_ota_stationary.c",
       "action": "新增",
-      "kind": "准入逻辑/平台适配/测试"
+      "kind": "准入逻辑/平台适配/测试",
+      "gate_rejection_design": "§48 OTA-WP08E/OTA-TC24,24H; first owned refusal freezes actual evaluation/cache inputs, no threshold changes"
     },
     {
       "path": "services/update/ota_stationary.c",
@@ -6401,7 +6404,8 @@
       ],
       "test": "tests/unit/test_ota_stationary.c",
       "action": "新增",
-      "kind": "准入逻辑/平台适配/测试"
+      "kind": "准入逻辑/平台适配/测试",
+      "gate_rejection_design": "§48 OTA-WP08E/OTA-TC24,24H; first owned refusal freezes actual evaluation/cache inputs, no threshold changes"
     },
     {
       "path": "app/ota_tcp_board.h",
@@ -6442,7 +6446,8 @@
       "action": "新增",
       "kind": "准入逻辑/平台适配/测试",
       "throughput_design": "§32: passive upload-only RAM timing; nested HAL-ms spans, no new wire or safety policy",
-      "finish_diagnostics": "§38: passive RAM FINISH/dispatch/emit/close trace; PC exact-ELF observer; no wire/control/Flash-policy changes"
+      "finish_diagnostics": "§38: passive RAM FINISH/dispatch/emit/close trace; PC exact-ELF observer; no wire/control/Flash-policy changes",
+      "gate_rejection_design": "§48 OTA-WP08E/OTA-TC24,24H; first owned refusal freezes actual evaluation/cache inputs, no threshold changes"
     },
     {
       "path": "tests/unit/test_ota_stationary.c",
@@ -9654,11 +9659,14 @@
         "OTA-TC15F",
         "OTA-TC15G",
         "OTA-TC15H",
-        "OTA-TC23"
+        "OTA-TC23",
+        "OTA-TC24",
+        "OTA-TC24H"
       ],
       "packages": [
         "OTA-WP08",
-        "OTA-WP09"
+        "OTA-WP09",
+        "OTA-WP08E"
       ],
       "files": [
         "docs/ota/13-独立下载通道与坏包验证方案.md"
@@ -9718,12 +9726,15 @@
         "OTA-TC21H",
         "OTA-TC17H-A",
         "OTA-TC22",
-        "OTA-TC22H"
+        "OTA-TC22H",
+        "OTA-TC24",
+        "OTA-TC24H"
       ],
       "packages": [
         "OTA-WP08B",
         "OTA-WP08C",
-        "OTA-WP08D"
+        "OTA-WP08D",
+        "OTA-WP08E"
       ],
       "files": [
         "docs/ota/13-独立下载通道与坏包验证方案.md"
@@ -13102,7 +13113,8 @@
         "tests/unit/test_ota_stationary.c",
         "cmake/ota-query-server.cmake",
         "docs/ota/13-独立下载通道与坏包验证方案.md"
-      ]
+      ],
+      "gate_rejection_diagnostics": "§48: optional amr_ota_query_stationary_reason returns identical predicate plus first failing reason/axis; caller-owned immutable snapshots and distinct optional output, no IO/ownership transfer."
     },
     {
       "id": "OTA-IF17",
@@ -15749,6 +15761,44 @@
         "docs/ota/evidence/20261110-negative-matrix/summary.json"
       ],
       "acceptance": "24/24及完整88/88；语义拒绝/无重复写入/元数据不变；帧损坏关闭，关闭后NOR未观测"
+    },
+    {
+      "id": "OTA-TC24",
+      "name": "安全准入原因及首次资源占有拒绝离线验证",
+      "requirements": [
+        "OTA-REQ15",
+        "OTA-REQ17"
+      ],
+      "status": "passed",
+      "environment": "主机真实C谓词/板级门控与受控采样",
+      "files": [
+        "tests/unit/test_ota_stationary.c",
+        "tests/test_ota_gate_capture.py",
+        "tests/test_ota_finish_capture.py",
+        "tools/ota_finish_capture.py"
+      ],
+      "evidence": [
+        "docs/ota/evidence/20261110-gate-first-rejection/summary.json"
+      ]
+    },
+    {
+      "id": "OTA-TC24H",
+      "name": "实板门控拒绝冻结与原判定输入对应",
+      "requirements": [
+        "OTA-REQ15",
+        "OTA-REQ17"
+      ],
+      "status": "not_run",
+      "environment": "新授权维护窗口，匹配ELF，首次冻结与有界上传；未发生拒绝不能认定正向冻结通过",
+      "files": [
+        "tests/unit/test_ota_stationary.c",
+        "tests/test_ota_gate_capture.py",
+        "tests/test_ota_finish_capture.py",
+        "tools/ota_finish_capture.py"
+      ],
+      "evidence": [
+        "docs/ota/evidence/20261110-gate-first-rejection/summary.json"
+      ]
     }
   ],
   "packages": [
@@ -17184,6 +17234,44 @@
       },
       "risk": "诊断临界区耗时未实测；需独占SWD及维护窗口，不扩大门限",
       "target_followup": "Single507 upload failed BEGIN with first_byte_failure cause3(readonly_gate), no HAL transfer failure. No deadline/CPU/RTOS/reset during55s but no FINISH. Need exact TCP gate decision freeze offline; no retry."
+    },
+    {
+      "id": "OTA-WP08E",
+      "name": "升级公共安全门控首次拒绝证据",
+      "requirements": [
+        "OTA-REQ15",
+        "OTA-REQ17"
+      ],
+      "tests": [
+        "OTA-TC24",
+        "OTA-TC24H",
+        "OTA-TC17H-A",
+        "OTA-TC21H"
+      ],
+      "packages": [
+        "OTA-WP08D"
+      ],
+      "files": [
+        "interfaces/ota_stationary.h",
+        "services/update/ota_stationary.c",
+        "app/ota_tcp_board.c",
+        "app/ota_storage_board.h",
+        "app/ota_storage_board.c",
+        "tools/ota_finish_capture.py",
+        "tests/test_ota_gate_capture.py"
+      ],
+      "status": "offline_complete_target_pending",
+      "completion_definition": "保留所有门限与原判定；主机旧谓词对照/缓存/稳定期/首因保持通过，实板另验证首次记录的实际对应与成本，不以日志或短流程冒充整包通过",
+      "stage_status": {
+        "design": "complete",
+        "code": "implemented",
+        "host": "89/89 passed",
+        "target_build": "upload_QUERY_layout_passed",
+        "hardware": "not_run"
+      },
+      "evidence": [
+        "docs/ota/evidence/20261110-gate-first-rejection/summary.json"
+      ]
     }
   ],
   "planned_files": [
@@ -17297,5 +17385,14 @@
     "target": "partial: flash/readback/held/capture passed; single BEGIN IO failure; first late not triggered",
     "unchanged_protection": true,
     "target_evidence": "docs/ota/evidence/20261110-507b2fa3-target/summary.json"
+  },
+  "ota_gate_rejection_delivery": {
+    "evidence": "docs/ota/evidence/20261110-gate-first-rejection/summary.json",
+    "upload": "81b7de21",
+    "query": "9dc070d0",
+    "host": "89/89",
+    "target": "not_run",
+    "policy": "unchanged gates and limits",
+    "root_cause": "507 BEGIN gate failure not fixed or definitively classified"
   }
 }

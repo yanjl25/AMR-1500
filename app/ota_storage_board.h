@@ -39,6 +39,7 @@ typedef struct {
     struct {
         uint32_t cause,stamp_ms,lease_started_ms,spi_sr,hal_status;
         uint32_t maintenance[12];
+        uint32_t app_phase_at_capture,lease_limit_ms;
         bool valid,writing;
     } first_byte_failure;
     uint32_t saved_cr1,saved_cr2;

@@ -1,0 +1,38 @@
+{
+  "date": "2026-11-10",
+  "scope": "offline_first_owned_safety_gate_rejection_no_policy_change",
+  "host": "89/89 passed",
+  "initial_failure": "new host harness linked unused safety capture references; scope corrected to actual safety validity predicate, no firmware workaround",
+  "upload_build": "81b7de21",
+  "query_build": "9dc070d0",
+  "app_bytes": 352852,
+  "app_crc32": "c05bb63b",
+  "flash_bytes": 352852,
+  "RAM_bytes": 116648,
+  "CCM_bytes": 50028,
+  "first_gate_record_bytes": 784,
+  "delta_vs_507": {
+    "flash": 1144,
+    "RAM": 32,
+    "CCM": 784
+  },
+  "target": "not_run",
+  "flashed": false,
+  "RK_changed": false,
+  "policies": "ESTOP/zero/freshness/100ms gap/1s qualifier/cache/300s lease/watchdog unchanged",
+  "tests": [
+    "golden pre-instrumentation predicate comparison across3000 boundary/future/wrap/fallback cases",
+    "per-axis first rejection reasons and global precedence",
+    "compile actual board gate/freeze with deterministic snapshots; ignore unowned startup rejects",
+    "same-tick cached rejection preserves original source inputs",
+    "gap>100ms starts original qualification; actual recovery does not overwrite first record",
+    "preemption during reads preserves original ms and post-read now; stale supervisor correctly rejected",
+    "wrap through uint32 ms, first valid publication immutable",
+    "PC optional DWARF object and valid-only signal; older ELF remains supported"
+  ],
+  "limits": [
+    "no on-target capture-positive validation or RAM-copy timing measurement",
+    "not a fix for507 BEGIN rejection; exact live predicate cause pending",
+    "historical DIAG deadline/complete upload/installation recovery remain open"
+  ]
+}

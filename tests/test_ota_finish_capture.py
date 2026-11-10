@@ -36,6 +36,8 @@ class CaptureTests(unittest.TestCase):
         self.assertIn('CPU_fault_latched',found)
         self.assertIn('watchdog_first_late_frozen',signals(self.row(100,watchdog_first_late={'valid':True}),None))
         self.assertNotIn('watchdog_first_late_frozen',signals(self.row(100,watchdog_first_late={'valid':False}),None))
+        self.assertIn('tcp_safety_gate_first_rejection',signals(self.row(first_gate_rejection={'valid':1}),None))
+        self.assertNotIn('tcp_safety_gate_first_rejection',signals(self.row(first_gate_rejection={'valid':0}),None))
 
     def test_partial_control_record_waits_for_newline(self):
         with tempfile.TemporaryDirectory() as d:
