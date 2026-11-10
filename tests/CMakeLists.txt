@@ -416,6 +416,8 @@ if(NOT MSVC)
 endif()
 add_test(NAME ota_tcp_interop COMMAND ${Python3_EXECUTABLE}
     ${CMAKE_CURRENT_SOURCE_DIR}/test_ota_tcp.py $<TARGET_FILE:amr_ota_protocol_peer>)
+add_test(NAME ota_negative_matrix COMMAND ${Python3_EXECUTABLE}
+    ${CMAKE_CURRENT_SOURCE_DIR}/test_ota_negative_matrix.py --peer $<TARGET_FILE:amr_ota_protocol_peer>)
 add_test(NAME ota_finish_capture COMMAND ${Python3_EXECUTABLE}
     ${CMAKE_CURRENT_SOURCE_DIR}/test_ota_finish_capture.py)
 add_test(NAME ota_query_check COMMAND ${Python3_EXECUTABLE}

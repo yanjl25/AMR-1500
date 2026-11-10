@@ -9653,7 +9653,8 @@
         "OTA-TC15E",
         "OTA-TC15F",
         "OTA-TC15G",
-        "OTA-TC15H"
+        "OTA-TC15H",
+        "OTA-TC23"
       ],
       "packages": [
         "OTA-WP08",
@@ -15727,6 +15728,23 @@
       "evidence": [
         "docs/ota/evidence/20261110-first-deadline-evidence/summary.json"
       ]
+    },
+    {
+      "id": "OTA-TC23",
+      "name": "实际C协议端坏包及异常顺序离线矩阵",
+      "requirements": [
+        "OTA-REQ15"
+      ],
+      "status": "passed",
+      "environment": "主机C协议/下载/维护模块，模拟NOR与安全输入，stdio分片；无网络/实板",
+      "files": [
+        "tests/test_ota_negative_matrix.py",
+        "tests/host/ota_protocol_peer.c"
+      ],
+      "evidence": [
+        "docs/ota/evidence/20261110-negative-matrix/summary.json"
+      ],
+      "acceptance": "24/24及完整88/88；语义拒绝/无重复写入/元数据不变；帧损坏关闭，关闭后NOR未观测"
     }
   ],
   "packages": [
@@ -16938,22 +16956,27 @@
         "OTA-REQ15"
       ],
       "tests": [
-        "OTA-TC15"
+        "OTA-TC15",
+        "OTA-TC23"
       ],
       "packages": [
         "OTA-WP08"
       ],
       "files": [
-        "docs/ota/13-独立下载通道与坏包验证方案.md"
+        "docs/ota/13-独立下载通道与坏包验证方案.md",
+        "tests/test_ota_negative_matrix.py"
       ],
-      "status": "planned",
+      "status": "host_matrix_complete_target_pending",
       "completion_definition": "维护窗口下按坏包/掉电矩阵留存实板证据，不将主机模型替代硬件",
       "stage_status": {
         "design": "core_complete_adapter_pending",
-        "code": "not_started",
-        "host": "pending",
+        "code": "offline_matrix_implemented_target_adapter_pending",
+        "host": "24/24_matrix_and_88/88_regression",
         "target_hardware": "not_run"
-      }
+      },
+      "evidence": [
+        "docs/ota/evidence/20261110-negative-matrix/summary.json"
+      ]
     },
     {
       "id": "OTA-WP08A",
