@@ -284,14 +284,15 @@ static void in03_reference_guard(void)
 {
     fixture_t f; ++cases; setup(&f,true);
     f.i.remote_references_valid=false;
-    key(&f);
+    f.i.active_causes=1;f.i.external_latches=1;
+    key(&f);CHECK(f.o.reset_result==SS_RESET_REJECTED);
+    f.i.active_causes=0;feed(&f,10000);
+    key(&f);CHECK(f.o.reset_request);ack(&f,true);
+    CHECK(f.o.reset_result==SS_RESET_ACCEPTED && f.i.external_latches==0);
+    feed(&f,10000);CHECK(!f.o.permits && (f.o.blocks&SS_B_MANUAL));
+    f.i.remote_reset=true;feed(&f,10000);
     CHECK(f.o.reset_result==SS_RESET_REJECTED && (f.o.reset_reject_blocks&SS_B_REFERENCE));
-    CHECK(!f.o.reset_request && !f.o.permits);
-    f.i.remote_references_valid=true;
-    key(&f);CHECK(f.o.reset_request);
-    f.i.remote_references_valid=false;ack(&f,true);
-    CHECK(f.o.reset_result==SS_RESET_ABORTED && (f.o.reset_reject_blocks&SS_B_REFERENCE));
-    CHECK(!f.o.permits);
+
 }
 int main(void)
 {

@@ -336,7 +336,8 @@ int main(void)
     assert(amr_mechanism_topics_fault_read(&first));
     const uint32_t fault_request=boot.request_id;
     confirm();amr_startup_read(&remote);
-    assert(remote.reset_accepted==accepted_before+1 && (remote.last_reset_blocks&SS_B_REFERENCE));
+    assert(remote.reset_accepted==accepted_before+2 && remote.last_reset_result==SS_RESET_ACCEPTED);
+    assert(remote.decision.permits==0 && (remote.decision.blocks&SS_B_MANUAL));
     assert(amr_startup_request_remote_reset(now)==AMR_OK);tick();tick();
     amr_startup_read(&remote);
     assert(remote.remote_reset_result==SS_RESET_REJECTED && (remote.remote_reset_blocks&SS_B_REFERENCE));

@@ -221,7 +221,7 @@ static void actual_runtime_low_soc_keeps_goals_but_estop_aborts(void)
     in.remote_references_valid=false;
     const uint32_t epoch=amr_startup_recovery_epoch();
     key();tick(10000);
-    CHECK(view.reset_accepted==0 && (view.last_reset_blocks&SS_B_REFERENCE));
+    CHECK(view.reset_accepted==1 && view.decision.permits==0);
     for(unsigned n=0;n<610;n++){actuator_tick();}
     CHECK(amr_startup_recovery_epoch()==epoch);
     CHECK(lift_runtime.drive_target==0 && rotate_runtime.drive_target==0);
