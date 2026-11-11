@@ -155,5 +155,43 @@ int main(void)
     initialize(now);io.stamp=now-100000;CHECK(!amr_ota_stationary(&s,&io,motors,now));
     initialize(UINT32_MAX-100);CHECK(amr_ota_stationary(&s,&io,motors,5));
     CHECK(!amr_ota_stationary(NULL,&io,motors,now));
-    puts("ota_stationary: all-axis measured-zero, freshness, fault, readonly, IO and wrap passed");return 0;
+    const amr_chassis_params_t chassis={
+        .measured=true,.wheel_radius=100,.track_width=785,.gear_num=227,.gear_den=100};
+    const mechanism_action_scale_t lift={
+        .measured=true,.physical_units_per_rev=5288,.velocity_units_per_rpm=17942};
+    const mechanism_action_scale_t rotate={
+        .measured=true,.physical_units_per_rev=10202,.velocity_units_per_rpm=17942};
+    amr_ota_speed_limits_t limits;
+    CHECK(amr_ota_speed_limits_init(&limits,&chassis,&lift,&rotate));
+    CHECK(limits.raw[0]==38893 && limits.raw[1]==38893 &&
+          limits.raw[2]==203577 && limits.raw[3]==211040);
+    for(unsigned i=0;i<4;i++){
+        initialize(now);
+        motors[i].velocity=limits.raw[i];
+        CHECK(amr_ota_stationary_with_limits(&s,&io,motors,now,&limits,NULL));
+        CHECK(!amr_ota_query_stationary(&s,&io,motors,now));
+        motors[i].velocity=-limits.raw[i];
+        CHECK(amr_ota_stationary_with_limits(&s,&io,motors,now,&limits,NULL));
+        motors[i].velocity=limits.raw[i]+1;
+        CHECK(!amr_ota_stationary_with_limits(&s,&io,motors,now,&limits,NULL));
+        motors[i].velocity=-limits.raw[i]-1;
+        CHECK(!amr_ota_stationary_with_limits(&s,&io,motors,now,&limits,NULL));
+        motors[i].velocity=INT32_MIN;
+        CHECK(!amr_ota_stationary_with_limits(&s,&io,motors,now,&limits,NULL));
+    }
+    initialize(now);
+    motors[0].velocity_sdo_seen=true;
+    motors[0].last_velocity_sdo=now;
+    motors[0].velocity_sdo=limits.raw[0]+1;
+    CHECK(!amr_ota_stationary_with_limits(&s,&io,motors,now,&limits,NULL));
+    motors[0].velocity_sdo=limits.raw[0];
+    motors[0].last_fb=now-100000u;
+    CHECK(amr_ota_stationary_with_limits(&s,&io,motors,now,&limits,NULL));
+    motors[0].last_velocity_sdo=now+1;
+    CHECK(!amr_ota_stationary_with_limits(&s,&io,motors,now,&limits,NULL));
+    CHECK(!amr_ota_speed_limits_init(&limits,&chassis,&lift,NULL));
+    initialize(now);
+    CHECK(!amr_ota_stationary_with_limits(&s,&io,motors,now,&limits,NULL));
+    puts("ota_stationary: strict and tolerance policies, raw bounds, feedback, faults and wrap passed");
+    return 0;
 }

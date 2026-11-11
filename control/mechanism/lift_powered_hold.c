@@ -14,9 +14,9 @@ amr_rc_t amr_lift_powered_hold_init(lift_powered_hold_t *c,
        !duration(p->settle_us) || p->max_position_span_counts<0){return AMR_ERR_PARAM;}
     c->config=*p;c->configured=true;return AMR_OK;
 }
-void amr_lift_powered_hold_step(lift_powered_hold_t *c,
+void amr_lift_powered_hold_step_with_speed_limit(lift_powered_hold_t *c,
     const amr_motor_status_t *m,uint32_t boot,amr_time_us_t stop_at,
-    amr_time_us_t now,lift_powered_hold_status_t *out)
+    amr_time_us_t now,int32_t max_abs_raw_speed,lift_powered_hold_status_t *out)
 {
     if(c==NULL){if(out!=NULL){memset(out,0,sizeof(*out));}return;}
     const bool gap=c->have_step && (!amr_time_reached(now,c->last_step) ||
@@ -44,7 +44,8 @@ void amr_lift_powered_hold_step(lift_powered_hold_t *c,
         m->target_cmd_seen && fresh(now,m->last_target_cmd,c->config.feedback_ttl_us) &&
         (c->causal_matured ||
          (after(m->last_fb,c->causal_at) && after(m->last_target_cmd,c->causal_at))) &&
-        m->target_cmd==0 && m->velocity==0;
+        m->target_cmd==0 && max_abs_raw_speed>=0 &&
+        m->velocity>=-max_abs_raw_speed && m->velocity<=max_abs_raw_speed;
     if(!valid){c->stable=false;c->settled=false;goto done;}
     c->status.inputs_valid=true;c->status.stamp=m->last_fb;
     if(c->stable && !amr_time_reached(m->last_fb,c->last_feedback)){c->stable=false;c->settled=false;}
@@ -66,4 +67,11 @@ void amr_lift_powered_hold_step(lift_powered_hold_t *c,
     c->status.observed=c->settled;
 done:
     if(out!=NULL){*out=c->status;}
+}
+
+void amr_lift_powered_hold_step(lift_powered_hold_t *c,
+    const amr_motor_status_t *m,uint32_t boot,amr_time_us_t stop_at,
+    amr_time_us_t now,lift_powered_hold_status_t *out)
+{
+    amr_lift_powered_hold_step_with_speed_limit(c,m,boot,stop_at,now,0,out);
 }

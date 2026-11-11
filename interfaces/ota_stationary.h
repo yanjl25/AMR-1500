@@ -3,6 +3,16 @@
 #include "startup_supervisor.h"
 #include "state_snapshot.h"
 #include "motor_device.h"
+#include "chassis_control.h"
+#include "mechanism_action.h"
+typedef struct {
+    int32_t raw[AMR_MOTOR_ROLE_COUNT];
+    bool valid;
+} amr_ota_speed_limits_t;
+
+/* Compute inclusive raw limits from measured vehicle calibration before task start. */
+bool amr_ota_speed_limits_init(amr_ota_speed_limits_t *, const amr_chassis_params_t *,
+    const mechanism_action_scale_t *lift, const mechanism_action_scale_t *rotate);
 /* First failing predicate, evaluated using exactly the caller's snapshots and
  * now. RAM diagnostics only, not a wire ABI. axis==UINT32_MAX for global checks.
  * OK does not replace the TCP gate's separate stable/cache/lease conditions. */
@@ -33,4 +43,7 @@ bool amr_ota_query_stationary(const amr_startup_status_t *,const state_safety_t 
  * no locking, borrowed pointers are not retained. Does not acquire new data. */
 bool amr_ota_query_stationary_reason(const amr_startup_status_t *,const state_safety_t *,
     const amr_motor_status_t motors[4],amr_time_us_t now,amr_ota_stationary_result_t *);
+bool amr_ota_stationary_with_limits(const amr_startup_status_t *,const state_safety_t *,
+    const amr_motor_status_t motors[4],amr_time_us_t now,const amr_ota_speed_limits_t *,
+    amr_ota_stationary_result_t *);
 #endif

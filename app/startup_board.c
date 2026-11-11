@@ -141,7 +141,7 @@ void amr_startup_board_tick(amr_time_us_t now, bool system_healthy)
     }
 #endif
 #if AMR_OTA_UPLOAD_INTEGRATION
-    amr_ota_maintenance_board_tick(in,&s_snapshot.safety);
+    amr_ota_maintenance_board_tick(in,&s_snapshot.safety,&s_lift,&s_rotate);
 #endif
     (void)amr_startup_update(in);
 #if AMR_ENABLE_VELOCITY_TOPICS

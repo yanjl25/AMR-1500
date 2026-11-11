@@ -36,6 +36,8 @@ static uint32_t tick,preempt_ms,reads;
 static amr_startup_status_t in_startup;
 static state_snapshot_t in_state;
 static amr_motor_status_t in_motors[4];
+static const amr_ota_speed_limits_t limits={.raw={10,10,20,30},.valid=true};
+const amr_ota_speed_limits_t *amr_ota_maintenance_board_speed_limits(void){return &limits;}
 uint32_t xTaskGetTickCount(void){return tick;}
 void amr_startup_read(amr_startup_status_t *out){*out=in_startup;tick+=preempt_ms;preempt_ms=0;++reads;}
 void state_snapshot_read(state_snapshot_t *out){*out=in_state;}
@@ -73,10 +75,11 @@ int main(void)
     boot();inputs(0);in_startup.have_sample=false;CHECK(!safety_gate(NULL));
     CHECK(!first_gate_rejection.valid); /* ordinary boot rejection not consumed */
     boot();qualify(0);storage.owner=(void *)(uintptr_t)1;
-    inputs(1001);in_motors[2].velocity=-1;CHECK(!safety_gate(NULL));
+    inputs(1001);in_motors[2].velocity=-21;CHECK(!safety_gate(NULL));
     CHECK(first_gate_rejection.valid&&first_gate_rejection.branch==1);
-    CHECK(first_gate_rejection.version==1&&first_gate_rejection.evaluation.result.reason==AMR_OTA_STILL_TPDO_NONZERO);
-    CHECK(first_gate_rejection.evaluation.result.axis==2&&first_gate_rejection.motors[2].velocity==-1);
+    CHECK(first_gate_rejection.version==2&&first_gate_rejection.evaluation.result.reason==AMR_OTA_STILL_TPDO_NONZERO);
+    CHECK(first_gate_rejection.speed_limits.raw[2]==20&&first_gate_rejection.speed_limits.valid);
+    CHECK(first_gate_rejection.evaluation.result.axis==2&&first_gate_rejection.motors[2].velocity==-21);
     CHECK(first_gate_rejection.evaluation.now_us==1001000&&first_gate_rejection.owner==1);
     uint8_t frozen[sizeof first_gate_rejection];memcpy(frozen,(const void *)&first_gate_rejection,sizeof frozen);
     for(unsigned i=1101;i<=2101;i+=100){inputs(i);CHECK(safety_gate(NULL)==(i==2101));}

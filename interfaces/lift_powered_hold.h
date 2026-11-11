@@ -27,4 +27,9 @@ amr_rc_t amr_lift_powered_hold_init(lift_powered_hold_t *ctx,
 void amr_lift_powered_hold_step(lift_powered_hold_t *ctx,
     const amr_motor_status_t *motor, uint32_t boot_generation,
     amr_time_us_t stop_at, amr_time_us_t now, lift_powered_hold_status_t *out);
+/* For independent OTA observers. Keep one fixed limit per observer. */
+void amr_lift_powered_hold_step_with_speed_limit(lift_powered_hold_t *ctx,
+    const amr_motor_status_t *motor, uint32_t boot_generation,
+    amr_time_us_t stop_at, amr_time_us_t now, int32_t max_abs_raw_speed,
+    lift_powered_hold_status_t *out);
 #endif

@@ -1,0 +1,28 @@
+{
+  "date": "2026-11-11",
+  "user_limits": {
+    "left_mm_s": 10,
+    "right_mm_s": 10,
+    "lift_mm_s": 1,
+    "rotate_deg_s": 2
+  },
+  "raw_limits": [
+    38893,
+    38893,
+    203577,
+    211040
+  ],
+  "host": "89/89 passed",
+  "capture_tests": "5/5 passed with normal temp access",
+  "initial_capture_rerun": "sandbox denied temporary-file access; isolated retry passed",
+  "upload": "537129b8",
+  "query": "853a9977",
+  "arm_layout": "passed both",
+  "app_bytes": 354756,
+  "app_crc32": "a3742fd6",
+  "RAM": 116808,
+  "CCM": 50052,
+  "hardware": "not_run",
+  "watchdog": "existing500ms DIAG and IWDG policy",
+  "hold": "independent OTA position stability using existing calibrated drift and freshness bounds"
+}

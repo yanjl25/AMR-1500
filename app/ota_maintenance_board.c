@@ -11,6 +11,10 @@
 #include <string.h>
 
 static amr_ota_maintenance_t maintenance;
+static amr_ota_speed_limits_t speed_limits;
+static lift_powered_hold_t ota_hold[2];
+static bool hold_window;
+static amr_time_us_t hold_since;
 static amr_startup_status_t startup __attribute__((section(".ccmram"),aligned(8)));
 static amr_motor_status_t motors[4] __attribute__((section(".ccmram"),aligned(8)));
 /* Private SWD evidence. No ROS/wire change or Flash write. Sources are the
@@ -44,7 +48,23 @@ static void capture_fault(void)
     first_fault.valid=true;
 }
 
-void amr_ota_maintenance_board_tick(ss_input_t *in,const state_safety_t *io)
+void amr_ota_maintenance_board_init(const amr_chassis_params_t *chassis,
+    const lift_runtime_config_t *lift,const rotate_runtime_config_t *rotate)
+{
+    if(!lift || !rotate || !lift->holding_contract_validated ||
+       lift->required_holding_kind!=LIFT_HOLD_POWERED_POSITION)return;
+    if(amr_lift_powered_hold_init(&ota_hold[0],&lift->powered_hold)!=AMR_OK ||
+       amr_lift_powered_hold_init(&ota_hold[1],&rotate->powered_hold)!=AMR_OK)return;
+    (void)amr_ota_speed_limits_init(&speed_limits,chassis,&lift->scale,&rotate->scale);
+}
+
+const amr_ota_speed_limits_t *amr_ota_maintenance_board_speed_limits(void)
+{
+    return &speed_limits;
+}
+
+void amr_ota_maintenance_board_tick(ss_input_t *in,const state_safety_t *io,
+    const lift_runtime_status_t *lift,const rotate_runtime_status_t *rotate)
 {
     amr_startup_read(&startup);
     amr_critical_enter();
@@ -61,10 +81,30 @@ void amr_ota_maintenance_board_tick(ss_input_t *in,const state_safety_t *io)
         .fresh=in->io_valid && (uint32_t)(now-in->io_stamp_us)<100000u &&
                in->hold_valid && (uint32_t)(now-in->hold_stamp_us)<100000u,
         .physical_estop=physical && io->estop,
-        .stationary=amr_ota_query_stationary(&startup,io,motors,now),
-        .holding=in->holding,.zero_targets=in->zero_targets,
+        .stationary=amr_ota_stationary_with_limits(&startup,io,motors,now,&speed_limits,NULL),
+        .zero_targets=in->zero_targets,
         .charging_known=in->bms_valid && in->bms_online && (uint32_t)(now-in->bms_stamp_us)<3000000u,
         .charging=in->charging,.confirmed_application=amr_ota_app_phase==AMR_TRIAL_CONFIRMED};
+    /* OTA has its own position-stability observation during the inhibited
+     * zero-target interval. Normal stop/hold decisions use their own observer. */
+    if(input.fresh && input.physical_estop && input.stationary && input.zero_targets &&
+       input.charging_known && !input.charging && input.confirmed_application &&
+       in->config_valid && !lift->output_fault && !rotate->output_fault){
+        if(!hold_window){
+            hold_window=true;
+            hold_since=now;
+            ota_hold[0].have_step=false;
+            ota_hold[1].have_step=false;
+        }
+        lift_powered_hold_status_t lift_hold,rotate_hold;
+        amr_lift_powered_hold_step_with_speed_limit(&ota_hold[0],&motors[AMR_MOTOR_LIFT],
+            lift->action.boot_generation,hold_since,now,speed_limits.raw[AMR_MOTOR_LIFT],&lift_hold);
+        amr_lift_powered_hold_step_with_speed_limit(&ota_hold[1],&motors[AMR_MOTOR_ROTATE],
+            rotate->action.boot_generation,hold_since,now,speed_limits.raw[AMR_MOTOR_ROTATE],&rotate_hold);
+        input.holding=lift_hold.observed && rotate_hold.observed;
+    }else{
+        hold_window=false;
+    }
     bool clear=false;
     amr_critical_enter();
     last_supervisor_input=*in;last_safety=*io;

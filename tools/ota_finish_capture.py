@@ -23,6 +23,8 @@ WANTED.update({('ota_tcp_board.c', 'amr_ota_tcp_diagnostics'): 'tcp_diagnostics'
                ('ota_tcp_board.c', 'amr_ota_tcp_stack_free_bytes'): 'stack_free_bytes',
                ('ota_tcp_board.c', 'amr_ota_tcp_profile'): 'tcp_profile',
                ('ota_maintenance_board.c', 'first_fault'): 'first_fault',
+               ('ota_maintenance_board.c', 'ota_hold'): 'ota_powered_hold',
+               ('ota_maintenance_board.c', 'hold_window'): 'ota_hold_window',
                ('startup_board.c', 's_input'): 'supervisor_input',
                ('startup_supervisor.c', 's_status'): 'supervisor',
                ('ethernetif.c', 's_stats'): 'ethernet',

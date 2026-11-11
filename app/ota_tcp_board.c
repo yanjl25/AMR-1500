@@ -1,6 +1,9 @@
 #include "ota_tcp_board.h"
 #include "ota_storage_board.h"
 #include "ota_stationary.h"
+#if AMR_OTA_UPLOAD_INTEGRATION
+#include "ota_maintenance_board.h"
+#endif
 #include "critical.h"
 #include "lwip/sockets.h"
 #include "lwip/errno.h"
@@ -49,6 +52,7 @@ static volatile struct {
     amr_startup_status_t startup;
     state_safety_t safety;
     amr_motor_status_t motors[4];
+    amr_ota_speed_limits_t speed_limits;
     bool valid;
 } first_gate_rejection __attribute__((section(".ccmram"),aligned(8)));
 /* End OTA-GATE diagnostic region. branch:1 sources,2 qualification,3 cache. */
@@ -88,7 +92,7 @@ static void save_finish(void)
 static void freeze_gate_rejection(uint32_t branch,uint32_t ms)
 {
     if(!storage.owner || first_gate_rejection.valid)return;
-    first_gate_rejection.version=1;first_gate_rejection.branch=branch;
+    first_gate_rejection.version=2;first_gate_rejection.branch=branch;
     first_gate_rejection.called_ms=ms;first_gate_rejection.captured_ms=(uint32_t)xTaskGetTickCount();
     first_gate_rejection.cache_ms=cache_ms;first_gate_rejection.previous_ms=previous_ms;
     first_gate_rejection.healthy_ms=healthy_ms;first_gate_rejection.owner=(uintptr_t)storage.owner;
@@ -105,6 +109,7 @@ static void freeze_gate_rejection(uint32_t branch,uint32_t ms)
     first_gate_rejection.evaluation.tracking=gate_evaluation.tracking;
     first_gate_rejection.startup=startup;first_gate_rejection.safety=state.safety;
     for(unsigned i=0;i<4;i++)first_gate_rejection.motors[i]=motors[i];
+    first_gate_rejection.speed_limits=*amr_ota_maintenance_board_speed_limits();
     first_gate_rejection.valid=true; /* immutable publication, always last */
 }
 #endif
@@ -126,7 +131,8 @@ static bool safety_gate(void *context)
     amr_time_us_t now=(uint32_t)xTaskGetTickCount()*1000u;
     const bool safe=
 #if AMR_OTA_UPLOAD_INTEGRATION
-        amr_ota_query_stationary_reason(&startup,&state.safety,motors,now,&gate_evaluation.result);
+        amr_ota_stationary_with_limits(&startup,&state.safety,motors,now,
+            amr_ota_maintenance_board_speed_limits(),&gate_evaluation.result);
 #elif AMR_OTA_QUERY_INTEGRATION
         amr_ota_query_stationary(&startup,&state.safety,motors,now);
 #else

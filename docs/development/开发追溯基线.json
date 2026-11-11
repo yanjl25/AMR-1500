@@ -9661,12 +9661,15 @@
         "OTA-TC15H",
         "OTA-TC23",
         "OTA-TC24",
-        "OTA-TC24H"
+        "OTA-TC24H",
+        "OTA-TC25",
+        "OTA-TC25H"
       ],
       "packages": [
         "OTA-WP08",
         "OTA-WP09",
-        "OTA-WP08E"
+        "OTA-WP08E",
+        "OTA-WP08F"
       ],
       "files": [
         "docs/ota/13-独立下载通道与坏包验证方案.md"
@@ -9686,12 +9689,15 @@
       ],
       "tests": [
         "OTA-TC16",
-        "OTA-TC16H"
+        "OTA-TC16H",
+        "OTA-TC25",
+        "OTA-TC25H"
       ],
       "packages": [
         "OTA-WP08A",
         "OTA-WP08B",
-        "OTA-WP08C"
+        "OTA-WP08C",
+        "OTA-WP08F"
       ],
       "files": [
         "docs/ota/13-独立下载通道与坏包验证方案.md"
@@ -9728,13 +9734,16 @@
         "OTA-TC22",
         "OTA-TC22H",
         "OTA-TC24",
-        "OTA-TC24H"
+        "OTA-TC24H",
+        "OTA-TC25",
+        "OTA-TC25H"
       ],
       "packages": [
         "OTA-WP08B",
         "OTA-WP08C",
         "OTA-WP08D",
-        "OTA-WP08E"
+        "OTA-WP08E",
+        "OTA-WP08F"
       ],
       "files": [
         "docs/ota/13-独立下载通道与坏包验证方案.md"
@@ -13114,7 +13123,8 @@
         "cmake/ota-query-server.cmake",
         "docs/ota/13-独立下载通道与坏包验证方案.md"
       ],
-      "gate_rejection_diagnostics": "§48: optional amr_ota_query_stationary_reason returns identical predicate plus first failing reason/axis; caller-owned immutable snapshots and distinct optional output, no IO/ownership transfer."
+      "gate_rejection_diagnostics": "§48: optional amr_ota_query_stationary_reason returns identical predicate plus first failing reason/axis; caller-owned immutable snapshots and distinct optional output, no IO/ownership transfer.",
+      "near_zero_contract": "§50: upload uses measured calibration, inclusive raw limits for10/10/1mm/s and2deg/s; separate position hold, zero targets and freshness retained."
     },
     {
       "id": "OTA-IF17",
@@ -15806,6 +15816,44 @@
         "docs/ota/evidence/20261110-81b7de21-target/summary.json"
       ],
       "execution_notes": "81 flashed and784B object read; all first_gate.valid0 throughout complete body and FINISH watchdog failure. Positive refusal freeze not exercised, status remains not_run; original507 BEGIN rejection still open."
+    },
+    {
+      "id": "OTA-TC25",
+      "name": "OTA四轴速度容差与独立位置保持离线验证",
+      "requirements": [
+        "OTA-REQ15",
+        "OTA-REQ16",
+        "OTA-REQ17"
+      ],
+      "status": "passed",
+      "environment": "主机边界回归与ARM布局",
+      "files": [
+        "tests/unit/test_ota_stationary.c",
+        "tests/unit/test_lift_powered_hold.c",
+        "tests/test_ota_gate_capture.py"
+      ],
+      "evidence": [
+        "docs/ota/evidence/20261111-near-zero/summary.json"
+      ]
+    },
+    {
+      "id": "OTA-TC25H",
+      "name": "OTA近零准入和位置漂移实板验证",
+      "requirements": [
+        "OTA-REQ15",
+        "OTA-REQ16",
+        "OTA-REQ17"
+      ],
+      "status": "not_run",
+      "environment": "实板急停保持与受控台架反馈，随后单次候选上传",
+      "files": [
+        "tests/unit/test_ota_stationary.c",
+        "tests/unit/test_lift_powered_hold.c",
+        "tests/test_ota_gate_capture.py"
+      ],
+      "evidence": [
+        "docs/ota/evidence/20261111-near-zero/summary.json"
+      ]
     }
   ],
   "packages": [
@@ -17282,6 +17330,41 @@
         "docs/ota/evidence/20261110-81b7de21-target/summary.json"
       ],
       "target_followup": "507 rejection not reproduced; full upload hit true DIAG deadline and IWDG inFINISH. Do not mark positive gate freezing or root fix passed."
+    },
+    {
+      "id": "OTA-WP08F",
+      "name": "四轴近零速度及OTA位置保持准入",
+      "requirements": [
+        "OTA-REQ15",
+        "OTA-REQ16",
+        "OTA-REQ17"
+      ],
+      "tests": [
+        "OTA-TC25",
+        "OTA-TC25H",
+        "OTA-TC21H"
+      ],
+      "packages": [
+        "OTA-WP08E"
+      ],
+      "files": [
+        "app/ota_maintenance_board.c",
+        "app/ota_tcp_board.c",
+        "services/update/ota_stationary.c",
+        "control/mechanism/lift_powered_hold.c"
+      ],
+      "status": "offline_complete_target_pending",
+      "completion_definition": "四轴物理容差、有效反馈与持续保持主机通过，实板验证准入/拒绝及单次完整上传",
+      "stage_status": {
+        "design": "complete",
+        "code": "implemented",
+        "host": "89/89 passed",
+        "target_build": "both passed",
+        "hardware": "not_run"
+      },
+      "evidence": [
+        "docs/ota/evidence/20261111-near-zero/summary.json"
+      ]
     }
   ],
   "planned_files": [
@@ -17413,15 +17496,18 @@
     "target_evidence": "docs/ota/evidence/20261110-81b7de21-target/summary.json"
   },
   "ota_near_zero_request_20261110": {
-    "scope": "OTA admission only; runtime unchanged",
+    "scope": "OTA experimental upload build, maintenance and continuous gate",
     "left_mm_s": 10,
     "right_mm_s": 10,
-    "lift_mm_s": 10,
+    "lift_mm_s": 1,
     "rotate_deg_s": 2,
-    "lift_status": "awaiting reconfirmation: same as maximum commanded lift speed10mm/s",
-    "holding_contract": "review strict raw-zero dependencies without automatically weakening global stop/holding proof",
+    "lift_status": "confirmed 2026-11-11",
+    "holding_contract": "independent OTA powered position observers with existing drift limits; normal stop proof exact raw zero",
     "watchdog": "unchanged; first506ms, later observed947ms and45 late checks, not just6ms jitter",
     "design": "OTA方案§50",
-    "tests": "not_run; implementation pending lift clarification"
+    "tests": "89/89 host; target not_run",
+    "upload_build": "537129b8",
+    "query_build": "853a9977",
+    "evidence": "docs/ota/evidence/20261111-near-zero/summary.json"
   }
 }

@@ -53,6 +53,21 @@ int main(void)
     mature(); /* A future stop edge must not mature before it occurs. */
     lift_powered_hold_config_t bad=cfg;bad.settle_us=0;
     assert(amr_lift_powered_hold_init(&ctx,&bad)==AMR_ERR_PARAM);tick();assert(!state.observed);
+    reset();
+    motor.velocity=-10;
+    for(unsigned i=0;i<5;i++){
+        now+=10000;sample();
+        amr_lift_powered_hold_step_with_speed_limit(&ctx,&motor,7,stop_at,now,10,&state);
+    }
+    assert(state.observed);
+    motor.position_inc+=3;
+    now+=10000;sample();
+    amr_lift_powered_hold_step_with_speed_limit(&ctx,&motor,7,stop_at,now,10,&state);
+    assert(!state.observed); /* In-band speed cannot conceal position drift. */
+    motor.velocity=-11;
+    now+=10000;sample();
+    amr_lift_powered_hold_step_with_speed_limit(&ctx,&motor,7,stop_at,now,10,&state);
+    assert(!state.inputs_valid && !state.observed);
     puts("lift_powered_hold: freshness, drift, exact zero, causal order, gap and wrap passed");
     return 0;
 }

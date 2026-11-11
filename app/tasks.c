@@ -53,6 +53,9 @@
 #if AMR_OTA_APP
 #include "ota_trial_board.h"
 #endif
+#if AMR_OTA_UPLOAD_INTEGRATION
+#include "ota_maintenance_board.h"
+#endif
 #include "watchdog_service.h"
 #include "host_link.h"
 #include "state_snapshot.h"
@@ -4710,6 +4713,9 @@ amr_rc_t amr_tasks_start(void)
 
         amr_chassis_init();
         (void)amr_chassis_set_params(&p);
+#if AMR_OTA_UPLOAD_INTEGRATION
+        amr_ota_maintenance_board_init(&p,&amr_lift_config,&amr_rotate_config);
+#endif
     }
 
     next = s_stack_pool;
