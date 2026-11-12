@@ -201,7 +201,33 @@ static void loss_session_and_startup_stop_proof(void)
     f.i.running = false; f.i.stationary = f.i.zero_targets = true;
     feed(&f, 10000); CHECK(f.o.permits && !f.o.invalidate_commands);
     f.i.charging = true; feed(&f, 10000);
-    CHECK(f.o.state == SS_CHARGING && !f.o.permits && f.o.maintain_hold);
+    CHECK(f.o.state == SS_CHARGING && f.o.permits == SS_P_CHASSIS && f.o.maintain_hold);
+}
+static void charging_chassis_permission(void)
+{
+    fixture_t f; ++cases; setup(&f,false);
+    f.i.lift_homed=f.i.lift_position_valid=true;
+    f.i.rotate_homed=f.i.rotate_position_valid=true;
+    feed(&f,10000); CHECK(f.o.permits==31);
+    f.i.running=true;f.i.stationary=f.i.zero_targets=false;
+    f.i.charging=true;
+    for(unsigned n=0;n<100;n++){
+        feed(&f,10000);
+        CHECK(f.o.permits==SS_P_CHASSIS && !f.o.stop_request);
+        CHECK(f.o.state==SS_CHARGING && (f.o.blocks&SS_B_CHARGING));
+    }
+    f.i.agent_online=false;feed(&f,10000);CHECK(!f.o.permits);
+    f.i.agent_online=true;feed(&f,10000);
+    CHECK(!f.o.permits && (f.o.blocks&SS_B_STOP_PROOF));
+    f.i.running=false;f.i.stationary=f.i.zero_targets=true;
+    feed(&f,10000);CHECK(f.o.permits==SS_P_CHASSIS);
+    f.i.drives_healthy=false;feed(&f,10000);CHECK(!f.o.permits);
+    f.i.drives_healthy=true;feed(&f,10000);CHECK(f.o.permits==SS_P_CHASSIS);
+    f.i.maintenance_active=true;feed(&f,10000);CHECK(!f.o.permits);
+    setup(&f,true);f.i.charging=true;feed(&f,10000);
+    CHECK(!f.o.permits && (f.o.blocks&SS_B_MANUAL));
+    setup(&f,false);f.i.charging=true;f.i.external_latches=1;feed(&f,10000);
+    CHECK(!f.o.permits && f.o.state==SS_FAULT);
 }
 static void freshness_boundaries(void)
 {
@@ -305,7 +331,7 @@ int main(void)
         feed(&f,10000);CHECK(!f.o.permits);
         f.i.drives_healthy=true;feed(&f,10000);CHECK(f.o.permits);
     }
-    in03_reference_guard();local_home_before_agent();
+    charging_chassis_permission();in03_reference_guard();local_home_before_agent();
     startup_and_origins(); empty_and_invalid(); low_soc_is_report_only();
     bms_validity_still_required(); unknown_boot_and_offline_reset();
     reset_transaction(); reset_prerequisites(); held_boot_bounce_and_sample_loss();

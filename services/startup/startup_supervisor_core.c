@@ -155,7 +155,9 @@ amr_rc_t ss_step(ss_supervisor_t *s, const ss_input_t *in,
     if(in->walk_release_inhibited) o.blocks |= SS_B_DRIVES;
     if (s->manual_required) o.blocks |= SS_B_MANUAL;
     if (in->external_latches) o.blocks |= SS_B_LATCH;
-    if (o.blocks || session_changed || s->pending) s->admitted = false;
+    /* Charging blocks mechanisms, not an already admitted chassis. */
+    if ((o.blocks & ~(uint32_t)SS_B_CHARGING) || session_changed || s->pending)
+        s->admitted = false;
 
     if (!s->initialized) {
         s->initialized = true;
@@ -164,8 +166,6 @@ amr_rc_t ss_step(ss_supervisor_t *s, const ss_input_t *in,
         o.state = SS_FAULT;
     } else if (common & ~(uint32_t)SS_B_CHARGING) {
         o.state = SS_SAFE_STOP;
-    } else if (in->charging) {
-        o.state = SS_CHARGING;
     } else if (s->manual_required || s->pending) {
         o.state = SS_IDLE;
     } else if (remote || in->walk_release_inhibited || session_changed || o.reset_result == SS_RESET_ACCEPTED) {
@@ -175,11 +175,12 @@ amr_rc_t ss_step(ss_supervisor_t *s, const ss_input_t *in,
         o.state = SS_SELFTEST;
     } else {
         s->admitted = true;
-        o.state = in->running ? SS_RUNNING : SS_READY;
-        o.permits = SS_P_CHASSIS | SS_P_LIFT_HOME | SS_P_ROTATE_HOME;
-        if (in->lift_homed && in->lift_position_valid)
+        o.state = in->charging ? SS_CHARGING : (in->running ? SS_RUNNING : SS_READY);
+        o.permits = SS_P_CHASSIS;
+        if (!in->charging) o.permits |= SS_P_LIFT_HOME | SS_P_ROTATE_HOME;
+        if (!in->charging && in->lift_homed && in->lift_position_valid)
             o.permits |= SS_P_LIFT_POSITION;
-        if (in->rotate_homed && in->rotate_position_valid)
+        if (!in->charging && in->rotate_homed && in->rotate_position_valid)
             o.permits |= SS_P_ROTATE_POSITION;
     }
     /* Independent local admission survives ROS session changes, but never

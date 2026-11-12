@@ -44,6 +44,11 @@ void amr_velocity_topics_ready(bool ready,amr_velocity_reject_t reason,amr_time_
     amr_critical_enter();
     const uint32_t epoch=amr_startup_action_epoch();
     if(!ready || epoch!=s_epoch){discard();}
+    if(ready && !amr_startup_permitted(SS_P_LIFT_POSITION|SS_P_ROTATE_POSITION,now)){
+        /* Charging can leave chassis reception ready. Retire mechanism goals
+         * immediately so a short unplug cannot replay a pre-charge speed. */
+        s_target=(amr_mechanism_velocity_t){0};s_channels[1].live=false;
+    }
     s_epoch=epoch;s_ready=ready;s_ready_at=now;
     s_block_reason=reason==VT_REJECT_HOME || reason==VT_REJECT_RECOVERY?(uint16_t)reason:VT_REJECT_NOT_READY;
     amr_critical_exit();

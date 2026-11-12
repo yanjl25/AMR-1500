@@ -112,12 +112,19 @@ static void charge_cycle(unsigned ticks)
         assert(lift.action.position_valid && rotate.action.position_valid);
         assert(lift.drive_target==0 && rotate.drive_target==0);
         const amr_mechanism_input_t blocked={.lift_velocity=.01,.rotate_velocity=.5};
-        const amr_twist_input_t blocked_twist={.linear={.05,0,0}};
+        const double directions[4][2]={{.05,0},{-.05,0},{0,.1},{0,-.1}};
+        const amr_twist_input_t allowed_twist={.linear={directions[i%4][0],0,0},
+            .angular={0,0,directions[i%4][1]}};
         assert(amr_velocity_topics_mechanism(&blocked,now)==AMR_ERR_NOT_READY);
-        assert(amr_velocity_topics_twist(&blocked_twist,now)==AMR_ERR_NOT_READY);
+        assert(amr_velocity_topics_twist(&allowed_twist,now)==AMR_OK);
+        cmd_snapshot_t actual;assert(cmd_snapshot_read_valid(&actual,now));
+        assert(actual.chassis.linear==(int32_t)(directions[i%4][0]*1000));
+        assert(actual.chassis.angular==(int32_t)(directions[i%4][1]*1000));
+        tick(); /* A subsequent mechanism tick must not discard the chassis. */
+        assert(cmd_snapshot_read_valid(&actual,now));
     }
     amr_startup_read(&after);
-    assert(after.decision.state==SS_CHARGING && after.decision.permits==0);
+    assert(after.decision.state==SS_CHARGING && after.decision.permits==SS_P_CHASSIS);
     assert(after.decision.blocks==SS_B_CHARGING);
     assert(after.recovery_epoch==before.recovery_epoch);
     battery.charging=false;battery.pack_ma=700;
@@ -128,6 +135,8 @@ static void charge_cycle(unsigned ticks)
     }
     amr_startup_read(&after);
     assert(after.decision.state==SS_READY && after.decision.blocks==0);
+    /* Chassis goals retain their normal receive timeout across unplugging. */
+    for(unsigned i=0;i<90;i++){tick();}
     cmd_snapshot_t old;assert(!cmd_snapshot_read_valid(&old,now));
     amr_mechanism_fault_snapshot_t fault;
     assert(amr_mechanism_topics_fault_read(&fault)==had_fault);

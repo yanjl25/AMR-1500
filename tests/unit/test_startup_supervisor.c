@@ -251,7 +251,7 @@ static void charging_pause_is_not_a_safety_override(void)
     setup(false,false,true);ready();
     CHECK(!amr_startup_charging_pause_only(now));
     in.charging=true;tick(10000);
-    CHECK(view.decision.state==SS_CHARGING && view.decision.permits==0);
+    CHECK(view.decision.state==SS_CHARGING && view.decision.permits==SS_P_CHASSIS);
     CHECK(amr_startup_charging_pause_only(now));
     CHECK(!amr_startup_charging_pause_only(now+AMR_STARTUP_TTL_US));
     in.agent_online=false;tick(10000);CHECK(amr_startup_charging_pause_only(now));

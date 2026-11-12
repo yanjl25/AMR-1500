@@ -26,6 +26,8 @@ typedef struct {
  * internally protected. Inputs are copied; no allocation or retained pointer.
  * MicroRosTask alone receives. MechanismTask alone renews readiness each tick.
  * Losing readiness/Agent/startup epoch discards both channels, never replays.
+ * Readiness may remain true for a charging chassis; missing mechanism permits
+ * clears mechanism goals independently on each readiness renewal.
  * Finite over-limit values clamp; malformed values reject the entire message
  * without refreshing its lease. AMR_OK is receipt, not drive execution. */
 void amr_velocity_topics_init(void);

@@ -13,7 +13,8 @@ enum {
     SS_B_CONFIG = 1u << 0, SS_B_IO = 1u << 1,
     SS_B_ACTIVE_CAUSE = 1u << 2, SS_B_DRIVES = 1u << 3,
     SS_B_SYSTEM = 1u << 4, SS_B_BMS = 1u << 5, /* BMS reserved; telemetry no longer blocks */
-    SS_B_CHARGING = 1u << 6, SS_B_LOW_SOC = 1u << 7, /* LOW_SOC reserved, never raised */
+    SS_B_CHARGING = 1u << 6, /* mechanism/reset inhibition; chassis may be permitted */
+    SS_B_LOW_SOC = 1u << 7, /* LOW_SOC reserved, never raised */
     SS_B_MANUAL = 1u << 8, SS_B_LATCH = 1u << 9,
     SS_B_AGENT = 1u << 10, SS_B_STOP_PROOF = 1u << 11,
     SS_B_RESET_RACE = 1u << 12, SS_B_RESET_NOT_NEEDED = 1u << 13,

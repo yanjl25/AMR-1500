@@ -101,7 +101,11 @@ void amr_mechanism_topics_tick(amr_time_us_t now)
     const bool ready=next.phase==MB_READY && in.permitted && lift.online && rotate.online && !in.charging_wait;
     const amr_velocity_reject_t reason=next.phase==MB_FAULT?VT_REJECT_RECOVERY:
         next.phase==MB_HOME_LIFT || next.phase==MB_HOME_ROTATE?VT_REJECT_HOME:VT_REJECT_NOT_READY;
-    amr_velocity_topics_ready(ready,reason,now);
+    /* Keep the shared receiver live for chassis commands during a normal
+     * charging pause. Mechanism permits remain off; runtime targets stay zero. */
+    const bool charging_chassis_ready=next.phase==MB_READY && in.charging_wait &&
+        lift.online && rotate.online && amr_startup_permitted(SS_P_CHASSIS,now);
+    amr_velocity_topics_ready(ready || charging_chassis_ready,reason,now);
     amr_mechanism_velocity_t target={0};
     amr_velocity_channel_status_t channels[2];
     if(ready){(void)amr_velocity_topics_read(now,&target);}

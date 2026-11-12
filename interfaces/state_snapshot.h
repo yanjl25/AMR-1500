@@ -29,7 +29,7 @@ typedef enum {
     FSM_IDLE,        /**< 待机，未使能      */
     FSM_READY,       /**< 已使能，待命令    */
     FSM_RUNNING,     /**< 运动中            */
-    FSM_CHARGING,    /**< 充电中（禁止运动）*/
+    FSM_CHARGING,    /**< 充电中（底盘可运动，举升/托盘旋转暂停）*/
     FSM_SAFE_STOP,   /**< 受控停车          */
     FSM_FAULT,       /**< 故障锁存          */
     FSM_STATE_CNT
