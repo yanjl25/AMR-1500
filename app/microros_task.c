@@ -78,6 +78,12 @@
 /* All ROS entities and message buffers have a single owner: this task. */
 /* SWD evidence remains across session teardown/reconnect; cleared only at boot. */
 static amr_agent_monitor_t s_agent_monitor;
+static bool state_publish_requires_reconnect(amr_agent_exit_t reason,rcl_ret_t rc)
+{
+    if(rc!=RCL_RET_OK){rcl_reset_error();}
+    return amr_agent_state_publish_result(&s_agent_monitor,reason,
+        rc==RCL_RET_OK,(int32_t)rc);
+}
 static void record_agent_exit(amr_agent_exit_t reason,int32_t code)
 {
     static amr_startup_status_t startup;
@@ -232,9 +238,10 @@ static uint32_t source_age(amr_time_us_t now,amr_time_us_t left,amr_time_us_t ri
     return (a>b?a:b)/1000u;
 }
 #endif
-static rcl_ret_t publish_wheel_odom(rcl_publisher_t *publisher)
+static rcl_ret_t publish_wheel_odom(rcl_publisher_t *publisher,bool *attempted)
 {
     amr_wheel_odom_message_t msg;
+    *attempted=false;
     if(!rmw_uros_epoch_synchronized()){return RCL_RET_OK;}
     const amr_time_us_t now=local_now_us();
     const uint64_t epoch=rmw_uros_epoch_nanos();
@@ -254,6 +261,7 @@ static rcl_ret_t publish_wheel_odom(rcl_publisher_t *publisher)
         AMR_WHEEL_ODOM_LINEAR_VARIANCE:AMR_WHEEL_ODOM_UNOBSERVED_VARIANCE;
     s_wheel_odom.twist.covariance[35]=msg.twist_valid?
         AMR_WHEEL_ODOM_ANGULAR_VARIANCE:AMR_WHEEL_ODOM_UNOBSERVED_VARIANCE;
+    *attempted=true;
     const rcl_ret_t rc=rcl_publish(publisher,&s_wheel_odom,NULL);
     if(rc==RCL_RET_OK){s_last_odom_publication=local_now_us();s_have_odom_publication=true;}
     return rc;
@@ -752,8 +760,9 @@ void amr_microros_task(void *argument)
                 if (amr_wheel_odom_due((uint32_t)xTaskGetTickCount(),&odom_schedule,
                         pdMS_TO_TICKS(AMR_WHEEL_ODOM_PUBLISH_PERIOD_MS))) {
                     last_odom_pub=(TickType_t)odom_schedule;
-                    const rcl_ret_t rc=publish_wheel_odom(&pub_odom);
-                    if (rc != RCL_RET_OK) {
+                    bool attempted=false;
+                    const rcl_ret_t rc=publish_wheel_odom(&pub_odom,&attempted);
+                    if (attempted && state_publish_requires_reconnect(AMR_AGENT_EXIT_ODOM,rc)) {
                         exit_reason=AMR_AGENT_EXIT_ODOM;exit_code=(int32_t)rc;
                         break;
                     }
@@ -761,7 +770,7 @@ void amr_microros_task(void *argument)
                 if ((now - last_safety_pub) >= pdMS_TO_TICKS(200u)) { /* 5 Hz */
                     last_safety_pub = now;
                     const rcl_ret_t rc=rcl_publish(&pub_safety, &s_safety_state, NULL);
-                    if (rc != RCL_RET_OK) {
+                    if (state_publish_requires_reconnect(AMR_AGENT_EXIT_SAFETY,rc)) {
                         exit_reason=AMR_AGENT_EXIT_SAFETY;exit_code=(int32_t)rc;
                         break;
                     }
@@ -769,7 +778,7 @@ void amr_microros_task(void *argument)
                 if ((now - last_mechanism_pub) >= pdMS_TO_TICKS(50u)) { /* 20 Hz */
                     last_mechanism_pub = now;
                     const rcl_ret_t rc=rcl_publish(&pub_mechanism, &s_mechanism_state, NULL);
-                    if (rc != RCL_RET_OK) {
+                    if (state_publish_requires_reconnect(AMR_AGENT_EXIT_MECHANISM,rc)) {
                         exit_reason=AMR_AGENT_EXIT_MECHANISM;exit_code=(int32_t)rc;
                         break;
                     }
@@ -777,7 +786,7 @@ void amr_microros_task(void *argument)
                 if ((now - last_battery_pub) >= pdMS_TO_TICKS(200u)) {
                     last_battery_pub = now;
                     const rcl_ret_t rc=rcl_publish(&pub_battery, &s_battery_state, NULL);
-                    if (rc != RCL_RET_OK) {
+                    if (state_publish_requires_reconnect(AMR_AGENT_EXIT_BATTERY,rc)) {
                         exit_reason=AMR_AGENT_EXIT_BATTERY;exit_code=(int32_t)rc;
                         break;
                     }
@@ -785,7 +794,7 @@ void amr_microros_task(void *argument)
                 if ((now - last_system_pub) >= pdMS_TO_TICKS(200u)) { /* 5 Hz */
                     last_system_pub = now;
                     const rcl_ret_t rc=rcl_publish(&pub_system, &s_system_status, NULL);
-                    if (rc != RCL_RET_OK) {
+                    if (state_publish_requires_reconnect(AMR_AGENT_EXIT_SYSTEM,rc)) {
                         exit_reason=AMR_AGENT_EXIT_SYSTEM;exit_code=(int32_t)rc;
                         break;
                     }

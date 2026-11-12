@@ -4,6 +4,39 @@
 
 int main(void)
 {
+    /* Every production state publisher has its own failure/recovery history. */
+    for(unsigned topic=0;topic<AMR_AGENT_STATE_TOPIC_COUNT;topic++){
+        amr_agent_monitor_t p={0};amr_agent_monitor_connected(&p,0);
+        const amr_agent_exit_t reason=(amr_agent_exit_t)(AMR_AGENT_EXIT_ODOM+topic);
+        for(unsigned n=0;n<100;n++){
+            assert(!amr_agent_state_publish_result(&p,reason,false,7));
+            assert(!amr_agent_state_publish_result(&p,reason,true,0));
+        }
+        assert(p.publish_failures[topic]==100 && p.publish_recoveries[topic]==100);
+        assert(!amr_agent_state_publish_result(&p,reason,false,8));
+        assert(!amr_agent_state_publish_result(&p,reason,false,9));
+        /* Success on every other Topic and on Agent probe cannot hide this loss. */
+        for(unsigned other=0;other<AMR_AGENT_STATE_TOPIC_COUNT;other++){
+            if(other!=topic){assert(!amr_agent_state_publish_result(&p,
+                (amr_agent_exit_t)(AMR_AGENT_EXIT_ODOM+other),true,0));}
+        }
+        assert(!amr_agent_probe_result(&p,true,0,100));
+        assert(p.publish_consecutive[topic]==2 && p.online && p.disconnects==0);
+        assert(amr_agent_state_publish_result(&p,reason,false,10));
+        assert(p.publish_consecutive[topic]==3 && p.publish_last_error[topic]==10);
+        assert(amr_agent_state_publish_result(&p,reason,false,11));
+        assert(p.publish_consecutive[topic]==3); /* saturating streak */
+        amr_agent_exit_snapshot_t exit={.stamp_ms=101,.reason=(uint32_t)reason,.code=11};
+        amr_agent_monitor_exit(&p,&exit);
+        assert(p.disconnects==1 && p.first_disconnect.reason==(uint32_t)reason);
+        const uint32_t total=p.publish_failures[topic];
+        amr_agent_monitor_connected(&p,200);
+        assert(p.publish_consecutive[topic]==0 && p.publish_failures[topic]==total);
+        assert(!amr_agent_state_publish_result(&p,reason,false,12));
+        assert(!amr_agent_state_publish_result(&p,reason,false,13));
+        assert(!amr_agent_state_publish_result(&p,reason,true,0));
+        assert(p.publish_consecutive[topic]==0 && p.publish_last_error[topic]==13);
+    }
     amr_agent_monitor_t two={0};
     amr_agent_monitor_connected(&two,0);
     assert(!amr_agent_probe_result(&two,false,7,1050));
