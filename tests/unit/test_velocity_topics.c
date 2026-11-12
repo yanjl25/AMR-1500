@@ -102,7 +102,8 @@ int main(void)
     ready(1800000);assert(!amr_velocity_topics_read(1800000,&mechanism));
     assert(cmd_snapshot_read_valid(&chassis,1800000));
     assert(chassis.chassis.linear==0 && chassis.chassis.angular==0);
-    assert(!cmd_snapshot_read_valid(&chassis,4000000));
+    assert(cmd_snapshot_read_valid(&chassis,1000000+AMR_CMD_ZERO_STOP_MAX_US-1));
+    assert(!cmd_snapshot_read_valid(&chassis,1000000+AMR_CMD_ZERO_STOP_MAX_US));
     cmd_snapshot_force_estop();ready(30003);
     assert(amr_velocity_topics_twist(&twist,30003)!=AMR_OK);
     assert(!cmd_snapshot_read_valid(&chassis,30003));

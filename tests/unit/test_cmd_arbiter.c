@@ -9,7 +9,7 @@
  *
  * 采样率约定：控制环 5 ms ⇒ 本文件全部按 5 ms 推进。
  *   加速 500 mm/s² ⇒ 每拍 2.5 mm/s；
- *   减速 800 mm/s² ⇒ 每拍 4.0 mm/s；
+ *   减速 500 mm/s² ⇒ 每拍 2.5 mm/s；
  *   角加速 1000 mrad/s² ⇒ 每拍 5 mrad/s。
  */
 #include "amr_test.h"
@@ -90,26 +90,26 @@ void test_cmd_arbiter(void)
     }
 
     /* ---------- dt 夹紧：任务被拖长也不许放出大台阶 ---------- */
-    TEST_BEGIN("单拍跨 500 ms：按 50 ms 上限算 ⇒ 只走 40 mm/s（否则会走 400）");
+    TEST_BEGIN("单拍跨 500 ms：按 50 ms 上限算 ⇒ 只走 25 mm/s");
     t += 500000u;
-    v = 0;                                  /* 目标 0 ⇒ 走减速斜率 800 mm/s² */
+    v = 0;                                  /* 目标 0 ⇒ 走减速斜率 500 mm/s² */
     amr_arbiter_apply(t, &v, &w);
-    TEST_EQ(v, 760);                        /* 800 − 800 × 0.05 = 760，精确 */
+    TEST_EQ(v, 775);                        /* 800 − 500 × 0.05 = 775，精确 */
     TEST_CHECK(v > 400);                    /* ⇐ 夹紧生效的直接证据 */
 
-    /* ---------- 减速：0.5 s 走一半 ---------- */
-    TEST_BEGIN("减速 800 mm/s²：从 760 起 90 拍到 400，190 拍到 0");
+    /* ---------- 正常减速：每5ms下降2.5mm/s ---------- */
+    TEST_BEGIN("减速 500 mm/s²：从 775 起150拍到400，310拍到0");
     {
         unsigned i;
 
-        for (i = 0u; i < 90u; i++) {         /* 760 − 90 × 4.0 = 400 */
+        for (i = 0u; i < 150u; i++) {        /* 775 − 150 × 2.5 = 400 */
             t += TICK;
             v = 0;
             amr_arbiter_apply(t, &v, &w);
         }
         TEST_EQ(v, 400);
 
-        for (i = 0u; i < 100u; i++) {        /* 共 190 拍：760 − 760 = 0 */
+        for (i = 0u; i < 160u; i++) {        /* 共310拍：775 − 775 = 0 */
             t += TICK;
             v = 0;
             amr_arbiter_apply(t, &v, &w);
@@ -196,20 +196,21 @@ void test_cmd_arbiter(void)
         TEST_EQ(w, 2000);                    /* 400 拍（2 s）精确到 2000 */
         TEST_EQ(v, 0);
     }
-    TEST_BEGIN("Single native zero completes 1.5m/s ramp in 1.875s without a 500ms step");
-    {
+    TEST_BEGIN("Single native zero completes +/-2m/s ramp in 4s without a TTL step");
+    for(int sign=-1;sign<=1;sign+=2){
         cmd_snapshot_t cmd;
         cmd_chassis_t zero={.mode=CMD_MODE_VELOCITY,.enable=true};
         cmd_snapshot_init();amr_arbiter_init();t=0;
-        for(unsigned i=0;i<600;i++){
-            t+=TICK;v=1500;w=0;amr_arbiter_apply(t,&v,&w);
+        for(unsigned i=0;i<800;i++){
+            t+=TICK;v=sign*2000;w=0;amr_arbiter_apply(t,&v,&w);
         }
-        TEST_EQ(v,1500);
+        TEST_EQ(v,sign*2000);
         TEST_EQ(cmd_snapshot_write_received_chassis(&zero,1,t,500000),AMR_OK);
-        for(unsigned i=1;i<=375;i++){
+        for(unsigned i=1;i<=800;i++){
             t+=TICK;TEST_CHECK(cmd_snapshot_read_valid(&cmd,t));
             v=cmd.chassis.linear;w=cmd.chassis.angular;amr_arbiter_apply(t,&v,&w);
-            if(i==100){TEST_EQ(v,1100);}
+            if(i==100){TEST_EQ(v,sign*1750);}
+            if(i==600){TEST_EQ(v,sign*500);}
         }
         TEST_EQ(v,0);
     }

@@ -24,8 +24,9 @@
  */
 #define AMR_CMD_TTL_MAX_US  (1000000u)
 /* Native explicit all-zero velocity: bounded local ramp completion, not a
- * renewed receive lease. 2m/s / 0.8m/s2 = 2.5s, plus 0.5s scheduling margin. */
-#define AMR_CMD_ZERO_STOP_MAX_US (3000000u)
+ * renewed receive lease. 2m/s / 0.5m/s2 = 4s, plus 0.5s scheduling margin.
+ * Does not extend the nonzero command receive timeout. */
+#define AMR_CMD_ZERO_STOP_MAX_US (4500000u)
 
 /* ------------------------------------------------------------------ */
 /* 命令内容                                                            */

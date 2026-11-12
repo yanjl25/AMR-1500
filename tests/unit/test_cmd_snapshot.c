@@ -105,9 +105,9 @@ void test_cmd_snapshot(void)
         TEST_EQ(out.chassis.linear,0);TEST_EQ(out.chassis.angular,0);
     }
     TEST_EQ(t-stop_at,1875000u);
-    TEST_EQ(cmd_snapshot_write_received_chassis(&c,2,stop_at+2999999,500000),AMR_OK);
-    TEST_CHECK(cmd_snapshot_read_valid(&out,stop_at+2999999));
-    TEST_CHECK(!cmd_snapshot_read_valid(&out,stop_at+3000000));
+    TEST_EQ(cmd_snapshot_write_received_chassis(&c,2,stop_at+AMR_CMD_ZERO_STOP_MAX_US-1,500000),AMR_OK);
+    TEST_CHECK(cmd_snapshot_read_valid(&out,stop_at+AMR_CMD_ZERO_STOP_MAX_US-1));
+    TEST_CHECK(!cmd_snapshot_read_valid(&out,stop_at+AMR_CMD_ZERO_STOP_MAX_US));
 
     TEST_BEGIN("Zero completion is fenced by invalidation/ESTOP/new nonzero and handles wrap");
     const amr_time_us_t start=UINT32_MAX-100000;
