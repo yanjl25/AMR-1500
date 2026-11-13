@@ -1,0 +1,3 @@
+{"result": "PASS", "received": {"/system_status": 319, "/firmware_diagnostics": 319, "/battery_state": 319, "/mechanism_state": 319, "/safety_state": 319, "/wheel/odom": 319, "/cmd_vel": 319, "/mechanism_cmd": 319, "/firmware_trace": 319, "/recorder/publishers": 12}, "durable_ack_count": 319, "quota_bytes": 5366611968, "queue_drops": 0, "verification": {"records": 2393, "bad": []}}
+
+exit=0

@@ -234,6 +234,7 @@ set(AMR_CORE_SOURCES
     services/safety/safety_channel.c
     services/safety/safety_status.c
     services/log/log_service.c
+    services/log/trace_history.c
     # L3 底盘差速解算与里程计：纯计算（无 IO / 无 float），必须能上 PC 单测 ——
     # 差速符号与限幅是最容易算错、又最难在台架上发现的两处。
     # ⚠️ 按 5.3 归属 L3 ⇒ 目录是 control/ 而**不是** services/：放在 services/

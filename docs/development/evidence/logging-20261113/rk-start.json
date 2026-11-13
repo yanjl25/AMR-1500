@@ -1,0 +1,27 @@
+{
+  "docker ps --format \"{{.Names}} {{.Status}}\"": {
+    "out": "amr_recorder Up 30 seconds\namr-joy Up 7 months\namr-hmi Up 7 months\nros2_humble_arm64 Up 7 months\namr-manage Up 7 months\namr-navigation Up 7 months\namr-slam Up 7 months\namr-lidar Up 7 months\n",
+    "err": "",
+    "exit": 0
+  },
+  "docker logs --tail 15 amr_recorder": {
+    "out": "",
+    "err": "",
+    "exit": 0
+  },
+  "cat /home/cat/amr-firmware-tools/records/history/status.json": {
+    "out": "{\n  \"schema\": 1,\n  \"run\": \"6c44d90bfae542e68576f6ccf90e5dcb\",\n  \"host_boot\": \"cdbd9229-cadf-4f6e-a676-ffc9587eeefd\",\n  \"vehicle_id\": \"unassigned\",\n  \"vehicle_identity_assigned\": false,\n  \"utc_ns\": 1794541887344011358,\n  \"mono_ns\": 10599424720891,\n  \"usage_bytes\": 216841,\n  \"quota_bytes\": 5366611968,\n  \"last_record_mono_ns\": 10599424720891,\n  \"queue_drops\": 0,\n  \"capacity_drops\": 0,\n  \"write_errors\": 0,\n  \"last_error\": null,\n  \"bad_trace_frames\": 0,\n  \"ack_drops\": 0,\n  \"firmware_trace_seen\": false,\n  \"ring_overwritten\": 0,\n  \"topic_gaps\": [\n    \"/firmware_trace\"\n  ],\n  \"gap_events_this_run\": 1,\n  \"received\": {\n    \"/recorder/publishers\": 19,\n    \"/firmware_diagnostics\": 20,\n    \"/mechanism_state\": 386,\n    \"/wheel/odom\": 941,\n    \"/cmd_vel\": 1560,\n    \"/system_status\": 96,\n    \"/battery_state\": 96,\n    \"/safety_state\": 96,\n    \"/mechanism_cmd\": 190\n  },\n  \"clock_trusted\": false,\n  \"storage_complete\": true,\n  \"source_complete\": false,\n  \"proven_coverage_ns\": 0,\n  \"retention_target_ns\": 604800000000000,\n  \"retention_complete\": false,\n  \"current_capture_complete\": false\n}",
+    "err": "",
+    "exit": 0
+  },
+  "docker stats --no-stream --format \"{{.Name}} {{.CPUPerc}} {{.MemUsage}}\" amr_recorder": {
+    "out": "amr_recorder 53.18% 45.59MiB / 256MiB\n",
+    "err": "",
+    "exit": 0
+  },
+  "docker top ros2_humble_arm64 -eo pid,comm": {
+    "out": "PID                 COMMAND\n2603                bash\n3463                ros2\n4050                xhbot_robot\n4053                velocity_router\n4055                mechanism_contr\n4057                robot_state_pub\n4059                static_transfor\n4063                static_transfor\n4068                static_transfor\n4071                static_transfor\n4090                ahrs_driver_nod\n4126                micro_ros_agent\n",
+    "err": "",
+    "exit": 0
+  }
+}

@@ -57,6 +57,8 @@
 #include "ota_maintenance_board.h"
 #endif
 #include "watchdog_service.h"
+#include "trace_history.h"
+#include "stm32f4xx.h"
 #include "host_link.h"
 #include "state_snapshot.h"
 #if defined(AMR_ENABLE_STARTUP_SUPERVISOR) && AMR_ENABLE_STARTUP_SUPERVISOR
@@ -4551,6 +4553,22 @@ amr_rc_t amr_tasks_start(void)
     }
 
     /* 健康位表必须先于任务创建而清空：任务一旦跑起来就会上报。 */
+    {
+        const volatile uint32_t *uid=(const volatile uint32_t *)UINT32_C(0x1fff7a10);
+        /* Startup only: bounded RNG polling, restore peripheral ownership.
+         * Separate cold boots without claiming CCM survives loss of power. */
+        const uint32_t clocks=RCC->AHB2ENR;
+        RCC->AHB2ENR|=RCC_AHB2ENR_RNGEN;(void)RCC->AHB2ENR;
+        const uint32_t control=RNG->CR;uint32_t nonce=0;
+        RNG->CR=RNG_CR_RNGEN;
+        for(unsigned tries=0;tries<65536u;tries++){
+            const uint32_t status=RNG->SR;
+            if(status&(RNG_SR_CECS|RNG_SR_SECS))break;
+            if(status&RNG_SR_DRDY){nonce=RNG->DR;break;}
+        }
+        RNG->CR=control;RCC->AHB2ENR=clocks;
+        amr_trace_init(uid[0]^uid[1]^uid[2],amr_watchdog_reset_cause(),nonce);
+    }
     watchdog_service_init();
 
     /* Initialize cross-task snapshots before any task can read or write them. */

@@ -6677,6 +6677,234 @@
       "test": "CTest velocity_state_capture",
       "action": "新增：先复制反馈后取时，复现抢占/过期/回绕，保留原始时间戳与保护阈值",
       "kind": "主机时序回归"
+    },
+    {
+      "path": "interfaces/trace_history.h",
+      "module": "MOD-10",
+      "requirements": [
+        "REQ-09",
+        "REQ-10",
+        "REQ-13",
+        "REQ-18"
+      ],
+      "interfaces": [],
+      "dependencies": [
+        "amr_types.h"
+      ],
+      "test": "tests/unit/test_trace_history.c",
+      "action": "新增：日志追溯实现，目标验证待执行",
+      "kind": "公共契约"
+    },
+    {
+      "path": "services/log/trace_history.c",
+      "module": "MOD-10",
+      "requirements": [
+        "REQ-09",
+        "REQ-10",
+        "REQ-13",
+        "REQ-18"
+      ],
+      "interfaces": [],
+      "dependencies": [
+        "trace_history.h",
+        "critical.h"
+      ],
+      "test": "tests/unit/test_trace_history.c",
+      "action": "新增：日志追溯实现，目标验证待执行",
+      "kind": "模块实现"
+    },
+    {
+      "path": "tests/unit/test_trace_history.c",
+      "module": "MOD-10",
+      "requirements": [
+        "REQ-09",
+        "REQ-10",
+        "REQ-13",
+        "REQ-18"
+      ],
+      "interfaces": [],
+      "dependencies": [
+        "trace_history.h"
+      ],
+      "test": "tests/unit/test_trace_history.c",
+      "action": "新增：日志追溯实现，目标验证待执行",
+      "kind": "测试"
+    },
+    {
+      "path": "rk3576/recorder/engine.py",
+      "module": "MOD-LOG-RK",
+      "requirements": [
+        "LOG-REQ-01",
+        "LOG-REQ-02",
+        "LOG-REQ-03",
+        "LOG-REQ-04",
+        "LOG-REQ-05",
+        "LOG-REQ-06",
+        "LOG-REQ-07",
+        "LOG-REQ-08",
+        "LOG-REQ-09"
+      ],
+      "interfaces": [],
+      "dependencies": [
+        "Python标准库；ROS适配器仅main.run依赖现有Humble/SDK401"
+      ],
+      "test": "TC-LOG-HOST/ROS/CAPACITY",
+      "action": "新增",
+      "kind": "日志采集与维护工具"
+    },
+    {
+      "path": "rk3576/recorder/host_probe.py",
+      "module": "MOD-LOG-RK",
+      "requirements": [
+        "LOG-REQ-01",
+        "LOG-REQ-02",
+        "LOG-REQ-03",
+        "LOG-REQ-04",
+        "LOG-REQ-05",
+        "LOG-REQ-06",
+        "LOG-REQ-07",
+        "LOG-REQ-08",
+        "LOG-REQ-09"
+      ],
+      "interfaces": [],
+      "dependencies": [
+        "Python标准库；ROS适配器仅main.run依赖现有Humble/SDK401"
+      ],
+      "test": "TC-LOG-HOST/ROS/CAPACITY",
+      "action": "新增",
+      "kind": "日志采集与维护工具"
+    },
+    {
+      "path": "rk3576/recorder/main.py",
+      "module": "MOD-LOG-RK",
+      "requirements": [
+        "LOG-REQ-01",
+        "LOG-REQ-02",
+        "LOG-REQ-03",
+        "LOG-REQ-04",
+        "LOG-REQ-05",
+        "LOG-REQ-06",
+        "LOG-REQ-07",
+        "LOG-REQ-08",
+        "LOG-REQ-09"
+      ],
+      "interfaces": [],
+      "dependencies": [
+        "Python标准库；ROS适配器仅main.run依赖现有Humble/SDK401"
+      ],
+      "test": "TC-LOG-HOST/ROS/CAPACITY",
+      "action": "新增",
+      "kind": "日志采集与维护工具"
+    },
+    {
+      "path": "rk3576/recorder/protocol.py",
+      "module": "MOD-LOG-RK",
+      "requirements": [
+        "LOG-REQ-01",
+        "LOG-REQ-02",
+        "LOG-REQ-03",
+        "LOG-REQ-04",
+        "LOG-REQ-05",
+        "LOG-REQ-06",
+        "LOG-REQ-07",
+        "LOG-REQ-08",
+        "LOG-REQ-09"
+      ],
+      "interfaces": [],
+      "dependencies": [
+        "Python标准库；ROS适配器仅main.run依赖现有Humble/SDK401"
+      ],
+      "test": "TC-LOG-HOST/ROS/CAPACITY",
+      "action": "新增",
+      "kind": "日志采集与维护工具"
+    },
+    {
+      "path": "rk3576/recorder/storage.py",
+      "module": "MOD-LOG-RK",
+      "requirements": [
+        "LOG-REQ-01",
+        "LOG-REQ-02",
+        "LOG-REQ-03",
+        "LOG-REQ-04",
+        "LOG-REQ-05",
+        "LOG-REQ-06",
+        "LOG-REQ-07",
+        "LOG-REQ-08",
+        "LOG-REQ-09"
+      ],
+      "interfaces": [],
+      "dependencies": [
+        "Python标准库；ROS适配器仅main.run依赖现有Humble/SDK401"
+      ],
+      "test": "TC-LOG-HOST/ROS/CAPACITY",
+      "action": "新增",
+      "kind": "日志采集与维护工具"
+    },
+    {
+      "path": "rk3576/recorder/__init__.py",
+      "module": "MOD-LOG-RK",
+      "requirements": [
+        "LOG-REQ-01",
+        "LOG-REQ-02",
+        "LOG-REQ-03",
+        "LOG-REQ-04",
+        "LOG-REQ-05",
+        "LOG-REQ-06",
+        "LOG-REQ-07",
+        "LOG-REQ-08",
+        "LOG-REQ-09"
+      ],
+      "interfaces": [],
+      "dependencies": [
+        "Python标准库；ROS适配器仅main.run依赖现有Humble/SDK401"
+      ],
+      "test": "TC-LOG-HOST/ROS/CAPACITY",
+      "action": "新增",
+      "kind": "日志采集与维护工具"
+    },
+    {
+      "path": "tools/deploy_history.py",
+      "module": "MOD-LOG-RK",
+      "requirements": [
+        "LOG-REQ-01",
+        "LOG-REQ-02",
+        "LOG-REQ-03",
+        "LOG-REQ-04",
+        "LOG-REQ-05",
+        "LOG-REQ-06",
+        "LOG-REQ-07",
+        "LOG-REQ-08",
+        "LOG-REQ-09"
+      ],
+      "interfaces": [],
+      "dependencies": [
+        "Python标准库；ROS适配器仅main.run依赖现有Humble/SDK401"
+      ],
+      "test": "TC-LOG-HOST/ROS/CAPACITY",
+      "action": "新增",
+      "kind": "日志采集与维护工具"
+    },
+    {
+      "path": "tools/history_replay.py",
+      "module": "MOD-LOG-RK",
+      "requirements": [
+        "LOG-REQ-01",
+        "LOG-REQ-02",
+        "LOG-REQ-03",
+        "LOG-REQ-04",
+        "LOG-REQ-05",
+        "LOG-REQ-06",
+        "LOG-REQ-07",
+        "LOG-REQ-08",
+        "LOG-REQ-09"
+      ],
+      "interfaces": [],
+      "dependencies": [
+        "Python标准库；ROS适配器仅main.run依赖现有Humble/SDK401"
+      ],
+      "test": "TC-LOG-HOST/ROS/CAPACITY",
+      "action": "新增",
+      "kind": "日志采集与维护工具"
     }
   ],
   "modules": [
@@ -7136,7 +7364,10 @@
         "tests/unit/test_startup_light.c",
         "tests/host/power_hold/FreeRTOS.h",
         "tests/host/power_hold/stm32f4xx_hal.h",
-        "tests/host/power_hold/task.h"
+        "tests/host/power_hold/task.h",
+        "interfaces/trace_history.h",
+        "services/log/trace_history.c",
+        "tests/unit/test_trace_history.c"
       ]
     },
     {
@@ -7332,6 +7563,45 @@
         "app/ota_maintenance_board.c",
         "app/ota_cooperate_policy.h",
         "tests/unit/test_ota_cooperate.c"
+      ]
+    },
+    {
+      "id": "MOD-LOG-MCU",
+      "name": "MCU有界留证与补报",
+      "requirements": [
+        "LOG-REQ-03",
+        "LOG-REQ-04",
+        "LOG-REQ-06",
+        "LOG-REQ-09"
+      ],
+      "files": [
+        "interfaces/trace_history.h",
+        "services/log/trace_history.c"
+      ]
+    },
+    {
+      "id": "MOD-LOG-RK",
+      "name": "RK长期日志与故障窗口",
+      "requirements": [
+        "LOG-REQ-01",
+        "LOG-REQ-02",
+        "LOG-REQ-03",
+        "LOG-REQ-04",
+        "LOG-REQ-05",
+        "LOG-REQ-06",
+        "LOG-REQ-07",
+        "LOG-REQ-08",
+        "LOG-REQ-09"
+      ],
+      "files": [
+        "rk3576/recorder/storage.py",
+        "rk3576/recorder/engine.py",
+        "rk3576/recorder/main.py",
+        "rk3576/recorder/protocol.py",
+        "rk3576/recorder/host_probe.py",
+        "rk3576/recorder/__init__.py",
+        "tools/deploy_history.py",
+        "tools/history_replay.py"
       ]
     }
   ],
@@ -9766,6 +10036,169 @@
       "finish_diagnostics": "2bd6095c offline only; host85/85/build/layout passed, no target deployment. Previous457b full-body readback passed but FINISH timeout remains unresolved.",
       "diag9709_target_followup": "20261106 actual9709 flash/readback/60held passed; one full upload169.847s FINISH38.392s/physical exact/abort/EXIT RECOVERY passed. DIAG(id7) late0->1 and unhealthy0->1 recur; no reset/CPU/RTOS fault. Duplicate text mitigation insufficient, root cause pending. RO/query/3integration-held and business/Agent unchanged; no retry/registration/install/motion.",
       "merge_d3ad7c3": "Merged d3ad7c3: IN03/remote preserve trusted origins, neither initializes. OTA local exit-confirmation uses total accepted minus remote accepted, not HOME epoch. Host86/86 and ARM upload3c81dda1/query2f3f5aa5 layout pass, no target/flash. JUST_CONFIRMED without references needs a separate initialization entry; deployment recovery blocked."
+    },
+    {
+      "id": "LOG-REQ-01",
+      "name": "日志需求01",
+      "source": "docs/development/日志与故障工况追溯设计.md",
+      "modules": [
+        "MOD-LOG-RK"
+      ],
+      "tests": [
+        "TC-LOG-HOST",
+        "TC-LOG-CAPACITY",
+        "TC-LOG-7DAY"
+      ],
+      "packages": [
+        "WP-LOG-RK",
+        "WP-LOG-ACCEPT"
+      ]
+    },
+    {
+      "id": "LOG-REQ-02",
+      "name": "日志需求02",
+      "source": "docs/development/日志与故障工况追溯设计.md",
+      "modules": [
+        "MOD-LOG-RK"
+      ],
+      "tests": [
+        "TC-LOG-HOST",
+        "TC-LOG-CAPACITY",
+        "TC-LOG-7DAY"
+      ],
+      "packages": [
+        "WP-LOG-RK",
+        "WP-LOG-ACCEPT"
+      ]
+    },
+    {
+      "id": "LOG-REQ-03",
+      "name": "日志需求03",
+      "source": "docs/development/日志与故障工况追溯设计.md",
+      "modules": [
+        "MOD-LOG-MCU",
+        "MOD-LOG-RK"
+      ],
+      "tests": [
+        "TC-LOG-HOST",
+        "TC-LOG-ROS",
+        "TC-LOG-TARGET",
+        "TC-LOG-7DAY"
+      ],
+      "packages": [
+        "WP-LOG-RK",
+        "WP-LOG-MCU",
+        "WP-LOG-ACCEPT"
+      ]
+    },
+    {
+      "id": "LOG-REQ-04",
+      "name": "日志需求04",
+      "source": "docs/development/日志与故障工况追溯设计.md",
+      "modules": [
+        "MOD-LOG-MCU",
+        "MOD-LOG-RK"
+      ],
+      "tests": [
+        "TC-LOG-HOST",
+        "TC-LOG-ROS",
+        "TC-LOG-TARGET",
+        "TC-LOG-7DAY"
+      ],
+      "packages": [
+        "WP-LOG-RK",
+        "WP-LOG-MCU",
+        "WP-LOG-ACCEPT"
+      ]
+    },
+    {
+      "id": "LOG-REQ-05",
+      "name": "日志需求05",
+      "source": "docs/development/日志与故障工况追溯设计.md",
+      "modules": [
+        "MOD-LOG-RK"
+      ],
+      "tests": [
+        "TC-LOG-HOST",
+        "TC-LOG-7DAY"
+      ],
+      "packages": [
+        "WP-LOG-RK",
+        "WP-LOG-ACCEPT"
+      ]
+    },
+    {
+      "id": "LOG-REQ-06",
+      "name": "日志需求06",
+      "source": "docs/development/日志与故障工况追溯设计.md",
+      "modules": [
+        "MOD-LOG-MCU",
+        "MOD-LOG-RK"
+      ],
+      "tests": [
+        "TC-LOG-HOST",
+        "TC-LOG-CAPACITY",
+        "TC-LOG-TARGET",
+        "TC-LOG-7DAY"
+      ],
+      "packages": [
+        "WP-LOG-RK",
+        "WP-LOG-MCU",
+        "WP-LOG-ACCEPT"
+      ]
+    },
+    {
+      "id": "LOG-REQ-07",
+      "name": "日志需求07",
+      "source": "docs/development/日志与故障工况追溯设计.md",
+      "modules": [
+        "MOD-LOG-RK"
+      ],
+      "tests": [
+        "TC-LOG-HOST",
+        "TC-LOG-7DAY"
+      ],
+      "packages": [
+        "WP-LOG-RK",
+        "WP-LOG-ACCEPT"
+      ]
+    },
+    {
+      "id": "LOG-REQ-08",
+      "name": "日志需求08",
+      "source": "docs/development/日志与故障工况追溯设计.md",
+      "modules": [
+        "MOD-LOG-RK"
+      ],
+      "tests": [
+        "TC-LOG-HOST",
+        "TC-LOG-ROS",
+        "TC-LOG-7DAY"
+      ],
+      "packages": [
+        "WP-LOG-RK",
+        "WP-LOG-ACCEPT"
+      ]
+    },
+    {
+      "id": "LOG-REQ-09",
+      "name": "日志需求09",
+      "source": "docs/development/日志与故障工况追溯设计.md",
+      "modules": [
+        "MOD-LOG-MCU",
+        "MOD-LOG-RK"
+      ],
+      "tests": [
+        "TC-LOG-HOST",
+        "TC-LOG-ROS",
+        "TC-LOG-TARGET",
+        "TC-LOG-7DAY"
+      ],
+      "packages": [
+        "WP-LOG-RK",
+        "WP-LOG-MCU",
+        "WP-LOG-ACCEPT"
+      ]
     }
   ],
   "interfaces": [
@@ -15854,6 +16287,95 @@
       "evidence": [
         "docs/ota/evidence/20261111-near-zero/summary.json"
       ]
+    },
+    {
+      "id": "TC-LOG-HOST",
+      "requirements": [
+        "LOG-REQ-01",
+        "LOG-REQ-02",
+        "LOG-REQ-03",
+        "LOG-REQ-04",
+        "LOG-REQ-05",
+        "LOG-REQ-06",
+        "LOG-REQ-07",
+        "LOG-REQ-08",
+        "LOG-REQ-09"
+      ],
+      "files": [
+        "tests/test_history_storage.py",
+        "tests/test_history_engine.py",
+        "tests/test_history_host.py",
+        "tests/unit/test_trace_history.c",
+        "tests/test_history_interop.py"
+      ],
+      "status": "passed",
+      "evidence": [
+        "docs/development/evidence/logging-20261113/host-ctest.log"
+      ]
+    },
+    {
+      "id": "TC-LOG-ROS",
+      "requirements": [
+        "LOG-REQ-03",
+        "LOG-REQ-04",
+        "LOG-REQ-08",
+        "LOG-REQ-09"
+      ],
+      "files": [
+        "tests/history_ros_smoke.py"
+      ],
+      "status": "passed",
+      "evidence": [
+        "docs/development/evidence/logging-20261113/ros-isolated.log"
+      ]
+    },
+    {
+      "id": "TC-LOG-CAPACITY",
+      "requirements": [
+        "LOG-REQ-01",
+        "LOG-REQ-02",
+        "LOG-REQ-06"
+      ],
+      "files": [
+        "tools/history_replay.py"
+      ],
+      "status": "passed",
+      "evidence": [
+        "docs/development/evidence/logging-20261113/capacity-replay.json"
+      ]
+    },
+    {
+      "id": "TC-LOG-TARGET",
+      "requirements": [
+        "LOG-REQ-03",
+        "LOG-REQ-04",
+        "LOG-REQ-06",
+        "LOG-REQ-09"
+      ],
+      "files": [
+        "docs/development/日志与故障工况追溯设计.md"
+      ],
+      "status": "not_run",
+      "evidence": []
+    },
+    {
+      "id": "TC-LOG-7DAY",
+      "requirements": [
+        "LOG-REQ-01",
+        "LOG-REQ-02",
+        "LOG-REQ-03",
+        "LOG-REQ-04",
+        "LOG-REQ-05",
+        "LOG-REQ-06",
+        "LOG-REQ-07",
+        "LOG-REQ-08",
+        "LOG-REQ-09"
+      ],
+      "files": [
+        "docs/development/日志与故障工况追溯设计.md"
+      ],
+      "status": "not_run",
+      "evidence": []
     }
   ],
   "packages": [
@@ -17365,6 +17887,46 @@
       "evidence": [
         "docs/ota/evidence/20261111-near-zero/summary.json"
       ]
+    },
+    {
+      "id": "WP-LOG-RK",
+      "requirements": [
+        "LOG-REQ-01",
+        "LOG-REQ-02",
+        "LOG-REQ-03",
+        "LOG-REQ-04",
+        "LOG-REQ-05",
+        "LOG-REQ-06",
+        "LOG-REQ-07",
+        "LOG-REQ-08",
+        "LOG-REQ-09"
+      ],
+      "status": "编码及主机/隔离验证；已部署，目标补报未接入"
+    },
+    {
+      "id": "WP-LOG-MCU",
+      "requirements": [
+        "LOG-REQ-03",
+        "LOG-REQ-04",
+        "LOG-REQ-06",
+        "LOG-REQ-09"
+      ],
+      "status": "编码与构建；实板待验"
+    },
+    {
+      "id": "WP-LOG-ACCEPT",
+      "requirements": [
+        "LOG-REQ-01",
+        "LOG-REQ-02",
+        "LOG-REQ-03",
+        "LOG-REQ-04",
+        "LOG-REQ-05",
+        "LOG-REQ-06",
+        "LOG-REQ-07",
+        "LOG-REQ-08",
+        "LOG-REQ-09"
+      ],
+      "status": "目标闭环与168小时待验"
     }
   ],
   "planned_files": [
@@ -17375,7 +17937,7 @@
   ],
   "contract_update_date": "2026-10-19",
   "readiness_design": "docs/development/10-开发工作包与进度计划.md",
-  "updated_date": "2026-11-04",
+  "updated_date": "2026-11-13",
   "velocity_topics_design_version": "0.4.0",
   "velocity_topics_delivery": {
     "scope": "frozen firmware flashed and RK debug environment/held ESTOP readonly delivered; RK business excluded",

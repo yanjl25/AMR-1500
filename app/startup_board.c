@@ -1,6 +1,7 @@
 #include "startup_board.h"
 #include "startup_supervisor.h"
 #include "critical.h"
+#include "trace_history.h"
 #include "safety_supervisor.h"
 #include "safety_channel.h"
 #include "state_snapshot.h"
@@ -35,6 +36,8 @@ static lift_runtime_status_t s_lift CPU_SCRATCH;
 static rotate_runtime_status_t s_rotate CPU_SCRATCH;
 static amr_motion_status_t s_motion CPU_SCRATCH;
 static ss_input_t s_input CPU_SCRATCH;
+static amr_time_us_t s_trace_at;
+static amr_time_us_t s_trace_environment_at;
 
 void amr_startup_board_tick(amr_time_us_t now, bool system_healthy)
 {
@@ -114,6 +117,29 @@ void amr_startup_board_tick(amr_time_us_t now, bool system_healthy)
     in->session_id = s_lift.session_generation;
     in->running = s_motion.active || s_lift.action.result == MECHANISM_ACCEPTED ||
         s_rotate.action.result == MECHANISM_ACCEPTED;
+    if((uint32_t)(now-s_trace_at)>=100000u){
+        s_trace_at=now;
+        const uint32_t fields[16]={s_snapshot.safety.di_bits,amr_safety_faults(),
+            (uint32_t)in->hold_valid|((uint32_t)in->holding<<1)|((uint32_t)in->stationary<<2)|
+            ((uint32_t)in->lift_position_valid<<3)|((uint32_t)in->rotate_position_valid<<4)|
+            ((uint32_t)s_snapshot.velocity.sampled<<5)|((uint32_t)s_snapshot.velocity.converted<<6),
+            (uint32_t)s_snapshot.velocity.left,(uint32_t)s_snapshot.velocity.right,
+            (uint32_t)s_lift.drive_target,(uint32_t)s_rotate.drive_target,
+            (uint32_t)s_lift.feedback.position,(uint32_t)((uint64_t)s_lift.feedback.position>>32),
+            (uint32_t)s_rotate.feedback.position,(uint32_t)((uint64_t)s_rotate.feedback.position>>32),
+            (uint32_t)s_lift.feedback.velocity,(uint32_t)s_rotate.feedback.velocity,
+            now-s_lift.feedback.sampled_at,now-s_rotate.feedback.sampled_at,(uint32_t)s_snapshot.fsm};
+        amr_trace_record(AMR_TRACE_SAMPLE,fields,sizeof(fields),now);
+    }
+    if((uint32_t)(now-s_trace_environment_at)>=1000000u){
+        s_trace_environment_at=now;
+        const uint32_t environment[8]={s_snapshot.bms.pack_mv,(uint32_t)s_snapshot.bms.pack_ma,
+            s_snapshot.bms.soc_permille,(uint32_t)s_snapshot.bms.temp,
+            now-s_snapshot.bms.sample_stamp,(uint32_t)s_snapshot.bms.online|
+            ((uint32_t)s_snapshot.bms.data_valid<<1)|((uint32_t)s_snapshot.bms.temperature_valid<<2),
+            AMR_FIRMWARE_BUILD_ID,(uint32_t)system_healthy};
+        amr_trace_record(AMR_TRACE_ENVIRONMENT,environment,sizeof(environment),now);
+    }
 #if AMR_ENABLE_VELOCITY_TOPICS
     {
         in->local_home_enabled=true;

@@ -1,0 +1,15 @@
+{
+  "source": "build\\reconnect-20261113\\rk-ros.jsonl",
+  "input_messages": 542850,
+  "duration_s": 1799.99698833,
+  "continuous_bytes": 9583670,
+  "compressed_bytes_per_second": 5324.270019413494,
+  "seven_day_continuous_projection_gib": 2.9989690591965625,
+  "synthetic_90_second_incident_bytes": 756528,
+  "synthetic_incident_post_complete": true,
+  "seven_day_100_incidents_per_day_projection_gib": 0.4932001233100891,
+  "replay_wall_s": 26.69887440000457,
+  "queue_drops": 0,
+  "capacity_drops": 0,
+  "not_seven_day_hardware_acceptance": true
+}

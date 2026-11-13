@@ -24,6 +24,14 @@ def check(path, offset, objdump, boot=False, migration=False, storage=False,inte
         return table[start:end].decode('ascii')
 
     by_name = {text(names, section[0]): section for section in sections}
+    if not boot:
+        retained=by_name.get('.trace_retained')
+        if retained is not None:
+            if retained[1]!=8 or retained[3]!=0x1000FC00 or retained[5]>1024:
+                raise ValueError('Trace journal must be NOLOAD/NOBITS in reserved final CCM KiB')
+            ccm=by_name.get('.ccmram')
+            if ccm and ccm[3]+ccm[5]>retained[3]:
+                raise ValueError('Normal CCM storage overlaps reset evidence journal')
     vector = by_name['.isr_vector']
     base = 0x08010000 if offset else 0x08000000
     limit = 0x08010000 if boot else 0x08080000

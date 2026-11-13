@@ -179,6 +179,15 @@ SECTIONS
     _eccmram = .;
   } >CCM
 
+  /* Versioned CPU-only reset evidence. Deliberately outside _sccmram.._eccmram
+     and all startup BSS loops; Boot never clears CCM. No power-loss guarantee. */
+  .trace_retained 0x1000FC00 (NOLOAD) :
+  {
+    . = ALIGN(8);
+    KEEP(*(.trace_retained))
+    . = ALIGN(8);
+  } >CCM
+
   /*
    * ---- 关于「丢弃未用库代码」 ----
    *
@@ -204,5 +213,7 @@ SECTIONS
 
 /* ---- 编译期容量检查：越界直接链接失败，不留给运行时 ---- */
 ASSERT(_eccmram <= ORIGIN(CCM) + LENGTH(CCM), "CCM 区溢出")
+ASSERT(SIZEOF(.trace_retained) <= 1024, "Trace retained journal exceeds budget")
+ASSERT(_eccmram <= 0x1000FC00, "CCM data overlaps fixed reset evidence")
 ASSERT(_ebss    <= ORIGIN(RAM) + LENGTH(RAM), "RAM 区溢出")
 ASSERT(_etext   <= ORIGIN(FLASH) + LENGTH(FLASH), "FLASH 区溢出")

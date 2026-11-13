@@ -1,0 +1,33 @@
+services:
+  amr-recorder:
+    image: ${AMR_DEBUG_IMAGE:-amr-debug:migration-20261110-62d9257}
+    container_name: amr_recorder
+    network_mode: host
+    user: "${AMR_DEBUG_UID:-1000}:${AMR_DEBUG_GID:-1000}"
+    init: true
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    environment:
+      ROS_DOMAIN_ID: "0"
+      ROS_LOCALHOST_ONLY: "0"
+      RMW_IMPLEMENTATION: rmw_fastrtps_cpp
+      ROS_LOG_DIR: /tmp/ros_logs
+      PYTHONDONTWRITEBYTECODE: "1"
+      AMR_VEHICLE_ID: ${AMR_VEHICLE_ID:-unassigned}
+    tmpfs:
+      - /tmp:size=32m
+    volumes:
+      - ./:/opt/amr_recorder:ro
+      - ${AMR_HISTORY_ROOT:-/home/cat/amr-firmware-tools/records/history}:/records/history
+      - /proc:/host/proc:ro
+    entrypoint: [/bin/bash, -c]
+    command: ["source /opt/amr_debug/ros-env.sh && exec python3 /opt/amr_recorder/main.py --root /records/history run --release-manifest /opt/amr_recorder/firmware-releases.json"]
+    restart: unless-stopped
+    mem_limit: 256m
+    cpus: "0.5"
+    logging:
+      driver: json-file
+      options:
+        max-size: 512k
+        max-file: "2"

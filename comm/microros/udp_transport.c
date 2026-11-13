@@ -2,6 +2,7 @@
 
 #include "lwip/sockets.h"
 #include "lwip/inet.h"
+#include "lwip/errno.h"
 
 #include <string.h>
 
@@ -13,6 +14,8 @@
 
 static int s_socket = -1;
 static struct sockaddr_in s_agent;
+static amr_udp_trace_t s_trace;
+void amr_microros_udp_trace(amr_udp_trace_t *out){if(out)*out=s_trace;}
 
 bool amr_microros_udp_open(struct uxrCustomTransport *transport)
 {
@@ -69,6 +72,7 @@ size_t amr_microros_udp_write(struct uxrCustomTransport *transport,
     sent = lwip_sendto(s_socket, buf, len, 0,
                        (const struct sockaddr *)&s_agent, sizeof(s_agent));
     if (sent < 0) {
+        s_trace.writes_failed++;s_trace.last_errno=errno;s_trace.last_operation=1;
         if (err != NULL) { *err = 1u; }
         return 0u;
     }
@@ -99,6 +103,9 @@ size_t amr_microros_udp_read(struct uxrCustomTransport *transport,
     received = lwip_recv(s_socket, buf, len,
                          timeout == 0 ? MSG_DONTWAIT : 0);
     if (received < 0) {
+        const int cause=errno;
+        if(cause==EAGAIN || cause==EWOULDBLOCK || cause==ETIMEDOUT){s_trace.read_timeouts++;}
+        else{s_trace.reads_failed++;s_trace.last_errno=cause;s_trace.last_operation=2;}
         /* A receive timeout is normal; the XRCE session retries as needed. */
         return 0u;
     }

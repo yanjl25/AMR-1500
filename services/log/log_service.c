@@ -8,6 +8,7 @@
 #include "log_service.h"
 
 #include "critical.h"
+#include "trace_history.h"
 
 /* ------------------------------------------------------------------ */
 /* 静态存储                                                            */
@@ -107,6 +108,10 @@ void amr_log_write(amr_time_us_t stamp, amr_log_level_t level, uint16_t code,
     if (s_count < UINT32_MAX) {
         s_count++;
     }
+
+    const uint32_t payload[4]={code,(uint32_t)level,a,b};
+    amr_trace_record(AMR_TRACE_EVENT,payload,sizeof(payload),stamp);
+    if(level>=AMR_LOG_ERROR)amr_trace_freeze(AMR_TRACE_FAULT,payload,sizeof(payload),stamp);
 
     amr_critical_exit();
 }

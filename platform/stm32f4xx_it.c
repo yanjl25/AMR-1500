@@ -18,6 +18,7 @@
 #include "task.h"
 
 #include "can_bus.h"
+#include "trace_history.h"
 
 /* ------------------------------------------------------------------ */
 /* CPU 异常现场                                                        */
@@ -45,6 +46,9 @@ static void cpu_fault_trap(void)
     g_amr_cpu_fault.hfsr  = SCB->HFSR;
     g_amr_cpu_fault.mmfar = SCB->MMFAR;
     g_amr_cpu_fault.bfar  = SCB->BFAR;
+    __disable_irq();
+    const uint32_t evidence[5]={SCB->CFSR,SCB->HFSR,SCB->MMFAR,SCB->BFAR,__get_IPSR()};
+    amr_trace_cpu_fault(evidence);
 
     /* 清掉标志位，避免调试器反复停在同一处 */
     SCB->CFSR = g_amr_cpu_fault.cfsr;

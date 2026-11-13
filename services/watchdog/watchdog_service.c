@@ -11,6 +11,7 @@
  * 对 amr_core 的约束）。
  */
 #include "watchdog_service.h"
+#include "trace_history.h"
 
 #include "critical.h"
 #include "task_table.h"
@@ -31,6 +32,8 @@ static wd_slot_t s_slot[AMR_WD_COUNT];
 static uint32_t  s_unhealthy_count;
 static volatile amr_wd_first_late_t s_first_late_record;
 static amr_wd_diag_trace_t s_diag_trace;
+static uint32_t s_trace_payload[4+AMR_WD_COUNT*5+10];
+_Static_assert(sizeof(s_trace_payload)<=376,"Watchdog evidence exceeds frozen payload capacity");
 _Static_assert(AMR_WD_COUNT<=32,"deadline evidence mask capacity");
 
 void watchdog_service_first_late_read(amr_wd_first_late_t *out)
@@ -183,6 +186,21 @@ bool watchdog_service_check(amr_time_us_t now)
         }
         s_first_late_record.diag=s_diag_trace;
         s_first_late_record.valid=true;
+        s_trace_payload[0]=now;s_trace_payload[1]=late_mask;
+        s_trace_payload[2]=never_mask;s_trace_payload[3]=s_unhealthy_count;
+        for(i=0u;i<(unsigned)AMR_WD_COUNT;i++){
+            const unsigned at=4+i*5;
+            s_trace_payload[at]=s_slot[i].last_alive_us;s_trace_payload[at+1]=s_slot[i].reports;
+            s_trace_payload[at+2]=s_slot[i].late_count;s_trace_payload[at+3]=amr_wd_deadline_us((amr_wd_task_t)i);
+            s_trace_payload[at+4]=s_slot[i].ever_alive;
+        }
+        const unsigned at=4+AMR_WD_COUNT*5;
+        s_trace_payload[at]=s_diag_trace.phase;s_trace_payload[at+1]=s_diag_trace.phase_at_us;
+        s_trace_payload[at+2]=s_diag_trace.begin_us;s_trace_payload[at+3]=s_diag_trace.end_us;
+        s_trace_payload[at+4]=s_diag_trace.last_duration_us;s_trace_payload[at+5]=s_diag_trace.max_duration_us;
+        s_trace_payload[at+6]=s_diag_trace.max_start_interval_us;s_trace_payload[at+7]=s_diag_trace.cycles;
+        s_trace_payload[at+8]=s_diag_trace.running;s_trace_payload[at+9]=s_diag_trace.seen;
+        amr_trace_freeze(AMR_TRACE_WATCHDOG,s_trace_payload,sizeof(s_trace_payload),now);
     }
 
     amr_critical_exit();

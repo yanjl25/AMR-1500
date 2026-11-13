@@ -1,0 +1,13 @@
+{
+  "741f9c60": {
+    "source_commit": "23e572004e987ded3afbe4b458709209453ff447",
+    "source_archive_sha256": "6b1999ec6b355e4beaf4a96ef469ba0ebfd55ccee7a1eb5cc6f7108d65ee46df",
+    "sdk_library_sha256": "dc0e3b904db255e18552390ed1d3c25036eaaf290f2beb3351a16766e70ff2d6",
+    "interface_version": 401,
+    "application_policy": "integration-upload",
+    "binary_sha256": "18f1726e14e0968bd6d0933abd8c61ed8feb9c7f9d5c82751ca231ed4d27286b",
+    "build_configuration_sha256": "cf96e2af0ec07c710a44cad084e89b9372895c40d722cef4edff10dc44eae51f",
+    "calibration_identity": null,
+    "provenance": "sealed migration bundle; calibration not captured"
+  }
+}

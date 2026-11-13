@@ -3,6 +3,8 @@
 #endif
 #include "microros_task.h"
 #include "agent_link_monitor.h"
+#include "trace_history.h"
+#include "ethernetif.h"
 #include "startup_supervisor.h"
 #include "safety_supervisor.h"
 #include "rotate_runtime.h"
@@ -14,6 +16,8 @@
 #include <amr_msgs/msg/mechanism_command.h>
 #include <amr_msgs/msg/firmware_diagnostics.h>
 #include <std_srvs/srv/trigger.h>
+#include <std_msgs/msg/byte_multi_array.h>
+#include <std_msgs/msg/u_int64_multi_array.h>
 #include <stdio.h>
 #endif
 #if defined(AMR_ENABLE_ROTATE_ACTION) && AMR_ENABLE_ROTATE_ACTION && !AMR_ENABLE_VELOCITY_TOPICS
@@ -80,6 +84,12 @@
 static amr_agent_monitor_t s_agent_monitor;
 static bool state_publish_requires_reconnect(amr_agent_exit_t reason,rcl_ret_t rc)
 {
+    if(rc!=RCL_RET_OK){
+        uint32_t event[16]={0x0304u,(uint32_t)reason,(uint32_t)rc,(uint32_t)xTaskGetTickCount()};
+        const char *error=rcl_get_error_string().str;
+        if(error){char *text=(char*)&event[4];for(unsigned i=0;i<47&&error[i];i++)text[i]=error[i];}
+        amr_trace_record(AMR_TRACE_EVENT,event,sizeof(event),(uint32_t)xTaskGetTickCount()*1000u);
+    }
     if(rc!=RCL_RET_OK){rcl_reset_error();}
     return amr_agent_state_publish_result(&s_agent_monitor,reason,
         rc==RCL_RET_OK,(int32_t)rc);
@@ -97,8 +107,35 @@ static void record_agent_exit(amr_agent_exit_t reason,int32_t code)
     snapshot.init_state=(uint32_t)boot.phase;snapshot.init_reason=boot.reason;
 #endif
     amr_agent_monitor_exit(&s_agent_monitor,&snapshot);
+    amr_udp_trace_t udp;amr_microros_udp_trace(&udp);
+    uint32_t fields[38]={snapshot.reason,(uint32_t)code,snapshot.stamp_ms,
+        snapshot.startup_blocks,snapshot.permits,snapshot.init_state,snapshot.init_reason,
+        s_agent_monitor.probe_attempts,s_agent_monitor.probe_failures,
+        udp.writes_failed,udp.reads_failed,udp.read_timeouts,(uint32_t)udp.last_errno,udp.last_operation,
+        amr_trace_overwritten()};
+    for(unsigned i=0;i<5;i++){
+        fields[15+i]=s_agent_monitor.publish_failures[i];
+        fields[20+i]=s_agent_monitor.publish_consecutive[i];
+        fields[25+i]=(uint32_t)s_agent_monitor.publish_last_error[i];
+    }
+    const amr_eth_stats_t *eth=amr_ethernetif_stats();
+    fields[30]=eth->rx_frames;fields[31]=eth->tx_frames;fields[32]=eth->tx_timeout;
+    fields[33]=eth->dma_errors;fields[34]=eth->rx_alloc_fail;fields[35]=eth->rx_pbuf_fail;
+    fields[36]=eth->rx_link_errors;fields[37]=eth->rx_buffer_unavailable;
+    amr_trace_freeze(AMR_TRACE_DISCONNECT,fields,sizeof(fields),snapshot.stamp_ms*1000u);
 }
 #if AMR_ENABLE_VELOCITY_TOPICS
+static uint8_t s_trace_bytes[AMR_TRACE_TX_MAX];
+static uint64_t s_trace_ack_values[2];
+static std_msgs__msg__ByteMultiArray s_trace_message;
+static std_msgs__msg__UInt64MultiArray s_trace_ack_message;
+static void trace_ack_callback(const void *raw)
+{
+    const std_msgs__msg__UInt64MultiArray *ack=raw;
+    if(ack && ack->data.size==2 && ack->data.data[1]<=UINT32_MAX){
+        (void)amr_trace_ack(ack->data.data[0],(uint32_t)ack->data.data[1]);
+    }
+}
 static geometry_msgs__msg__Twist s_command;
 static amr_msgs__msg__MechanismCommand s_axis_command;
 static amr_msgs__msg__FirmwareDiagnostics s_diagnostics;
@@ -516,7 +553,12 @@ void amr_microros_task(void *argument)
 #if AMR_ENABLE_VELOCITY_TOPICS
         rcl_subscription_t axis_sub=rcl_get_zero_initialized_subscription();
         rcl_publisher_t pub_diagnostics=rcl_get_zero_initialized_publisher();
-        bool axis_ready=false,diagnostics_ready=false;
+        bool axis_ready=false,diagnostics_ready=false,trace_ready=false,trace_ack_ready=false;
+        rcl_publisher_t trace_pub=rcl_get_zero_initialized_publisher();
+        rcl_subscription_t trace_sub=rcl_get_zero_initialized_subscription();
+        s_trace_message.data.data=s_trace_bytes;s_trace_message.data.capacity=sizeof(s_trace_bytes);s_trace_message.data.size=0;
+        s_trace_ack_message.data.data=s_trace_ack_values;s_trace_ack_message.data.capacity=2;s_trace_ack_message.data.size=0;
+        TickType_t last_trace=0;
         rcl_service_t reset_service=rcl_get_zero_initialized_service();
         rcl_service_t soft_estop_service=rcl_get_zero_initialized_service();
         bool reset_service_ready=false;
@@ -591,6 +633,10 @@ void amr_microros_task(void *argument)
             ROSIDL_GET_MSG_TYPE_SUPPORT(amr_msgs,msg,MechanismCommand),"mechanism_cmd",&s_velocity_qos)==RCL_RET_OK){axis_ready=true;}
         if(node_ready && rclc_publisher_init(&pub_diagnostics,&node,
             ROSIDL_GET_MSG_TYPE_SUPPORT(amr_msgs,msg,FirmwareDiagnostics),"firmware_diagnostics",&s_velocity_qos)==RCL_RET_OK){diagnostics_ready=true;}
+        if(node_ready && rclc_publisher_init(&trace_pub,&node,
+            ROSIDL_GET_MSG_TYPE_SUPPORT(std_msgs,msg,ByteMultiArray),"firmware_trace",&s_velocity_qos)==RCL_RET_OK){trace_ready=true;}
+        if(node_ready && rclc_subscription_init(&trace_sub,&node,
+            ROSIDL_GET_MSG_TYPE_SUPPORT(std_msgs,msg,UInt64MultiArray),"firmware_trace_ack",&s_velocity_qos)==RCL_RET_OK){trace_ack_ready=true;}
 #else
         if (node_ready &&
             (rclc_subscription_init_best_effort(
@@ -652,7 +698,7 @@ void amr_microros_task(void *argument)
 #endif
         if (pub_system_ready &&
 #if AMR_ENABLE_VELOCITY_TOPICS
-            axis_ready && diagnostics_ready && reset_service_ready && soft_estop_service_ready &&
+            axis_ready && diagnostics_ready && trace_ready && trace_ack_ready && reset_service_ready && soft_estop_service_ready &&
 #endif
 #if defined(AMR_ENABLE_LIFT_ROS_ACTION) && AMR_ENABLE_LIFT_ROS_ACTION
             lift_ready &&
@@ -660,7 +706,7 @@ void amr_microros_task(void *argument)
 #if defined(AMR_ENABLE_ROTATE_ACTION) && AMR_ENABLE_ROTATE_ACTION && !AMR_ENABLE_VELOCITY_TOPICS
             rotate_ready &&
 #endif
-            (rclc_executor_init(&executor, &support.context, AMR_ENABLE_VELOCITY_TOPICS ? 3u : 2u, &allocator) == RCL_RET_OK)) {
+            (rclc_executor_init(&executor, &support.context, AMR_ENABLE_VELOCITY_TOPICS ? 4u : 2u, &allocator) == RCL_RET_OK)) {
             executor_ready = true;
         }
         if (executor_ready &&
@@ -675,6 +721,7 @@ void amr_microros_task(void *argument)
 #endif
 #if AMR_ENABLE_VELOCITY_TOPICS
             && (rclc_executor_add_subscription(&executor,&axis_sub,&s_axis_command,mechanism_callback,ON_NEW_DATA)==RCL_RET_OK)
+            && (rclc_executor_add_subscription(&executor,&trace_sub,&s_trace_ack_message,trace_ack_callback,ON_NEW_DATA)==RCL_RET_OK)
             && (rclc_executor_prepare(&executor)==RCL_RET_OK)
             && (amr_service_wait_reserve(&executor.wait_set)==RCL_RET_OK)
 #endif
@@ -699,6 +746,7 @@ void amr_microros_task(void *argument)
 #endif
             const TickType_t connected_at=xTaskGetTickCount();
             amr_agent_monitor_connected(&s_agent_monitor,(uint32_t)connected_at);
+            amr_trace_reconnect();
             last_wake = connected_at;
             last_odom_pub = connected_at;
             last_clock_sync = connected_at;
@@ -750,6 +798,15 @@ void amr_microros_task(void *argument)
 #endif
                 fill_state_topics();
 #if AMR_ENABLE_VELOCITY_TOPICS
+                if((now-last_trace)>=pdMS_TO_TICKS(250u)){
+                    last_trace=now;size_t count=0;
+                    if(amr_trace_next(s_trace_bytes,&count)){
+                        s_trace_message.data.size=count;
+                        if(rcl_publish(&trace_pub,&s_trace_message,NULL)!=RCL_RET_OK){
+                            rcl_reset_error();amr_trace_reconnect();
+                        }
+                    }
+                }
                 if((now-last_diagnostics)>=pdMS_TO_TICKS(1000u)){
                     last_diagnostics=now;
                     amr_velocity_diagnostics_fill(local_now_us(),&s_diagnostics);
@@ -840,6 +897,8 @@ void amr_microros_task(void *argument)
 #endif
 #if AMR_ENABLE_VELOCITY_TOPICS
         if(axis_ready && rcl_subscription_fini(&axis_sub,&node)!=RCL_RET_OK){rcl_reset_error();}
+        if(trace_ack_ready && rcl_subscription_fini(&trace_sub,&node)!=RCL_RET_OK){rcl_reset_error();}
+        if(trace_ready && rcl_publisher_fini(&trace_pub,&node)!=RCL_RET_OK){rcl_reset_error();}
         amr_startup_cancel_remote_reset();s_reset_waiting=false;
         if(reset_service_ready && rcl_service_fini(&reset_service,&node)!=RCL_RET_OK){rcl_reset_error();}
         if(soft_estop_service_ready && rcl_service_fini(&soft_estop_service,&node)!=RCL_RET_OK){rcl_reset_error();}
