@@ -700,6 +700,12 @@
       "implementation": "运行六步演示.ps1",
       "layout": "native",
       "original_sha256": "fae2d17d98f347fd6622ac87457112f6c49889c99c31f2226095aa2c3dd771fb"
+    },
+    {
+      "entry": "storage_catalog.py",
+      "category": "build",
+      "implementation": "build/storage_catalog.py",
+      "layout": "grouped"
     }
   ]
 }

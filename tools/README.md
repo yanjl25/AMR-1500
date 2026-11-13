@@ -9,6 +9,7 @@ Python工具使用3.10及以上版本，与当前Humble调试环境一致；ROS�
 | 目录 | 用途 | 常用入口 |
 |---|---|---|
 | [build/](build/) | 构建身份、布局检查、交接组包、追溯检查 | [布局检查](build/check_ota_layout.py)、[追溯检查](build/traceability_check.py) |
+| [存储盘点与归档](build/storage_catalog.py) | 清点存储、生成计划、可逆移动旧零散文件 | 新工具仅提供分组入口，无根目录同名兼容壳；先plan再显式apply |
 | [ota/](ota/) | 升级包、候选、维护烧录、QUERY及试运行观测 | [维护烧录](ota/ota_flash.py)、[封存组包](ota/ota_migration.py)、[PC通道](ota/ota_pc.py) |
 | [board/](board/) | SWD会话、板卡状态、Flash备份/检查 | [SWD公共访问](board/swd_readonly.py)、[启动状态](board/startup_read.py)、[Flash备份](board/spiflash_backup.py) |
 | [diagnostics/](diagnostics/) | 状态观察和UDP采集 | [机构有效性观察](diagnostics/amr_rotation_validity_watch.py)、[UDP接收](diagnostics/udp_log_listen.py) |
@@ -69,3 +70,21 @@ python tools/tool_catalog.py export --entry amr_velocity_test.py --entry amr_rx_
 辅助文件`_tool_entry.py`仅负责兼容转发，`tool_catalog.py`仅负责列目录和文件导出；本轮没有引入通用插件框架。详细设计与历史验证继续在[固件文档入口](../docs/README.md)维护。
 
 主线后续合入若修改了原tools根目录脚本，应把功能修改合入清单指定的真实实现，保留旧入口的转发职责；不要用旧完整脚本覆盖兼容入口而形成两份实现。合并后检查新旧命令、模块导入和独立导出，再执行适用回归。
+
+## 存储盘点与可逆归档
+
+```powershell
+# 只读盘点与清单核验，输出项目JSON索引
+python tools/build/storage_catalog.py inventory --workspace "E:/200 project/45 AMR" --out "E:/200 project/45 AMR/docs/存储目录清单.json" --verify-manifests
+
+# 只生成计划：超过24小时、无当前文本/进程引用的OTA build直属零散文件
+python tools/build/storage_catalog.py plan --workspace "E:/200 project/45 AMR" --out "E:/200 project/45 AMR/归档/新批次/归档计划.json"
+
+# 默认仍为审阅；明确执行时才追加 --execute
+python tools/build/storage_catalog.py apply --plan "E:/200 project/45 AMR/归档/新批次/归档计划.json" --destination "E:/200 project/45 AMR/归档/新批次/零散资料"
+python tools/build/storage_catalog.py restore --manifest "E:/200 project/45 AMR/归档/已有批次/零散资料/移动清单.json"
+```
+
+执行会再次检查引用、活跃进程、时间和每个文件的SHA；移动后再验SHA，写原路径到新路径的映射。只允许在本工作区内操作，归档目录必须位于`归档/`，不会移动目录、删除数据、改写交付包或覆盖还原位置的新文件。SDK锁文件、救援/备份相关文件、二进制及近期资料保留。Windows重解析点（含WSL链接）不跟随。
+
+引用扫描覆盖当前可读文本，不解释ZIP内部、动态路径和进程内存；归档中的历史一次性脚本不应直接作为新操作入口，需要复现时按清单恢复原路径并核对当时环境。目录逻辑长度不是实际可回收空间，校验摘要也不等于实板验收。当前主线工作区、已配置构建目录、SDK与备份一律只登记保留。

@@ -18333,5 +18333,14 @@
       "docs/development/evidence/tool-layout-20261113/clean-checkout.json",
       "docs/development/evidence/tool-layout-20261113/clean-checkout-with-recorder.json"
     ]
+  },
+  "storage_layout": {
+    "date": "2026-11-13",
+    "tool": "tools/build/storage_catalog.py",
+    "test": "tests/test_storage_catalog.py",
+    "guide": "tools/README.md",
+    "workspace_guide": "../docs/归档与存储索引.md",
+    "evidence": "docs/development/evidence/storage-layout-20261113/summary.json",
+    "policy": "Reversible archive of reviewed loose build files only; no deletion, device operations or firmware source changes"
   }
 }

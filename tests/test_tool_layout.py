@@ -18,15 +18,15 @@ class ToolLayoutTests(unittest.TestCase):
         rows=tool_catalog.catalog();self.assertEqual(len({r['entry'] for r in rows}),len(rows))
         self.assertEqual(len({r['implementation'] for r in rows}),len(rows))
         for row in rows:
-            self.assertTrue((ROOT/'tools'/row['entry']).is_file())
+            if row['layout']!='grouped':self.assertTrue((ROOT/'tools'/row['entry']).is_file())
             source=ROOT/'tools'/row['implementation'];self.assertTrue(source.is_file())
             if row['layout']=='compatibility':
                 self.assertIn(repr(row['implementation']),(ROOT/'tools'/row['entry']).read_text(encoding='utf-8'))
                 self.assertNotEqual(source,ROOT/'tools'/row['entry'])
-            else:self.assertEqual(source,ROOT/'tools'/row['entry'])
+            elif row['layout']!='grouped':self.assertEqual(source,ROOT/'tools'/row['entry'])
         controls={'_tool_entry.py','tool_catalog.py'}
         root_scripts={p.name for p in (ROOT/'tools').iterdir() if p.is_file() and p.suffix in ('.py','.ps1','.sh','.xml')}
-        self.assertEqual(root_scripts,{r['entry'] for r in rows}|controls)
+        self.assertEqual(root_scripts,{r['entry'] for r in rows if r['layout']!='grouped'}|controls)
 
     def test_old_and_grouped_help_work_from_an_unrelated_cwd(self):
         with tempfile.TemporaryDirectory() as directory:

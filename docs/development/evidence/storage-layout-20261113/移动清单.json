@@ -1,0 +1,2907 @@
+{
+  "format": "amr-storage-move-1",
+  "workspace": "E:\\200 project\\45 AMR",
+  "worktree": "firmware-ota",
+  "status": "PASS_all_moved_and_sha256_verified",
+  "created_utc_ns": 1794562035520159200,
+  "entries": [
+    {
+      "source": "firmware-ota/build/archive_maintenance_records_20261104.py",
+      "name": "archive_maintenance_records_20261104.py",
+      "bytes": 2614,
+      "mtime_ns": 1793757976610329200,
+      "sha256": "de161b4744979b86cdae9a2ee295a48ecb097318a221e6d73694426045178bcb",
+      "destination": "归档/2026-11-13/OTA构建零散资料/历史脚本/archive_maintenance_records_20261104.py",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/c24a51ad-agent-start-20261106.json",
+      "name": "c24a51ad-agent-start-20261106.json",
+      "bytes": 1030,
+      "mtime_ns": 1793947272918631200,
+      "sha256": "1aa06a3c9116ed454cdc87e09dd5073dbf85e26d7c705b9451aac661e1ce2074",
+      "destination": "归档/2026-11-13/OTA构建零散资料/结果与元数据/c24a51ad-agent-start-20261106.json",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/c24a51ad-command-monitor-check-20261106.txt",
+      "name": "c24a51ad-command-monitor-check-20261106.txt",
+      "bytes": 1756,
+      "mtime_ns": 1793948324299996100,
+      "sha256": "3d5fe78f3a73750a53d645c5c3a3346756b07c3ca5eacc44570282e81987a0b3",
+      "destination": "归档/2026-11-13/OTA构建零散资料/其他记录/c24a51ad-command-monitor-check-20261106.txt",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/c24a51ad-command-monitor-start-20261106.txt",
+      "name": "c24a51ad-command-monitor-start-20261106.txt",
+      "bytes": 1509,
+      "mtime_ns": 1793948291078776700,
+      "sha256": "e245345e4173a4bbe54b7fedad0e30fcb245c38ebd45b9224eee60eec06b6921",
+      "destination": "归档/2026-11-13/OTA构建零散资料/其他记录/c24a51ad-command-monitor-start-20261106.txt",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/c24a51ad-monitor-connected-20261106.txt",
+      "name": "c24a51ad-monitor-connected-20261106.txt",
+      "bytes": 3823,
+      "mtime_ns": 1793947299361540800,
+      "sha256": "f8eeb71048f071ae378879251cfa6aca0abc0fe7bd9cad23353d55fc324c344b",
+      "destination": "归档/2026-11-13/OTA构建零散资料/其他记录/c24a51ad-monitor-connected-20261106.txt",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/c24a51ad-monitor-preflight-20261106.txt",
+      "name": "c24a51ad-monitor-preflight-20261106.txt",
+      "bytes": 123,
+      "mtime_ns": 1793947043554135800,
+      "sha256": "b85095c22c6fe4d1f782f62ecbe386efbc7a803bd1cddc65818df56ceaa64659",
+      "destination": "归档/2026-11-13/OTA构建零散资料/其他记录/c24a51ad-monitor-preflight-20261106.txt",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/c24a51ad-test-observation-first-20261106.json",
+      "name": "c24a51ad-test-observation-first-20261106.json",
+      "bytes": 772,
+      "mtime_ns": 1793947462242114200,
+      "sha256": "b84216cf0dcdb4d2562b886a538fc0837456ca0f2dd3e2e99da4bdd1e763590d",
+      "destination": "归档/2026-11-13/OTA构建零散资料/结果与元数据/c24a51ad-test-observation-first-20261106.json",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/c24a51ad-user-test-start-20261106.json",
+      "name": "c24a51ad-user-test-start-20261106.json",
+      "bytes": 4576,
+      "mtime_ns": 1793947422188072100,
+      "sha256": "912eb01e0cbb3eb2c2e72386593524f51ed2f7a6bf8a4512e0ce667a02b5af5c",
+      "destination": "归档/2026-11-13/OTA构建零散资料/结果与元数据/c24a51ad-user-test-start-20261106.json",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/capture_internal_20261102.py",
+      "name": "capture_internal_20261102.py",
+      "bytes": 2209,
+      "mtime_ns": 1793583023693760700,
+      "sha256": "0f2dd7dbf4d013cf7ecfe59c04e9f8de0755e932ce4d793fb9ab5027b20bc666",
+      "destination": "归档/2026-11-13/OTA构建零散资料/历史脚本/capture_internal_20261102.py",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/check_held_normal_20261102.py",
+      "name": "check_held_normal_20261102.py",
+      "bytes": 2126,
+      "mtime_ns": 1793583249989927700,
+      "sha256": "b6c5c9af578b369ca848c7864b38a6465aeb5d1b13c1e77964a8b1342be08069",
+      "destination": "归档/2026-11-13/OTA构建零散资料/历史脚本/check_held_normal_20261102.py",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/execute_normal_dfb9b561_migration.py",
+      "name": "execute_normal_dfb9b561_migration.py",
+      "bytes": 4426,
+      "mtime_ns": 1793691349969417400,
+      "sha256": "32480e0d214aeeb5bd26c5a9bb469e28ebf888363668b930635a5880068a6661",
+      "destination": "归档/2026-11-13/OTA构建零散资料/历史脚本/execute_normal_dfb9b561_migration.py",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/external-benchmark-20261102.log",
+      "name": "external-benchmark-20261102.log",
+      "bytes": 2216,
+      "mtime_ns": 1793583279236881300,
+      "sha256": "951d70a4ec515293a777e32376964ea887f805a826a55ae4a8bfda9dcc76d52e",
+      "destination": "归档/2026-11-13/OTA构建零散资料/采集与日志/external-benchmark-20261102.log",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/external-dma-8m-benchmark-20261102.log",
+      "name": "external-dma-8m-benchmark-20261102.log",
+      "bytes": 5624,
+      "mtime_ns": 1793583639957493000,
+      "sha256": "1e40de792ef5cd526f9338c8925fd9558e13790e1eaf0471c4ac6a9acffe9b28",
+      "destination": "归档/2026-11-13/OTA构建零散资料/采集与日志/external-dma-8m-benchmark-20261102.log",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/external-dma-benchmark-20261102.log",
+      "name": "external-dma-benchmark-20261102.log",
+      "bytes": 5617,
+      "mtime_ns": 1793583559500060400,
+      "sha256": "8a4a59711f675eed26b8e2630e6359fac32ccdc33d5074a39f7866be1717d154",
+      "destination": "归档/2026-11-13/OTA构建零散资料/采集与日志/external-dma-benchmark-20261102.log",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/external-full-20261102.log",
+      "name": "external-full-20261102.log",
+      "bytes": 10498,
+      "mtime_ns": 1793584631589500800,
+      "sha256": "562720ceff7a9a9bd9484d724ed50a3b01b0790789b493cac60099a4b830f740",
+      "destination": "归档/2026-11-13/OTA构建零散资料/采集与日志/external-full-20261102.log",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/final-new-startup-20261102.log",
+      "name": "final-new-startup-20261102.log",
+      "bytes": 167,
+      "mtime_ns": 1793586882984367800,
+      "sha256": "475ac5db5848db280d572d5b282fb1b99aeb9232da98aeeff11034cf4c9b457e",
+      "destination": "归档/2026-11-13/OTA构建零散资料/采集与日志/final-new-startup-20261102.log",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/finalize_diag9709.py",
+      "name": "finalize_diag9709.py",
+      "bytes": 4903,
+      "mtime_ns": 1793930451582904200,
+      "sha256": "b3d3e17d21a4acba1c2d7eda20f5004d560bd6dbfca4bd43aa12fa89f105a1c6",
+      "destination": "归档/2026-11-13/OTA构建零散资料/历史脚本/finalize_diag9709.py",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/finalize_download.py",
+      "name": "finalize_download.py",
+      "bytes": 3658,
+      "mtime_ns": 1793263518989905000,
+      "sha256": "eef2f35acb2158bc46b042291e17a98289eb47ee9c125f287893694387da31ed",
+      "destination": "归档/2026-11-13/OTA构建零散资料/历史脚本/finalize_download.py",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/finalize_merge_5551.py",
+      "name": "finalize_merge_5551.py",
+      "bytes": 4845,
+      "mtime_ns": 1793343478796281500,
+      "sha256": "e1030e0fe66a7d15da5ec04aaaabf82f30d1a2187bd33c1477694d9ae8373bfa",
+      "destination": "归档/2026-11-13/OTA构建零散资料/历史脚本/finalize_merge_5551.py",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/finalize_normal_query.py",
+      "name": "finalize_normal_query.py",
+      "bytes": 6612,
+      "mtime_ns": 1793582592199133200,
+      "sha256": "2b680e3f16f68d1e1b8d6d2e741a339a5a21f433347bfc6a4045bb6886860acc",
+      "destination": "归档/2026-11-13/OTA构建零散资料/历史脚本/finalize_normal_query.py",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/finalize_query.py",
+      "name": "finalize_query.py",
+      "bytes": 3578,
+      "mtime_ns": 1793325517864912500,
+      "sha256": "a74347832acea16b4c360373dfbc91f50a36de0810cd41f4580ae7a0372dbfef",
+      "destination": "归档/2026-11-13/OTA构建零散资料/历史脚本/finalize_query.py",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/finalize_query_maintenance_20261102.py",
+      "name": "finalize_query_maintenance_20261102.py",
+      "bytes": 8916,
+      "mtime_ns": 1793605684967682600,
+      "sha256": "93a3dc2f45e82f4cc1cd9ae7be2e2fa6ed6cc54737d516b79435314426a26c57",
+      "destination": "归档/2026-11-13/OTA构建零散资料/历史脚本/finalize_query_maintenance_20261102.py",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/finalize_query_package.py",
+      "name": "finalize_query_package.py",
+      "bytes": 4346,
+      "mtime_ns": 1793327028669535900,
+      "sha256": "de6bf79d03f7ece52617d402e2bdedcd5dc6ab43a5981366b09ded79a2be7c98",
+      "destination": "归档/2026-11-13/OTA构建零散资料/历史脚本/finalize_query_package.py",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/finalize_storage.py",
+      "name": "finalize_storage.py",
+      "bytes": 3948,
+      "mtime_ns": 1793324268814458500,
+      "sha256": "2af7df8c2ab817d5816f893929cba6017c3bb1ab0a5ac0bd99883d0f70033f99",
+      "destination": "归档/2026-11-13/OTA构建零散资料/历史脚本/finalize_storage.py",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/finalize_tcp_resources.py",
+      "name": "finalize_tcp_resources.py",
+      "bytes": 2345,
+      "mtime_ns": 1793322783169147900,
+      "sha256": "25ee729ba384cfafbd6ffbef5ece4a41ef1f6c35d477ae0bded6e50c1f1bb9d7",
+      "destination": "归档/2026-11-13/OTA构建零散资料/历史脚本/finalize_tcp_resources.py",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/finalize_tcp_tools.py",
+      "name": "finalize_tcp_tools.py",
+      "bytes": 6745,
+      "mtime_ns": 1793266551243826300,
+      "sha256": "33a7c1e12ab090b245d871c4eb2a42d1b4749917a03e0d82ec105fdafc15b77a",
+      "destination": "归档/2026-11-13/OTA构建零散资料/历史脚本/finalize_tcp_tools.py",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/finalize_worker.py",
+      "name": "finalize_worker.py",
+      "bytes": 3317,
+      "mtime_ns": 1793323209386517600,
+      "sha256": "45cad1fe5ce24fb5864a7930b0b63b163c7a062bf6b9b26f4e98d7aaf07cd213",
+      "destination": "归档/2026-11-13/OTA构建零散资料/历史脚本/finalize_worker.py",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/first-resume-20261102.log",
+      "name": "first-resume-20261102.log",
+      "bytes": 282,
+      "mtime_ns": 1793585767302897000,
+      "sha256": "fe28569d889392c33266b0957a590aede9b2df3bc74fc5468e7cc75705bd43fb",
+      "destination": "归档/2026-11-13/OTA构建零散资料/采集与日志/first-resume-20261102.log",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/format_peer_test.py",
+      "name": "format_peer_test.py",
+      "bytes": 376,
+      "mtime_ns": 1793265787605274900,
+      "sha256": "71e1fdc9fdc96f7d29f0d9bcec3c22cf7d80ff3394f0980f36b10096c40a976e",
+      "destination": "归档/2026-11-13/OTA构建零散资料/历史脚本/format_peer_test.py",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/ground8m-combined-deploy-plan-20261106.json",
+      "name": "ground8m-combined-deploy-plan-20261106.json",
+      "bytes": 202,
+      "mtime_ns": 1793950720534771400,
+      "sha256": "72c3497c02741ad4c2460688f73a8578d307ad57411bdab319435364e64a58c0",
+      "destination": "归档/2026-11-13/OTA构建零散资料/结果与元数据/ground8m-combined-deploy-plan-20261106.json",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/ground8m-combined-readonly-20261106.json",
+      "name": "ground8m-combined-readonly-20261106.json",
+      "bytes": 2129,
+      "mtime_ns": 1793950460859840600,
+      "sha256": "424d2b3c7d3c8ce57313ff7a3c1bb2c944e613c4205182b9cdcc2ff16942214f",
+      "destination": "归档/2026-11-13/OTA构建零散资料/结果与元数据/ground8m-combined-readonly-20261106.json",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/ground8m-preflight-20261106-01.json",
+      "name": "ground8m-preflight-20261106-01.json",
+      "bytes": 130,
+      "mtime_ns": 1793949337506886600,
+      "sha256": "b9263b1af8692f2103b397f5efbe2d0f2e9f90cb9056a448b0ba707205e07625",
+      "destination": "归档/2026-11-13/OTA构建零散资料/结果与元数据/ground8m-preflight-20261106-01.json",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/ground8m-preflight-20261106-01.jsonl",
+      "name": "ground8m-preflight-20261106-01.jsonl",
+      "bytes": 3585,
+      "mtime_ns": 1793949337663706100,
+      "sha256": "4644bdb178c72eaa958a6f122af39e1b6f47f416ead6c25505ae023fb5144b05",
+      "destination": "归档/2026-11-13/OTA构建零散资料/采集与日志/ground8m-preflight-20261106-01.jsonl",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/integration-query-target.log",
+      "name": "integration-query-target.log",
+      "bytes": 17615,
+      "mtime_ns": 1793582048419037600,
+      "sha256": "2b901a3f24035376ee75dbd5f7d23416bb90b75a46bd934ca62539966f61f806",
+      "destination": "归档/2026-11-13/OTA构建零散资料/采集与日志/integration-query-target.log",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/internal-migrate-20261102.log",
+      "name": "internal-migrate-20261102.log",
+      "bytes": 209,
+      "mtime_ns": 1793585699668865300,
+      "sha256": "ee557a13e1f83f7566db6369ea17a4652b81bee73b7bd5f921b5016371059dd3",
+      "destination": "归档/2026-11-13/OTA构建零散资料/采集与日志/internal-migrate-20261102.log",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/maintenance-6d80d1fd-checker-staged-20261104.json",
+      "name": "maintenance-6d80d1fd-checker-staged-20261104.json",
+      "bytes": 264,
+      "mtime_ns": 1793775133144429500,
+      "sha256": "d4f53775e4464c63584925ceb0ea1b52ba687a56088688aab7155843f25c23ae",
+      "destination": "归档/2026-11-13/OTA构建零散资料/结果与元数据/maintenance-6d80d1fd-checker-staged-20261104.json",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/maintenance-6d80d1fd-package-expected.json",
+      "name": "maintenance-6d80d1fd-package-expected.json",
+      "bytes": 132,
+      "mtime_ns": 1793775100676468400,
+      "sha256": "3d1752296e0086469ccd0778870a21e1a38b170b6f6f73fe4b0285b4a630db1d",
+      "destination": "归档/2026-11-13/OTA构建零散资料/结果与元数据/maintenance-6d80d1fd-package-expected.json",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/maintenance-771a2aff-checker-staged-20261104.json",
+      "name": "maintenance-771a2aff-checker-staged-20261104.json",
+      "bytes": 264,
+      "mtime_ns": 1793758928759034500,
+      "sha256": "54ffa1b2ab5f93d977d2d4a32c34bd00ca458fb408d7cba810e14f47a4f51ee0",
+      "destination": "归档/2026-11-13/OTA构建零散资料/结果与元数据/maintenance-771a2aff-checker-staged-20261104.json",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/maintenance-771a2aff-held60-analysis-20261104.json",
+      "name": "maintenance-771a2aff-held60-analysis-20261104.json",
+      "bytes": 1918,
+      "mtime_ns": 1793759492261603500,
+      "sha256": "c5a766cd0b60ab11b7bfc4a8695ed36d782055e983dd8f6c6906a834e32768ec",
+      "destination": "归档/2026-11-13/OTA构建零散资料/结果与元数据/maintenance-771a2aff-held60-analysis-20261104.json",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/maintenance-771a2aff-independent-held60-20261104.json",
+      "name": "maintenance-771a2aff-independent-held60-20261104.json",
+      "bytes": 1407349,
+      "mtime_ns": 1793759381695079200,
+      "sha256": "d2b8422faf417c2fc7b53b508649052a9c0aa398afccf5a322b241d25c1ac8fe",
+      "destination": "归档/2026-11-13/OTA构建零散资料/结果与元数据/maintenance-771a2aff-independent-held60-20261104.json",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/maintenance-771a2aff-service-start-20261104.json",
+      "name": "maintenance-771a2aff-service-start-20261104.json",
+      "bytes": 1993,
+      "mtime_ns": 1793759174721374100,
+      "sha256": "fe8c25a54f3fbbaa58f01fc5ea40ede1e946934202eb97073cfbe13359824ea0",
+      "destination": "归档/2026-11-13/OTA构建零散资料/结果与元数据/maintenance-771a2aff-service-start-20261104.json",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/maintenance-771a2aff-startup-investigation-20261104.json",
+      "name": "maintenance-771a2aff-startup-investigation-20261104.json",
+      "bytes": 42854,
+      "mtime_ns": 1793759210706036200,
+      "sha256": "ba712841a83369be579665836a730dec45a3f7e131216500dfff28d3486d514a",
+      "destination": "归档/2026-11-13/OTA构建零散资料/结果与元数据/maintenance-771a2aff-startup-investigation-20261104.json",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/maintenance-after-push-confirmed-held-20261104.json",
+      "name": "maintenance-after-push-confirmed-held-20261104.json",
+      "bytes": 71934,
+      "mtime_ns": 1793759691627946000,
+      "sha256": "cac1a5e488fd63d0c0c6a0e99676ae7e0b3c87a6342307bf412cc2916e680778",
+      "destination": "归档/2026-11-13/OTA构建零散资料/结果与元数据/maintenance-after-push-confirmed-held-20261104.json",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/maintenance-after-push-service-start-20261104.json",
+      "name": "maintenance-after-push-service-start-20261104.json",
+      "bytes": 154,
+      "mtime_ns": 1793759723968023400,
+      "sha256": "027ff44bc6993e9c62e19c5c16ae43cdd603fc5cd858cb561702ac1171957552",
+      "destination": "归档/2026-11-13/OTA构建零散资料/结果与元数据/maintenance-after-push-service-start-20261104.json",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/maintenance-b75af5e3-checker-staged-20261104.json",
+      "name": "maintenance-b75af5e3-checker-staged-20261104.json",
+      "bytes": 264,
+      "mtime_ns": 1793774330323446500,
+      "sha256": "55a2b5e0994df369ce1cf49ad6cc6c43f861885bb4ef849245558f4363a17f23",
+      "destination": "归档/2026-11-13/OTA构建零散资料/结果与元数据/maintenance-b75af5e3-checker-staged-20261104.json",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/maintenance-boot-lab-build-20261104.log",
+      "name": "maintenance-boot-lab-build-20261104.log",
+      "bytes": 2150,
+      "mtime_ns": 1793756393504082600,
+      "sha256": "7ebc5e110463d8ba6a2669791f31826409248a2c73ab025d69fccb72eb85b833",
+      "destination": "归档/2026-11-13/OTA构建零散资料/采集与日志/maintenance-boot-lab-build-20261104.log",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/maintenance-business-restarts-filtered-20261104.json",
+      "name": "maintenance-business-restarts-filtered-20261104.json",
+      "bytes": 2117,
+      "mtime_ns": 1793757805575489600,
+      "sha256": "c3e70f3b7e812cb65f157be44dc0d3824bf9a14d45f4691742eea4f69b58a136",
+      "destination": "归档/2026-11-13/OTA构建零散资料/结果与元数据/maintenance-business-restarts-filtered-20261104.json",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/maintenance-business-restarts-readonly-20261104.json",
+      "name": "maintenance-business-restarts-readonly-20261104.json",
+      "bytes": 114734,
+      "mtime_ns": 1793757755848179300,
+      "sha256": "47f4238db328faf5bdc6f4d164cc6642a0a58f5431208ee27df86ca7a6d9ff01",
+      "destination": "归档/2026-11-13/OTA构建零散资料/结果与元数据/maintenance-business-restarts-readonly-20261104.json",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/maintenance-core-build-20261104.log",
+      "name": "maintenance-core-build-20261104.log",
+      "bytes": 5524,
+      "mtime_ns": 1793754468955607000,
+      "sha256": "773da1018271671e7dc5a19c5e2e4e63c04518f2202380ccbe3097c2512e24d3",
+      "destination": "归档/2026-11-13/OTA构建零散资料/采集与日志/maintenance-core-build-20261104.log",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/maintenance-core-final-build-20261104.log",
+      "name": "maintenance-core-final-build-20261104.log",
+      "bytes": 2944,
+      "mtime_ns": 1793754658827601300,
+      "sha256": "a991443f1c27009ca7555b9aed0ea25edf6919d6e3b919826d3cc10e701e0f2c",
+      "destination": "归档/2026-11-13/OTA构建零散资料/采集与日志/maintenance-core-final-build-20261104.log",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/maintenance-core-tests-20261104.log",
+      "name": "maintenance-core-tests-20261104.log",
+      "bytes": 575,
+      "mtime_ns": 1793754660151527600,
+      "sha256": "adb946b6fa8900d088dbbf94e0c9f58acd0268fc0bef2956a00668e0918c9ad2",
+      "destination": "归档/2026-11-13/OTA构建零散资料/采集与日志/maintenance-core-tests-20261104.log",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/maintenance-evidence-whitespace-20261104.log",
+      "name": "maintenance-evidence-whitespace-20261104.log",
+      "bytes": 0,
+      "mtime_ns": 1793772886830616600,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "destination": "归档/2026-11-13/OTA构建零散资料/采集与日志/maintenance-evidence-whitespace-20261104.log",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/maintenance-fbe5a8fb-checker-staged-20261104.json",
+      "name": "maintenance-fbe5a8fb-checker-staged-20261104.json",
+      "bytes": 264,
+      "mtime_ns": 1793760680809340500,
+      "sha256": "abbe77cb05b9e20838c3917ac03a8881a2b712497c0075f4163c26bc2095a4f2",
+      "destination": "归档/2026-11-13/OTA构建零散资料/结果与元数据/maintenance-fbe5a8fb-checker-staged-20261104.json",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/maintenance-final-host-20261104.log",
+      "name": "maintenance-final-host-20261104.log",
+      "bytes": 9825,
+      "mtime_ns": 1793756272911675000,
+      "sha256": "7d983492ac0de1b6fa64a7d69ebb9ace8f79886cc0ad920d0accbadcc472124c",
+      "destination": "归档/2026-11-13/OTA构建零散资料/采集与日志/maintenance-final-host-20261104.log",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/maintenance-final-upload-20261104.log",
+      "name": "maintenance-final-upload-20261104.log",
+      "bytes": 12501,
+      "mtime_ns": 1793756255614078900,
+      "sha256": "7e3da7c12d177a47aeb710ba4ca1a3fc0df5612e98adf71e7cb280a98cd2a3dc",
+      "destination": "归档/2026-11-13/OTA构建零散资料/采集与日志/maintenance-final-upload-20261104.log",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/maintenance-first-cause-ccm-integrationquery-20261104.log",
+      "name": "maintenance-first-cause-ccm-integrationquery-20261104.log",
+      "bytes": 12045,
+      "mtime_ns": 1793774968063962500,
+      "sha256": "b46858c416b69405ebd6ae9fd71025fc31edb85eaa3dad3cba9c0f56168ebcb4",
+      "destination": "归档/2026-11-13/OTA构建零散资料/采集与日志/maintenance-first-cause-ccm-integrationquery-20261104.log",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/maintenance-first-cause-ccm-integrationupload-20261104.log",
+      "name": "maintenance-first-cause-ccm-integrationupload-20261104.log",
+      "bytes": 12150,
+      "mtime_ns": 1793774968063962500,
+      "sha256": "8f5f97d50d0184598b089b44c52cfc1d011397cecc591ff5df755e50829453a6",
+      "destination": "归档/2026-11-13/OTA构建零散资料/采集与日志/maintenance-first-cause-ccm-integrationupload-20261104.log",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/maintenance-first-cause-diff-check-20261104.log",
+      "name": "maintenance-first-cause-diff-check-20261104.log",
+      "bytes": 208,
+      "mtime_ns": 1793773763388519000,
+      "sha256": "5d2a55f05975e8dacbf44a83f4d9546e98c93a0551dff864b972bab0bf992a6a",
+      "destination": "归档/2026-11-13/OTA构建零散资料/采集与日志/maintenance-first-cause-diff-check-20261104.log",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/maintenance-first-cause-dwarf-check-20261104.json",
+      "name": "maintenance-first-cause-dwarf-check-20261104.json",
+      "bytes": 352,
+      "mtime_ns": 1793773909292650300,
+      "sha256": "da6c03da5accee07f5539ec6ab3ffdcce62db47400539ee392695f7c4a9b8e24",
+      "destination": "归档/2026-11-13/OTA构建零散资料/结果与元数据/maintenance-first-cause-dwarf-check-20261104.json",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/maintenance-first-cause-host-20261104.log",
+      "name": "maintenance-first-cause-host-20261104.log",
+      "bytes": 10850,
+      "mtime_ns": 1793773482646987200,
+      "sha256": "04c4f4d27f2a735a41ee46b06519b4bd16114aee3a28da373b7b078ba6c49c44",
+      "destination": "归档/2026-11-13/OTA构建零散资料/采集与日志/maintenance-first-cause-host-20261104.log",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/maintenance-first-cause-host-final-20261104.log",
+      "name": "maintenance-first-cause-host-final-20261104.log",
+      "bytes": 9306,
+      "mtime_ns": 1793773580053710000,
+      "sha256": "f1419725730a37a871f8bf72f71edabd701effac551dd793ff1957fb2687ae2b",
+      "destination": "归档/2026-11-13/OTA构建零散资料/采集与日志/maintenance-first-cause-host-final-20261104.log",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/maintenance-first-cause-integrationquery-final-20261104.log",
+      "name": "maintenance-first-cause-integrationquery-final-20261104.log",
+      "bytes": 12045,
+      "mtime_ns": 1793773733470315100,
+      "sha256": "52c5ea1ff1c0ce8dec8c65974ac92224b93d3a3f9fd28b3452d32b94e4d4632c",
+      "destination": "归档/2026-11-13/OTA构建零散资料/采集与日志/maintenance-first-cause-integrationquery-final-20261104.log",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/maintenance-first-cause-integrationupload-final-20261104.log",
+      "name": "maintenance-first-cause-integrationupload-final-20261104.log",
+      "bytes": 12150,
+      "mtime_ns": 1793773733473315300,
+      "sha256": "ce4bd0558e6077f6fd8c0d7f5b64cdc253817cccebf80f61add4dd92cdadf2d1",
+      "destination": "归档/2026-11-13/OTA构建零散资料/采集与日志/maintenance-first-cause-integrationupload-final-20261104.log",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/maintenance-first-cause-query-compat-20261104.log",
+      "name": "maintenance-first-cause-query-compat-20261104.log",
+      "bytes": 12194,
+      "mtime_ns": 1793773569377891700,
+      "sha256": "800f926f49a3d44d54cc902a10db75c6bab472f21379f7ce7fdf4b1c83beed70",
+      "destination": "归档/2026-11-13/OTA构建零散资料/采集与日志/maintenance-first-cause-query-compat-20261104.log",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/maintenance-first-cause-source-whitespace-20261104.log",
+      "name": "maintenance-first-cause-source-whitespace-20261104.log",
+      "bytes": 0,
+      "mtime_ns": 1793773791394181900,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "destination": "归档/2026-11-13/OTA构建零散资料/采集与日志/maintenance-first-cause-source-whitespace-20261104.log",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/maintenance-first-cause-target-20261104.log",
+      "name": "maintenance-first-cause-target-20261104.log",
+      "bytes": 12299,
+      "mtime_ns": 1793773461260977100,
+      "sha256": "f825afb22945e29a689f5f9f6c9fe684b5c34bc5319e231c9d5299ab27a0489b",
+      "destination": "归档/2026-11-13/OTA构建零散资料/采集与日志/maintenance-first-cause-target-20261104.log",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/maintenance-firstcause-before-upload-20261104.json",
+      "name": "maintenance-firstcause-before-upload-20261104.json",
+      "bytes": 73868,
+      "mtime_ns": 1793774840990977600,
+      "sha256": "c641333be65e5ddd353529f3f6ef4a22c91d1e0c77a5554b3c292dd368034537",
+      "destination": "归档/2026-11-13/OTA构建零散资料/结果与元数据/maintenance-firstcause-before-upload-20261104.json",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/maintenance-firstcause-ccm-after-failure-20261104.log",
+      "name": "maintenance-firstcause-ccm-after-failure-20261104.log",
+      "bytes": 2910,
+      "mtime_ns": 1793775886534069100,
+      "sha256": "d131ac64a5ff7e883119ac83bd59ad00a646a6d5c81456982301f40761a6fee2",
+      "destination": "归档/2026-11-13/OTA构建零散资料/采集与日志/maintenance-firstcause-ccm-after-failure-20261104.log",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/maintenance-firstcause-ccm-before-upload-20261104.json",
+      "name": "maintenance-firstcause-ccm-before-upload-20261104.json",
+      "bytes": 73865,
+      "mtime_ns": 1793775657367574200,
+      "sha256": "4f55d105f76c92f84ceb8c8d134b65ab9137c73d96f1592e64a990e72cda83e0",
+      "destination": "归档/2026-11-13/OTA构建零散资料/结果与元数据/maintenance-firstcause-ccm-before-upload-20261104.json",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/maintenance-firstcause-ccm-before-upload-20261104.log",
+      "name": "maintenance-firstcause-ccm-before-upload-20261104.log",
+      "bytes": 2805,
+      "mtime_ns": 1793775657370570000,
+      "sha256": "1c0c23bf1d0b66002d0209eb3a7ed131ef7c9dbd619b0bb029ca53e1d72a5459",
+      "destination": "归档/2026-11-13/OTA构建零散资料/采集与日志/maintenance-firstcause-ccm-before-upload-20261104.log",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/maintenance-firstcause-ccm-during-upload-20261104.log",
+      "name": "maintenance-firstcause-ccm-during-upload-20261104.log",
+      "bytes": 93917,
+      "mtime_ns": 1793775750520857100,
+      "sha256": "cbb0bdf078ddc0d0cff443c207ee31e930959b1abc3509dfa5ef7a5f3ccad2e8",
+      "destination": "归档/2026-11-13/OTA构建零散资料/采集与日志/maintenance-firstcause-ccm-during-upload-20261104.log",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/maintenance-firstcause-ccm-during-upload-late-20261104.log",
+      "name": "maintenance-firstcause-ccm-during-upload-late-20261104.log",
+      "bytes": 66611,
+      "mtime_ns": 1793775864211457700,
+      "sha256": "85f4ee848498713f463a0cf06b6eade339efcc0203bb32a0eac6c96576651cc8",
+      "destination": "归档/2026-11-13/OTA构建零散资料/采集与日志/maintenance-firstcause-ccm-during-upload-late-20261104.log",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/maintenance-firstcause-ccm-nor-post-upload-20261104.log",
+      "name": "maintenance-firstcause-ccm-nor-post-upload-20261104.log",
+      "bytes": 2035,
+      "mtime_ns": 1793776018885880900,
+      "sha256": "dae7b849f5d9b829ae602b97248a2c5ffe64bcf7a783c9dbc864b3f32327dbfd",
+      "destination": "归档/2026-11-13/OTA构建零散资料/采集与日志/maintenance-firstcause-ccm-nor-post-upload-20261104.log",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/maintenance-firstcause-ccm-progress-analysis-20261104.json",
+      "name": "maintenance-firstcause-ccm-progress-analysis-20261104.json",
+      "bytes": 335,
+      "mtime_ns": 1793776413743850700,
+      "sha256": "f164b2538a5803aff04a4a612c97256eae1ea3a0985825eaa982d1ca8fed71c0",
+      "destination": "归档/2026-11-13/OTA构建零散资料/结果与元数据/maintenance-firstcause-ccm-progress-analysis-20261104.json",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/maintenance-full-6d80d1fd-wifi-failed-status-20261104.json",
+      "name": "maintenance-full-6d80d1fd-wifi-failed-status-20261104.json",
+      "bytes": 1108,
+      "mtime_ns": 1793775864093664400,
+      "sha256": "a8a4ca64bdc436fe906fd4dde4bf7858f43802009b744a0f27937b8657b5b805",
+      "destination": "归档/2026-11-13/OTA构建零散资料/结果与元数据/maintenance-full-6d80d1fd-wifi-failed-status-20261104.json",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/maintenance-full-771a2aff-20261104.jsonl",
+      "name": "maintenance-full-771a2aff-20261104.jsonl",
+      "bytes": 1471,
+      "mtime_ns": 1793759874775530400,
+      "sha256": "0087c56a30c13bc10decbae28ce11ae1d20fa2aab6624297f72f83f7b973f3ef",
+      "destination": "归档/2026-11-13/OTA构建零散资料/采集与日志/maintenance-full-771a2aff-20261104.jsonl",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/maintenance-full-771a2aff-progress-analysis-20261104.json",
+      "name": "maintenance-full-771a2aff-progress-analysis-20261104.json",
+      "bytes": 1794,
+      "mtime_ns": 1793759956452265500,
+      "sha256": "a1d66e30583092312417002e8dc971421a7e0fc13c6308def54e182be89b2b1e",
+      "destination": "归档/2026-11-13/OTA构建零散资料/结果与元数据/maintenance-full-771a2aff-progress-analysis-20261104.json",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/maintenance-full-771a2aff-result-20261104.json",
+      "name": "maintenance-full-771a2aff-result-20261104.json",
+      "bytes": 445,
+      "mtime_ns": 1793759874955570600,
+      "sha256": "e618799e5ca9fc69b1e9ef0e79d0788e4e13ef1b280bf22f79f797c789eaf552",
+      "destination": "归档/2026-11-13/OTA构建零散资料/结果与元数据/maintenance-full-771a2aff-result-20261104.json",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/maintenance-full-fbe5a8fb-wifi-20261104-result.json",
+      "name": "maintenance-full-fbe5a8fb-wifi-20261104-result.json",
+      "bytes": 443,
+      "mtime_ns": 1793772655180542500,
+      "sha256": "42a37fafcd6a092673d30b787f87446e02798ddc6576ae8b013056e39449174b",
+      "destination": "归档/2026-11-13/OTA构建零散资料/结果与元数据/maintenance-full-fbe5a8fb-wifi-20261104-result.json",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/maintenance-full-fbe5a8fb-wifi-20261104.jsonl",
+      "name": "maintenance-full-fbe5a8fb-wifi-20261104.jsonl",
+      "bytes": 1471,
+      "mtime_ns": 1793772654980881500,
+      "sha256": "a936cc8717c6307ba764ea507b6a79c2e26da669decd2bcf2281df539622f2eb",
+      "destination": "归档/2026-11-13/OTA构建零散资料/采集与日志/maintenance-full-fbe5a8fb-wifi-20261104.jsonl",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/maintenance-full-fbe5a8fb-wifi-explicit-exit-20261104.json",
+      "name": "maintenance-full-fbe5a8fb-wifi-explicit-exit-20261104.json",
+      "bytes": 616,
+      "mtime_ns": 1793772740131826800,
+      "sha256": "758a955847f9906e32f9f3212a4e9d1d87fba5594bd9fde54528a794cc772843",
+      "destination": "归档/2026-11-13/OTA构建零散资料/结果与元数据/maintenance-full-fbe5a8fb-wifi-explicit-exit-20261104.json",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/maintenance-full-fbe5a8fb-wifi-failure-status-20261104.json",
+      "name": "maintenance-full-fbe5a8fb-wifi-failure-status-20261104.json",
+      "bytes": 2323,
+      "mtime_ns": 1793772697339614600,
+      "sha256": "44050ea2f42d8475a6b1eb1bb31a573b57f7557d8ac31e63b2c0cee9fa9dcc80",
+      "destination": "归档/2026-11-13/OTA构建零散资料/结果与元数据/maintenance-full-fbe5a8fb-wifi-failure-status-20261104.json",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/maintenance-full-live-20261104.jsonl",
+      "name": "maintenance-full-live-20261104.jsonl",
+      "bytes": 996,
+      "mtime_ns": 1793758350161678300,
+      "sha256": "07a4b0277d192cff11d2a986f1b43805ccc379b96eb8311934026e82cb5ff62b",
+      "destination": "归档/2026-11-13/OTA构建零散资料/采集与日志/maintenance-full-live-20261104.jsonl",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/maintenance-full-live-result-20261104.json",
+      "name": "maintenance-full-live-result-20261104.json",
+      "bytes": 441,
+      "mtime_ns": 1793758350344306300,
+      "sha256": "74dca88c158622830622b2debe1d8c75fb7b0e846b84544e58d740777e0dbf95",
+      "destination": "归档/2026-11-13/OTA构建零散资料/结果与元数据/maintenance-full-live-result-20261104.json",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/maintenance-full-tests-20261104.log",
+      "name": "maintenance-full-tests-20261104.log",
+      "bytes": 8891,
+      "mtime_ns": 1793756028927259500,
+      "sha256": "6d4807b080dc5d8323fa8ac69ab3e9149a3fa1d88ee02b796eed0f1f42691ab7",
+      "destination": "归档/2026-11-13/OTA构建零散资料/采集与日志/maintenance-full-tests-20261104.log",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/maintenance-host-build-20261104.log",
+      "name": "maintenance-host-build-20261104.log",
+      "bytes": 990,
+      "mtime_ns": 1793755995959000200,
+      "sha256": "0a82826a05611d03d7b56d5c1a9d7b0fb2d6338abca8f24391d85ebcfd595aef",
+      "destination": "归档/2026-11-13/OTA构建零散资料/采集与日志/maintenance-host-build-20261104.log",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/maintenance-idle-771a2aff-20261104.jsonl",
+      "name": "maintenance-idle-771a2aff-20261104.jsonl",
+      "bytes": 1621,
+      "mtime_ns": 1793759443303110800,
+      "sha256": "7e67b335ce57002dbc56b8e5e617460a4be9b30ce48a349b13b2ee2e820e5ae9",
+      "destination": "归档/2026-11-13/OTA构建零散资料/采集与日志/maintenance-idle-771a2aff-20261104.jsonl",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/maintenance-idle-771a2aff-result-20261104.json",
+      "name": "maintenance-idle-771a2aff-result-20261104.json",
+      "bytes": 36,
+      "mtime_ns": 1793759443354818000,
+      "sha256": "366e52e92a664e70b17be5bf99288ed70111d1a534534cf8161e8081a6fe96cb",
+      "destination": "归档/2026-11-13/OTA构建零散资料/结果与元数据/maintenance-idle-771a2aff-result-20261104.json",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/maintenance-idle-fbe5a8fb-wifi-20261104.jsonl",
+      "name": "maintenance-idle-fbe5a8fb-wifi-20261104.jsonl",
+      "bytes": 350,
+      "mtime_ns": 1793772272651109600,
+      "sha256": "ec1b410aa4ec0afb6729e5d8bdce5e5c4bcae3fc099bc08461224c94987e1e5d",
+      "destination": "归档/2026-11-13/OTA构建零散资料/采集与日志/maintenance-idle-fbe5a8fb-wifi-20261104.jsonl",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/maintenance-idle-fix-host-20261104.log",
+      "name": "maintenance-idle-fix-host-20261104.log",
+      "bytes": 10009,
+      "mtime_ns": 1793758539706785400,
+      "sha256": "ad09486fd51dec765bc9250f37bbb57a37bf38286c093d24c2824de44b7c2054",
+      "destination": "归档/2026-11-13/OTA构建零散资料/采集与日志/maintenance-idle-fix-host-20261104.log",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/maintenance-idle-fix-rk-stop-20261104.json",
+      "name": "maintenance-idle-fix-rk-stop-20261104.json",
+      "bytes": 152,
+      "mtime_ns": 1793758578424791200,
+      "sha256": "d27ca70eb454726f2be7e63da42e87c40cc45c4cc2642d22482633ebfa74a93a",
+      "destination": "归档/2026-11-13/OTA构建零散资料/结果与元数据/maintenance-idle-fix-rk-stop-20261104.json",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/maintenance-idle-fix-upload-build-20261104.log",
+      "name": "maintenance-idle-fix-upload-build-20261104.log",
+      "bytes": 12150,
+      "mtime_ns": 1793758526485848000,
+      "sha256": "d8626112bd83e6372ac6b9ecb677c26c6d2afa5fc91e90371cda2b149eda2922",
+      "destination": "归档/2026-11-13/OTA构建零散资料/采集与日志/maintenance-idle-fix-upload-build-20261104.log",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/maintenance-network-pre-query-20261104.json",
+      "name": "maintenance-network-pre-query-20261104.json",
+      "bytes": 768,
+      "mtime_ns": 1793757500443943500,
+      "sha256": "9a072feab5655cfbc5dc74dfe5c2bee4bbfccb6372ed8952e3730dd23cb6fbec",
+      "destination": "归档/2026-11-13/OTA构建零散资料/结果与元数据/maintenance-network-pre-query-20261104.json",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/maintenance-nonzero-current-state-20261104.json",
+      "name": "maintenance-nonzero-current-state-20261104.json",
+      "bytes": 71934,
+      "mtime_ns": 1793759596673513900,
+      "sha256": "c6e3c86aa072abd123fcba4a41e3c865ee109ea14d191c765d512efd3d4b7ebd",
+      "destination": "归档/2026-11-13/OTA构建零散资料/结果与元数据/maintenance-nonzero-current-state-20261104.json",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/maintenance-nonzero-feedback-service-stop-20261104.json",
+      "name": "maintenance-nonzero-feedback-service-stop-20261104.json",
+      "bytes": 84,
+      "mtime_ns": 1793759579838368500,
+      "sha256": "676cc712f109f056805903fbbdcb16d4a7c1cad432114611eed47b29a0d8aea4",
+      "destination": "归档/2026-11-13/OTA构建零散资料/结果与元数据/maintenance-nonzero-feedback-service-stop-20261104.json",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/maintenance-normal-compat-20261104.log",
+      "name": "maintenance-normal-compat-20261104.log",
+      "bytes": 12903,
+      "mtime_ns": 1793756255780656000,
+      "sha256": "3662f27ee146569bc20b540fb79b2ceb6190737b606c22f17ba014700503c2eb",
+      "destination": "归档/2026-11-13/OTA构建零散资料/采集与日志/maintenance-normal-compat-20261104.log",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/maintenance-old-service-logs-20261104.txt",
+      "name": "maintenance-old-service-logs-20261104.txt",
+      "bytes": 230,
+      "mtime_ns": 1793756990170051000,
+      "sha256": "acdb94d028ae2f6935215121d6ad7b48ab0ae7daec9065b4c7772ad1e235a26e",
+      "destination": "归档/2026-11-13/OTA构建零散资料/其他记录/maintenance-old-service-logs-20261104.txt",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/maintenance-query-compat-build-20261104.log",
+      "name": "maintenance-query-compat-build-20261104.log",
+      "bytes": 13447,
+      "mtime_ns": 1793756003345037700,
+      "sha256": "e404e9e68445a19d46ba405e992e831d387d673edf7ada938c394bcd5e50753d",
+      "destination": "归档/2026-11-13/OTA构建零散资料/采集与日志/maintenance-query-compat-build-20261104.log",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/maintenance-resume-held-20261104.json",
+      "name": "maintenance-resume-held-20261104.json",
+      "bytes": 71943,
+      "mtime_ns": 1793758236963722100,
+      "sha256": "4daf48a991b088e86db417db112f80b38749bbc8685da26fc8df349e6cccb6b9",
+      "destination": "归档/2026-11-13/OTA构建零散资料/结果与元数据/maintenance-resume-held-20261104.json",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/maintenance-rk-environment-compare-20261104.json",
+      "name": "maintenance-rk-environment-compare-20261104.json",
+      "bytes": 2761,
+      "mtime_ns": 1793757686208152700,
+      "sha256": "d48651b55b9cba60ba420791dda2ce85da7d32d651f469ce23129c038a719bc8",
+      "destination": "归档/2026-11-13/OTA构建零散资料/结果与元数据/maintenance-rk-environment-compare-20261104.json",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/maintenance-rk-resume-start-20261104.json",
+      "name": "maintenance-rk-resume-start-20261104.json",
+      "bytes": 4614,
+      "mtime_ns": 1793758301886062800,
+      "sha256": "69e2aad95f0db8bc01b786f4d5dd9d27c1d874e5b8cb78a7f20e782c7b8df32d",
+      "destination": "归档/2026-11-13/OTA构建零散资料/结果与元数据/maintenance-rk-resume-start-20261104.json",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/maintenance-rk-staged-20261104.json",
+      "name": "maintenance-rk-staged-20261104.json",
+      "bytes": 1294,
+      "mtime_ns": 1793756990262543600,
+      "sha256": "3fcd03e2ccc2acf53a977ed49df4eadac18ad16590bcc731b1c775f3ca3656e5",
+      "destination": "归档/2026-11-13/OTA构建零散资料/结果与元数据/maintenance-rk-staged-20261104.json",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/maintenance-rk-start-20261104.json",
+      "name": "maintenance-rk-start-20261104.json",
+      "bytes": 192,
+      "mtime_ns": 1793757657264750600,
+      "sha256": "60b96428dc1fe99b58bf6ca1fac45c83aaa1bfa14eabb9777e025eb165365b1c",
+      "destination": "归档/2026-11-13/OTA构建零散资料/结果与元数据/maintenance-rk-start-20261104.json",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/maintenance-rk-stop-20261104.json",
+      "name": "maintenance-rk-stop-20261104.json",
+      "bytes": 4935,
+      "mtime_ns": 1793756667529341700,
+      "sha256": "e304ed7fdbbca42e8c6b2d694611e4a987dfbd2c1456360c689912f0376e1467",
+      "destination": "归档/2026-11-13/OTA构建零散资料/结果与元数据/maintenance-rk-stop-20261104.json",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/maintenance-sealed-upload-build-20261104.log",
+      "name": "maintenance-sealed-upload-build-20261104.log",
+      "bytes": 12386,
+      "mtime_ns": 1793756353104860300,
+      "sha256": "5133aa6d1923feade2e1db1144cfa72f667e382ab9ab88112b968721e2f5104e",
+      "destination": "归档/2026-11-13/OTA构建零散资料/采集与日志/maintenance-sealed-upload-build-20261104.log",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/maintenance-swd-reconnected-held-20261104.json",
+      "name": "maintenance-swd-reconnected-held-20261104.json",
+      "bytes": 72576,
+      "mtime_ns": 1793773002178261100,
+      "sha256": "324c5de814d5bf4bca06b61f18854c423703b3c93523487b0bcac7636740b9fe",
+      "destination": "归档/2026-11-13/OTA构建零散资料/结果与元数据/maintenance-swd-reconnected-held-20261104.json",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/maintenance-swd-reconnected-state-20261104.json",
+      "name": "maintenance-swd-reconnected-state-20261104.json",
+      "bytes": 44204,
+      "mtime_ns": 1793773052936255300,
+      "sha256": "45245aff2bf80c53919bb2ead5897f0055d91f78769f14888ee2f942e5d2c6ce",
+      "destination": "归档/2026-11-13/OTA构建零散资料/结果与元数据/maintenance-swd-reconnected-state-20261104.json",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/maintenance-target-after-timeout-20261104.json",
+      "name": "maintenance-target-after-timeout-20261104.json",
+      "bytes": 45173,
+      "mtime_ns": 1793759964541232000,
+      "sha256": "ddfe48c8035b98e7e3ecfb5128a63bf02d2433b6f2d8da29c1318a51249397bc",
+      "destination": "归档/2026-11-13/OTA构建零散资料/结果与元数据/maintenance-target-after-timeout-20261104.json",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/maintenance-target-during-full-20261104.json",
+      "name": "maintenance-target-during-full-20261104.json",
+      "bytes": 292035,
+      "mtime_ns": 1793758388274947400,
+      "sha256": "0c76dffc4297ecca474c598bf4cced0d3990e3abe1208b14d656519e05d20eb2",
+      "destination": "归档/2026-11-13/OTA构建零散资料/结果与元数据/maintenance-target-during-full-20261104.json",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/maintenance-target-during-full-20261104.log",
+      "name": "maintenance-target-during-full-20261104.log",
+      "bytes": 8701,
+      "mtime_ns": 1793758388284099300,
+      "sha256": "f379eeef47af34f543a6f68b677c5498b3e5a831987260b22b1294ea361ad06a",
+      "destination": "归档/2026-11-13/OTA构建零散资料/采集与日志/maintenance-target-during-full-20261104.log",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/maintenance-target-during-full-771a2aff-20261104.json",
+      "name": "maintenance-target-during-full-771a2aff-20261104.json",
+      "bytes": 749401,
+      "mtime_ns": 1793759857498816700,
+      "sha256": "9927ed099d042928b043c85fd55fc8a5d43834009baa15ce2c870ea278d20748",
+      "destination": "归档/2026-11-13/OTA构建零散资料/结果与元数据/maintenance-target-during-full-771a2aff-20261104.json",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/maintenance-target-during-full-771a2aff-20261104.log",
+      "name": "maintenance-target-during-full-771a2aff-20261104.log",
+      "bytes": 22474,
+      "mtime_ns": 1793759857508124800,
+      "sha256": "e73c9c811e0c1794aed4a496d3b291c36cc4185939ba37d558d5d38d68935835",
+      "destination": "归档/2026-11-13/OTA构建零散资料/采集与日志/maintenance-target-during-full-771a2aff-20261104.log",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/maintenance-target-pre-query-20261104.json",
+      "name": "maintenance-target-pre-query-20261104.json",
+      "bytes": 42851,
+      "mtime_ns": 1793757469951028000,
+      "sha256": "71529696dd76de32c779d3e0293258cf2ecd11492127d08d583b248cab819174",
+      "destination": "归档/2026-11-13/OTA构建零散资料/结果与元数据/maintenance-target-pre-query-20261104.json",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/maintenance-target-query-closed-20261104.json",
+      "name": "maintenance-target-query-closed-20261104.json",
+      "bytes": 43794,
+      "mtime_ns": 1793757508610382800,
+      "sha256": "5615a6acb9c8bd60283433b2f90758a99fa957e0c3dcb5e36574e42c61fddfac",
+      "destination": "归档/2026-11-13/OTA构建零散资料/结果与元数据/maintenance-target-query-closed-20261104.json",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/maintenance-throughput-host-20261104.log",
+      "name": "maintenance-throughput-host-20261104.log",
+      "bytes": 9300,
+      "mtime_ns": 1793760363223195900,
+      "sha256": "beeb5b994770cd992d30aebfc2ab6b270710a57f610eef5ea5167633d081b301",
+      "destination": "归档/2026-11-13/OTA构建零散资料/采集与日志/maintenance-throughput-host-20261104.log",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/maintenance-throughput-query-compat-20261104.log",
+      "name": "maintenance-throughput-query-compat-20261104.log",
+      "bytes": 12281,
+      "mtime_ns": 1793760547549998400,
+      "sha256": "332b75e48de6b217d9c978737476ddaf5f32c6e1a0c7bfd255e332221b725dd2",
+      "destination": "归档/2026-11-13/OTA构建零散资料/采集与日志/maintenance-throughput-query-compat-20261104.log",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/maintenance-throughput-upload-build-20261104.log",
+      "name": "maintenance-throughput-upload-build-20261104.log",
+      "bytes": 12150,
+      "mtime_ns": 1793760351961408800,
+      "sha256": "398108293750c819a2b1e66a0a246d12cb81488fdd2c396b050706df8ee80959",
+      "destination": "归档/2026-11-13/OTA构建零散资料/采集与日志/maintenance-throughput-upload-build-20261104.log",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/maintenance-timeout-explicit-exit-20261104.json",
+      "name": "maintenance-timeout-explicit-exit-20261104.json",
+      "bytes": 819,
+      "mtime_ns": 1793760206715429900,
+      "sha256": "ec487eafddb922d38528e4ce0ab7ebee64004b8e387888693f0fe3b7684394f8",
+      "destination": "归档/2026-11-13/OTA构建零散资料/结果与元数据/maintenance-timeout-explicit-exit-20261104.json",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/maintenance-upload-build-20261104.log",
+      "name": "maintenance-upload-build-20261104.log",
+      "bytes": 17815,
+      "mtime_ns": 1793755620540136600,
+      "sha256": "bca96fb8b74fad6781d7996f4c6ba3ad83d6c42b72a3c1addea019fa991ec59b",
+      "destination": "归档/2026-11-13/OTA构建零散资料/采集与日志/maintenance-upload-build-20261104.log",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/maintenance-velocity-margin-build-green-20261104.log",
+      "name": "maintenance-velocity-margin-build-green-20261104.log",
+      "bytes": 2675,
+      "mtime_ns": 1793776280998702300,
+      "sha256": "b5a1d76908aed28598596d7b67956805cbe0e5474dbc5e44cb13ffc17e034885",
+      "destination": "归档/2026-11-13/OTA构建零散资料/采集与日志/maintenance-velocity-margin-build-green-20261104.log",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/maintenance-velocity-margin-build-red-20261104.log",
+      "name": "maintenance-velocity-margin-build-red-20261104.log",
+      "bytes": 310,
+      "mtime_ns": 1793776197082735500,
+      "sha256": "1eac872d75156a13d7c9b5d1d76733e9542dee3fc80f6708385f45c8bbd2b79c",
+      "destination": "归档/2026-11-13/OTA构建零散资料/采集与日志/maintenance-velocity-margin-build-red-20261104.log",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/maintenance-velocity-margin-full-host-20261104.log",
+      "name": "maintenance-velocity-margin-full-host-20261104.log",
+      "bytes": 8995,
+      "mtime_ns": 1793776334275893300,
+      "sha256": "06f3ab8897aadb87532bf3ee2bfbdc2345a2c44745eafac63446f45a965f096c",
+      "destination": "归档/2026-11-13/OTA构建零散资料/采集与日志/maintenance-velocity-margin-full-host-20261104.log",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/maintenance-velocity-margin-green-20261104.log",
+      "name": "maintenance-velocity-margin-green-20261104.log",
+      "bytes": 250,
+      "mtime_ns": 1793776281590819400,
+      "sha256": "8d681330c2993bb65ef3b3a063ab5968dd848f6dfa62128f0492a4ed3c532329",
+      "destination": "归档/2026-11-13/OTA构建零散资料/采集与日志/maintenance-velocity-margin-green-20261104.log",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/maintenance-velocity-margin-query-compat-20261104.log",
+      "name": "maintenance-velocity-margin-query-compat-20261104.log",
+      "bytes": 12181,
+      "mtime_ns": 1793776421467085600,
+      "sha256": "60e4b0a392ce6dfa2462cc5be36243627d92d6b952c3799fd77f844707858efa",
+      "destination": "归档/2026-11-13/OTA构建零散资料/采集与日志/maintenance-velocity-margin-query-compat-20261104.log",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/maintenance-velocity-margin-red-20261104.log",
+      "name": "maintenance-velocity-margin-red-20261104.log",
+      "bytes": 88,
+      "mtime_ns": 1793776197219802700,
+      "sha256": "2b3944bcaddee8cddca0edc9504e90ebfbeec0cdcdaec5c88df043625ed29098",
+      "destination": "归档/2026-11-13/OTA构建零散资料/采集与日志/maintenance-velocity-margin-red-20261104.log",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/maintenance-velocity-margin-source-diff-check-20261104.log",
+      "name": "maintenance-velocity-margin-source-diff-check-20261104.log",
+      "bytes": 0,
+      "mtime_ns": 1793776622185484300,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "destination": "归档/2026-11-13/OTA构建零散资料/采集与日志/maintenance-velocity-margin-source-diff-check-20261104.log",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/maintenance-velocity-margin-target-20261104.log",
+      "name": "maintenance-velocity-margin-target-20261104.log",
+      "bytes": 12286,
+      "mtime_ns": 1793776340582990200,
+      "sha256": "017237cddbd8051daeb6fce7e94ac89726a5428886b58e105f25f77717324c24",
+      "destination": "归档/2026-11-13/OTA构建零散资料/采集与日志/maintenance-velocity-margin-target-20261104.log",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/maintenance-wifi-held-preflight-20261104.json",
+      "name": "maintenance-wifi-held-preflight-20261104.json",
+      "bytes": 1355,
+      "mtime_ns": 1793772574658795000,
+      "sha256": "0822bfd82963392f4fda47d46d5e5fcd96113c6306d62d06bbf3b7e9aa0cdad7",
+      "destination": "归档/2026-11-13/OTA构建零散资料/结果与元数据/maintenance-wifi-held-preflight-20261104.json",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/maintenance-wifi-status-rejection-20261104.json",
+      "name": "maintenance-wifi-status-rejection-20261104.json",
+      "bytes": 945,
+      "mtime_ns": 1793772318104654600,
+      "sha256": "141ed3cd7afc134d27defcfb7cc997dd2b2cb5dae8b0512d65ba6d870fe0693b",
+      "destination": "归档/2026-11-13/OTA构建零散资料/结果与元数据/maintenance-wifi-status-rejection-20261104.json",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/maintenance_check_771a2aff.py",
+      "name": "maintenance_check_771a2aff.py",
+      "bytes": 3777,
+      "mtime_ns": 1793758753251867900,
+      "sha256": "518b59c237e48cef7f1e56ded142b2983847a4c3a9b39ce0792b51c8cccbd4d9",
+      "destination": "归档/2026-11-13/OTA构建零散资料/历史脚本/maintenance_check_771a2aff.py",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/maintenance_check_b75af5e3.py",
+      "name": "maintenance_check_b75af5e3.py",
+      "bytes": 3777,
+      "mtime_ns": 1793773992676634400,
+      "sha256": "a3c7b0bf040fb88bedc8aca0b2c9504cea474695f0a6bd5a0fc9fd53fbdc3c81",
+      "destination": "归档/2026-11-13/OTA构建零散资料/历史脚本/maintenance_check_b75af5e3.py",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/maintenance_check_fbe5a8fb.py",
+      "name": "maintenance_check_fbe5a8fb.py",
+      "bytes": 3777,
+      "mtime_ns": 1793760643321132500,
+      "sha256": "529114d14a12cf196fee0ac54e87854f623b9ff86d5dc69b72aa5378cc90310e",
+      "destination": "归档/2026-11-13/OTA构建零散资料/历史脚本/maintenance_check_fbe5a8fb.py",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/maintenance_idle_sources_fbe5a8fb.py",
+      "name": "maintenance_idle_sources_fbe5a8fb.py",
+      "bytes": 2609,
+      "mtime_ns": 1793773164514816300,
+      "sha256": "b045e73610e4f1cbf1be691d63a0e15ba8aa963aaebb714cff245d3550902bf6",
+      "destination": "归档/2026-11-13/OTA构建零散资料/历史脚本/maintenance_idle_sources_fbe5a8fb.py",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/maintenance_nor_read_771a2aff.py",
+      "name": "maintenance_nor_read_771a2aff.py",
+      "bytes": 3306,
+      "mtime_ns": 1793758753252825300,
+      "sha256": "21af593e7c7472e54e68bff39f4813b8e489f08e09fdc476daefcd954c62649c",
+      "destination": "归档/2026-11-13/OTA构建零散资料/历史脚本/maintenance_nor_read_771a2aff.py",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/maintenance_nor_read_b75af5e3.py",
+      "name": "maintenance_nor_read_b75af5e3.py",
+      "bytes": 3590,
+      "mtime_ns": 1793774501649122900,
+      "sha256": "936027b7f9ae06f5a0817b6e4cfabd82277d7e0fa0c3f38e42b90e78ddf74b24",
+      "destination": "归档/2026-11-13/OTA构建零散资料/历史脚本/maintenance_nor_read_b75af5e3.py",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/maintenance_nor_read_fbe5a8fb.py",
+      "name": "maintenance_nor_read_fbe5a8fb.py",
+      "bytes": 3300,
+      "mtime_ns": 1793760643349113000,
+      "sha256": "8c8b1b711cf8f80e16b6e04d7d45b338f3a66d8997c4da48484a537231c4e804",
+      "destination": "归档/2026-11-13/OTA构建零散资料/历史脚本/maintenance_nor_read_fbe5a8fb.py",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/maintenance_target_read_771a2aff.py",
+      "name": "maintenance_target_read_771a2aff.py",
+      "bytes": 2559,
+      "mtime_ns": 1793758699878085600,
+      "sha256": "7bbf02817c6b844ecfb54595e24db224d3b638d425eb307798d9c3ec3456e6ca",
+      "destination": "归档/2026-11-13/OTA构建零散资料/历史脚本/maintenance_target_read_771a2aff.py",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/maintenance_target_read_b75af5e3.py",
+      "name": "maintenance_target_read_b75af5e3.py",
+      "bytes": 2567,
+      "mtime_ns": 1793774349613711300,
+      "sha256": "8f498f805020e6edd0cc1fafbd46b7b939640207a07ed88e0798d14dd29c2740",
+      "destination": "归档/2026-11-13/OTA构建零散资料/历史脚本/maintenance_target_read_b75af5e3.py",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/maintenance_target_read_fbe5a8fb.py",
+      "name": "maintenance_target_read_fbe5a8fb.py",
+      "bytes": 2553,
+      "mtime_ns": 1793760643329128800,
+      "sha256": "92b065e280a2af3c6aed5d5200aaa9c63704282928719c7b11b71e9f4999c000",
+      "destination": "归档/2026-11-13/OTA构建零散资料/历史脚本/maintenance_target_read_fbe5a8fb.py",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/manual-flash-Bootloader-20261103.log",
+      "name": "manual-flash-Bootloader-20261103.log",
+      "bytes": 2150,
+      "mtime_ns": 1793684117566724600,
+      "sha256": "0ef699bbb86dd7a33e9292bfc96a889e3668f8add434ce96f8d36a8514fd93a9",
+      "destination": "归档/2026-11-13/OTA构建零散资料/采集与日志/manual-flash-Bootloader-20261103.log",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/manual-flash-Host-20261103.log",
+      "name": "manual-flash-Host-20261103.log",
+      "bytes": 8724,
+      "mtime_ns": 1793684168251628000,
+      "sha256": "2b95d7937ad3b57affbc64b9324c88caf638e725f45dbc9b2cbb07a3a5f2d218",
+      "destination": "归档/2026-11-13/OTA构建零散资料/采集与日志/manual-flash-Host-20261103.log",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/manual-flash-Host-fixed-20261103.log",
+      "name": "manual-flash-Host-fixed-20261103.log",
+      "bytes": 8724,
+      "mtime_ns": 1793684383548886900,
+      "sha256": "bf693d1a74eaaa6a99a52278572f4f97e62c886c4ad7e266f6df20d0ebb6520a",
+      "destination": "归档/2026-11-13/OTA构建零散资料/采集与日志/manual-flash-Host-fixed-20261103.log",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/manual-flash-Host-startup-fixed-20261103.log",
+      "name": "manual-flash-Host-startup-fixed-20261103.log",
+      "bytes": 8724,
+      "mtime_ns": 1793685112198433400,
+      "sha256": "88aba62174b43b6cd5387a6a6832924b69b9f97b7e799071732bcb49dc108b25",
+      "destination": "归档/2026-11-13/OTA构建零散资料/采集与日志/manual-flash-Host-startup-fixed-20261103.log",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/manual-flash-IntegrationQuery-20261103.log",
+      "name": "manual-flash-IntegrationQuery-20261103.log",
+      "bytes": 898,
+      "mtime_ns": 1793684138826967000,
+      "sha256": "91f4bcb0ea24a85329fb4323a32550c979be0682dac250f01314752762f1d465",
+      "destination": "归档/2026-11-13/OTA构建零散资料/采集与日志/manual-flash-IntegrationQuery-20261103.log",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/manual-flash-precheck-20261103.json",
+      "name": "manual-flash-precheck-20261103.json",
+      "bytes": 71375,
+      "mtime_ns": 1793684152926893400,
+      "sha256": "cc33ac197d731789e503803c82a1122b01e5301731c1f50c8792443da98ba237",
+      "destination": "归档/2026-11-13/OTA构建零散资料/结果与元数据/manual-flash-precheck-20261103.json",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/manual-flash-source-0f1321b.zip",
+      "name": "manual-flash-source-0f1321b.zip",
+      "bytes": 18392397,
+      "mtime_ns": 1793684208070416100,
+      "sha256": "9782bdf6776a45de309026499c9a4a406778df8125dc09fbdc0356e60e9b9cb9",
+      "destination": "归档/2026-11-13/OTA构建零散资料/历史压缩包/manual-flash-source-0f1321b.zip",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/manual-update-entry-cf93-20261103.log",
+      "name": "manual-update-entry-cf93-20261103.log",
+      "bytes": 358,
+      "mtime_ns": 1793694225232668500,
+      "sha256": "87cd4b18167dade27a5f305c0388bd11e0c66e2a63f88a42b1ff5ab95b588487",
+      "destination": "归档/2026-11-13/OTA构建零散资料/采集与日志/manual-update-entry-cf93-20261103.log",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/match_internal_20261102.py",
+      "name": "match_internal_20261102.py",
+      "bytes": 1280,
+      "mtime_ns": 1793583133717112400,
+      "sha256": "0ec5cdfd073f4abea25a4871b9b8378d529fa86bf826314718e5d455c823b98e",
+      "destination": "归档/2026-11-13/OTA构建零散资料/历史脚本/match_internal_20261102.py",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/merge-1a5ed314-Bootloader-20261103.log",
+      "name": "merge-1a5ed314-Bootloader-20261103.log",
+      "bytes": 694,
+      "mtime_ns": 1793689673449524300,
+      "sha256": "aefacd26c0aa983d30692c13dea361e86c1e3b3ce7a052a7d56444e037bd292f",
+      "destination": "归档/2026-11-13/OTA构建零散资料/采集与日志/merge-1a5ed314-Bootloader-20261103.log",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/merge-1a5ed314-Host-20261103.log",
+      "name": "merge-1a5ed314-Host-20261103.log",
+      "bytes": 12468,
+      "mtime_ns": 1793689716824916100,
+      "sha256": "dadca0ec89310fc6a888b03508628285ab6667888f1bdad91c97b2276f0f1aae",
+      "destination": "归档/2026-11-13/OTA构建零散资料/采集与日志/merge-1a5ed314-Host-20261103.log",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/merge-1a5ed314-IntegrationQuery-20261103.log",
+      "name": "merge-1a5ed314-IntegrationQuery-20261103.log",
+      "bytes": 12189,
+      "mtime_ns": 1793689700239150900,
+      "sha256": "095d9aba90bab4a809e45830023be67a5fb915100c8a6dc8c6be477eb62b877c",
+      "destination": "归档/2026-11-13/OTA构建零散资料/采集与日志/merge-1a5ed314-IntegrationQuery-20261103.log",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/merge-1a5ed314-source.zip",
+      "name": "merge-1a5ed314-source.zip",
+      "bytes": 18458051,
+      "mtime_ns": 1793689807580657100,
+      "sha256": "8f118c8816f4f04c52975dc55fb7dca348dc30b9fc339fdbb5ae884adee3d925",
+      "destination": "归档/2026-11-13/OTA构建零散资料/历史压缩包/merge-1a5ed314-source.zip",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/merge-552898e-host-20261103.log",
+      "name": "merge-552898e-host-20261103.log",
+      "bytes": 15525,
+      "mtime_ns": 1793666772878076900,
+      "sha256": "85b25f9e2f08404fd480901fe089556f00d21107a307826cab8621225cc5333e",
+      "destination": "归档/2026-11-13/OTA构建零散资料/采集与日志/merge-552898e-host-20261103.log",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/merge-552898e-normal-20261103.log",
+      "name": "merge-552898e-normal-20261103.log",
+      "bytes": 12562,
+      "mtime_ns": 1793666805109140500,
+      "sha256": "b9640661b80b92535890de50771eb9d16a3fd234349e582afd5366659db7ed91",
+      "destination": "归档/2026-11-13/OTA构建零散资料/采集与日志/merge-552898e-normal-20261103.log",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/merge-552898e-target-20261103.log",
+      "name": "merge-552898e-target-20261103.log",
+      "bytes": 13106,
+      "mtime_ns": 1793666773562279900,
+      "sha256": "c06b2e58d42d7001a5df131591e26f3c15773cd23a55b41996e0002ff11c3402",
+      "destination": "归档/2026-11-13/OTA构建零散资料/采集与日志/merge-552898e-target-20261103.log",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/merge-5551-host.log",
+      "name": "merge-5551-host.log",
+      "bytes": 16224,
+      "mtime_ns": 1793343407396391300,
+      "sha256": "d0b7eb1fb6e67ee89244a00f9e714875c27ae7cd1d62246bdee491b6669755cb",
+      "destination": "归档/2026-11-13/OTA构建零散资料/采集与日志/merge-5551-host.log",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/merge-5551-offsettarget.log",
+      "name": "merge-5551-offsettarget.log",
+      "bytes": 13255,
+      "mtime_ns": 1793343399329363700,
+      "sha256": "e1765d168e57c26bab218f08250a2a5a105e4abebc5e982162643215b0216afb",
+      "destination": "归档/2026-11-13/OTA构建零散资料/采集与日志/merge-5551-offsettarget.log",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/merge-5551-queryserver.log",
+      "name": "merge-5551-queryserver.log",
+      "bytes": 13278,
+      "mtime_ns": 1793343399296653200,
+      "sha256": "18ae94c9f58dfcf2de7171c2321c90a7c0cc83c9796f08293c08ccf6034c344b",
+      "destination": "归档/2026-11-13/OTA构建零散资料/采集与日志/merge-5551-queryserver.log",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/merge-5551-target.log",
+      "name": "merge-5551-target.log",
+      "bytes": 12996,
+      "mtime_ns": 1793343399340847200,
+      "sha256": "3aa13ad809f290f9128c11f6a6313b72305a3285b1521fd5c41f7cd47aad18e0",
+      "destination": "归档/2026-11-13/OTA构建零散资料/采集与日志/merge-5551-target.log",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/merge-74052db-Host-20261103.log",
+      "name": "merge-74052db-Host-20261103.log",
+      "bytes": 18920,
+      "mtime_ns": 1793677307752826700,
+      "sha256": "bc56e8214ff937cd596e4d0f490cd7a88195c61fd024305a98c48f7943570280",
+      "destination": "归档/2026-11-13/OTA构建零散资料/采集与日志/merge-74052db-Host-20261103.log",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/merge-74052db-IntegrationQuery-20261103.log",
+      "name": "merge-74052db-IntegrationQuery-20261103.log",
+      "bytes": 14229,
+      "mtime_ns": 1793677275474690100,
+      "sha256": "88691870334f8215109cde3923a2f982e28da2daf21476eabaf418deda70b7bf",
+      "destination": "归档/2026-11-13/OTA构建零散资料/采集与日志/merge-74052db-IntegrationQuery-20261103.log",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/merge-74052db-Target-20261103.log",
+      "name": "merge-74052db-Target-20261103.log",
+      "bytes": 13685,
+      "mtime_ns": 1793677275368732800,
+      "sha256": "116fe7306071a2fc7f37cc8e60d0f60025bb307ba6f6cd2990586974c41c797a",
+      "destination": "归档/2026-11-13/OTA构建零散资料/采集与日志/merge-74052db-Target-20261103.log",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/merge-f93bfbf-0-20261110.log",
+      "name": "merge-f93bfbf-0-20261110.log",
+      "bytes": 12793,
+      "mtime_ns": 1794279940833497900,
+      "sha256": "e46a7722756514f4b28811b0ac0de8664a9ea4cbb3fcbd5f15a8d0c9f9f2f679",
+      "destination": "归档/2026-11-13/OTA构建零散资料/采集与日志/merge-f93bfbf-0-20261110.log",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/merge-f93bfbf-1-20261110.log",
+      "name": "merge-f93bfbf-1-20261110.log",
+      "bytes": 12300,
+      "mtime_ns": 1794279934045602800,
+      "sha256": "e00f912e4c293b39494aa26b8fc97a75fb8ab511f33fc9117ed872f5ce5100c5",
+      "destination": "归档/2026-11-13/OTA构建零散资料/采集与日志/merge-f93bfbf-1-20261110.log",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/merge-f93bfbf-2-20261110.log",
+      "name": "merge-f93bfbf-2-20261110.log",
+      "bytes": 12195,
+      "mtime_ns": 1794279934045602800,
+      "sha256": "dfc9ead4e6551abc354ffe260be2ab5c38b064da2e69bba1f366b79ab1757ed2",
+      "destination": "归档/2026-11-13/OTA构建零散资料/采集与日志/merge-f93bfbf-2-20261110.log",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/merge-f93bfbf-final-0-20261110.log",
+      "name": "merge-f93bfbf-final-0-20261110.log",
+      "bytes": 14468,
+      "mtime_ns": 1794279990357306000,
+      "sha256": "16c6ead8aca2ba51cb754594e7f95721134b8306329c54c791ddae35a71a4356",
+      "destination": "归档/2026-11-13/OTA构建零散资料/采集与日志/merge-f93bfbf-final-0-20261110.log",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/merge-f93bfbf-final-1-20261110.log",
+      "name": "merge-f93bfbf-final-1-20261110.log",
+      "bytes": 13129,
+      "mtime_ns": 1794279974019822500,
+      "sha256": "3482e5e20f470d9d90d82cc2d8fc5202d8381b3ee562a693a5e7d69160f663c9",
+      "destination": "归档/2026-11-13/OTA构建零散资料/采集与日志/merge-f93bfbf-final-1-20261110.log",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/merge-f93bfbf-final-2-20261110.log",
+      "name": "merge-f93bfbf-final-2-20261110.log",
+      "bytes": 13024,
+      "mtime_ns": 1794279973657174700,
+      "sha256": "5558e823d1800dd3275556be992e79fa8ad4d36c159d787456b993b029c0a27c",
+      "destination": "归档/2026-11-13/OTA构建零散资料/采集与日志/merge-f93bfbf-final-2-20261110.log",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/metadata-install-20261102.log",
+      "name": "metadata-install-20261102.log",
+      "bytes": 33,
+      "mtime_ns": 1793585469640509500,
+      "sha256": "4aa33a46ab2ad70c3f7fafa728bfdde221c1fb62670392a0db8b54d39fd4fd6c",
+      "destination": "归档/2026-11-13/OTA构建零散资料/采集与日志/metadata-install-20261102.log",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/migration-preflight-20261102.log",
+      "name": "migration-preflight-20261102.log",
+      "bytes": 100,
+      "mtime_ns": 1793585440836350000,
+      "sha256": "e4df53927a7fb1e42e13cb3416262988424a6bcab73940d4c93c1169773b0c0d",
+      "destination": "归档/2026-11-13/OTA构建零散资料/采集与日志/migration-preflight-20261102.log",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/migration_preflight_20261102.py",
+      "name": "migration_preflight_20261102.py",
+      "bytes": 2395,
+      "mtime_ns": 1793585402366090700,
+      "sha256": "e41c40eb9fcbcc5ca8943093a2142472c167fd73426564a91e3f477fd06d3a6e",
+      "destination": "归档/2026-11-13/OTA构建零散资料/历史脚本/migration_preflight_20261102.py",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/new-boot-observation-20261102.log",
+      "name": "new-boot-observation-20261102.log",
+      "bytes": 71,
+      "mtime_ns": 1793586049068942700,
+      "sha256": "1c1b2d836719ec6733e8ddaaaf063d44f8c2bfee59b3052bc973f2903a1e7553",
+      "destination": "归档/2026-11-13/OTA构建零散资料/采集与日志/new-boot-observation-20261102.log",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/new-startup-20261102.log",
+      "name": "new-startup-20261102.log",
+      "bytes": 182,
+      "mtime_ns": 1793585824371671700,
+      "sha256": "440b5f3d0ce6e90e9b4443524347b618748d98d137beebe85b1cece26a421df3",
+      "destination": "归档/2026-11-13/OTA构建零散资料/采集与日志/new-startup-20261102.log",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/normal-dfb9b561-migration-20261103.log",
+      "name": "normal-dfb9b561-migration-20261103.log",
+      "bytes": 164,
+      "mtime_ns": 1793692516513632700,
+      "sha256": "7872e0b17bf310fd597629ae548f50956ba6407ca75028dd45c8073fbc4a3ef2",
+      "destination": "归档/2026-11-13/OTA构建零散资料/采集与日志/normal-dfb9b561-migration-20261103.log",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/normal-package-bootloader.log",
+      "name": "normal-package-bootloader.log",
+      "bytes": 2150,
+      "mtime_ns": 1793582328811669300,
+      "sha256": "950295230fe2acab8d8b9301c46e1cf681515c4773deed79b0a266b3372a8846",
+      "destination": "归档/2026-11-13/OTA构建零散资料/采集与日志/normal-package-bootloader.log",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/normal-package-integrationquery.log",
+      "name": "normal-package-integrationquery.log",
+      "bytes": 12045,
+      "mtime_ns": 1793582329394681300,
+      "sha256": "56e28574f0f24d13f080a05bf73f845971661734a7bca91ed4b2b761d8b2dc80",
+      "destination": "归档/2026-11-13/OTA构建零散资料/采集与日志/normal-package-integrationquery.log",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/normal-query-host.log",
+      "name": "normal-query-host.log",
+      "bytes": 8765,
+      "mtime_ns": 1793582243923692800,
+      "sha256": "11bce674953058fcd97f0c011be6b3971268caf77d6c498499c318b18e9126e7",
+      "destination": "归档/2026-11-13/OTA构建零散资料/采集与日志/normal-query-host.log",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/normal-query-integrationquery.log",
+      "name": "normal-query-integrationquery.log",
+      "bytes": 12155,
+      "mtime_ns": 1793582206343441400,
+      "sha256": "fb468175e6d581c004e1ba8e22fceb6a7a3e17e45d6e2e5e8450ed9359d00560",
+      "destination": "归档/2026-11-13/OTA构建零散资料/采集与日志/normal-query-integrationquery.log",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/normal-query-portable-bootloader.log",
+      "name": "normal-query-portable-bootloader.log",
+      "bytes": 2975,
+      "mtime_ns": 1793582479458211900,
+      "sha256": "9a22965a8b2d7bce3ae0909068e82f9525af62c7e0e608c0db5bb496601fc7e9",
+      "destination": "归档/2026-11-13/OTA构建零散资料/采集与日志/normal-query-portable-bootloader.log",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/normal-query-portable-integrationquery.log",
+      "name": "normal-query-portable-integrationquery.log",
+      "bytes": 17723,
+      "mtime_ns": 1793582497340189100,
+      "sha256": "5a01073695e99d1ac1a32d209f8266ce09924775136f625e99e7eb2d439321d0",
+      "destination": "归档/2026-11-13/OTA构建零散资料/采集与日志/normal-query-portable-integrationquery.log",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/normal-query-queryserver.log",
+      "name": "normal-query-queryserver.log",
+      "bytes": 12019,
+      "mtime_ns": 1793582206393093500,
+      "sha256": "3c6375c2b00e87ccded78efdc2fb3714273063fe684505cc3769105c1a54eda9",
+      "destination": "归档/2026-11-13/OTA构建零散资料/采集与日志/normal-query-queryserver.log",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/normal-query-seal.log",
+      "name": "normal-query-seal.log",
+      "bytes": 459,
+      "mtime_ns": 1793582417896893800,
+      "sha256": "9e6e371e1298b93a9eaf91bd67a8dc383df91b0ee2dd42c855efa25b841f5dba",
+      "destination": "归档/2026-11-13/OTA构建零散资料/采集与日志/normal-query-seal.log",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/normal-query-source-b9ea80f.zip",
+      "name": "normal-query-source-b9ea80f.zip",
+      "bytes": 18162026,
+      "mtime_ns": 1793582359132211100,
+      "sha256": "62ce72620b2ac00ecacedd5323cfb52d1ca07ee30395fc87afc23c9a69d6fa99",
+      "destination": "归档/2026-11-13/OTA构建零散资料/历史压缩包/normal-query-source-b9ea80f.zip",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/normal-reference-1a5ed314-20261103.log",
+      "name": "normal-reference-1a5ed314-20261103.log",
+      "bytes": 11645,
+      "mtime_ns": 1793690970751488700,
+      "sha256": "3b21dcc759eacd7b5f3f2083195e58985b6c66e0a6020f62a6037f84cdeb4dfc",
+      "destination": "归档/2026-11-13/OTA构建零散资料/采集与日志/normal-reference-1a5ed314-20261103.log",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/normalize_tcp_evidence.py",
+      "name": "normalize_tcp_evidence.py",
+      "bytes": 1719,
+      "mtime_ns": 1793266709516427500,
+      "sha256": "fae767f414b833dc6dba7953586c8071d03bea5692d78eb63cb53f7051a83714",
+      "destination": "归档/2026-11-13/OTA构建零散资料/历史脚本/normalize_tcp_evidence.py",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/observe_new_20261102.py",
+      "name": "observe_new_20261102.py",
+      "bytes": 2188,
+      "mtime_ns": 1793585980160536800,
+      "sha256": "fb6ef0da34eb66284b0ecf70bdd465e608fab448f699a1ed34f3e12f12ec306c",
+      "destination": "归档/2026-11-13/OTA构建零散资料/历史脚本/observe_new_20261102.py",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/observe_service_idle_20261103.py",
+      "name": "observe_service_idle_20261103.py",
+      "bytes": 2638,
+      "mtime_ns": 1793692266774195200,
+      "sha256": "02b2cbc23dd5f3f0184e94b06b456a743f9ed7250d2e6f7cdcb63861bdd90a23",
+      "destination": "归档/2026-11-13/OTA构建零散资料/历史脚本/observe_service_idle_20261103.py",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/ota-boot-final.log",
+      "name": "ota-boot-final.log",
+      "bytes": 1945,
+      "mtime_ns": 1793086861297726600,
+      "sha256": "48cb9fd4b35e26f5d1b4cccb9f70744acf5116d4d2a9da15c22ab6018d06949f",
+      "destination": "归档/2026-11-13/OTA构建零散资料/采集与日志/ota-boot-final.log",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/ota-boot-host.log",
+      "name": "ota-boot-host.log",
+      "bytes": 1863,
+      "mtime_ns": 1793086479683657600,
+      "sha256": "95e8b3bb8a4c07295f0250a3267c477b31a944b7c158fa81217e328135e487f6",
+      "destination": "归档/2026-11-13/OTA构建零散资料/采集与日志/ota-boot-host.log",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/ota-budget300-source-dccc129.zip",
+      "name": "ota-budget300-source-dccc129.zip",
+      "bytes": 19196563,
+      "mtime_ns": 1793847113265094300,
+      "sha256": "f543acd3012bcd55bc19c61f102039584a2259882258e402df91ca4da718a522",
+      "destination": "归档/2026-11-13/OTA构建零散资料/历史压缩包/ota-budget300-source-dccc129.zip",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/ota-concentrated-after-failure-20261105.log",
+      "name": "ota-concentrated-after-failure-20261105.log",
+      "bytes": 2886,
+      "mtime_ns": 1793840537021229900,
+      "sha256": "e09e1f9f69ad50fbe40d1e7295a077862d65cbbfc91c98b9112496c3e6f34211",
+      "destination": "归档/2026-11-13/OTA构建零散资料/采集与日志/ota-concentrated-after-failure-20261105.log",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/ota-concentrated-before-upload-20261105.json",
+      "name": "ota-concentrated-before-upload-20261105.json",
+      "bytes": 79211,
+      "mtime_ns": 1793840350521753700,
+      "sha256": "0519a23fdac5473da0ce8e96ec06893561469bc8630b35affa31d052b1064801",
+      "destination": "归档/2026-11-13/OTA构建零散资料/结果与元数据/ota-concentrated-before-upload-20261105.json",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/ota-concentrated-before-upload-20261105.log",
+      "name": "ota-concentrated-before-upload-20261105.log",
+      "bytes": 2805,
+      "mtime_ns": 1793840350522828400,
+      "sha256": "660653e40b2bf1c753d067d68e7c86a98468a1561675aa5dd92fd985123f0fd9",
+      "destination": "归档/2026-11-13/OTA构建零散资料/采集与日志/ota-concentrated-before-upload-20261105.log",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/ota-concentrated-checker-staged-20261105.json",
+      "name": "ota-concentrated-checker-staged-20261105.json",
+      "bytes": 264,
+      "mtime_ns": 1793839876480294900,
+      "sha256": "db9b59a733b4becd23c510a91d07598212ce18b839574a9336d5b2a073344135",
+      "destination": "归档/2026-11-13/OTA构建零散资料/结果与元数据/ota-concentrated-checker-staged-20261105.json",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/ota-concentrated-during-upload-20261105.log",
+      "name": "ota-concentrated-during-upload-20261105.log",
+      "bytes": 151448,
+      "mtime_ns": 1793840476252330100,
+      "sha256": "7184a8794f820a83c5ec1364c2b120e9cd801eedb86c4822792d4d7c6ef5f9d4",
+      "destination": "归档/2026-11-13/OTA构建零散资料/采集与日志/ota-concentrated-during-upload-20261105.log",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/ota-concentrated-nor-readback-20261105.log",
+      "name": "ota-concentrated-nor-readback-20261105.log",
+      "bytes": 2165,
+      "mtime_ns": 1793841065935708500,
+      "sha256": "a31c9bfc6f51e903487c61984b3f51851f0b8e2124210ddfef6c5b0b2e7e7597",
+      "destination": "归档/2026-11-13/OTA构建零散资料/采集与日志/ota-concentrated-nor-readback-20261105.log",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/ota-concentrated-preflight-20261105.json",
+      "name": "ota-concentrated-preflight-20261105.json",
+      "bytes": 118417,
+      "mtime_ns": 1793839675673772400,
+      "sha256": "783937040d0d732ccb8cdd3ada6acc1549fcaebd2a2104feeded28b9b10eff6d",
+      "destination": "归档/2026-11-13/OTA构建零散资料/结果与元数据/ota-concentrated-preflight-20261105.json",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/ota-core-host-build.log",
+      "name": "ota-core-host-build.log",
+      "bytes": 346,
+      "mtime_ns": 1793084072964821400,
+      "sha256": "9d518760c94549706ddd65ea41209e2b2bfd02a5ac9f5b7ed3abde23ad7c9da2",
+      "destination": "归档/2026-11-13/OTA构建零散资料/采集与日志/ota-core-host-build.log",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/ota-diag-dispatch-source-6f716e4.zip",
+      "name": "ota-diag-dispatch-source-6f716e4.zip",
+      "bytes": 20704479,
+      "mtime_ns": 1793928005890743600,
+      "sha256": "fbb71d3e877ff31fc367ca60c74cab1381fdff73bd5f4f7fb9d1f043633101c3",
+      "destination": "归档/2026-11-13/OTA构建零散资料/历史压缩包/ota-diag-dispatch-source-6f716e4.zip",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/ota-eth-fixed-final-RAM-20261105.log",
+      "name": "ota-eth-fixed-final-RAM-20261105.log",
+      "bytes": 2805,
+      "mtime_ns": 1793843814001465700,
+      "sha256": "4afea769188da6ad381eacd3c4c246fe1dc6724c4670f5a259b216d2a17ba008",
+      "destination": "归档/2026-11-13/OTA构建零散资料/采集与日志/ota-eth-fixed-final-RAM-20261105.log",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/ota-eth-network-recovery-diff-check-20261105.log",
+      "name": "ota-eth-network-recovery-diff-check-20261105.log",
+      "bytes": 0,
+      "mtime_ns": 1793843970953452300,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "destination": "归档/2026-11-13/OTA构建零散资料/采集与日志/ota-eth-network-recovery-diff-check-20261105.log",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/ota-eth-timeout-diff-check-20261105.log",
+      "name": "ota-eth-timeout-diff-check-20261105.log",
+      "bytes": 0,
+      "mtime_ns": 1793841672816575600,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "destination": "归档/2026-11-13/OTA构建零散资料/采集与日志/ota-eth-timeout-diff-check-20261105.log",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/ota-eth-timeout-green-20261105.log",
+      "name": "ota-eth-timeout-green-20261105.log",
+      "bytes": 102,
+      "mtime_ns": 1793841176737158800,
+      "sha256": "e1cbc86f97719285b6a99592e4c27d990eeeb48ecb7079cc013a7cfcf662becc",
+      "destination": "归档/2026-11-13/OTA构建零散资料/采集与日志/ota-eth-timeout-green-20261105.log",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/ota-eth-timeout-red-20261105.log",
+      "name": "ota-eth-timeout-red-20261105.log",
+      "bytes": 606,
+      "mtime_ns": 1793841118419909900,
+      "sha256": "f80f5e1a31b3f09ee850519b19f1fda1f6972f42d6840f22d25ffed194f06534",
+      "destination": "归档/2026-11-13/OTA构建零散资料/采集与日志/ota-eth-timeout-red-20261105.log",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/ota-finish-diag-source-bcadc6b.zip",
+      "name": "ota-finish-diag-source-bcadc6b.zip",
+      "bytes": 19858296,
+      "mtime_ns": 1793872833585183300,
+      "sha256": "3ce8cdb991382fffaaf3a611ec57ba08e1b1a2660530f4fb8a7f5cc8e4f847f6",
+      "destination": "归档/2026-11-13/OTA构建零散资料/历史压缩包/ota-finish-diag-source-bcadc6b.zip",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/ota-flash-guard-20261103.log",
+      "name": "ota-flash-guard-20261103.log",
+      "bytes": 377,
+      "mtime_ns": 1793684046841500900,
+      "sha256": "3fb1755167b07592bfc084bb7f82f85702c2bfb1ee843aa50b4f349965285198",
+      "destination": "归档/2026-11-13/OTA构建零散资料/采集与日志/ota-flash-guard-20261103.log",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/ota-flash-guard-fixed-20261103.log",
+      "name": "ota-flash-guard-fixed-20261103.log",
+      "bytes": 378,
+      "mtime_ns": 1793684314642395600,
+      "sha256": "86016e3f9a15261419f27ba2d09d3123a6090e09c1aa7191335966d2b1d2d1fb",
+      "destination": "归档/2026-11-13/OTA构建零散资料/采集与日志/ota-flash-guard-fixed-20261103.log",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/ota-flash-startup-guard-20261103.log",
+      "name": "ota-flash-startup-guard-20261103.log",
+      "bytes": 400,
+      "mtime_ns": 1793684968820297700,
+      "sha256": "6a8f33224a692ae4604edb25ffce3f6cfc39bd82685c4d227ef80715ea9b40ca",
+      "destination": "归档/2026-11-13/OTA构建零散资料/采集与日志/ota-flash-startup-guard-20261103.log",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/ota-flash-startup-guard-final-20261103.log",
+      "name": "ota-flash-startup-guard-final-20261103.log",
+      "bytes": 466,
+      "mtime_ns": 1793684997217206400,
+      "sha256": "d4aaa582799c678f52536efd7a6b854d42ea80ef1aca2daa35993bfa9c5a9a92",
+      "destination": "归档/2026-11-13/OTA构建零散资料/采集与日志/ota-flash-startup-guard-final-20261103.log",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/ota-gate-reason-host-final-20261110.log",
+      "name": "ota-gate-reason-host-final-20261110.log",
+      "bytes": 9815,
+      "mtime_ns": 1794295499966780600,
+      "sha256": "9e18493606574d7c0ba65f368d51dd84b49c8917bb454ecf6bb5c3e29dc1f91d",
+      "destination": "归档/2026-11-13/OTA构建零散资料/采集与日志/ota-gate-reason-host-final-20261110.log",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/ota-gate-reason-layout-20261110.json",
+      "name": "ota-gate-reason-layout-20261110.json",
+      "bytes": 1344,
+      "mtime_ns": 1794295589340978100,
+      "sha256": "9c5b53f9ae2006f15cddc173aff8f209a53f0bcc3bbdcd16da1606209efb61cd",
+      "destination": "归档/2026-11-13/OTA构建零散资料/结果与元数据/ota-gate-reason-layout-20261110.json",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/ota-gate-reason-package-20261110.json",
+      "name": "ota-gate-reason-package-20261110.json",
+      "bytes": 264,
+      "mtime_ns": 1794296167732295700,
+      "sha256": "ac5e20aa9cc258e684a03e8a0828fb9f87279a6810002d1a672c94107df02dd7",
+      "destination": "归档/2026-11-13/OTA构建零散资料/结果与元数据/ota-gate-reason-package-20261110.json",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/ota-gate-reason-query-20261110.log",
+      "name": "ota-gate-reason-query-20261110.log",
+      "bytes": 12045,
+      "mtime_ns": 1794295586883336200,
+      "sha256": "e3926f44769ccd731b1d29590397ced22e87a87733f5e1abcadfcc85e45ff7c0",
+      "destination": "归档/2026-11-13/OTA构建零散资料/采集与日志/ota-gate-reason-query-20261110.log",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/ota-gate-reason-seal-20261110.log",
+      "name": "ota-gate-reason-seal-20261110.log",
+      "bytes": 113,
+      "mtime_ns": 1794296124460569200,
+      "sha256": "9bb06f3d3db92d354356866c87208b44218e50ce36855c91dc4275870f4ca622",
+      "destination": "归档/2026-11-13/OTA构建零散资料/采集与日志/ota-gate-reason-seal-20261110.log",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/ota-gate-reason-upload-20261110.log",
+      "name": "ota-gate-reason-upload-20261110.log",
+      "bytes": 12150,
+      "mtime_ns": 1794295523383128200,
+      "sha256": "5950cac3f3f8f5ba812a498e22a4df2c7437e9ade83fca62970f958880307ee2",
+      "destination": "归档/2026-11-13/OTA构建零散资料/采集与日志/ota-gate-reason-upload-20261110.log",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/ota-gate-reason-verify-20261110.json",
+      "name": "ota-gate-reason-verify-20261110.json",
+      "bytes": 113,
+      "mtime_ns": 1794296249933536600,
+      "sha256": "9bb06f3d3db92d354356866c87208b44218e50ce36855c91dc4275870f4ca622",
+      "destination": "归档/2026-11-13/OTA构建零散资料/结果与元数据/ota-gate-reason-verify-20261110.json",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/ota-migration-boot.log",
+      "name": "ota-migration-boot.log",
+      "bytes": 2150,
+      "mtime_ns": 1793091381418602400,
+      "sha256": "74025bdd16d298ce4b7b0aae315efd5360b867923e83dc7a36e0b9305ddcecc3",
+      "destination": "归档/2026-11-13/OTA构建零散资料/采集与日志/ota-migration-boot.log",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/ota-migration-build.log",
+      "name": "ota-migration-build.log",
+      "bytes": 17075,
+      "mtime_ns": 1793091406368874000,
+      "sha256": "e01497b3be13e9953f64924423ba4b0adcb9fdc5a5b062da2baea535a9314b6f",
+      "destination": "归档/2026-11-13/OTA构建零散资料/采集与日志/ota-migration-build.log",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/ota-migration-host-build.log",
+      "name": "ota-migration-host-build.log",
+      "bytes": 913,
+      "mtime_ns": 1793091381810691500,
+      "sha256": "40119bfa3db4202381d392fc395742948ed781a444ad54dec27dcf8d07c7ab41",
+      "destination": "归档/2026-11-13/OTA构建零散资料/采集与日志/ota-migration-host-build.log",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/ota-near-zero-layout-20261111.json",
+      "name": "ota-near-zero-layout-20261111.json",
+      "bytes": 1463,
+      "mtime_ns": 1794358491112057900,
+      "sha256": "ac485dc7d517a2210c1263b5665329bebf2b75d667caed6f2dc2f32e526e53e5",
+      "destination": "归档/2026-11-13/OTA构建零散资料/结果与元数据/ota-near-zero-layout-20261111.json",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/ota-near-zero-query-20261111.log",
+      "name": "ota-near-zero-query-20261111.log",
+      "bytes": 12564,
+      "mtime_ns": 1794358465199222600,
+      "sha256": "9c163879972dbf6223e55d07e70a381da5f89f02af973624399f9e0d45226fec",
+      "destination": "归档/2026-11-13/OTA构建零散资料/采集与日志/ota-near-zero-query-20261111.log",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/ota-near-zero-seal-20261111.log",
+      "name": "ota-near-zero-seal-20261111.log",
+      "bytes": 113,
+      "mtime_ns": 1794358782485962600,
+      "sha256": "9bb06f3d3db92d354356866c87208b44218e50ce36855c91dc4275870f4ca622",
+      "destination": "归档/2026-11-13/OTA构建零散资料/采集与日志/ota-near-zero-seal-20261111.log",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/ota-near-zero-upload-20261111.log",
+      "name": "ota-near-zero-upload-20261111.log",
+      "bytes": 12669,
+      "mtime_ns": 1794358465198222800,
+      "sha256": "9707c437c7e847570bc5eff4f0a7244cb552716ad1e755f1c03a41b4fc63526c",
+      "destination": "归档/2026-11-13/OTA构建零散资料/采集与日志/ota-near-zero-upload-20261111.log",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/ota-near-zero-verify-20261111.json",
+      "name": "ota-near-zero-verify-20261111.json",
+      "bytes": 113,
+      "mtime_ns": 1794358783471555800,
+      "sha256": "9bb06f3d3db92d354356866c87208b44218e50ce36855c91dc4275870f4ca622",
+      "destination": "归档/2026-11-13/OTA构建零散资料/结果与元数据/ota-near-zero-verify-20261111.json",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/ota-negative-host-20261110.log",
+      "name": "ota-negative-host-20261110.log",
+      "bytes": 9708,
+      "mtime_ns": 1794282212869297200,
+      "sha256": "7b9fba9bd319aecd3d117ee25dec8fbd8cf5fda0846dce18d2fa1efa66b1182f",
+      "destination": "归档/2026-11-13/OTA构建零散资料/采集与日志/ota-negative-host-20261110.log",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/ota-negative-matrix-20261110.log",
+      "name": "ota-negative-matrix-20261110.log",
+      "bytes": 77597,
+      "mtime_ns": 1794282181513980000,
+      "sha256": "041146eda86a32b57128f2d184a014cdd0b948429ab66c095eef7a7b82e063cc",
+      "destination": "归档/2026-11-13/OTA构建零散资料/采集与日志/ota-negative-matrix-20261110.log",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/ota-negative-matrix-first-20261110.log",
+      "name": "ota-negative-matrix-first-20261110.log",
+      "bytes": 48859,
+      "mtime_ns": 1794282142432922500,
+      "sha256": "130806c2a15b1cab9d0187398d254cc7d923bab398675e85420e9edfed27834d",
+      "destination": "归档/2026-11-13/OTA构建零散资料/采集与日志/ota-negative-matrix-first-20261110.log",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/ota-offset-build.log",
+      "name": "ota-offset-build.log",
+      "bytes": 16278,
+      "mtime_ns": 1793084080282720800,
+      "sha256": "e36fa759799fc80582dcf928d36f8c6ef837b31191bf2ea3bd23b5798b19ddb0",
+      "destination": "归档/2026-11-13/OTA构建零散资料/采集与日志/ota-offset-build.log",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/ota-page-alignment-build-20261104.log",
+      "name": "ota-page-alignment-build-20261104.log",
+      "bytes": 157,
+      "mtime_ns": 1793777007111643900,
+      "sha256": "beb8ade6f575400ff38081587ecbec9f9554397b097a68d923576814ad2589bc",
+      "destination": "归档/2026-11-13/OTA构建零散资料/采集与日志/ota-page-alignment-build-20261104.log",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/ota-page-alignment-focused-20261104.log",
+      "name": "ota-page-alignment-focused-20261104.log",
+      "bytes": 454,
+      "mtime_ns": 1793777010383431700,
+      "sha256": "33ef37ae13f5b20d859d81d138c45b25e67d046a0f61ea12dde3dc5f01e99a9e",
+      "destination": "归档/2026-11-13/OTA构建零散资料/采集与日志/ota-page-alignment-focused-20261104.log",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/ota-query-bundle-seal.log",
+      "name": "ota-query-bundle-seal.log",
+      "bytes": 254,
+      "mtime_ns": 1793326653549393700,
+      "sha256": "78889f543f21798092add11a32c0ee82fa3241a25ca1bec04be08b4d5c3c0a79",
+      "destination": "归档/2026-11-13/OTA构建零散资料/采集与日志/ota-query-bundle-seal.log",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/ota-query-host-final.log",
+      "name": "ota-query-host-final.log",
+      "bytes": 8828,
+      "mtime_ns": 1793325369359742700,
+      "sha256": "ec617b7682d6c022a23fd68f12e6b5db40aa35cb8e1622ab0cff7f4e2fd8921d",
+      "destination": "归档/2026-11-13/OTA构建零散资料/采集与日志/ota-query-host-final.log",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/ota-query-host-initial.log",
+      "name": "ota-query-host-initial.log",
+      "bytes": 5295,
+      "mtime_ns": 1793325299937780900,
+      "sha256": "96e1c576cce25674fa81c6f0c726a3ce2e7bfd8e574ab2001e6ccc65a9bea268",
+      "destination": "归档/2026-11-13/OTA构建零散资料/采集与日志/ota-query-host-initial.log",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/ota-query-package-bootloader.log",
+      "name": "ota-query-package-bootloader.log",
+      "bytes": 2150,
+      "mtime_ns": 1793326523033936800,
+      "sha256": "f513e99fafb66903624c191c138b3783e24f2340fe216b364abef8e784f77193",
+      "destination": "归档/2026-11-13/OTA构建零散资料/采集与日志/ota-query-package-bootloader.log",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/ota-query-package-host.log",
+      "name": "ota-query-package-host.log",
+      "bytes": 8512,
+      "mtime_ns": 1793326473827167200,
+      "sha256": "eac626df75881142d6fdfc1bdeda5db8ea92eea16e826f54f157df4ade2dc465",
+      "destination": "归档/2026-11-13/OTA构建零散资料/采集与日志/ota-query-package-host.log",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/ota-query-package-queryserver.log",
+      "name": "ota-query-package-queryserver.log",
+      "bytes": 12019,
+      "mtime_ns": 1793326529985063300,
+      "sha256": "f24bba96ff83bd4d8c56f08f87f327a4c31f7db7dffa70f3f86e2bcf48745069",
+      "destination": "归档/2026-11-13/OTA构建零散资料/采集与日志/ota-query-package-queryserver.log",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/ota-query-portable-bootloader.log",
+      "name": "ota-query-portable-bootloader.log",
+      "bytes": 2949,
+      "mtime_ns": 1793326874434235700,
+      "sha256": "7a2f5157508bebb06d09b0379bb958b0ddc1ba977db999924da449f2e29ef987",
+      "destination": "归档/2026-11-13/OTA构建零散资料/采集与日志/ota-query-portable-bootloader.log",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/ota-query-portable-queryserver.log",
+      "name": "ota-query-portable-queryserver.log",
+      "bytes": 17676,
+      "mtime_ns": 1793326898694736300,
+      "sha256": "617106af96bce350a68960813963a05c4daa61e6e77de92da4adbdb39df9b2d7",
+      "destination": "归档/2026-11-13/OTA构建零散资料/采集与日志/ota-query-portable-queryserver.log",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/ota-query-queryserver-final.log",
+      "name": "ota-query-queryserver-final.log",
+      "bytes": 12255,
+      "mtime_ns": 1793325304651431000,
+      "sha256": "706538159c562b2d380ad34c3fc6d01750355dbc2c73e6b70e9db9e701634ffa",
+      "destination": "归档/2026-11-13/OTA构建零散资料/采集与日志/ota-query-queryserver-final.log",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/ota-query-source-57137b9.zip",
+      "name": "ota-query-source-57137b9.zip",
+      "bytes": 18127968,
+      "mtime_ns": 1793326562416266700,
+      "sha256": "d6280c5e23f2de89e40c011c66cf717ddb202480fdf4f452b4b28e288bd6be2c",
+      "destination": "归档/2026-11-13/OTA构建零散资料/历史压缩包/ota-query-source-57137b9.zip",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/ota-query-target-final.log",
+      "name": "ota-query-target-final.log",
+      "bytes": 12129,
+      "mtime_ns": 1793325122993567100,
+      "sha256": "14d0f713e9d06bed2325b06f777b5b8cfe6672b8492538da80796bd4caa74800",
+      "destination": "归档/2026-11-13/OTA构建零散资料/采集与日志/ota-query-target-final.log",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/ota-query-target.log",
+      "name": "ota-query-target.log",
+      "bytes": 17589,
+      "mtime_ns": 1793325019321695800,
+      "sha256": "787034adc8de48895c12f7e121a135917ca3f767c4a3ea8460596a9e073069bf",
+      "destination": "归档/2026-11-13/OTA构建零散资料/采集与日志/ota-query-target.log",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/ota-rk-service-staged-20261105.json",
+      "name": "ota-rk-service-staged-20261105.json",
+      "bytes": 748,
+      "mtime_ns": 1793839808267540800,
+      "sha256": "cda9a0719b365c28ac8a765d4268b706efb3b39875c26090da44f96d363c34c1",
+      "destination": "归档/2026-11-13/OTA构建零散资料/结果与元数据/ota-rk-service-staged-20261105.json",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/ota-source-03a0a78.zip",
+      "name": "ota-source-03a0a78.zip",
+      "bytes": 18733365,
+      "mtime_ns": 1793775005008101800,
+      "sha256": "a81c94535c55b5fa8614aa055ac994db61a795bf45000d2d411f933582ce37c8",
+      "destination": "归档/2026-11-13/OTA构建零散资料/历史压缩包/ota-source-03a0a78.zip",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/ota-source-6921b071.zip",
+      "name": "ota-source-6921b071.zip",
+      "bytes": 18645434,
+      "mtime_ns": 1793756431807950100,
+      "sha256": "e5fa4796f444dd41dc11777c2713867e5652887399ca57377d245ce56705d986",
+      "destination": "归档/2026-11-13/OTA构建零散资料/历史压缩包/ota-source-6921b071.zip",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/ota-source-8b7f32c1.zip",
+      "name": "ota-source-8b7f32c1.zip",
+      "bytes": 18677621,
+      "mtime_ns": 1793760464030703300,
+      "sha256": "15e09981dbb4fd0db612f601c507a986d60d916b56260cfda6440087707bb37b",
+      "destination": "归档/2026-11-13/OTA构建零散资料/历史压缩包/ota-source-8b7f32c1.zip",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/ota-source-9baefc8.zip",
+      "name": "ota-source-9baefc8.zip",
+      "bytes": 18818409,
+      "mtime_ns": 1793841753641766000,
+      "sha256": "bf4598796c3c6d52f06a1c536b3835395734d9ab1053174394a2019e94df83b8",
+      "destination": "归档/2026-11-13/OTA构建零散资料/历史压缩包/ota-source-9baefc8.zip",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/ota-source-a085e29.zip",
+      "name": "ota-source-a085e29.zip",
+      "bytes": 18789593,
+      "mtime_ns": 1793777476428526500,
+      "sha256": "bce146dcc130970a56749e80e1d5244f69a31230352b184b40bcfdd94ec14abb",
+      "destination": "归档/2026-11-13/OTA构建零散资料/历史压缩包/ota-source-a085e29.zip",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/ota-source-e6581e6.zip",
+      "name": "ota-source-e6581e6.zip",
+      "bytes": 18726238,
+      "mtime_ns": 1793773827809018500,
+      "sha256": "5c66c0dd472cd7171668a600b84a98844abe6740252d31e1902e57b15e328c9e",
+      "destination": "归档/2026-11-13/OTA构建零散资料/历史压缩包/ota-source-e6581e6.zip",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/ota-source-fba445d7.zip",
+      "name": "ota-source-fba445d7.zip",
+      "bytes": 18675056,
+      "mtime_ns": 1793758576208220100,
+      "sha256": "0d507c68cb7fab3e2ba095a4fc1550dcbe10f2cbfc6f584413db8c044cd5d964",
+      "destination": "归档/2026-11-13/OTA构建零散资料/历史压缩包/ota-source-fba445d7.zip",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/ota-storage-host.log",
+      "name": "ota-storage-host.log",
+      "bytes": 8407,
+      "mtime_ns": 1793324141527508400,
+      "sha256": "863dfa7ba7395b0400782ebb11ab61a7c735337faa0dcf96f07140cecbeab14c",
+      "destination": "归档/2026-11-13/OTA构建零散资料/采集与日志/ota-storage-host.log",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/ota-storage-resource-regression.log",
+      "name": "ota-storage-resource-regression.log",
+      "bytes": 11764,
+      "mtime_ns": 1793324165493640700,
+      "sha256": "b50a33a48257d20a7efc036478e5a2f2321f17122ddf1fd35fa32f164e381eb8",
+      "destination": "归档/2026-11-13/OTA构建零散资料/采集与日志/ota-storage-resource-regression.log",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/ota-storage-target-final.log",
+      "name": "ota-storage-target-final.log",
+      "bytes": 11963,
+      "mtime_ns": 1793324224643579800,
+      "sha256": "e06b7b7060d179172c73230fb4abf768db99c5f882fb8eac557040181f562d6a",
+      "destination": "归档/2026-11-13/OTA构建零散资料/采集与日志/ota-storage-target-final.log",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/ota-storage-target.log",
+      "name": "ota-storage-target.log",
+      "bytes": 12039,
+      "mtime_ns": 1793323932254068300,
+      "sha256": "65be0ad104df55c88cde1a5ca712bd4d0e34ad767973386ddbad6028fbdb3b8f",
+      "destination": "归档/2026-11-13/OTA构建零散资料/采集与日志/ota-storage-target.log",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/ota-throughput-diff-check-20261104.log",
+      "name": "ota-throughput-diff-check-20261104.log",
+      "bytes": 0,
+      "mtime_ns": 1793777407181916400,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "destination": "归档/2026-11-13/OTA构建零散资料/采集与日志/ota-throughput-diff-check-20261104.log",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/ota-throughput-host-20261104.log",
+      "name": "ota-throughput-host-20261104.log",
+      "bytes": 8995,
+      "mtime_ns": 1793777233615097900,
+      "sha256": "c2edaf877659a3daa19f9fee05fa5ec06d25d07807002b745cfc15760c96f0ee",
+      "destination": "归档/2026-11-13/OTA构建零散资料/采集与日志/ota-throughput-host-20261104.log",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/ota-throughput-host-build-20261104.log",
+      "name": "ota-throughput-host-build-20261104.log",
+      "bytes": 23,
+      "mtime_ns": 1793777209640363600,
+      "sha256": "71aa391ec7d7e291b419a7f40fba91919e14ac2394ab4e8b66ed126e267d70f6",
+      "destination": "归档/2026-11-13/OTA构建零散资料/采集与日志/ota-throughput-host-build-20261104.log",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/ota-throughput-integrationquery-20261104.log",
+      "name": "ota-throughput-integrationquery-20261104.log",
+      "bytes": 12045,
+      "mtime_ns": 1793777218815062600,
+      "sha256": "1acf39e3ad942f9c18c46bf7a24a21c4da92f092f662ba146f8b161f952d2e27",
+      "destination": "归档/2026-11-13/OTA构建零散资料/采集与日志/ota-throughput-integrationquery-20261104.log",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/ota-throughput-integrationupload-20261104.log",
+      "name": "ota-throughput-integrationupload-20261104.log",
+      "bytes": 12150,
+      "mtime_ns": 1793777218815062600,
+      "sha256": "342e3d86f79841ca8e0462f523d51d2e5a40624b006796bcf701f2f7af59bb0b",
+      "destination": "归档/2026-11-13/OTA构建零散资料/采集与日志/ota-throughput-integrationupload-20261104.log",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/ota-trial-boot.log",
+      "name": "ota-trial-boot.log",
+      "bytes": 2093,
+      "mtime_ns": 1793089429489530400,
+      "sha256": "72af1f437e998e426bf7e1994ea6093fc0f47206c25c018e965be024e43a6ef1",
+      "destination": "归档/2026-11-13/OTA构建零散资料/采集与日志/ota-trial-boot.log",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/ota-trial-host-build.log",
+      "name": "ota-trial-host-build.log",
+      "bytes": 1064,
+      "mtime_ns": 1793089594973329600,
+      "sha256": "b1e96cf0ae10f0cf39805814844c1e72b9cce3c23868ba2835466b7e2c6a41e9",
+      "destination": "归档/2026-11-13/OTA构建零散资料/采集与日志/ota-trial-host-build.log",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/ota-trial-offset.log",
+      "name": "ota-trial-offset.log",
+      "bytes": 11936,
+      "mtime_ns": 1793089433258312300,
+      "sha256": "284b82e325f63d5ef89d87552c54348947385b960b1ec15470e6d50c0c53ad60",
+      "destination": "归档/2026-11-13/OTA构建零散资料/采集与日志/ota-trial-offset.log",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/ota-worker-host-final.log",
+      "name": "ota-worker-host-final.log",
+      "bytes": 9104,
+      "mtime_ns": 1793323136444369600,
+      "sha256": "f2071a215c870cffbf09125787c302724e26835c224b3ad8d67d370e5cc3e438",
+      "destination": "归档/2026-11-13/OTA构建零散资料/采集与日志/ota-worker-host-final.log",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/ota-worker-host.log",
+      "name": "ota-worker-host.log",
+      "bytes": 9836,
+      "mtime_ns": 1793323026046128700,
+      "sha256": "19c3ffd289316ceeab3d26f1460a20679b83f8a609b2d6213baf51769aeb3212",
+      "destination": "归档/2026-11-13/OTA构建零散资料/采集与日志/ota-worker-host.log",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/ota-worker-target-final.log",
+      "name": "ota-worker-target-final.log",
+      "bytes": 11908,
+      "mtime_ns": 1793323155895518100,
+      "sha256": "04ff3141891f6b4814a8e7e0e024c5c9db0437ea3532ac417d38a1913c9519c5",
+      "destination": "归档/2026-11-13/OTA构建零散资料/采集与日志/ota-worker-target-final.log",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/ota-worker-target.log",
+      "name": "ota-worker-target.log",
+      "bytes": 12018,
+      "mtime_ns": 1793323070990201400,
+      "sha256": "7e2d0a513af8d50db220a2aa07488e3962ddbb8d5422bcf25c26e04ff25a5295",
+      "destination": "归档/2026-11-13/OTA构建零散资料/采集与日志/ota-worker-target.log",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/query-cf93-gate-20261104.json",
+      "name": "query-cf93-gate-20261104.json",
+      "bytes": 374345,
+      "mtime_ns": 1793753826836874700,
+      "sha256": "fae30058705d5301037f2bc93cb46daecac446059c27e5880eaeae60edc592a6",
+      "destination": "归档/2026-11-13/OTA构建零散资料/结果与元数据/query-cf93-gate-20261104.json",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/query-fix-final-held-20261102.log",
+      "name": "query-fix-final-held-20261102.log",
+      "bytes": 178,
+      "mtime_ns": 1793589302430519800,
+      "sha256": "a5ec644a864122b140979d3b73755381ee83106b04ea0ed8184724b1f1e01928",
+      "destination": "归档/2026-11-13/OTA构建零散资料/采集与日志/query-fix-final-held-20261102.log",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/query-fix-held-20261102.log",
+      "name": "query-fix-held-20261102.log",
+      "bytes": 172,
+      "mtime_ns": 1793588929670051000,
+      "sha256": "ffb63af835d57e4026e66f165bf622a227e91423654e950744c0ce62665c835e",
+      "destination": "归档/2026-11-13/OTA构建零散资料/采集与日志/query-fix-held-20261102.log",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/query-fix-internal-20261102.log",
+      "name": "query-fix-internal-20261102.log",
+      "bytes": 209,
+      "mtime_ns": 1793588831019826700,
+      "sha256": "ee557a13e1f83f7566db6369ea17a4652b81bee73b7bd5f921b5016371059dd3",
+      "destination": "归档/2026-11-13/OTA构建零散资料/采集与日志/query-fix-internal-20261102.log",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/query-fix-metadata-20261102.log",
+      "name": "query-fix-metadata-20261102.log",
+      "bytes": 715,
+      "mtime_ns": 1793588371983794500,
+      "sha256": "3cfe89168f935ae9939b62bcee1e585a433daa6b068742245f9bf7571a7f3439",
+      "destination": "归档/2026-11-13/OTA构建零散资料/采集与日志/query-fix-metadata-20261102.log",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/query-fix-metadata-guarded-20261102.log",
+      "name": "query-fix-metadata-guarded-20261102.log",
+      "bytes": 33,
+      "mtime_ns": 1793588579025852700,
+      "sha256": "4aa33a46ab2ad70c3f7fafa728bfdde221c1fb62670392a0db8b54d39fd4fd6c",
+      "destination": "归档/2026-11-13/OTA构建零散资料/采集与日志/query-fix-metadata-guarded-20261102.log",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/query-fix-observe-20261102.log",
+      "name": "query-fix-observe-20261102.log",
+      "bytes": 71,
+      "mtime_ns": 1793589172180158600,
+      "sha256": "1c1b2d836719ec6733e8ddaaaf063d44f8c2bfee59b3052bc973f2903a1e7553",
+      "destination": "归档/2026-11-13/OTA构建零散资料/采集与日志/query-fix-observe-20261102.log",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/query-fix-preflight-20261102.log",
+      "name": "query-fix-preflight-20261102.log",
+      "bytes": 100,
+      "mtime_ns": 1793588350907382600,
+      "sha256": "e4df53927a7fb1e42e13cb3416262988424a6bcab73940d4c93c1169773b0c0d",
+      "destination": "归档/2026-11-13/OTA构建零散资料/采集与日志/query-fix-preflight-20261102.log",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/query-fix-start-20261102.log",
+      "name": "query-fix-start-20261102.log",
+      "bytes": 55,
+      "mtime_ns": 1793588901631261900,
+      "sha256": "97b3bd56c90eb22c5e211392749c7fd4482802f3e02c3c112aa64d284edaef2c",
+      "destination": "归档/2026-11-13/OTA构建零散资料/采集与日志/query-fix-start-20261102.log",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/query-listener-source.zip",
+      "name": "query-listener-source.zip",
+      "bytes": 18210174,
+      "mtime_ns": 1793587109695588200,
+      "sha256": "75bb0f361c8922ecb41879dab0dbc392ed064e9a393696b550caae66e44c974a",
+      "destination": "归档/2026-11-13/OTA构建零散资料/历史压缩包/query-listener-source.zip",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/query-sdo-source.zip",
+      "name": "query-sdo-source.zip",
+      "bytes": 18249491,
+      "mtime_ns": 1793589586987362400,
+      "sha256": "076664c0c837ce191e38793fb4e10467cfd9d9332c48d1a0f1bc4c90fbb16192",
+      "destination": "归档/2026-11-13/OTA构建零散资料/历史压缩包/query-sdo-source.zip",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/query-task-read-20261102.log",
+      "name": "query-task-read-20261102.log",
+      "bytes": 480,
+      "mtime_ns": 1793586397174059200,
+      "sha256": "90d2dbe7346e37453d5040d9ff29be35cf20236f525758a1be01992d3c1603d8",
+      "destination": "归档/2026-11-13/OTA构建零散资料/采集与日志/query-task-read-20261102.log",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/query-wifi-handoff-20261104.json",
+      "name": "query-wifi-handoff-20261104.json",
+      "bytes": 257,
+      "mtime_ns": 1793753906895364400,
+      "sha256": "edce760399e5de7e424fdfb32bfc08d60c8459429b8ea07d25beae4921b1fed4",
+      "destination": "归档/2026-11-13/OTA构建零散资料/结果与元数据/query-wifi-handoff-20261104.json",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/query-wifi-instrumented-20261104.json",
+      "name": "query-wifi-instrumented-20261104.json",
+      "bytes": 41730,
+      "mtime_ns": 1793754009367458500,
+      "sha256": "222b1564622a03dfef0417a0dcace18a85001ec340d35205c27f182e9e48cdf4",
+      "destination": "归档/2026-11-13/OTA构建零散资料/结果与元数据/query-wifi-instrumented-20261104.json",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/query-wifi-result-20261104.json",
+      "name": "query-wifi-result-20261104.json",
+      "bytes": 256,
+      "mtime_ns": 1793753404962896100,
+      "sha256": "a9f82ada1e6197691c1fd767ed62f6713cf205b4538b5bd79dcb9f800aa5de39",
+      "destination": "归档/2026-11-13/OTA构建零散资料/结果与元数据/query-wifi-result-20261104.json",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/query-wifi-retest-result-20261104.json",
+      "name": "query-wifi-retest-result-20261104.json",
+      "bytes": 269,
+      "mtime_ns": 1793754107890554400,
+      "sha256": "0b68d1d57cd3513c23dc36b67b947115486b9ea809ff786d18090560b775da9d",
+      "destination": "归档/2026-11-13/OTA构建零散资料/结果与元数据/query-wifi-retest-result-20261104.json",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/query-wifi-rk-after-20261104.json",
+      "name": "query-wifi-rk-after-20261104.json",
+      "bytes": 2312,
+      "mtime_ns": 1793754203490607700,
+      "sha256": "71ac240aea15b99661e3e9d05c38b5f5faf84a0ed2816f3ae7faea438c8a9f8d",
+      "destination": "归档/2026-11-13/OTA构建零散资料/结果与元数据/query-wifi-rk-after-20261104.json",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/query-wifi-rk-before-20261104.json",
+      "name": "query-wifi-rk-before-20261104.json",
+      "bytes": 7143,
+      "mtime_ns": 1793753224376728900,
+      "sha256": "c4a9c351e6e0817ba19de83a78e359cba62c65bc39e527fb2ec66f98682ec2ab",
+      "destination": "归档/2026-11-13/OTA构建零散资料/结果与元数据/query-wifi-rk-before-20261104.json",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/query-wifi-ros-preflight-20261104.json",
+      "name": "query-wifi-ros-preflight-20261104.json",
+      "bytes": 3202,
+      "mtime_ns": 1793753337819669700,
+      "sha256": "bca91e4b187366db622ee3e7dd6ecdaff4d67dbb644fd72ac564464650b764ba",
+      "destination": "归档/2026-11-13/OTA构建零散资料/结果与元数据/query-wifi-ros-preflight-20261104.json",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/query-wifi-service-start-20261104.json",
+      "name": "query-wifi-service-start-20261104.json",
+      "bytes": 369,
+      "mtime_ns": 1793753402886907800,
+      "sha256": "1d94d28103cdc9445c8191280dad2626897441898536d4612761eaebfb781869",
+      "destination": "归档/2026-11-13/OTA构建零散资料/结果与元数据/query-wifi-service-start-20261104.json",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/query-wifi-swd-after-20261104.json",
+      "name": "query-wifi-swd-after-20261104.json",
+      "bytes": 72192,
+      "mtime_ns": 1793754213380740900,
+      "sha256": "c1ca057c034665394299e3ba1609927364d24a16a48953bba7584425adee96b4",
+      "destination": "归档/2026-11-13/OTA构建零散资料/结果与元数据/query-wifi-swd-after-20261104.json",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/query-wifi-swd-preflight-20261104.json",
+      "name": "query-wifi-swd-preflight-20261104.json",
+      "bytes": 72048,
+      "mtime_ns": 1793753801470844100,
+      "sha256": "a6755dd0459fb6b529c2267f19aee81d99c186dcbc58441d6cdb3cc8dcb4cf1c",
+      "destination": "归档/2026-11-13/OTA构建零散资料/结果与元数据/query-wifi-swd-preflight-20261104.json",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/query_cf93_gate_read_20261104.py",
+      "name": "query_cf93_gate_read_20261104.py",
+      "bytes": 2022,
+      "mtime_ns": 1793753800954798000,
+      "sha256": "b9e3b226f38c834030b4c76be8392e2449104146fa8c02e2b7a0da7eea205fd0",
+      "destination": "归档/2026-11-13/OTA构建零散资料/历史脚本/query_cf93_gate_read_20261104.py",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/query_fix_gate_read_20261102.py",
+      "name": "query_fix_gate_read_20261102.py",
+      "bytes": 1806,
+      "mtime_ns": 1793589015181663500,
+      "sha256": "6934a012a559d5d16bc0ce62ea380e9f09e05b123ef0fa23e65e3717a6507617",
+      "destination": "归档/2026-11-13/OTA构建零散资料/历史脚本/query_fix_gate_read_20261102.py",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/query_fix_observe_20261102.py",
+      "name": "query_fix_observe_20261102.py",
+      "bytes": 2233,
+      "mtime_ns": 1793588665585839200,
+      "sha256": "88e51b094843691b31ee002320cda705ab87ec4542a7f12c8dcfc48cd64154ee",
+      "destination": "归档/2026-11-13/OTA构建零散资料/历史脚本/query_fix_observe_20261102.py",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/query_fix_preflight_20261102.py",
+      "name": "query_fix_preflight_20261102.py",
+      "bytes": 2783,
+      "mtime_ns": 1793588305103439100,
+      "sha256": "e0159bb2ca0ccd6b1e5309c4dbd73c5557a0841e37005a4c3036f165bad4755e",
+      "destination": "归档/2026-11-13/OTA构建零散资料/历史脚本/query_fix_preflight_20261102.py",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/query_fix_start_20261102.py",
+      "name": "query_fix_start_20261102.py",
+      "bytes": 2212,
+      "mtime_ns": 1793588665595036700,
+      "sha256": "5b387cee4bb337c9388ab9a3f7b0cf8a2636ea0484ebc347c6b266d1f48af891",
+      "destination": "归档/2026-11-13/OTA构建零散资料/历史脚本/query_fix_start_20261102.py",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/query_sdo_gate_read_20261102.py",
+      "name": "query_sdo_gate_read_20261102.py",
+      "bytes": 1835,
+      "mtime_ns": 1793589794835937900,
+      "sha256": "377837a9c183de4a73fa99d60c48afc2a2fd0bb9d324da7613f4371cccaa0a0a",
+      "destination": "归档/2026-11-13/OTA构建零散资料/历史脚本/query_sdo_gate_read_20261102.py",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/query_sdo_live_20261102.py",
+      "name": "query_sdo_live_20261102.py",
+      "bytes": 1482,
+      "mtime_ns": 1793589931590534700,
+      "sha256": "2aec8b025df780e2be1ab07f7861b0939c71cdd6a3d6209512feea11509a6331",
+      "destination": "归档/2026-11-13/OTA构建零散资料/历史脚本/query_sdo_live_20261102.py",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/query_sdo_observe_20261102.py",
+      "name": "query_sdo_observe_20261102.py",
+      "bytes": 2234,
+      "mtime_ns": 1793589794823686400,
+      "sha256": "e4770d0a47f26c8cf8bb073a607acc0f5462edebca38d78f0036aad549fe15fa",
+      "destination": "归档/2026-11-13/OTA构建零散资料/历史脚本/query_sdo_observe_20261102.py",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/query_sdo_preflight_20261102.py",
+      "name": "query_sdo_preflight_20261102.py",
+      "bytes": 2863,
+      "mtime_ns": 1793589754122489000,
+      "sha256": "e79512a3dafa4582f661aefdecf92c7d4ef347cbcd49acc0eb4c3229960ddb66",
+      "destination": "归档/2026-11-13/OTA构建零散资料/历史脚本/query_sdo_preflight_20261102.py",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/query_sdo_start_20261102.py",
+      "name": "query_sdo_start_20261102.py",
+      "bytes": 2213,
+      "mtime_ns": 1793589794820771500,
+      "sha256": "c16f88a7d9da8cec0ce84781128d1afd68939f12985d89e30c06888b2e2309e8",
+      "destination": "归档/2026-11-13/OTA构建零散资料/历史脚本/query_sdo_start_20261102.py",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/query_stability_gate_20261102.py",
+      "name": "query_stability_gate_20261102.py",
+      "bytes": 1817,
+      "mtime_ns": 1793603133295497900,
+      "sha256": "b3688fc9f65728a07446c5cc4271812b8e7e490d9a77e9a6258a4e59e47b1021",
+      "destination": "归档/2026-11-13/OTA构建零散资料/历史脚本/query_stability_gate_20261102.py",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/query_task_read_20261102.py",
+      "name": "query_task_read_20261102.py",
+      "bytes": 2778,
+      "mtime_ns": 1793586426931439100,
+      "sha256": "4478b5bc2924c84cbc1ab0b534cd24bc1b566992970c9e4a4603d5eaa0500b11",
+      "destination": "归档/2026-11-13/OTA构建零散资料/历史脚本/query_task_read_20261102.py",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/record_maintenance_progress_20261104.py",
+      "name": "record_maintenance_progress_20261104.py",
+      "bytes": 6788,
+      "mtime_ns": 1793757910727628100,
+      "sha256": "0d753c49a58f304de7ebb0fd9cd40a71ad893251cd5379ad15f8e28b8465d553",
+      "destination": "归档/2026-11-13/OTA构建零散资料/历史脚本/record_maintenance_progress_20261104.py",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/register_download.py",
+      "name": "register_download.py",
+      "bytes": 4661,
+      "mtime_ns": 1793263358571478900,
+      "sha256": "035ec13badf1a1ac1ca73b2b0953ee3847c8a24759754428d445c26f7b6befb8",
+      "destination": "归档/2026-11-13/OTA构建零散资料/历史脚本/register_download.py",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/register_integration_query.py",
+      "name": "register_integration_query.py",
+      "bytes": 3375,
+      "mtime_ns": 1793582182958470300,
+      "sha256": "1c732611159962de8de1e3ce12b5443657c5f7451fbd74ac6ff02066fc12bd01",
+      "destination": "归档/2026-11-13/OTA构建零散资料/历史脚本/register_integration_query.py",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/register_query.py",
+      "name": "register_query.py",
+      "bytes": 4797,
+      "mtime_ns": 1793325291445218800,
+      "sha256": "49c4fa4cea583179833bf6b1928eab19af90093cc44cf50243d38b30eff4aada",
+      "destination": "归档/2026-11-13/OTA构建零散资料/历史脚本/register_query.py",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/register_query_package.py",
+      "name": "register_query_package.py",
+      "bytes": 2268,
+      "mtime_ns": 1793326445851846900,
+      "sha256": "97d1e037bba67c11d6c4a21fb5d84a7e0d31557bef7e91a68b5cd69f16bed6e0",
+      "destination": "归档/2026-11-13/OTA构建零散资料/历史脚本/register_query_package.py",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/register_storage.py",
+      "name": "register_storage.py",
+      "bytes": 3875,
+      "mtime_ns": 1793324105116086000,
+      "sha256": "d733026b99bb3e179f6673f821ae577987e0fb434c9876b2eabac316555900ca",
+      "destination": "归档/2026-11-13/OTA构建零散资料/历史脚本/register_storage.py",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/register_tcp_resources.py",
+      "name": "register_tcp_resources.py",
+      "bytes": 2506,
+      "mtime_ns": 1793322694317033600,
+      "sha256": "9b9070564775c66fb770e81bad54b36a02c30df18b70e2883e1a28f14350aad2",
+      "destination": "归档/2026-11-13/OTA构建零散资料/历史脚本/register_tcp_resources.py",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/register_tcp_tools.py",
+      "name": "register_tcp_tools.py",
+      "bytes": 3952,
+      "mtime_ns": 1793266221760765300,
+      "sha256": "a10fd536cba1027ae8578a6bf1e9a90ad35a9ef2b71a2f7f738563db20ea7ba2",
+      "destination": "归档/2026-11-13/OTA构建零散资料/历史脚本/register_tcp_tools.py",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/register_worker.py",
+      "name": "register_worker.py",
+      "bytes": 3358,
+      "mtime_ns": 1793323050503624300,
+      "sha256": "81a2e7b4523efb29cbf422913a65f2c02f096e16401564d7cdd8af818dfba9c1",
+      "destination": "归档/2026-11-13/OTA构建零散资料/历史脚本/register_worker.py",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/resolve_5551_merge.py",
+      "name": "resolve_5551_merge.py",
+      "bytes": 545,
+      "mtime_ns": 1793343280905583500,
+      "sha256": "c8d9019ce08557bae5c3e1793de522e053dc333940613d6389cf913acacd9c2b",
+      "destination": "归档/2026-11-13/OTA构建零散资料/历史脚本/resolve_5551_merge.py",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/resume_migrated_20261102.py",
+      "name": "resume_migrated_20261102.py",
+      "bytes": 2000,
+      "mtime_ns": 1793585759336996800,
+      "sha256": "c01f9dd71048f27dc7421c17764c0d7fb01d8704be15e990c685c15fa1a41aea",
+      "destination": "归档/2026-11-13/OTA构建零散资料/历史脚本/resume_migrated_20261102.py",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/rk-query-only-release.zip",
+      "name": "rk-query-only-release.zip",
+      "bytes": 10293,
+      "mtime_ns": 1793599378772202400,
+      "sha256": "8aba7669e3861138117dacbb9eb5930d115a3855c9fefcde39517b4601ac5c88",
+      "destination": "归档/2026-11-13/OTA构建零散资料/历史压缩包/rk-query-only-release.zip",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/rotation-validity-watch-start-20261106.txt",
+      "name": "rotation-validity-watch-start-20261106.txt",
+      "bytes": 1044,
+      "mtime_ns": 1793952896651348500,
+      "sha256": "b3364f7d7839903bcdf4241b39bae7ae353a57a75ed392c1efff4a890bc389e6",
+      "destination": "归档/2026-11-13/OTA构建零散资料/其他记录/rotation-validity-watch-start-20261106.txt",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/seal_normal_query.py",
+      "name": "seal_normal_query.py",
+      "bytes": 3614,
+      "mtime_ns": 1793582386359177200,
+      "sha256": "59c93f70e6e93881ed790d46180fbe4655c7a6a6269ceb5d6031c1bcfd41dd92",
+      "destination": "归档/2026-11-13/OTA构建零散资料/历史脚本/seal_normal_query.py",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/seal_query_bundle.py",
+      "name": "seal_query_bundle.py",
+      "bytes": 4044,
+      "mtime_ns": 1793326618676815700,
+      "sha256": "525a1615004d3132576fa0b4cd50ca84bf48df838e1295743fba3bf2ee1156fe",
+      "destination": "归档/2026-11-13/OTA构建零散资料/历史脚本/seal_query_bundle.py",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/source-8d0d7a4.zip",
+      "name": "source-8d0d7a4.zip",
+      "bytes": 21317854,
+      "mtime_ns": 1793945969019281600,
+      "sha256": "317123e0a767b9da211da399d9f8c134de2c295dc09eb9cd5c9493a6bde564c5",
+      "destination": "归档/2026-11-13/OTA构建零散资料/历史压缩包/source-8d0d7a4.zip",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/source-b726258.zip",
+      "name": "source-b726258.zip",
+      "bytes": 21995688,
+      "mtime_ns": 1794296097173713200,
+      "sha256": "70afaf320e8bd125218f9f6ac14fe8ca983a238b3c82ddfd2599c8b10a41e16c",
+      "destination": "归档/2026-11-13/OTA构建零散资料/历史压缩包/source-b726258.zip",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/source-ec08ff4.zip",
+      "name": "source-ec08ff4.zip",
+      "bytes": 21856370,
+      "mtime_ns": 1794281711915604500,
+      "sha256": "b0b144006e6760a1361db7c1c5fd9b2c8e5484fcfdabc5d4061915107ad3ff44",
+      "destination": "归档/2026-11-13/OTA构建零散资料/历史压缩包/source-ec08ff4.zip",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/source-fdc8254.zip",
+      "name": "source-fdc8254.zip",
+      "bytes": 22310951,
+      "mtime_ns": 1794358752303476800,
+      "sha256": "099abe54fcecec84f62bf2c973fa5f90da6b3cefafc0b307686fb90736dd0d1d",
+      "destination": "归档/2026-11-13/OTA构建零散资料/历史压缩包/source-fdc8254.zip",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/unpack_query_rebuild.py",
+      "name": "unpack_query_rebuild.py",
+      "bytes": 610,
+      "mtime_ns": 1793326790921321100,
+      "sha256": "01748a3d1e72b5dc1df9783d6a66fa8650a486151f64bf9fb5982af3529fe3ad",
+      "destination": "归档/2026-11-13/OTA构建零散资料/历史脚本/unpack_query_rebuild.py",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/update_maintenance_docs.py",
+      "name": "update_maintenance_docs.py",
+      "bytes": 8501,
+      "mtime_ns": 1793756186455757400,
+      "sha256": "551b721d3a588915d876daa67e34a67fc41b2ef631729fcf88404cee934ce8b1",
+      "destination": "归档/2026-11-13/OTA构建零散资料/历史脚本/update_maintenance_docs.py",
+      "moved": true
+    },
+    {
+      "source": "firmware-ota/build/update_maintenance_registry.py",
+      "name": "update_maintenance_registry.py",
+      "bytes": 3707,
+      "mtime_ns": 1793755976372264400,
+      "sha256": "d96a7fb7eb40e2b25224e52cfbbee3012779fa8e4d0600ac3b7eccca7e044bb9",
+      "destination": "归档/2026-11-13/OTA构建零散资料/历史脚本/update_maintenance_registry.py",
+      "moved": true
+    }
+  ]
+}

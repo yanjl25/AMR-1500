@@ -1,0 +1,41 @@
+{
+  "date": "2026-11-13",
+  "scope": "Offline workspace organization only; no target/RK operations or firmware C/H changes",
+  "archived_files": 322,
+  "archived_bytes": 393757069,
+  "loose_build_files_before": 692,
+  "loose_build_files_after": 370,
+  "independent_postarchive_check": "归档后独立核验.json",
+  "host_tests": {
+    "passed": 96,
+    "failed": 0,
+    "log": "host-ctest.log"
+  },
+  "storage_unit_cases": 11,
+  "sdk": {
+    "files_verified": 2123,
+    "interface_version": 401
+  },
+  "inventory": {
+    "path": "../docs/存储目录清单.json",
+    "directories": 350,
+    "manifest_statuses": {
+      "PASS": 34,
+      "unrecognized_file_map_not_verified": 34
+    },
+    "files_sha256_checked": 64350,
+    "stat_errors": 0
+  },
+  "navigation_links_checked": 123,
+  "navigation_missing": [],
+  "limitations": [
+    "Payloads stay in local workspace archive; Git stores only index/audit records.",
+    "Known readable text and process references only; dynamic paths and ZIP internals not interpreted.",
+    "34 descriptive/unsupported-schema manifests registered but not checksum-certified.",
+    "Logical file lengths are neither allocated space nor reclaimed space."
+  ],
+  "initial_diagnostics": [
+    "Initial plan stopped on WSL reparse link before moves; generalized reparse skipping tested.",
+    "Legacy delivery keys assumed root firmware paths; actual firmware/ payload SHA matched, resolver corrected without modifying sealed bundle."
+  ]
+}

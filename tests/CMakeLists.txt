@@ -409,6 +409,7 @@ endforeach()
 # interpreter must fail configuration rather than silently omit these checks.
 find_package(Python3 COMPONENTS Interpreter REQUIRED)
 add_test(NAME tool_layout COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/test_tool_layout.py)
+add_test(NAME storage_catalog COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/test_storage_catalog.py)
 if(NOT MSVC)
     add_test(NAME ota_gate_capture COMMAND ${Python3_EXECUTABLE}
         ${CMAKE_CURRENT_SOURCE_DIR}/test_ota_gate_capture.py ${CMAKE_C_COMPILER})
