@@ -16,7 +16,8 @@ int main(void)
     assert(amr_rotate_action_init(&rotate,&amr_rotate_config.action,1,0)==AMR_OK);
     assert(lift.config.max_speed==20000 && rotate.config.max_speed==180000000);
     assert(lift.config.max_feedback_speed==30000 && rotate.config.max_feedback_speed==216000000);
-    assert(lift.config.home_fast_speed==1000 && rotate.config.scan_speed==5000000);
+    assert(lift.config.home_fast_speed==5000 && rotate.config.scan_speed==5000000);
+    assert(lift.config.home_fine_speed==500 && lift.config.home_exit_speed==500);
     cmd_snapshot_init();amr_velocity_topics_init();amr_velocity_topics_set_online(true);
     amr_velocity_topics_ready(true,VT_REJECT_NONE,1000);
     amr_chassis_init();

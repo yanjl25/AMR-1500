@@ -12,6 +12,8 @@ int main(void)
     assert(AMR_HOST_COMMAND_CALLBACK_ENABLED);
     lift_runtime_config_t actual=amr_lift_config;
     lift_runtime_config_t reference=*rk_validated_lift_reference();
+    assert(actual.action.home_fast_speed==5000 && reference.action.home_fast_speed==1000);
+    reference.action.home_fast_speed=5000; /* Explicit 2026-11-13 user change only. */
     assert(memcmp(actual.action.height_map,reference.action.height_map,
                   sizeof(*actual.action.height_map))==0);
     actual.action.height_map=NULL;reference.action.height_map=NULL;

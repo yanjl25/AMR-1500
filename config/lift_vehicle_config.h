@@ -18,7 +18,7 @@ static const lift_runtime_config_t amr_lift_config = {
         .minimum=0,.maximum=72000,.zero_offset=0,.max_speed=AMR_LIFT_MAX_SPEED_UM_S,
         .limit_reference_enabled=true,.overtravel_margin=10000,
         .acceleration=2000,.deceleration=5000,
-        .home_fast_speed=1000,.home_fine_speed=500,.home_exit_speed=500,
+        .home_fast_speed=5000,.home_fine_speed=500,.home_exit_speed=500,
         .home_max_travel=82000,.home_exit_max_travel=3000,.home_fine_max_travel=3000,
         .home_exit_clearance=500,.position_tolerance=10000,.position_stop_window=200,
         .home_tolerance=500,.standstill_speed=10,
