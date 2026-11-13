@@ -1,0 +1,1682 @@
+{
+  "date": "2026-11-13",
+  "source_commit": "a3c6759f70fbc791feceb72fc647349ef377637d",
+  "main_commit": "f93bfbf73ea3f2e811e281f1416d58263965d076",
+  "scope": "Selected vehicle geometry, motion, calibration, timing, communications and protected engineering parameters; not all firmware constants. Exact source expressions, not preprocessed values, current live settings or requirements approval.",
+  "runtime_parameters_modified": false,
+  "files": [
+    {
+      "path": "app/tasks.c",
+      "sha256": "415746a17e5d1b0ee575a12d43bf2b5759abe5ca561928bb0a9fa2cd7d3b276c",
+      "lines": 4855,
+      "same_as_main_working_file": false
+    },
+    {
+      "path": "interfaces/chassis_control.h",
+      "sha256": "e0fb78982a65b92152a7bbca2ba7ec951f724f5d82d06c944aae46111bf7776f",
+      "lines": 238,
+      "same_as_main_working_file": true
+    },
+    {
+      "path": "interfaces/cmd_arbiter.h",
+      "sha256": "03789b94a2b4faeb95674b30b067d01bcd70948c51aea44b21e5d3a2a1c6d55d",
+      "lines": 90,
+      "same_as_main_working_file": false
+    },
+    {
+      "path": "config/lift_vehicle_config.h",
+      "sha256": "700e9ca185851719f1e96f85e62678841ebae641722385b390fee3b2b29d1870",
+      "lines": 42,
+      "same_as_main_working_file": false
+    },
+    {
+      "path": "config/lift_config.h",
+      "sha256": "bc8f73a791adb3343b463876f7507aa7b1c4ca5d8281ff8df99d5187c65e474f",
+      "lines": 35,
+      "same_as_main_working_file": true
+    },
+    {
+      "path": "config/rotate_config.h",
+      "sha256": "03b6fc2ef20dd27beff1dbed4151ec6de3da2953107bc8111fe3d27415d3abf9",
+      "lines": 39,
+      "same_as_main_working_file": true
+    },
+    {
+      "path": "config/mechanism_speed_limits.h",
+      "sha256": "a9a3399a222254f68acfebae32efc0c1de088c63a0c2f0e7d7177fe248ac4475",
+      "lines": 11,
+      "same_as_main_working_file": true
+    },
+    {
+      "path": "config/velocity_topic_config.h",
+      "sha256": "2d4cb0ca9dda7f13dcedb700c03728dad725ed3cf69cf91a329e8cbb404921aa",
+      "lines": 20,
+      "same_as_main_working_file": true
+    },
+    {
+      "path": "config/lift_commission_config.h",
+      "sha256": "a2651dec9a1f39ba0d0bee7835e8b28d0b5788d308cfb3a2b3dc18005d6a5e68",
+      "lines": 28,
+      "same_as_main_working_file": true
+    },
+    {
+      "path": "config/lift_extended_commission_config.h",
+      "sha256": "ed2b2d462038b150b8ec2798e4d30b5c292d887436b76d71981fdbbe2c16ba30",
+      "lines": 27,
+      "same_as_main_working_file": true
+    },
+    {
+      "path": "config/lift_height_commission_config.h",
+      "sha256": "bd6e9a6a11b05db4d5ad49c933484af9170169b6cf72dcf591c91552cd525a3d",
+      "lines": 75,
+      "same_as_main_working_file": true
+    },
+    {
+      "path": "cmake/rk-velocity-topics.cmake",
+      "sha256": "9baa1a9dda479ca321da4aaa84cb424352165f1aba714fa03ab7cab742370dea",
+      "lines": 12,
+      "same_as_main_working_file": false
+    },
+    {
+      "path": "cmake/rk-integration.cmake",
+      "sha256": "491939c192d65612ebb9b092969a36b31ceb8ae097b3d1c29351693818710312",
+      "lines": 21,
+      "same_as_main_working_file": true
+    },
+    {
+      "path": "cmake/rk-velocity-raised-speed.cmake",
+      "sha256": "55e512968fc816f107db6d1ea3068e8b3d440e78b73f55b031b67fb688af417f",
+      "lines": 4,
+      "same_as_main_working_file": true
+    },
+    {
+      "path": "interfaces/velocity_topics.h",
+      "sha256": "1c9ed5edf0b14febdd8fa82801c92294cee1807236005861da0e70a8994603e0",
+      "lines": 40,
+      "same_as_main_working_file": false
+    },
+    {
+      "path": "interfaces/cmd_snapshot.h",
+      "sha256": "e4ea7cc649b68eb900e926873a7477bf798008a36a8f7b39ea61d801558974c8",
+      "lines": 132,
+      "same_as_main_working_file": false
+    },
+    {
+      "path": "config/motor_stop_config.h",
+      "sha256": "7ccdc6fa5f7ffc4b1f9002f0d355cb8b41d273a50a4ab32851abec8eaab72969",
+      "lines": 9,
+      "same_as_main_working_file": true
+    },
+    {
+      "path": "config/wheel_odom_config.h",
+      "sha256": "b931825ad5b57215e5af4595b4d55b9d9dc043847c8a2d3d0fd9d38725c05d59",
+      "lines": 15,
+      "same_as_main_working_file": true
+    },
+    {
+      "path": "config/agent_link_config.h",
+      "sha256": "cf8509f9461b1b92a8a42ba1bc34f2322e804bb03cecde1efa6a21f016744e3d",
+      "lines": 10,
+      "same_as_main_working_file": false
+    },
+    {
+      "path": "services/update/ota_stationary.c",
+      "sha256": "479d13a665cd7a7d8ff9a4dc23fb06234f6be49d71265aeb70c0eca3f7e78723",
+      "lines": 93,
+      "same_as_main_working_file": false
+    },
+    {
+      "path": "services/snapshot/drive_odometry.c",
+      "sha256": "e4bb4ecc3fb38e132f8f11b248b923abc3d5c97e7651381756d455c656239325",
+      "lines": 111,
+      "same_as_main_working_file": true
+    },
+    {
+      "path": "control/mechanism/lift_runtime.c",
+      "sha256": "9147a78edf4f835c4ab51a9c7bf61501e5d24784daa829bd27b9cf95dc7af730",
+      "lines": 294,
+      "same_as_main_working_file": true
+    },
+    {
+      "path": "control/mechanism/rotate_runtime.c",
+      "sha256": "62700eecc930d3ffafb2cc49981d33849397ba58fa19192af6a201f9cc338baa",
+      "lines": 234,
+      "same_as_main_working_file": true
+    },
+    {
+      "path": "interfaces/motor_device.h",
+      "sha256": "53c5423283e2406006e601643f27c84420e09687f85c5be991dd1695ab0c800f",
+      "lines": 316,
+      "same_as_main_working_file": true
+    },
+    {
+      "path": "drivers/motor/motor_device.c",
+      "sha256": "4144245ac6da2f5776e771c1e55b0f5790ffea09f3871901800c4cdc763426bc",
+      "lines": 1488,
+      "same_as_main_working_file": false
+    },
+    {
+      "path": "interfaces/safety_channel.h",
+      "sha256": "783fdeca3959897183e6603d4fff42cea7febe6b2b31234b23a725cd9dcffe48",
+      "lines": 122,
+      "same_as_main_working_file": true
+    },
+    {
+      "path": "services/safety/safety_channel.c",
+      "sha256": "6b945f01d1cf391663ce07e9cb47434f3f46510b0a35b2185bfd5bf63b14774f",
+      "lines": 182,
+      "same_as_main_working_file": true
+    },
+    {
+      "path": "drivers/bms/bms_client.c",
+      "sha256": "23ea4465454dd985e25de741aac833c1ba4fc9a21065fb30d04a3782d633cb64",
+      "lines": 156,
+      "same_as_main_working_file": true
+    },
+    {
+      "path": "interfaces/bms_tcp.h",
+      "sha256": "9b97f03c3681a016f3154bcc5d087b986d06d4f379bec41625247d68a8396ddf",
+      "lines": 9,
+      "same_as_main_working_file": true
+    },
+    {
+      "path": "app/net.c",
+      "sha256": "e11546a2a4972d15625637d9d7d080a96b2f52c5c72d547ec425005e631e5bb2",
+      "lines": 310,
+      "same_as_main_working_file": true
+    },
+    {
+      "path": "services/task_table/task_table.c",
+      "sha256": "405de21df782808062aa0bf732e3b25bceae2b08af51c48d5da4dc995d71eb85",
+      "lines": 113,
+      "same_as_main_working_file": true
+    },
+    {
+      "path": "app/main.c",
+      "sha256": "efe2c4f09e09764c2298a3b4ed0c2ccce810b5920ff42c09472423c897e59200",
+      "lines": 424,
+      "same_as_main_working_file": false
+    },
+    {
+      "path": "interfaces/ota_update.h",
+      "sha256": "df9cb33823bafa40277f2fc56af8fb0ea911fed4a2ee850c81810211749b1004",
+      "lines": 108,
+      "same_as_main_working_file": false
+    }
+  ],
+  "source_expressions": [
+    {
+      "path": "app/tasks.c",
+      "line": 4619,
+      "source": ".timing={.io_ttl_us=100000u,.drive_ttl_us=1500000u,.hold_ttl_us=100000u,"
+    },
+    {
+      "path": "app/tasks.c",
+      "line": 4620,
+      "source": ".bms_ttl_us=3000000u,.debounce_us=50000u,.reset_timeout_us=1000000u}};"
+    },
+    {
+      "path": "app/tasks.c",
+      "line": 4703,
+      "source": "mp.measured         = true;    /* ⚠️ 仅台架 */"
+    },
+    {
+      "path": "app/tasks.c",
+      "line": 4726,
+      "source": "p.wheel_radius = 100;"
+    },
+    {
+      "path": "app/tasks.c",
+      "line": 4727,
+      "source": "p.track_width  = 785;"
+    },
+    {
+      "path": "app/tasks.c",
+      "line": 4728,
+      "source": "p.gear_num     = 227u;      /* 驱动轴 → 轮（实测；**不是**铭牌的电机→轮 15） */"
+    },
+    {
+      "path": "app/tasks.c",
+      "line": 4729,
+      "source": "p.gear_den     = 100u;"
+    },
+    {
+      "path": "app/tasks.c",
+      "line": 4730,
+      "source": "p.measured     = true;"
+    },
+    {
+      "path": "interfaces/chassis_control.h",
+      "line": 43,
+      "source": "#define AMR_CHASSIS_WHEELS 2u       /**< 左、右 */"
+    },
+    {
+      "path": "interfaces/chassis_control.h",
+      "line": 44,
+      "source": "#define AMR_CHASSIS_LEFT   0u"
+    },
+    {
+      "path": "interfaces/chassis_control.h",
+      "line": 45,
+      "source": "#define AMR_CHASSIS_RIGHT  1u"
+    },
+    {
+      "path": "interfaces/chassis_control.h",
+      "line": 66,
+      "source": "#define AMR_CHASSIS_DRIVE_LIMIT  87394476   /* 5001 rpm 上限 × 17,476 */"
+    },
+    {
+      "path": "interfaces/chassis_control.h",
+      "line": 69,
+      "source": "#define AMR_CHASSIS_INC_PER_REV  65536"
+    },
+    {
+      "path": "interfaces/chassis_control.h",
+      "line": 90,
+      "source": "#define AMR_CHASSIS_INC_PER_RPM  17942"
+    },
+    {
+      "path": "interfaces/chassis_control.h",
+      "line": 91,
+      "source": "#define AMR_CHASSIS_TWO_PI_MILLI 6283"
+    },
+    {
+      "path": "interfaces/chassis_control.h",
+      "line": 100,
+      "source": "#define AMR_CHASSIS_MAX_LINEAR_MM_S     800"
+    },
+    {
+      "path": "interfaces/chassis_control.h",
+      "line": 103,
+      "source": "#define AMR_CHASSIS_MAX_ANGULAR_MRAD_S  2000"
+    },
+    {
+      "path": "interfaces/cmd_arbiter.h",
+      "line": 43,
+      "source": "#define AMR_ARBITER_ACCEL_MM_S2        500"
+    },
+    {
+      "path": "interfaces/cmd_arbiter.h",
+      "line": 44,
+      "source": "#define AMR_ARBITER_DECEL_MM_S2        500"
+    },
+    {
+      "path": "interfaces/cmd_arbiter.h",
+      "line": 47,
+      "source": "#define AMR_ARBITER_ALPHA_MRAD_S2     1000"
+    },
+    {
+      "path": "interfaces/cmd_arbiter.h",
+      "line": 48,
+      "source": "#define AMR_ARBITER_ALPHA_DEC_MRAD_S2 1500"
+    },
+    {
+      "path": "interfaces/cmd_arbiter.h",
+      "line": 58,
+      "source": "#define AMR_ARBITER_DT_MAX_US        50000u"
+    },
+    {
+      "path": "config/lift_vehicle_config.h",
+      "line": 1,
+      "source": "#ifndef AMR_LIFT_VEHICLE_CONFIG_H"
+    },
+    {
+      "path": "config/lift_vehicle_config.h",
+      "line": 9,
+      "source": ".count=6,.negative_encoder_margin=500,"
+    },
+    {
+      "path": "config/lift_vehicle_config.h",
+      "line": 10,
+      "source": ".points={{0,0},{INT64_C(245772)*5288/65536,24000},"
+    },
+    {
+      "path": "config/lift_vehicle_config.h",
+      "line": 17,
+      "source": ".action={.calibrated=true,.home_active_edge=true,"
+    },
+    {
+      "path": "config/lift_vehicle_config.h",
+      "line": 18,
+      "source": ".minimum=0,.maximum=72000,.zero_offset=0,.max_speed=AMR_LIFT_MAX_SPEED_UM_S,"
+    },
+    {
+      "path": "config/lift_vehicle_config.h",
+      "line": 19,
+      "source": ".limit_reference_enabled=true,.overtravel_margin=10000,"
+    },
+    {
+      "path": "config/lift_vehicle_config.h",
+      "line": 20,
+      "source": ".acceleration=2000,.deceleration=5000,"
+    },
+    {
+      "path": "config/lift_vehicle_config.h",
+      "line": 21,
+      "source": ".home_fast_speed=5000,.home_fine_speed=500,.home_exit_speed=500,"
+    },
+    {
+      "path": "config/lift_vehicle_config.h",
+      "line": 22,
+      "source": ".home_max_travel=82000,.home_exit_max_travel=3000,.home_fine_max_travel=3000,"
+    },
+    {
+      "path": "config/lift_vehicle_config.h",
+      "line": 23,
+      "source": ".home_exit_clearance=500,.position_tolerance=10000,.position_stop_window=200,"
+    },
+    {
+      "path": "config/lift_vehicle_config.h",
+      "line": 24,
+      "source": ".home_tolerance=500,.standstill_speed=10,"
+    },
+    {
+      "path": "config/lift_vehicle_config.h",
+      "line": 25,
+      "source": ".feedback_ttl_us=100000,.home_stage_timeout_us=110000000,"
+    },
+    {
+      "path": "config/lift_vehicle_config.h",
+      "line": 26,
+      "source": ".home_exit_timeout_us=15000000,.home_fine_timeout_us=15000000,"
+    },
+    {
+      "path": "config/lift_vehicle_config.h",
+      "line": 27,
+      "source": ".stop_timeout_us=3000000,.debounce_us=20000,.settle_us=200000,"
+    },
+    {
+      "path": "config/lift_vehicle_config.h",
+      "line": 28,
+      "source": ".motion_guard_enabled=true,.motion_min_speed=500,.minimum_progress=50,"
+    },
+    {
+      "path": "config/lift_vehicle_config.h",
+      "line": 29,
+      "source": ".reverse_tolerance=100,.max_feedback_speed=AMR_LIFT_MAX_SPEED_UM_S*3/2,"
+    },
+    {
+      "path": "config/lift_vehicle_config.h",
+      "line": 30,
+      "source": ".startup_grace_us=750000,.progress_window_us=1000000,"
+    },
+    {
+      "path": "config/lift_vehicle_config.h",
+      "line": 31,
+      "source": ".height_map=&amr_lift_measured_height},"
+    },
+    {
+      "path": "config/lift_vehicle_config.h",
+      "line": 32,
+      "source": ".scale={.measured=true,.physical_units_per_rev=5288,.counts_per_rev=65536,"
+    },
+    {
+      "path": "config/lift_vehicle_config.h",
+      "line": 33,
+      "source": ".velocity_units_per_rpm=17942,.positive_drive_sign=-1},"
+    },
+    {
+      "path": "config/lift_vehicle_config.h",
+      "line": 34,
+      "source": ".holding_contract_validated=true,.required_holding_kind=LIFT_HOLD_POWERED_POSITION,"
+    },
+    {
+      "path": "config/lift_vehicle_config.h",
+      "line": 35,
+      "source": "#if AMR_ENABLE_VELOCITY_TOPICS"
+    },
+    {
+      "path": "config/lift_vehicle_config.h",
+      "line": 36,
+      "source": ".recover_output_on_local_reset=true,"
+    },
+    {
+      "path": "config/lift_vehicle_config.h",
+      "line": 37,
+      "source": ".local_home_without_agent=true,"
+    },
+    {
+      "path": "config/lift_vehicle_config.h",
+      "line": 38,
+      "source": "#endif"
+    },
+    {
+      "path": "config/lift_vehicle_config.h",
+      "line": 39,
+      "source": ".powered_hold={.feedback_ttl_us=100000,.status_ttl_us=1500000,"
+    },
+    {
+      "path": "config/lift_vehicle_config.h",
+      "line": 40,
+      "source": ".settle_us=500000,.max_position_span_counts=1223}"
+    },
+    {
+      "path": "config/lift_vehicle_config.h",
+      "line": 42,
+      "source": "#endif"
+    },
+    {
+      "path": "config/lift_config.h",
+      "line": 1,
+      "source": "#ifndef AMR_LIFT_CONFIG_H"
+    },
+    {
+      "path": "config/lift_config.h",
+      "line": 4,
+      "source": "#if defined(AMR_RK_INTEGRATION) && AMR_RK_INTEGRATION"
+    },
+    {
+      "path": "config/lift_config.h",
+      "line": 7,
+      "source": "#if defined(AMR_LIFT_HEIGHT_MAP_BENCH) && AMR_LIFT_HEIGHT_MAP_BENCH"
+    },
+    {
+      "path": "config/lift_config.h",
+      "line": 11,
+      "source": "#else"
+    },
+    {
+      "path": "config/lift_config.h",
+      "line": 13,
+      "source": "#endif"
+    },
+    {
+      "path": "config/lift_config.h",
+      "line": 14,
+      "source": "#else"
+    },
+    {
+      "path": "config/lift_config.h",
+      "line": 22,
+      "source": ".action={.calibrated=false,.home_active_edge=false,"
+    },
+    {
+      "path": "config/lift_config.h",
+      "line": 23,
+      "source": ".minimum=0,.maximum=72000,.max_speed=10000,"
+    },
+    {
+      "path": "config/lift_config.h",
+      "line": 24,
+      "source": ".home_fast_speed=2000,.home_fine_speed=500,.home_exit_speed=1000,"
+    },
+    {
+      "path": "config/lift_config.h",
+      "line": 25,
+      "source": ".position_tolerance=10000,.feedback_ttl_us=100000},"
+    },
+    {
+      "path": "config/lift_config.h",
+      "line": 26,
+      "source": ".scale={.measured=false,.physical_units_per_rev=5360,.counts_per_rev=65536,"
+    },
+    {
+      "path": "config/lift_config.h",
+      "line": 27,
+      "source": ".velocity_units_per_rpm=17942,.positive_drive_sign=-1},"
+    },
+    {
+      "path": "config/lift_config.h",
+      "line": 28,
+      "source": ".holding_contract_validated=false,"
+    },
+    {
+      "path": "config/lift_config.h",
+      "line": 29,
+      "source": ".required_holding_kind=LIFT_HOLD_UNSPECIFIED,"
+    },
+    {
+      "path": "config/lift_config.h",
+      "line": 31,
+      "source": ".powered_hold={.feedback_ttl_us=100000,.status_ttl_us=1500000,"
+    },
+    {
+      "path": "config/lift_config.h",
+      "line": 32,
+      "source": ".settle_us=5000000,.max_position_span_counts=1223}"
+    },
+    {
+      "path": "config/lift_config.h",
+      "line": 34,
+      "source": "#endif"
+    },
+    {
+      "path": "config/lift_config.h",
+      "line": 35,
+      "source": "#endif"
+    },
+    {
+      "path": "config/rotate_config.h",
+      "line": 1,
+      "source": "#ifndef AMR_ROTATE_CONFIG_H"
+    },
+    {
+      "path": "config/rotate_config.h",
+      "line": 5,
+      "source": "#ifndef AMR_ROTATE_MOTION_ENABLED"
+    },
+    {
+      "path": "config/rotate_config.h",
+      "line": 7,
+      "source": "#endif"
+    },
+    {
+      "path": "config/rotate_config.h",
+      "line": 8,
+      "source": "#ifndef AMR_STARTUP_READONLY"
+    },
+    {
+      "path": "config/rotate_config.h",
+      "line": 10,
+      "source": "#endif"
+    },
+    {
+      "path": "config/rotate_config.h",
+      "line": 11,
+      "source": "#ifndef AMR_ROTATE_AUTO_HOME"
+    },
+    {
+      "path": "config/rotate_config.h",
+      "line": 13,
+      "source": "#endif"
+    },
+    {
+      "path": "config/rotate_config.h",
+      "line": 17,
+      "source": ".action={.calibrated=true,.max_speed=AMR_ROTATE_MAX_SPEED_UDEG_S,"
+    },
+    {
+      "path": "config/rotate_config.h",
+      "line": 18,
+      "source": ".acceleration=100000000,.deceleration=100000000,"
+    },
+    {
+      "path": "config/rotate_config.h",
+      "line": 19,
+      "source": ".scan_speed=5000000,.exit_speed=5000000,.exit_clearance=500000,"
+    },
+    {
+      "path": "config/rotate_config.h",
+      "line": 20,
+      "source": ".window_min=200000,.window_max=180000000,.search_max=450000000,.exit_max=180000000,"
+    },
+    {
+      "path": "config/rotate_config.h",
+      "line": 21,
+      "source": ".position_tolerance=3000000,.stop_window=300000,"
+    },
+    {
+      "path": "config/rotate_config.h",
+      "line": 22,
+      "source": ".minimum_progress=200000,.reverse_tolerance=2000000,.max_feedback_speed=AMR_ROTATE_MAX_SPEED_UDEG_S/5*6,"
+    },
+    {
+      "path": "config/rotate_config.h",
+      "line": 23,
+      "source": ".feedback_ttl_us=100000,.settle_us=300000,.stop_timeout_us=5000000,"
+    },
+    {
+      "path": "config/rotate_config.h",
+      "line": 24,
+      "source": ".progress_window_us=1000000,.startup_grace_us=750000},"
+    },
+    {
+      "path": "config/rotate_config.h",
+      "line": 25,
+      "source": ".motion_enabled=AMR_ROTATE_MOTION_ENABLED!=0,"
+    },
+    {
+      "path": "config/rotate_config.h",
+      "line": 26,
+      "source": ".auto_home=AMR_STARTUP_READONLY==0 && AMR_ROTATE_AUTO_HOME!=0,"
+    },
+    {
+      "path": "config/rotate_config.h",
+      "line": 27,
+      "source": ".counts_per_turn=2312536,"
+    },
+    {
+      "path": "config/rotate_config.h",
+      "line": 28,
+      "source": "#if AMR_ENABLE_VELOCITY_TOPICS"
+    },
+    {
+      "path": "config/rotate_config.h",
+      "line": 29,
+      "source": ".recover_output_on_local_reset=true,"
+    },
+    {
+      "path": "config/rotate_config.h",
+      "line": 30,
+      "source": ".local_home_without_agent=true,"
+    },
+    {
+      "path": "config/rotate_config.h",
+      "line": 31,
+      "source": "#endif"
+    },
+    {
+      "path": "config/rotate_config.h",
+      "line": 34,
+      "source": ".scale={.measured=true,.physical_units_per_rev=10202,.counts_per_rev=65536,"
+    },
+    {
+      "path": "config/rotate_config.h",
+      "line": 35,
+      "source": ".velocity_units_per_rpm=17942,.positive_drive_sign=-1},"
+    },
+    {
+      "path": "config/rotate_config.h",
+      "line": 36,
+      "source": ".powered_hold={.feedback_ttl_us=100000,.status_ttl_us=1500000,"
+    },
+    {
+      "path": "config/rotate_config.h",
+      "line": 37,
+      "source": ".settle_us=500000,.max_position_span_counts=321}"
+    },
+    {
+      "path": "config/rotate_config.h",
+      "line": 39,
+      "source": "#endif"
+    },
+    {
+      "path": "config/mechanism_speed_limits.h",
+      "line": 6,
+      "source": "#define AMR_LIFT_MAX_SPEED_UM_S 10000"
+    },
+    {
+      "path": "config/mechanism_speed_limits.h",
+      "line": 9,
+      "source": "#define AMR_ROTATE_MAX_SPEED_UDEG_S 100000000"
+    },
+    {
+      "path": "config/velocity_topic_config.h",
+      "line": 6,
+      "source": "#define AMR_VT_CHASSIS_MM_S AMR_CHASSIS_MAX_LINEAR_MM_S"
+    },
+    {
+      "path": "config/velocity_topic_config.h",
+      "line": 8,
+      "source": "#define AMR_VT_CHASSIS_MM_S 1000"
+    },
+    {
+      "path": "config/velocity_topic_config.h",
+      "line": 10,
+      "source": "#define AMR_VT_CHASSIS_MM_S 100"
+    },
+    {
+      "path": "config/velocity_topic_config.h",
+      "line": 13,
+      "source": "#define AMR_VT_CHASSIS_MRAD_S AMR_CHASSIS_MAX_ANGULAR_MRAD_S"
+    },
+    {
+      "path": "config/velocity_topic_config.h",
+      "line": 15,
+      "source": "#define AMR_VT_CHASSIS_MRAD_S 200"
+    },
+    {
+      "path": "config/velocity_topic_config.h",
+      "line": 17,
+      "source": "#define AMR_VT_LIFT_UM_S AMR_LIFT_MAX_SPEED_UM_S"
+    },
+    {
+      "path": "config/velocity_topic_config.h",
+      "line": 18,
+      "source": "#define AMR_VT_ROTATE_UDEG_S AMR_ROTATE_MAX_SPEED_UDEG_S"
+    },
+    {
+      "path": "config/velocity_topic_config.h",
+      "line": 19,
+      "source": "#define AMR_VT_MECHANISM_PUBLISH_MS 50u"
+    },
+    {
+      "path": "config/lift_commission_config.h",
+      "line": 1,
+      "source": "#ifndef AMR_LIFT_COMMISSION_CONFIG_H"
+    },
+    {
+      "path": "config/lift_commission_config.h",
+      "line": 9,
+      "source": ".action={.calibrated=true,.home_active_edge=true,"
+    },
+    {
+      "path": "config/lift_commission_config.h",
+      "line": 10,
+      "source": ".minimum=0,.maximum=5000,.zero_offset=0,.max_speed=500,"
+    },
+    {
+      "path": "config/lift_commission_config.h",
+      "line": 11,
+      "source": ".acceleration=500,.deceleration=1000,"
+    },
+    {
+      "path": "config/lift_commission_config.h",
+      "line": 12,
+      "source": ".home_fast_speed=500,.home_fine_speed=500,.home_exit_speed=500,"
+    },
+    {
+      "path": "config/lift_commission_config.h",
+      "line": 13,
+      "source": ".home_max_travel=5000,.home_exit_max_travel=3000,.home_fine_max_travel=3000,"
+    },
+    {
+      "path": "config/lift_commission_config.h",
+      "line": 14,
+      "source": ".home_exit_clearance=500,.position_tolerance=500,.position_stop_window=200,"
+    },
+    {
+      "path": "config/lift_commission_config.h",
+      "line": 15,
+      "source": ".home_tolerance=500,.standstill_speed=10,"
+    },
+    {
+      "path": "config/lift_commission_config.h",
+      "line": 16,
+      "source": ".feedback_ttl_us=100000,.home_stage_timeout_us=15000000,"
+    },
+    {
+      "path": "config/lift_commission_config.h",
+      "line": 17,
+      "source": ".home_exit_timeout_us=8000000,.home_fine_timeout_us=8000000,"
+    },
+    {
+      "path": "config/lift_commission_config.h",
+      "line": 18,
+      "source": ".stop_timeout_us=3000000,.debounce_us=20000,.settle_us=200000,"
+    },
+    {
+      "path": "config/lift_commission_config.h",
+      "line": 19,
+      "source": ".motion_guard_enabled=true,.motion_min_speed=500,.minimum_progress=50,"
+    },
+    {
+      "path": "config/lift_commission_config.h",
+      "line": 20,
+      "source": ".reverse_tolerance=100,.max_feedback_speed=1500,"
+    },
+    {
+      "path": "config/lift_commission_config.h",
+      "line": 21,
+      "source": ".startup_grace_us=750000,.progress_window_us=1000000},"
+    },
+    {
+      "path": "config/lift_commission_config.h",
+      "line": 22,
+      "source": ".scale={.measured=true,.physical_units_per_rev=5288,.counts_per_rev=65536,"
+    },
+    {
+      "path": "config/lift_commission_config.h",
+      "line": 23,
+      "source": ".velocity_units_per_rpm=17942,.positive_drive_sign=-1},"
+    },
+    {
+      "path": "config/lift_commission_config.h",
+      "line": 24,
+      "source": ".holding_contract_validated=true,.required_holding_kind=LIFT_HOLD_POWERED_POSITION,"
+    },
+    {
+      "path": "config/lift_commission_config.h",
+      "line": 25,
+      "source": ".powered_hold={.feedback_ttl_us=100000,.status_ttl_us=1500000,"
+    },
+    {
+      "path": "config/lift_commission_config.h",
+      "line": 26,
+      "source": ".settle_us=500000,.max_position_span_counts=1223}"
+    },
+    {
+      "path": "config/lift_commission_config.h",
+      "line": 28,
+      "source": "#endif"
+    },
+    {
+      "path": "config/lift_extended_commission_config.h",
+      "line": 1,
+      "source": "#ifndef AMR_LIFT_EXTENDED_COMMISSION_CONFIG_H"
+    },
+    {
+      "path": "config/lift_extended_commission_config.h",
+      "line": 8,
+      "source": ".action={.calibrated=true,.home_active_edge=true,"
+    },
+    {
+      "path": "config/lift_extended_commission_config.h",
+      "line": 9,
+      "source": ".minimum=0,.maximum=65000,.zero_offset=0,.max_speed=10000,"
+    },
+    {
+      "path": "config/lift_extended_commission_config.h",
+      "line": 10,
+      "source": ".acceleration=2000,.deceleration=5000,"
+    },
+    {
+      "path": "config/lift_extended_commission_config.h",
+      "line": 11,
+      "source": ".home_fast_speed=2000,.home_fine_speed=500,.home_exit_speed=500,"
+    },
+    {
+      "path": "config/lift_extended_commission_config.h",
+      "line": 12,
+      "source": ".home_max_travel=72000,.home_exit_max_travel=3000,.home_fine_max_travel=3000,"
+    },
+    {
+      "path": "config/lift_extended_commission_config.h",
+      "line": 13,
+      "source": ".home_exit_clearance=500,.position_tolerance=10000,.position_stop_window=200,"
+    },
+    {
+      "path": "config/lift_extended_commission_config.h",
+      "line": 14,
+      "source": ".home_tolerance=500,.standstill_speed=10,"
+    },
+    {
+      "path": "config/lift_extended_commission_config.h",
+      "line": 15,
+      "source": ".feedback_ttl_us=100000,.home_stage_timeout_us=60000000,"
+    },
+    {
+      "path": "config/lift_extended_commission_config.h",
+      "line": 16,
+      "source": ".home_exit_timeout_us=8000000,.home_fine_timeout_us=8000000,"
+    },
+    {
+      "path": "config/lift_extended_commission_config.h",
+      "line": 17,
+      "source": ".stop_timeout_us=3000000,.debounce_us=20000,.settle_us=200000,"
+    },
+    {
+      "path": "config/lift_extended_commission_config.h",
+      "line": 18,
+      "source": ".motion_guard_enabled=true,.motion_min_speed=500,.minimum_progress=50,"
+    },
+    {
+      "path": "config/lift_extended_commission_config.h",
+      "line": 19,
+      "source": ".reverse_tolerance=100,.max_feedback_speed=15000,"
+    },
+    {
+      "path": "config/lift_extended_commission_config.h",
+      "line": 20,
+      "source": ".startup_grace_us=750000,.progress_window_us=1000000},"
+    },
+    {
+      "path": "config/lift_extended_commission_config.h",
+      "line": 21,
+      "source": ".scale={.measured=true,.physical_units_per_rev=5288,.counts_per_rev=65536,"
+    },
+    {
+      "path": "config/lift_extended_commission_config.h",
+      "line": 22,
+      "source": ".velocity_units_per_rpm=17942,.positive_drive_sign=-1},"
+    },
+    {
+      "path": "config/lift_extended_commission_config.h",
+      "line": 23,
+      "source": ".holding_contract_validated=true,.required_holding_kind=LIFT_HOLD_POWERED_POSITION,"
+    },
+    {
+      "path": "config/lift_extended_commission_config.h",
+      "line": 24,
+      "source": ".powered_hold={.feedback_ttl_us=100000,.status_ttl_us=1500000,"
+    },
+    {
+      "path": "config/lift_extended_commission_config.h",
+      "line": 25,
+      "source": ".settle_us=500000,.max_position_span_counts=1223}"
+    },
+    {
+      "path": "config/lift_extended_commission_config.h",
+      "line": 27,
+      "source": "#endif"
+    },
+    {
+      "path": "config/lift_height_commission_config.h",
+      "line": 1,
+      "source": "#ifndef AMR_LIFT_HEIGHT_COMMISSION_CONFIG_H"
+    },
+    {
+      "path": "config/lift_height_commission_config.h",
+      "line": 9,
+      "source": "#if defined(AMR_LIFT_LIMIT_REFERENCE_BENCH) && AMR_LIFT_LIMIT_REFERENCE_BENCH"
+    },
+    {
+      "path": "config/lift_height_commission_config.h",
+      "line": 10,
+      "source": ".count=6,.negative_encoder_margin=500,"
+    },
+    {
+      "path": "config/lift_height_commission_config.h",
+      "line": 11,
+      "source": "#else"
+    },
+    {
+      "path": "config/lift_height_commission_config.h",
+      "line": 12,
+      "source": ".count=5,.negative_encoder_margin=500,"
+    },
+    {
+      "path": "config/lift_height_commission_config.h",
+      "line": 13,
+      "source": "#endif"
+    },
+    {
+      "path": "config/lift_height_commission_config.h",
+      "line": 14,
+      "source": ".points={{0,0},{INT64_C(245772)*5288/65536,24000},"
+    },
+    {
+      "path": "config/lift_height_commission_config.h",
+      "line": 18,
+      "source": "#if defined(AMR_LIFT_LIMIT_REFERENCE_BENCH) && AMR_LIFT_LIMIT_REFERENCE_BENCH"
+    },
+    {
+      "path": "config/lift_height_commission_config.h",
+      "line": 23,
+      "source": "#endif"
+    },
+    {
+      "path": "config/lift_height_commission_config.h",
+      "line": 31,
+      "source": ".action={.calibrated=true,.home_active_edge=true,"
+    },
+    {
+      "path": "config/lift_height_commission_config.h",
+      "line": 32,
+      "source": ".minimum=0,.zero_offset=0,"
+    },
+    {
+      "path": "config/lift_height_commission_config.h",
+      "line": 33,
+      "source": "#if defined(AMR_LIFT_LIMIT_REFERENCE_BENCH) && AMR_LIFT_LIMIT_REFERENCE_BENCH"
+    },
+    {
+      "path": "config/lift_height_commission_config.h",
+      "line": 34,
+      "source": ".maximum=72000,.limit_reference_enabled=true,.overtravel_margin=10000,"
+    },
+    {
+      "path": "config/lift_height_commission_config.h",
+      "line": 35,
+      "source": "#else"
+    },
+    {
+      "path": "config/lift_height_commission_config.h",
+      "line": 36,
+      "source": ".maximum=65000,"
+    },
+    {
+      "path": "config/lift_height_commission_config.h",
+      "line": 37,
+      "source": "#endif"
+    },
+    {
+      "path": "config/lift_height_commission_config.h",
+      "line": 38,
+      "source": "#if defined(AMR_LIFT_HEIGHT_SPEED10_BENCH) && AMR_LIFT_HEIGHT_SPEED10_BENCH"
+    },
+    {
+      "path": "config/lift_height_commission_config.h",
+      "line": 41,
+      "source": ".max_speed=10000,.acceleration=2000,.deceleration=5000,"
+    },
+    {
+      "path": "config/lift_height_commission_config.h",
+      "line": 42,
+      "source": "#else"
+    },
+    {
+      "path": "config/lift_height_commission_config.h",
+      "line": 43,
+      "source": ".max_speed=1000,"
+    },
+    {
+      "path": "config/lift_height_commission_config.h",
+      "line": 44,
+      "source": ".acceleration=500,.deceleration=1000,"
+    },
+    {
+      "path": "config/lift_height_commission_config.h",
+      "line": 45,
+      "source": "#endif"
+    },
+    {
+      "path": "config/lift_height_commission_config.h",
+      "line": 46,
+      "source": ".home_fast_speed=1000,.home_fine_speed=500,.home_exit_speed=500,"
+    },
+    {
+      "path": "config/lift_height_commission_config.h",
+      "line": 47,
+      "source": "#if defined(AMR_LIFT_LIMIT_REFERENCE_BENCH) && AMR_LIFT_LIMIT_REFERENCE_BENCH"
+    },
+    {
+      "path": "config/lift_height_commission_config.h",
+      "line": 50,
+      "source": ".home_max_travel=82000,"
+    },
+    {
+      "path": "config/lift_height_commission_config.h",
+      "line": 51,
+      "source": "#else"
+    },
+    {
+      "path": "config/lift_height_commission_config.h",
+      "line": 52,
+      "source": ".home_max_travel=72000,"
+    },
+    {
+      "path": "config/lift_height_commission_config.h",
+      "line": 53,
+      "source": "#endif"
+    },
+    {
+      "path": "config/lift_height_commission_config.h",
+      "line": 54,
+      "source": ".home_exit_max_travel=3000,.home_fine_max_travel=3000,"
+    },
+    {
+      "path": "config/lift_height_commission_config.h",
+      "line": 55,
+      "source": ".home_exit_clearance=500,.position_tolerance=10000,.position_stop_window=200,"
+    },
+    {
+      "path": "config/lift_height_commission_config.h",
+      "line": 56,
+      "source": ".home_tolerance=500,.standstill_speed=10,"
+    },
+    {
+      "path": "config/lift_height_commission_config.h",
+      "line": 57,
+      "source": ".feedback_ttl_us=100000,.home_stage_timeout_us=110000000,"
+    },
+    {
+      "path": "config/lift_height_commission_config.h",
+      "line": 58,
+      "source": ".home_exit_timeout_us=15000000,.home_fine_timeout_us=15000000,"
+    },
+    {
+      "path": "config/lift_height_commission_config.h",
+      "line": 59,
+      "source": ".stop_timeout_us=3000000,.debounce_us=20000,.settle_us=200000,"
+    },
+    {
+      "path": "config/lift_height_commission_config.h",
+      "line": 60,
+      "source": ".motion_guard_enabled=true,.motion_min_speed=500,.minimum_progress=50,"
+    },
+    {
+      "path": "config/lift_height_commission_config.h",
+      "line": 61,
+      "source": ".reverse_tolerance=100,"
+    },
+    {
+      "path": "config/lift_height_commission_config.h",
+      "line": 62,
+      "source": "#if defined(AMR_LIFT_HEIGHT_SPEED10_BENCH) && AMR_LIFT_HEIGHT_SPEED10_BENCH"
+    },
+    {
+      "path": "config/lift_height_commission_config.h",
+      "line": 63,
+      "source": ".max_feedback_speed=15000,"
+    },
+    {
+      "path": "config/lift_height_commission_config.h",
+      "line": 64,
+      "source": "#else"
+    },
+    {
+      "path": "config/lift_height_commission_config.h",
+      "line": 65,
+      "source": ".max_feedback_speed=3000,"
+    },
+    {
+      "path": "config/lift_height_commission_config.h",
+      "line": 66,
+      "source": "#endif"
+    },
+    {
+      "path": "config/lift_height_commission_config.h",
+      "line": 67,
+      "source": ".startup_grace_us=750000,.progress_window_us=1000000,"
+    },
+    {
+      "path": "config/lift_height_commission_config.h",
+      "line": 68,
+      "source": ".height_map=&amr_lift_measured_height},"
+    },
+    {
+      "path": "config/lift_height_commission_config.h",
+      "line": 69,
+      "source": ".scale={.measured=true,.physical_units_per_rev=5288,.counts_per_rev=65536,"
+    },
+    {
+      "path": "config/lift_height_commission_config.h",
+      "line": 70,
+      "source": ".velocity_units_per_rpm=17942,.positive_drive_sign=-1},"
+    },
+    {
+      "path": "config/lift_height_commission_config.h",
+      "line": 71,
+      "source": ".holding_contract_validated=true,.required_holding_kind=LIFT_HOLD_POWERED_POSITION,"
+    },
+    {
+      "path": "config/lift_height_commission_config.h",
+      "line": 72,
+      "source": ".powered_hold={.feedback_ttl_us=100000,.status_ttl_us=1500000,"
+    },
+    {
+      "path": "config/lift_height_commission_config.h",
+      "line": 73,
+      "source": ".settle_us=500000,.max_position_span_counts=1223}"
+    },
+    {
+      "path": "config/lift_height_commission_config.h",
+      "line": 75,
+      "source": "#endif"
+    },
+    {
+      "path": "cmake/rk-velocity-topics.cmake",
+      "line": 2,
+      "source": "include(\"${CMAKE_CURRENT_LIST_DIR}/rk-integration.cmake\")"
+    },
+    {
+      "path": "cmake/rk-velocity-topics.cmake",
+      "line": 3,
+      "source": "set(AMR_RAISED_SPEED_TEST OFF CACHE BOOL \"Use the RK operating speed limits below\" FORCE)"
+    },
+    {
+      "path": "cmake/rk-velocity-topics.cmake",
+      "line": 5,
+      "source": "set(AMR_CHASSIS_MAX_LINEAR_MM_S 2000 CACHE STRING \"Chassis linear ceiling: 2 m/s\" FORCE)"
+    },
+    {
+      "path": "cmake/rk-velocity-topics.cmake",
+      "line": 6,
+      "source": "set(AMR_CHASSIS_MAX_ANGULAR_MRAD_S 500 CACHE STRING \"Chassis angular ceiling: 0.5 rad/s\" FORCE)"
+    },
+    {
+      "path": "cmake/rk-velocity-topics.cmake",
+      "line": 7,
+      "source": "set(AMR_LIFT_MAX_SPEED_UM_S 20000 CACHE STRING \"Lift ceiling: 20 mm/s\" FORCE)"
+    },
+    {
+      "path": "cmake/rk-velocity-topics.cmake",
+      "line": 8,
+      "source": "set(AMR_ROTATE_MAX_SPEED_UDEG_S 180000000 CACHE STRING \"Tray rotation ceiling: 180 deg/s\" FORCE)"
+    },
+    {
+      "path": "cmake/rk-velocity-topics.cmake",
+      "line": 9,
+      "source": "set(AMR_ENABLE_VELOCITY_TOPICS ON CACHE BOOL \"Twist and two-axis velocity Topic\" FORCE)"
+    },
+    {
+      "path": "cmake/rk-velocity-topics.cmake",
+      "line": 10,
+      "source": "set(AMR_ENABLE_LIFT_ROS_ACTION OFF CACHE BOOL \"No external HOME/position\" FORCE)"
+    },
+    {
+      "path": "cmake/rk-velocity-topics.cmake",
+      "line": 11,
+      "source": "set(AMR_MICROROS_LIB_DIR \"${CMAKE_CURRENT_LIST_DIR}/../build/soft_estop_20261103/libmicroros\""
+    },
+    {
+      "path": "cmake/rk-integration.cmake",
+      "line": 4,
+      "source": "set(AMR_TARGET target CACHE STRING \"Target platform\" FORCE)"
+    },
+    {
+      "path": "cmake/rk-integration.cmake",
+      "line": 5,
+      "source": "set(AMR_MICROROS_AGENT_IP \"192.168.58.2\" CACHE STRING \"RK wired address\" FORCE)"
+    },
+    {
+      "path": "cmake/rk-velocity-raised-speed.cmake",
+      "line": 2,
+      "source": "include(\"${CMAKE_CURRENT_LIST_DIR}/rk-velocity-topics.cmake\")"
+    },
+    {
+      "path": "cmake/rk-velocity-raised-speed.cmake",
+      "line": 3,
+      "source": "set(AMR_RAISED_SPEED_TEST ON CACHE BOOL \"Wheels raised only, maximum linear speed 1m/s\" FORCE)"
+    },
+    {
+      "path": "cmake/rk-velocity-raised-speed.cmake",
+      "line": 4,
+      "source": "set(AMR_CHASSIS_MAX_LINEAR_MM_S 1000 CACHE STRING \"Raised-wheel legacy linear ceiling: mm/s\" FORCE)"
+    },
+    {
+      "path": "interfaces/velocity_topics.h",
+      "line": 9,
+      "source": "#define AMR_VELOCITY_RX_TIMEOUT_US 500000u"
+    },
+    {
+      "path": "interfaces/velocity_topics.h",
+      "line": 10,
+      "source": "#define AMR_TWIST_RX_TIMEOUT_US 800000u"
+    },
+    {
+      "path": "interfaces/cmd_snapshot.h",
+      "line": 25,
+      "source": "#define AMR_CMD_TTL_MAX_US  (1000000u)"
+    },
+    {
+      "path": "interfaces/cmd_snapshot.h",
+      "line": 29,
+      "source": "#define AMR_CMD_ZERO_STOP_MAX_US (4500000u)"
+    },
+    {
+      "path": "config/motor_stop_config.h",
+      "line": 6,
+      "source": "#define AMR_MOTOR_STOP_SPEED_RAW 17942"
+    },
+    {
+      "path": "config/motor_stop_config.h",
+      "line": 7,
+      "source": "#define AMR_MOTOR_STOP_SAMPLE_TTL_US 100000u"
+    },
+    {
+      "path": "config/motor_stop_config.h",
+      "line": 8,
+      "source": "#define AMR_MOTOR_STOP_POLL_US 50000u"
+    },
+    {
+      "path": "config/wheel_odom_config.h",
+      "line": 6,
+      "source": "#define AMR_WHEEL_ODOM_TOPIC \"/wheel/odom\""
+    },
+    {
+      "path": "config/wheel_odom_config.h",
+      "line": 7,
+      "source": "#define AMR_WHEEL_ODOM_PUBLISH_PERIOD_MS 20u /* 50Hz, moving and stationary */"
+    },
+    {
+      "path": "config/wheel_odom_config.h",
+      "line": 8,
+      "source": "#define AMR_WHEEL_ODOM_FRAME \"odom\""
+    },
+    {
+      "path": "config/wheel_odom_config.h",
+      "line": 9,
+      "source": "#define AMR_WHEEL_ODOM_CHILD_FRAME \"base_link\""
+    },
+    {
+      "path": "config/wheel_odom_config.h",
+      "line": 10,
+      "source": "#define AMR_WHEEL_ODOM_POSITION_VARIANCE 0.01"
+    },
+    {
+      "path": "config/wheel_odom_config.h",
+      "line": 11,
+      "source": "#define AMR_WHEEL_ODOM_YAW_VARIANCE 0.04"
+    },
+    {
+      "path": "config/wheel_odom_config.h",
+      "line": 12,
+      "source": "#define AMR_WHEEL_ODOM_LINEAR_VARIANCE 0.01"
+    },
+    {
+      "path": "config/wheel_odom_config.h",
+      "line": 13,
+      "source": "#define AMR_WHEEL_ODOM_ANGULAR_VARIANCE 0.04"
+    },
+    {
+      "path": "config/wheel_odom_config.h",
+      "line": 14,
+      "source": "#define AMR_WHEEL_ODOM_UNOBSERVED_VARIANCE 1000000.0"
+    },
+    {
+      "path": "config/agent_link_config.h",
+      "line": 4,
+      "source": "#define AMR_AGENT_PROBE_INTERVAL_MS 1000u"
+    },
+    {
+      "path": "config/agent_link_config.h",
+      "line": 5,
+      "source": "#define AMR_AGENT_PROBE_RETRY_MS 50u"
+    },
+    {
+      "path": "config/agent_link_config.h",
+      "line": 6,
+      "source": "#define AMR_AGENT_PROBE_TIMEOUT_MS 50"
+    },
+    {
+      "path": "config/agent_link_config.h",
+      "line": 7,
+      "source": "#define AMR_AGENT_PROBE_FAILURE_LIMIT 3u"
+    },
+    {
+      "path": "config/agent_link_config.h",
+      "line": 9,
+      "source": "#define AMR_AGENT_STATE_PUBLISH_FAILURE_LIMIT 3u"
+    },
+    {
+      "path": "control/mechanism/lift_runtime.c",
+      "line": 9,
+      "source": "#define FEEDBACK_TTL_US 100000u"
+    },
+    {
+      "path": "control/mechanism/lift_runtime.c",
+      "line": 10,
+      "source": "#define STATUS_TTL_US 1500000u"
+    },
+    {
+      "path": "interfaces/motor_device.h",
+      "line": 85,
+      "source": "#define AMR_MOTOR_ALIVE_TIMEOUT_US  3000000u"
+    },
+    {
+      "path": "interfaces/motor_device.h",
+      "line": 92,
+      "source": "#define AMR_MOTOR_ZERO_REPEAT_US     100000u"
+    },
+    {
+      "path": "interfaces/motor_device.h",
+      "line": 95,
+      "source": "#define AMR_MOTOR_SW_POLL_US      500000u"
+    },
+    {
+      "path": "interfaces/motor_device.h",
+      "line": 99,
+      "source": "#define AMR_MOTOR_POSITION_POLL_US 10000u"
+    },
+    {
+      "path": "interfaces/motor_device.h",
+      "line": 194,
+      "source": "#define AMR_LIFT_AUDIT_FIELDS 20u"
+    },
+    {
+      "path": "interfaces/motor_device.h",
+      "line": 214,
+      "source": "#define AMR_ROTATE_AUDIT_FIELDS 24u"
+    },
+    {
+      "path": "drivers/motor/motor_device.c",
+      "line": 33,
+      "source": "#define AMR_MOTOR_ENABLE_DWELL_US   500000u"
+    },
+    {
+      "path": "drivers/motor/motor_device.c",
+      "line": 36,
+      "source": "#define AMR_MOTOR_RESET_DWELL_US    200000u"
+    },
+    {
+      "path": "drivers/motor/motor_device.c",
+      "line": 39,
+      "source": "#define AMR_MOTOR_OP_WAIT_US       5000000u"
+    },
+    {
+      "path": "drivers/motor/motor_device.c",
+      "line": 42,
+      "source": "#define AMR_MOTOR_SW_POLL_STEP_US   200000u"
+    },
+    {
+      "path": "drivers/motor/motor_device.c",
+      "line": 52,
+      "source": "#define AMR_MOTOR_START_GRACE_US  2000000u"
+    },
+    {
+      "path": "drivers/motor/motor_device.c",
+      "line": 75,
+      "source": "#define AMR_MOTOR_ACCEL_100RPS2     107374u"
+    },
+    {
+      "path": "drivers/motor/motor_device.c",
+      "line": 131,
+      "source": "#define AMR_MOTOR_TGT_POLL_DIV      4u"
+    },
+    {
+      "path": "drivers/motor/motor_device.c",
+      "line": 995,
+      "source": "#define AMR_MOTOR_STOP_WAIT_US      (2500000u)"
+    },
+    {
+      "path": "drivers/motor/motor_device.c",
+      "line": 998,
+      "source": "#define AMR_MOTOR_STOP_TRIES        3u"
+    },
+    {
+      "path": "interfaces/safety_channel.h",
+      "line": 79,
+      "source": "#define AMR_DI_NEED_SAMPLES   8u     /**< 8ms 消抖             */"
+    },
+    {
+      "path": "interfaces/safety_channel.h",
+      "line": 80,
+      "source": "#define AMR_DI_WINDOW_SAMPLES 100u   /**< 100ms 失稳窗口       */"
+    },
+    {
+      "path": "interfaces/safety_channel.h",
+      "line": 81,
+      "source": "#define AMR_DI_EDGE_LIMIT     8u     /**< 窗口内 8 个边沿即失稳 */"
+    },
+    {
+      "path": "drivers/bms/bms_client.c",
+      "line": 7,
+      "source": "c->connect_timeout = 3000000u; c->request_timeout = 1000000u;"
+    },
+    {
+      "path": "drivers/bms/bms_client.c",
+      "line": 8,
+      "source": "c->poll_period = 1000000u; c->full_period = 5000000u;"
+    },
+    {
+      "path": "drivers/bms/bms_client.c",
+      "line": 9,
+      "source": "c->base_ttl = 3000000u; c->full_ttl = 10000000u;"
+    },
+    {
+      "path": "drivers/bms/bms_client.c",
+      "line": 10,
+      "source": "c->retry_min = 500000u; c->retry_max = 5000000u;"
+    },
+    {
+      "path": "interfaces/bms_tcp.h",
+      "line": 4,
+      "source": "#define AMR_BMS_TCP_IP \"192.168.58.102\""
+    },
+    {
+      "path": "interfaces/bms_tcp.h",
+      "line": 5,
+      "source": "#define AMR_BMS_TCP_PORT 1001u"
+    },
+    {
+      "path": "app/net.c",
+      "line": 14,
+      "source": "#define AMR_ENABLE_VELOCITY_TOPICS 0"
+    },
+    {
+      "path": "app/net.c",
+      "line": 42,
+      "source": "#define AMR_NET_SUBNET_A    192U"
+    },
+    {
+      "path": "app/net.c",
+      "line": 43,
+      "source": "#define AMR_NET_SUBNET_B    168U"
+    },
+    {
+      "path": "app/net.c",
+      "line": 44,
+      "source": "#define AMR_NET_SUBNET_C    58U      /* <== 改网段只改这一个数 */"
+    },
+    {
+      "path": "app/net.c",
+      "line": 46,
+      "source": "#define AMR_NET_IP_A        AMR_NET_SUBNET_A"
+    },
+    {
+      "path": "app/net.c",
+      "line": 47,
+      "source": "#define AMR_NET_IP_B        AMR_NET_SUBNET_B"
+    },
+    {
+      "path": "app/net.c",
+      "line": 48,
+      "source": "#define AMR_NET_IP_C        AMR_NET_SUBNET_C"
+    },
+    {
+      "path": "app/net.c",
+      "line": 49,
+      "source": "#define AMR_NET_IP_D        100U"
+    },
+    {
+      "path": "app/net.c",
+      "line": 51,
+      "source": "#define AMR_NET_MASK_A      255U"
+    },
+    {
+      "path": "app/net.c",
+      "line": 52,
+      "source": "#define AMR_NET_MASK_B      255U"
+    },
+    {
+      "path": "app/net.c",
+      "line": 53,
+      "source": "#define AMR_NET_MASK_C      255U"
+    },
+    {
+      "path": "app/net.c",
+      "line": 54,
+      "source": "#define AMR_NET_MASK_D      0U"
+    },
+    {
+      "path": "app/net.c",
+      "line": 56,
+      "source": "#define AMR_NET_GW_A        AMR_NET_SUBNET_A"
+    },
+    {
+      "path": "app/net.c",
+      "line": 57,
+      "source": "#define AMR_NET_GW_B        AMR_NET_SUBNET_B"
+    },
+    {
+      "path": "app/net.c",
+      "line": 58,
+      "source": "#define AMR_NET_GW_C        AMR_NET_SUBNET_C"
+    },
+    {
+      "path": "app/net.c",
+      "line": 59,
+      "source": "#define AMR_NET_GW_D        1U"
+    },
+    {
+      "path": "app/net.c",
+      "line": 99,
+      "source": "#define AMR_NET_LOG_PORT      9999"
+    },
+    {
+      "path": "app/net.c",
+      "line": 101,
+      "source": "#define AMR_NET_LOG_DST_A     AMR_NET_SUBNET_A"
+    },
+    {
+      "path": "app/net.c",
+      "line": 102,
+      "source": "#define AMR_NET_LOG_DST_B     AMR_NET_SUBNET_B"
+    },
+    {
+      "path": "app/net.c",
+      "line": 103,
+      "source": "#define AMR_NET_LOG_DST_C     AMR_NET_SUBNET_C"
+    },
+    {
+      "path": "app/net.c",
+      "line": 104,
+      "source": "#define AMR_NET_LOG_DST_D     101U   /* 单播到电脑 192.168.58.101；255 = 本网段广播 */"
+    },
+    {
+      "path": "app/net.c",
+      "line": 107,
+      "source": "#define AMR_NET_LOG_LINE_MAX  256u"
+    },
+    {
+      "path": "services/task_table/task_table.c",
+      "line": 41,
+      "source": "#define AMR_TASK_COUNT (sizeof(s_tasks) / sizeof(s_tasks[0]))"
+    },
+    {
+      "path": "app/main.c",
+      "line": 53,
+      "source": "#define AMR_IWDG_TIMEOUT_MS     2000u"
+    },
+    {
+      "path": "interfaces/ota_update.h",
+      "line": 8,
+      "source": "#define AMR_OTA_APP_BASE UINT32_C(0x08010000)"
+    },
+    {
+      "path": "interfaces/ota_update.h",
+      "line": 9,
+      "source": "#define AMR_OTA_APP_SIZE UINT32_C(0x70000)"
+    },
+    {
+      "path": "interfaces/ota_update.h",
+      "line": 10,
+      "source": "#define AMR_OTA_META_A UINT32_C(0x700000)"
+    },
+    {
+      "path": "interfaces/ota_update.h",
+      "line": 11,
+      "source": "#define AMR_OTA_META_B UINT32_C(0x701000)"
+    },
+    {
+      "path": "interfaces/ota_update.h",
+      "line": 12,
+      "source": "#define AMR_OTA_CANDIDATE UINT32_C(0x702000)"
+    },
+    {
+      "path": "interfaces/ota_update.h",
+      "line": 13,
+      "source": "#define AMR_OTA_ROLLBACK UINT32_C(0x800000)"
+    },
+    {
+      "path": "interfaces/ota_update.h",
+      "line": 14,
+      "source": "#define AMR_OTA_END UINT32_C(0x900000)"
+    },
+    {
+      "path": "interfaces/ota_update.h",
+      "line": 15,
+      "source": "#define AMR_OTA_SECTOR_SIZE 4096u"
+    },
+    {
+      "path": "interfaces/ota_update.h",
+      "line": 16,
+      "source": "#define AMR_OTA_HEADER_SIZE 64u"
+    },
+    {
+      "path": "interfaces/ota_update.h",
+      "line": 17,
+      "source": "#define AMR_OTA_RECORD_SIZE 128u"
+    },
+    {
+      "path": "interfaces/ota_update.h",
+      "line": 18,
+      "source": "#define AMR_OTA_INTERFACE 401u"
+    },
+    {
+      "path": "interfaces/ota_update.h",
+      "line": 19,
+      "source": "#define AMR_OTA_BOARD_CLASS UINT32_C(0xF4070001)"
+    },
+    {
+      "path": "interfaces/ota_update.h",
+      "line": 20,
+      "source": "#define AMR_OTA_BOOT_ABI 2u"
+    },
+    {
+      "path": "interfaces/ota_update.h",
+      "line": 21,
+      "source": "#define AMR_OTA_HANDOFF_BASE UINT32_C(0x2001FF80)"
+    }
+  ],
+  "verification": {
+    "source_file_hashes_checked": 33,
+    "source_line_expressions_checked": 293,
+    "local_links_checked": 102,
+    "missing_links": [],
+    "firmware_behavior_tests": "not run; documentation-only inventory, no firmware changes",
+    "board_or_rk_access": false
+  }
+}
