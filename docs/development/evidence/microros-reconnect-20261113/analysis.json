@@ -1,0 +1,250 @@
+{
+  "topics": {
+    "/mechanism_cmd": {
+      "count": 18000,
+      "first": 1728.790235169,
+      "last": 3528.748693113,
+      "max_gap_s": 0.38933475699991504,
+      "rate_hz": 9.999675226149014
+    },
+    "/mechanism_state": {
+      "count": 35937,
+      "first": 1731.773648315,
+      "last": 3528.729143552,
+      "max_gap_s": 0.42418839800006936,
+      "rate_hz": 19.998269347934187
+    },
+    "/wheel/odom": {
+      "count": 89794,
+      "first": 1731.789597367,
+      "last": 3528.778574197,
+      "max_gap_s": 0.2802364060000855,
+      "rate_hz": 49.968586985102384
+    },
+    "/safety_state": {
+      "count": 8985,
+      "first": 1731.812912971,
+      "last": 3528.58526844,
+      "max_gap_s": 0.40669472700005826,
+      "rate_hz": 5.000076928306793
+    },
+    "/system_status": {
+      "count": 8986,
+      "first": 1731.822060012,
+      "last": 3528.785238485,
+      "max_gap_s": 0.43342523000001165,
+      "rate_hz": 5.000102454873426
+    },
+    "/battery_state": {
+      "count": 8986,
+      "first": 1731.823734314,
+      "last": 3528.787223499,
+      "max_gap_s": 0.4167899189999389,
+      "rate_hz": 5.000101590308372
+    },
+    "/cmd_vel": {
+      "count": 370365,
+      "first": 1731.87163976,
+      "last": 3528.781472554,
+      "max_gap_s": 0.3129891440000847,
+      "rate_hz": 206.11162187482947
+    },
+    "/firmware_diagnostics": {
+      "count": 1797,
+      "first": 1732.524145202,
+      "last": 3528.365010293,
+      "max_gap_s": 1.04170625200004,
+      "rate_hz": 1.000088613034759
+    }
+  },
+  "observed_build_ids": [
+    1948228704
+  ],
+  "nonzero_commands": {},
+  "swd_samples": 1801,
+  "all_sampled_held": true,
+  "swd_uptime_backwards": 0,
+  "ros_uptime_backwards": 0,
+  "swd_elapsed_s": 1800.6425026999968,
+  "first_agent": {
+    "session_starts": 1,
+    "disconnects": 0,
+    "init_failures": 0,
+    "probe_attempts": 171,
+    "probe_failures": 0,
+    "recovered_probes": 0,
+    "consecutive_failures": 0,
+    "last_probe_ms": 174773,
+    "reason_counts": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "last_probe_code": 0,
+    "online": 1,
+    "have_first_disconnect": 0,
+    "first_disconnect": {
+      "stamp_ms": 0,
+      "reason": 0,
+      "init_state": 0,
+      "init_reason": 0,
+      "startup_blocks": 0,
+      "permits": 0,
+      "action_epoch": 0,
+      "recovery_epoch": 0,
+      "code": 0
+    },
+    "last_exit": {
+      "stamp_ms": 0,
+      "reason": 0,
+      "init_state": 0,
+      "init_reason": 0,
+      "startup_blocks": 0,
+      "permits": 0,
+      "action_epoch": 0,
+      "recovery_epoch": 0,
+      "code": 0
+    },
+    "last_disconnect": {
+      "stamp_ms": 0,
+      "reason": 0,
+      "init_state": 0,
+      "init_reason": 0,
+      "startup_blocks": 0,
+      "permits": 0,
+      "action_epoch": 0,
+      "recovery_epoch": 0,
+      "code": 0
+    },
+    "publish_failures": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "publish_recoveries": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "publish_consecutive": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "publish_last_error": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "last_agent": {
+    "session_starts": 1,
+    "disconnects": 0,
+    "init_failures": 0,
+    "probe_attempts": 1968,
+    "probe_failures": 0,
+    "recovered_probes": 0,
+    "consecutive_failures": 0,
+    "last_probe_ms": 1975403,
+    "reason_counts": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "last_probe_code": 0,
+    "online": 1,
+    "have_first_disconnect": 0,
+    "first_disconnect": {
+      "stamp_ms": 0,
+      "reason": 0,
+      "init_state": 0,
+      "init_reason": 0,
+      "startup_blocks": 0,
+      "permits": 0,
+      "action_epoch": 0,
+      "recovery_epoch": 0,
+      "code": 0
+    },
+    "last_exit": {
+      "stamp_ms": 0,
+      "reason": 0,
+      "init_state": 0,
+      "init_reason": 0,
+      "startup_blocks": 0,
+      "permits": 0,
+      "action_epoch": 0,
+      "recovery_epoch": 0,
+      "code": 0
+    },
+    "last_disconnect": {
+      "stamp_ms": 0,
+      "reason": 0,
+      "init_state": 0,
+      "init_reason": 0,
+      "startup_blocks": 0,
+      "permits": 0,
+      "action_epoch": 0,
+      "recovery_epoch": 0,
+      "code": 0
+    },
+    "publish_failures": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "publish_recoveries": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "publish_consecutive": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "publish_last_error": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "ethernet_deltas": {
+    "rx_frames": 400515,
+    "rx_alloc_fail": 0,
+    "rx_pbuf_fail": 0,
+    "rx_link_errors": 398636,
+    "tx_frames": 160558,
+    "tx_timeout": 0,
+    "dma_errors": 15
+  }
+}

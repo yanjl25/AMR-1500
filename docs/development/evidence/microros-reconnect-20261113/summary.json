@@ -1,0 +1,49 @@
+{
+  "date": "2026-11-13",
+  "firmware": "0x741f9c60",
+  "source_commit": "23e5720",
+  "previous_firmware": "0x81b7de21",
+  "host": "89/89 passed after updating the old 1mm/s reference assertion",
+  "builds": "Boot + IntegrationUpload + IntegrationQuery passed",
+  "sealed_files_verified": 2144,
+  "flash": "PASS lower512KiB + NOR metadata8KiB; readback and 60 held passed",
+  "internal_backup": "1MiB double read consistent; overwritten NOR8KiB double read consistent",
+  "initial_issue": "four-axis feedback invalid/stale; exact old image evidence saved before a single controlled reset restored fresh stopped/holding feedback",
+  "static_observation": "PASS_WITH_OBSERVATIONS",
+  "swd_duration_s": 1800.6425026999968,
+  "swd_samples": 1801,
+  "sessions": 1,
+  "disconnects": 0,
+  "probe_failures": 0,
+  "publish_failures": [
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "uptime_backwards": 0,
+  "nonzero_commands_observed": 0,
+  "final_held": "PASS3; ESTOP active, permits0, four axes fresh stopped/holding",
+  "lift_home_fast_um_s": 5000,
+  "lift_home_fine_um_s": 500,
+  "lift_home_exit_um_s": 500,
+  "observations": [
+    "RX buffer unavailable/DMA counter increased15 during observation; no fatal bus error or TX timeout recorded",
+    "RK publishes zero cmd_vel about206Hz, above nominal10Hz",
+    "RK max observed mechanism_state gap424ms and wheel/odom gap280ms; not a recorded MCU session exit",
+    "publisher graph query returned empty within3s: inconclusive, do not infer no publishers"
+  ],
+  "not_executed": [
+    "physical HOME at5mm/s",
+    "chassis/combined motion",
+    "charging motion",
+    "real deceleration",
+    "target single/dual/triple publish failure injection",
+    "controlled Agent restart or cable disconnect",
+    "seven-day recorder / wireless fault replay / reset capsule"
+  ],
+  "root_cause": "not established; absence during30min does not prove intermittent issue eliminated",
+  "Agent": "existing PID4126; no Agent/business lifecycle changes by this task",
+  "recording": "temporary read-only ROS node exited normally; SWD observer completed; logs are PC evidence, not deployed seven-day recorder"
+}
