@@ -1,0 +1,22 @@
+{
+  "docker inspect --format \"{{.State.Status}} {{.RestartCount}} {{.HostConfig.NanoCpus}} {{.HostConfig.CpuShares}} {{.HostConfig.Memory}} {{.HostConfig.RestartPolicy.Name}}\" amr_recorder": {
+    "out": "running 0 1000000000 128 268435456 unless-stopped\n",
+    "err": "",
+    "exit": 0
+  },
+  "cat /home/cat/amr-firmware-tools/records/history/status.json": {
+    "out": "{\n  \"schema\": 1,\n  \"run\": \"fd789ec2c43742798fac6f9e8ba315a7\",\n  \"host_boot\": \"2d1a39ac-093d-47d7-91ef-938946e6d4be\",\n  \"vehicle_id\": \"unassigned\",\n  \"vehicle_identity_assigned\": false,\n  \"utc_ns\": 1794552075584000369,\n  \"mono_ns\": 1025646726992,\n  \"usage_bytes\": 64530171,\n  \"quota_bytes\": 5366611968,\n  \"last_record_mono_ns\": 1025646726992,\n  \"queue_drops\": 152923,\n  \"capacity_drops\": 0,\n  \"write_errors\": 0,\n  \"queue_drops_this_run\": 0,\n  \"capacity_drops_this_run\": 0,\n  \"write_errors_this_run\": 0,\n  \"bad_trace_frames_this_run\": 0,\n  \"ack_drops_this_run\": 0,\n  \"last_error\": null,\n  \"bad_trace_frames\": 0,\n  \"ack_drops\": 0,\n  \"firmware_trace_seen\": false,\n  \"ring_overwritten\": 0,\n  \"topic_gaps\": [\n    \"/firmware_trace\"\n  ],\n  \"gap_events_this_run\": 1,\n  \"received\": {\n    \"/system_status\": 442,\n    \"/battery_state\": 442,\n    \"/mechanism_state\": 1769,\n    \"/safety_state\": 442,\n    \"/wheel/odom\": 4413,\n    \"/cmd_vel\": 11134,\n    \"/mechanism_cmd\": 882,\n    \"/recorder/publishers\": 87,\n    \"/firmware_diagnostics\": 88\n  },\n  \"clock_trusted\": false,\n  \"clock_jump_invalidated_this_run\": false,\n  \"storage_complete\": false,\n  \"source_complete\": false,\n  \"proven_coverage_ns\": 10026326043900,\n  \"recorded_closed_segment_span_ns\": 9270309819905,\n  \"retention_target_ns\": 604800000000000,\n  \"retention_complete\": false,\n  \"current_capture_complete\": false\n}",
+    "err": "",
+    "exit": 0
+  },
+  "cat /home/cat/amr-firmware-tools/start-recorder.sh": {
+    "out": "#!/usr/bin/env bash\nset -euo pipefail\nexec bash /home/cat/amr-firmware-tools/releases/recorder-20261113-143907/amr-recorder.sh \"$@\"\n",
+    "err": "",
+    "exit": 0
+  },
+  "docker logs --tail 5 amr_recorder": {
+    "out": "",
+    "err": "",
+    "exit": 0
+  }
+}
