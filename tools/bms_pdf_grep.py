@@ -1,27 +1,6 @@
-#!/usr/bin/env python3
-# -*- coding: utf-8 -*-
-"""从百维 BMS 协议 PDF 提取文本并定位 0x11 监控2 的字段布局。"""
-import glob, io, sys
-from pypdf import PdfReader
-
-def main():
-    fs = glob.glob(r'e:\200 project\45 AMR\Documents\**\*BMS*.pdf', recursive=True)
-    if not fs:
-        print('not found')
-        return 1
-    r = PdfReader(fs[0])
-    pages = [p.extract_text() or '' for p in r.pages]
-    txt = io.open(r'e:\200 project\45 AMR\firmware\tools\bms_manual.txt',
-                  'w', encoding='utf-8')
-    txt.write('\n\f\n'.join(pages))
-    txt.close()
-    print('pages', len(pages))
-    # 定位 0x11 相关页
-    for i, t in enumerate(pages):
-        if '0x11' in t or ('11' in t and ('监控' in t or '监测' in t)):
-            print('=== page', i + 1, '===')
-            print(t[:2000])
-            print()
-
-if __name__ == '__main__':
-    sys.exit(main())
+# Compatibility entry; implementation is maintained in the grouped path.
+from pathlib import Path as _AMR_entry_path
+import sys as _AMR_entry_sys
+_AMR_entry_sys.path.insert(0, str(_AMR_entry_path(__file__).resolve().parent))
+from _tool_entry import execute as _AMR_execute
+_AMR_execute(globals(), 'analysis/bms_pdf_grep.py')

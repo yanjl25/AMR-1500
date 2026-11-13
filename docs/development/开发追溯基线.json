@@ -3812,8 +3812,8 @@
       "interfaces": [],
       "dependencies": [],
       "test": "lift_action_link及独立进程Humble ActionClient模拟测试；目标验收单独记录",
-      "action": "2026-10-14用户确认Lift v1；固定缓存/标准Action端点/静态库扩容",
-      "kind": "实现/私有接口或验证工具"
+      "action": "保留调用兼容；无重复实现",
+      "kind": "兼容入口；真实实现在tools/bench/lift_action_probe.py"
     },
     {
       "path": "tools/lift_drive_audit_read.py",
@@ -3830,8 +3830,8 @@
       "interfaces": [],
       "dependencies": [],
       "test": "motor_velocity/lift_audit_decode/目标只读核查",
-      "action": "2026-10-14顶升只读参数核查；不作运动/抱闸许可",
-      "kind": "辅助验证工具"
+      "action": "保留调用兼容；无重复实现",
+      "kind": "兼容入口；真实实现在tools/board/lift_drive_audit_read.py"
     },
     {
       "path": "tests/test_lift_drive_audit_read.py",
@@ -3986,8 +3986,8 @@
       "interfaces": [],
       "dependencies": [],
       "test": "lift_jog_bench/lift_jog_controller/受控板上微动",
-      "action": "默认OFF的单次向下/上限位返回实验；不变更正式标定或holding准入",
-      "kind": "实验实现/验证工具"
+      "action": "保留调用兼容；无重复实现",
+      "kind": "兼容入口；真实实现在tools/bench/lift_jog_controller.py"
     },
     {
       "path": "tools/lift_jog_state_observer.py",
@@ -4004,8 +4004,8 @@
       "interfaces": [],
       "dependencies": [],
       "test": "lift_jog_bench/lift_jog_controller/受控板上微动",
-      "action": "默认OFF的一次向下实验；不变更正式标定/holding许可",
-      "kind": "实验实现/验证工具"
+      "action": "保留调用兼容；无重复实现",
+      "kind": "兼容入口；真实实现在tools/diagnostics/lift_jog_state_observer.py"
     },
     {
       "path": "tests/test_lift_jog_controller.py",
@@ -4160,8 +4160,8 @@
       "interfaces": [],
       "dependencies": [],
       "test": "ELF布局离线校验；板上保持观察只读待验证",
-      "action": "2026-10-14只读检查伺服保持，不修改Flash/RAM/控制参数",
-      "kind": "实验实现/验证工具"
+      "action": "保留调用兼容；无重复实现",
+      "kind": "兼容入口；真实实现在tools/board/lift_powered_hold_read.py"
     },
     {
       "path": "config/lift_commission_config.h",
@@ -4219,8 +4219,8 @@
       "interfaces": [],
       "dependencies": [],
       "test": "空载commission轨迹/保护主机检查；Action序列化；板上待验证",
-      "action": "默认OFF的标准Lift Action空载联调，0..5mm/0.5mm_s，生产配置不变",
-      "kind": "内部实现/接口或主机测试"
+      "action": "保留调用兼容；无重复实现",
+      "kind": "兼容入口；真实实现在tools/bench/lift_action_commission.py"
     },
     {
       "path": "tools/lift_action_guard.py",
@@ -4237,8 +4237,8 @@
       "interfaces": [],
       "dependencies": [],
       "test": "lift_action_guard按发布周期的新鲜度/过期/缺失/未来时间检查",
-      "action": "2026-10-14修复system_status 1Hz误超时，快速安全源500ms独立检查",
-      "kind": "内部实现/接口或主机测试"
+      "action": "保留调用兼容；无重复实现",
+      "kind": "兼容入口；真实实现在tools/bench/lift_action_guard.py"
     },
     {
       "path": "tests/test_lift_action_guard.py",
@@ -4867,8 +4867,8 @@
       "interfaces": [],
       "dependencies": [],
       "test": "TC-ROTATE-AUDIT-HOST/TARGET",
-      "action": "2026-10-16 node4上传读扫描与只读SWD证据",
-      "kind": "只读验证工具"
+      "action": "保留调用兼容；无重复实现",
+      "kind": "兼容入口；真实实现在tools/board/rotate_drive_audit_read.py"
     },
     {
       "path": "tests/test_rotate_drive_audit_read.py",
@@ -4897,8 +4897,8 @@
       "interfaces": [],
       "dependencies": [],
       "test": "TC-ROTATE-STARTUP-HOST/TC-ROTATE-STARTUP-TARGET",
-      "action": "2026-10-16 自动中心回零只读预检/本地开始/状态保护",
-      "kind": "联调验证工具"
+      "action": "保留调用兼容；无重复实现",
+      "kind": "兼容入口；真实实现在tools/bench/rotate_startup_guard.py"
     },
     {
       "path": "tools/rotate_startup_observer.py",
@@ -4912,8 +4912,8 @@
       "interfaces": [],
       "dependencies": [],
       "test": "TC-ROTATE-STARTUP-HOST/TC-ROTATE-STARTUP-TARGET",
-      "action": "2026-10-16 自动中心回零只读预检/本地开始/状态保护",
-      "kind": "联调验证工具"
+      "action": "保留调用兼容；无重复实现",
+      "kind": "兼容入口；真实实现在tools/diagnostics/rotate_startup_observer.py"
     },
     {
       "path": "tools/rotate_runtime_read.py",
@@ -4927,8 +4927,8 @@
       "interfaces": [],
       "dependencies": [],
       "test": "TC-ROTATE-STARTUP-HOST/TC-ROTATE-STARTUP-TARGET",
-      "action": "2026-10-16 自动中心回零只读预检/本地开始/状态保护",
-      "kind": "联调验证工具"
+      "action": "保留调用兼容；无重复实现",
+      "kind": "兼容入口；真实实现在tools/board/rotate_runtime_read.py"
     },
     {
       "path": "tests/test_rotate_startup_guard.py",
@@ -6881,8 +6881,8 @@
         "Python标准库；ROS适配器仅main.run依赖现有Humble/SDK401"
       ],
       "test": "TC-LOG-HOST/ROS/CAPACITY",
-      "action": "新增",
-      "kind": "日志采集与维护工具"
+      "action": "保留调用兼容；无重复实现",
+      "kind": "兼容入口；真实实现在tools/rk/deploy_history.py"
     },
     {
       "path": "tools/history_replay.py",
@@ -6903,8 +6903,244 @@
         "Python标准库；ROS适配器仅main.run依赖现有Humble/SDK401"
       ],
       "test": "TC-LOG-HOST/ROS/CAPACITY",
-      "action": "新增",
-      "kind": "日志采集与维护工具"
+      "action": "保留调用兼容；无重复实现",
+      "kind": "兼容入口；真实实现在tools/analysis/history_replay.py"
+    },
+    {
+      "path": "tools/bench/lift_action_probe.py",
+      "module": "MOD-09",
+      "requirements": [
+        "REQ-02",
+        "REQ-04",
+        "REQ-06",
+        "REQ-08",
+        "REQ-09",
+        "REQ-11",
+        "REQ-14",
+        "REQ-12",
+        "REQ-20",
+        "REQ-21",
+        "REQ-23",
+        "REQ-25",
+        "REQ-26"
+      ],
+      "interfaces": [],
+      "dependencies": [],
+      "test": "lift_action_link及独立进程Humble ActionClient模拟测试；目标验收单独记录",
+      "action": "分组迁移；旧路径保留兼容入口",
+      "kind": "工具真实实现"
+    },
+    {
+      "path": "tools/board/lift_drive_audit_read.py",
+      "module": "MOD-05",
+      "requirements": [
+        "REQ-03",
+        "REQ-04",
+        "REQ-05",
+        "REQ-07",
+        "REQ-08",
+        "REQ-21",
+        "REQ-24"
+      ],
+      "interfaces": [],
+      "dependencies": [],
+      "test": "motor_velocity/lift_audit_decode/目标只读核查",
+      "action": "分组迁移；旧路径保留兼容入口",
+      "kind": "工具真实实现"
+    },
+    {
+      "path": "tools/bench/lift_jog_controller.py",
+      "module": "MOD-06",
+      "requirements": [
+        "REQ-08",
+        "REQ-16",
+        "REQ-17",
+        "REQ-20",
+        "REQ-23",
+        "REQ-24",
+        "REQ-25"
+      ],
+      "interfaces": [],
+      "dependencies": [],
+      "test": "lift_jog_bench/lift_jog_controller/受控板上微动",
+      "action": "分组迁移；旧路径保留兼容入口",
+      "kind": "工具真实实现"
+    },
+    {
+      "path": "tools/diagnostics/lift_jog_state_observer.py",
+      "module": "MOD-06",
+      "requirements": [
+        "REQ-08",
+        "REQ-16",
+        "REQ-17",
+        "REQ-20",
+        "REQ-23",
+        "REQ-24",
+        "REQ-25"
+      ],
+      "interfaces": [],
+      "dependencies": [],
+      "test": "lift_jog_bench/lift_jog_controller/受控板上微动",
+      "action": "分组迁移；旧路径保留兼容入口",
+      "kind": "工具真实实现"
+    },
+    {
+      "path": "tools/board/lift_powered_hold_read.py",
+      "module": "MOD-06",
+      "requirements": [
+        "REQ-08",
+        "REQ-16",
+        "REQ-17",
+        "REQ-20",
+        "REQ-23",
+        "REQ-24",
+        "REQ-25"
+      ],
+      "interfaces": [],
+      "dependencies": [],
+      "test": "ELF布局离线校验；板上保持观察只读待验证",
+      "action": "分组迁移；旧路径保留兼容入口",
+      "kind": "工具真实实现"
+    },
+    {
+      "path": "tools/bench/lift_action_commission.py",
+      "module": "MOD-06",
+      "requirements": [
+        "REQ-08",
+        "REQ-16",
+        "REQ-17",
+        "REQ-20",
+        "REQ-23",
+        "REQ-24",
+        "REQ-25"
+      ],
+      "interfaces": [],
+      "dependencies": [],
+      "test": "空载commission轨迹/保护主机检查；Action序列化；板上待验证",
+      "action": "分组迁移；旧路径保留兼容入口",
+      "kind": "工具真实实现"
+    },
+    {
+      "path": "tools/bench/lift_action_guard.py",
+      "module": "MOD-06",
+      "requirements": [
+        "REQ-08",
+        "REQ-16",
+        "REQ-17",
+        "REQ-20",
+        "REQ-23",
+        "REQ-24",
+        "REQ-25"
+      ],
+      "interfaces": [],
+      "dependencies": [],
+      "test": "lift_action_guard按发布周期的新鲜度/过期/缺失/未来时间检查",
+      "action": "分组迁移；旧路径保留兼容入口",
+      "kind": "工具真实实现"
+    },
+    {
+      "path": "tools/board/rotate_drive_audit_read.py",
+      "module": "MOD-10",
+      "requirements": [
+        "REQ-08",
+        "REQ-17",
+        "REQ-20",
+        "REQ-25"
+      ],
+      "interfaces": [],
+      "dependencies": [],
+      "test": "TC-ROTATE-AUDIT-HOST/TARGET",
+      "action": "分组迁移；旧路径保留兼容入口",
+      "kind": "工具真实实现"
+    },
+    {
+      "path": "tools/bench/rotate_startup_guard.py",
+      "module": "MOD-10",
+      "requirements": [
+        "REQ-08",
+        "REQ-17",
+        "REQ-20",
+        "REQ-25"
+      ],
+      "interfaces": [],
+      "dependencies": [],
+      "test": "TC-ROTATE-STARTUP-HOST/TC-ROTATE-STARTUP-TARGET",
+      "action": "分组迁移；旧路径保留兼容入口",
+      "kind": "工具真实实现"
+    },
+    {
+      "path": "tools/diagnostics/rotate_startup_observer.py",
+      "module": "MOD-10",
+      "requirements": [
+        "REQ-08",
+        "REQ-17",
+        "REQ-20",
+        "REQ-25"
+      ],
+      "interfaces": [],
+      "dependencies": [],
+      "test": "TC-ROTATE-STARTUP-HOST/TC-ROTATE-STARTUP-TARGET",
+      "action": "分组迁移；旧路径保留兼容入口",
+      "kind": "工具真实实现"
+    },
+    {
+      "path": "tools/board/rotate_runtime_read.py",
+      "module": "MOD-10",
+      "requirements": [
+        "REQ-08",
+        "REQ-17",
+        "REQ-20",
+        "REQ-25"
+      ],
+      "interfaces": [],
+      "dependencies": [],
+      "test": "TC-ROTATE-STARTUP-HOST/TC-ROTATE-STARTUP-TARGET",
+      "action": "分组迁移；旧路径保留兼容入口",
+      "kind": "工具真实实现"
+    },
+    {
+      "path": "tools/rk/deploy_history.py",
+      "module": "MOD-LOG-RK",
+      "requirements": [
+        "LOG-REQ-01",
+        "LOG-REQ-02",
+        "LOG-REQ-03",
+        "LOG-REQ-04",
+        "LOG-REQ-05",
+        "LOG-REQ-06",
+        "LOG-REQ-07",
+        "LOG-REQ-08",
+        "LOG-REQ-09"
+      ],
+      "interfaces": [],
+      "dependencies": [
+        "Python标准库；ROS适配器仅main.run依赖现有Humble/SDK401"
+      ],
+      "test": "TC-LOG-HOST/ROS/CAPACITY",
+      "action": "分组迁移；旧路径保留兼容入口",
+      "kind": "工具真实实现"
+    },
+    {
+      "path": "tools/analysis/history_replay.py",
+      "module": "MOD-LOG-RK",
+      "requirements": [
+        "LOG-REQ-01",
+        "LOG-REQ-02",
+        "LOG-REQ-03",
+        "LOG-REQ-04",
+        "LOG-REQ-05",
+        "LOG-REQ-06",
+        "LOG-REQ-07",
+        "LOG-REQ-08",
+        "LOG-REQ-09"
+      ],
+      "interfaces": [],
+      "dependencies": [
+        "Python标准库；ROS适配器仅main.run依赖现有Humble/SDK401"
+      ],
+      "test": "TC-LOG-HOST/ROS/CAPACITY",
+      "action": "分组迁移；旧路径保留兼容入口",
+      "kind": "工具真实实现"
     }
   ],
   "modules": [
@@ -7085,7 +7321,8 @@
         "drivers/can_bus/target_submit_trace.h",
         "tools/lift_drive_audit_read.py",
         "tests/test_lift_drive_audit_read.py",
-        "config/motor_stop_config.h"
+        "config/motor_stop_config.h",
+        "tools/board/lift_drive_audit_read.py"
       ]
     },
     {
@@ -7162,7 +7399,12 @@
         "app/mechanism_topics.h",
         "app/mechanism_topics.c",
         "config/mechanism_speed_limits.h",
-        "tests/unit/test_rk_speed_limits.c"
+        "tests/unit/test_rk_speed_limits.c",
+        "tools/bench/lift_jog_controller.py",
+        "tools/diagnostics/lift_jog_state_observer.py",
+        "tools/board/lift_powered_hold_read.py",
+        "tools/bench/lift_action_commission.py",
+        "tools/bench/lift_action_guard.py"
       ]
     },
     {
@@ -7295,7 +7537,8 @@
         "app/microros_service_wait.h",
         "tests/unit/test_microros_service_wait.c",
         "app/velocity_state_capture.h",
-        "tests/unit/test_velocity_state_capture.c"
+        "tests/unit/test_velocity_state_capture.c",
+        "tools/bench/lift_action_probe.py"
       ]
     },
     {
@@ -7367,7 +7610,11 @@
         "tests/host/power_hold/task.h",
         "interfaces/trace_history.h",
         "services/log/trace_history.c",
-        "tests/unit/test_trace_history.c"
+        "tests/unit/test_trace_history.c",
+        "tools/board/rotate_drive_audit_read.py",
+        "tools/bench/rotate_startup_guard.py",
+        "tools/diagnostics/rotate_startup_observer.py",
+        "tools/board/rotate_runtime_read.py"
       ]
     },
     {
@@ -7601,7 +7848,9 @@
         "rk3576/recorder/host_probe.py",
         "rk3576/recorder/__init__.py",
         "tools/deploy_history.py",
-        "tools/history_replay.py"
+        "tools/history_replay.py",
+        "tools/rk/deploy_history.py",
+        "tools/analysis/history_replay.py"
       ]
     }
   ],
@@ -18072,5 +18321,17 @@
     "upload_build": "537129b8",
     "query_build": "853a9977",
     "evidence": "docs/ota/evidence/20261111-near-zero/summary.json"
+  },
+  "tool_layout": {
+    "catalog": "tools/工具目录清单.json",
+    "guide": "tools/README.md",
+    "test": "tests/test_tool_layout.py",
+    "policy": "88 implementations grouped; existing CLI and import paths preserved; 4 standalone Python and8 native resources unchanged at migration; no target or RK actions",
+    "evidence": [
+      "docs/development/evidence/tool-layout-20261113/summary.json",
+      "docs/development/evidence/tool-layout-20261113/host-ctest.log",
+      "docs/development/evidence/tool-layout-20261113/clean-checkout.json",
+      "docs/development/evidence/tool-layout-20261113/clean-checkout-with-recorder.json"
+    ]
   }
 }

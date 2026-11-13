@@ -1,0 +1,8 @@
+{
+  "indexed_tree": "41d2ce3e508915f05c671600c9134fb5caa6676b",
+  "status": "PASS",
+  "returncode": 0,
+  "scope": "Git-index tools, tests and declared rk3576.recorder source dependency; no workspace SDK/build/caches or PYTHONPATH; no device access",
+  "stdout": "",
+  "stderr": "test_importlib_globals_source_file_and_project_root (__main__.ToolLayoutTests.test_importlib_globals_source_file_and_project_root) ... ok\r\ntest_mapping_has_one_implementation_and_old_entries_exist (__main__.ToolLayoutTests.test_mapping_has_one_implementation_and_old_entries_exist) ... ok\r\ntest_old_and_grouped_help_work_from_an_unrelated_cwd (__main__.ToolLayoutTests.test_old_and_grouped_help_work_from_an_unrelated_cwd) ... ok\r\ntest_standalone_ota_export_has_real_sources_and_no_repo_imports (__main__.ToolLayoutTests.test_standalone_ota_export_has_real_sources_and_no_repo_imports) ... ok\r\n\r\n----------------------------------------------------------------------\r\nRan 4 tests in 3.320s\r\n\r\nOK\r\n"
+}

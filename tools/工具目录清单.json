@@ -1,0 +1,705 @@
+{
+  "version": 1,
+  "entries": [
+    {
+      "entry": "amr_debug_monitor.py",
+      "category": "diagnostics",
+      "implementation": "amr_debug_monitor.py",
+      "layout": "standalone",
+      "original_sha256": "43d234dabaf766f2e37e613af581681323e6bb7d22f823ba46c15c0a01261018"
+    },
+    {
+      "entry": "amr_demo_plan.py",
+      "category": "bench",
+      "implementation": "bench/amr_demo_plan.py",
+      "layout": "compatibility",
+      "original_sha256": "1ac074ee5660d184de494ed33e9a1ebe0aca0d20be56083acd75b3d27496501d"
+    },
+    {
+      "entry": "amr_function_demo.py",
+      "category": "bench",
+      "implementation": "bench/amr_function_demo.py",
+      "layout": "compatibility",
+      "original_sha256": "4b96e10d1d13692080620d5a952c8ca09c54b244ed158af505094cd060e7ffa7"
+    },
+    {
+      "entry": "amr_ground_combined_test.py",
+      "category": "motion",
+      "implementation": "motion/amr_ground_combined_test.py",
+      "layout": "compatibility",
+      "original_sha256": "7adcb6f08e3684d83c9b06c7bfaf6543cc2fcb9283a0c26b2517ec3942a66752"
+    },
+    {
+      "entry": "amr_ground_distance_test.py",
+      "category": "motion",
+      "implementation": "motion/amr_ground_distance_test.py",
+      "layout": "compatibility",
+      "original_sha256": "efd0c7ca7747855b29d96583afd2ca89bfda2c511d49df2e2e0547ce7b666b0e"
+    },
+    {
+      "entry": "amr_rotation_validity_watch.py",
+      "category": "diagnostics",
+      "implementation": "diagnostics/amr_rotation_validity_watch.py",
+      "layout": "compatibility",
+      "original_sha256": "91fc49d58bc861ebd4df55b106dbac68c09b9babf1e271f2ff7bf8f02c27c0c0"
+    },
+    {
+      "entry": "amr_rx_timeout_test.py",
+      "category": "motion",
+      "implementation": "motion/amr_rx_timeout_test.py",
+      "layout": "compatibility",
+      "original_sha256": "8873e4746a2d1567669aec1699f10308d808f53e8f6814867a865571fc7eeabf"
+    },
+    {
+      "entry": "amr_velocity_test.py",
+      "category": "motion",
+      "implementation": "motion/amr_velocity_test.py",
+      "layout": "compatibility",
+      "original_sha256": "3e26536575371a6d43ad9d5bf386ca690caa6b2204cc9913d0f27e5c32e94a68"
+    },
+    {
+      "entry": "analyze_rx_timeout.py",
+      "category": "analysis",
+      "implementation": "analysis/analyze_rx_timeout.py",
+      "layout": "compatibility",
+      "original_sha256": "b867d71102086b7b85c87ab1c02018a5e3a8e7f06dba2ea03cca9c1be901c7b3"
+    },
+    {
+      "entry": "analyze_spiflash_backup.py",
+      "category": "analysis",
+      "implementation": "analysis/analyze_spiflash_backup.py",
+      "layout": "compatibility",
+      "original_sha256": "db8a630d04ae59b8fb99c3e39063171408ab24d2e392c09f9d340dba2d5dbdb2"
+    },
+    {
+      "entry": "analyze_velocity_test.py",
+      "category": "analysis",
+      "implementation": "analysis/analyze_velocity_test.py",
+      "layout": "compatibility",
+      "original_sha256": "4fac823f04dd973a3a8ca511a5296b700c92080dfe88aa4cfd08159366ee9bcb"
+    },
+    {
+      "entry": "baseline_capture.py",
+      "category": "build",
+      "implementation": "build/baseline_capture.py",
+      "layout": "compatibility",
+      "original_sha256": "ad0f9956123a860913098361f05887a14f26d65c8e0be4b55394c5f2a9d03c48"
+    },
+    {
+      "entry": "bms_bench_probe.py",
+      "category": "bench",
+      "implementation": "bench/bms_bench_probe.py",
+      "layout": "compatibility",
+      "original_sha256": "37275f3e5d316b9f8f44707c313500dca8a8331abdccc6b93786832138313727"
+    },
+    {
+      "entry": "bms_pdf_grep.py",
+      "category": "analysis",
+      "implementation": "analysis/bms_pdf_grep.py",
+      "layout": "compatibility",
+      "original_sha256": "38bff9e462f041974794943d994db543bb6d7f7724cb7716a240082b9be012ab"
+    },
+    {
+      "entry": "bms_readonly_probe.py",
+      "category": "bench",
+      "implementation": "bench/bms_readonly_probe.py",
+      "layout": "compatibility",
+      "original_sha256": "262e22205b5cf557904279b836a25c95090270a318c30afe4232a641bc88b6b4"
+    },
+    {
+      "entry": "build_rk_handoff.py",
+      "category": "build",
+      "implementation": "build/build_rk_handoff.py",
+      "layout": "compatibility",
+      "original_sha256": "7938423797cee46ec6ee86c947d45033dcfa0d008f7dacf0980b42793da1004d"
+    },
+    {
+      "entry": "can_analyze.py",
+      "category": "analysis",
+      "implementation": "analysis/can_analyze.py",
+      "layout": "compatibility",
+      "original_sha256": "b9ac205cc59dfeccbd0795375ed818f21eeed81d8a623b74edc3d3b87a91e0f4"
+    },
+    {
+      "entry": "can_analyze2.py",
+      "category": "analysis",
+      "implementation": "analysis/can_analyze2.py",
+      "layout": "compatibility",
+      "original_sha256": "a3052727c89b280d3742eb71ee4a3bbd506bb4a4416683315aa74d201fd09c0f"
+    },
+    {
+      "entry": "can_analyze3.py",
+      "category": "analysis",
+      "implementation": "analysis/can_analyze3.py",
+      "layout": "compatibility",
+      "original_sha256": "00982d8373f2d5729c6d22ed1d0977c0ddd8e9edb6564db56b8a914b6219645d"
+    },
+    {
+      "entry": "check_ota_layout.py",
+      "category": "build",
+      "implementation": "build/check_ota_layout.py",
+      "layout": "compatibility",
+      "original_sha256": "63bcb84c0b734636da5693e4ffe4369634b0d815df54f11b3bef03d33fa4d3c8"
+    },
+    {
+      "entry": "command_guard_probe.py",
+      "category": "bench",
+      "implementation": "bench/command_guard_probe.py",
+      "layout": "compatibility",
+      "original_sha256": "755dad1e027057b214ae7be154ccf0aff3a65cf643350d251f83bee93f5786f4"
+    },
+    {
+      "entry": "deploy_history.py",
+      "category": "rk",
+      "implementation": "rk/deploy_history.py",
+      "layout": "compatibility",
+      "original_sha256": "b713c48bfd7289f695395a7bb9eb83da99761e6852cadb6f2821eea5f235ad20"
+    },
+    {
+      "entry": "dmx_swd_observe.py",
+      "category": "board",
+      "implementation": "board/dmx_swd_observe.py",
+      "layout": "compatibility",
+      "original_sha256": "1d6c0dffd652bb9a5ce25889f25952bef5eab73a282f037ad260c644ebbdba6c"
+    },
+    {
+      "entry": "doc_extract.py",
+      "category": "analysis",
+      "implementation": "analysis/doc_extract.py",
+      "layout": "compatibility",
+      "original_sha256": "1d035d0b8c63247138766fdfdaa317b3d45aa3d301770810ae92bf633707cdc2"
+    },
+    {
+      "entry": "doc_extract2.py",
+      "category": "analysis",
+      "implementation": "analysis/doc_extract2.py",
+      "layout": "compatibility",
+      "original_sha256": "c1f6211eded62387fe4dc917312e2fb131ab11946d9f20b1f2235ab42cc276b7"
+    },
+    {
+      "entry": "ethernet_diagnostics_read.py",
+      "category": "board",
+      "implementation": "board/ethernet_diagnostics_read.py",
+      "layout": "compatibility",
+      "original_sha256": "b0c3a92b965fbdcfc0993f432bce421bd5b6089ebcab6d532ed3ab402f4fa048"
+    },
+    {
+      "entry": "history_replay.py",
+      "category": "analysis",
+      "implementation": "analysis/history_replay.py",
+      "layout": "compatibility",
+      "original_sha256": "4e042afaec1debebff0ce96efaf2ee1191f29c51abfc833e3b3ee01e46d3b9fc"
+    },
+    {
+      "entry": "in03_edge_trace.py",
+      "category": "board",
+      "implementation": "board/in03_edge_trace.py",
+      "layout": "compatibility",
+      "original_sha256": "b3367fbdf5bbc585a245f674ca8583092d291ea363031fb8d2f1ea59b8e3d2fd"
+    },
+    {
+      "entry": "kinco_manual_grep.py",
+      "category": "analysis",
+      "implementation": "analysis/kinco_manual_grep.py",
+      "layout": "compatibility",
+      "original_sha256": "31a3bd7cd3a006cecf4702c895ecfcb4109f4e3a013b49c42b29a48a739cf9e9"
+    },
+    {
+      "entry": "lift_action_commission.py",
+      "category": "bench",
+      "implementation": "bench/lift_action_commission.py",
+      "layout": "compatibility",
+      "original_sha256": "9c804e54240a850febfb9e4fee25fab556366d6d3d29c70bfe885672b4f4cc8f"
+    },
+    {
+      "entry": "lift_action_guard.py",
+      "category": "bench",
+      "implementation": "bench/lift_action_guard.py",
+      "layout": "compatibility",
+      "original_sha256": "191bbff5f7963470946ad236c6bbfde3b26c49276546f7a87aff577578939aa6"
+    },
+    {
+      "entry": "lift_action_probe.py",
+      "category": "bench",
+      "implementation": "bench/lift_action_probe.py",
+      "layout": "compatibility",
+      "original_sha256": "8d581d988288581e1d836d6b7fa27b2e6f58a0c203cc0bfcd022bad4a72c458b"
+    },
+    {
+      "entry": "lift_admission_read.py",
+      "category": "board",
+      "implementation": "board/lift_admission_read.py",
+      "layout": "compatibility",
+      "original_sha256": "3d613c59353a0c93d63e2bd6aa8d7b8f463a9a0444ed036aea10a311e78a857a"
+    },
+    {
+      "entry": "lift_agent_drop_bench.py",
+      "category": "bench",
+      "implementation": "bench/lift_agent_drop_bench.py",
+      "layout": "compatibility",
+      "original_sha256": "fc874f4cb059265f202b2276ac6e09b1e6495a4b84c78bab4bf3fb4bb8c610fc"
+    },
+    {
+      "entry": "lift_drive_audit_read.py",
+      "category": "board",
+      "implementation": "board/lift_drive_audit_read.py",
+      "layout": "compatibility",
+      "original_sha256": "e62344fe468728eda7fb7d38e4e260462e25d3b3540910a66da6325f6a4af792"
+    },
+    {
+      "entry": "lift_estop_bench.py",
+      "category": "bench",
+      "implementation": "bench/lift_estop_bench.py",
+      "layout": "compatibility",
+      "original_sha256": "1f33063cf8bfb3eaddb0f96f703fbc7cdc80c1878fea6d1a9eed882e2b91c85f"
+    },
+    {
+      "entry": "lift_extended_commission.py",
+      "category": "bench",
+      "implementation": "bench/lift_extended_commission.py",
+      "layout": "compatibility",
+      "original_sha256": "af62dc8924ec373a88ef73453c8cd7b644a70f1bcac50359b336d4b25846e20b"
+    },
+    {
+      "entry": "lift_extended_guard.py",
+      "category": "bench",
+      "implementation": "bench/lift_extended_guard.py",
+      "layout": "compatibility",
+      "original_sha256": "3695ab0dc4f83b5fb3714cc748769759b97b9f73553640893294681439256419"
+    },
+    {
+      "entry": "lift_extended_plan.py",
+      "category": "bench",
+      "implementation": "bench/lift_extended_plan.py",
+      "layout": "compatibility",
+      "original_sha256": "a50130105b2e749800f10022ae945a85b64bf58be7ea70004e0f12539a8bdd3a"
+    },
+    {
+      "entry": "lift_idle_gate.py",
+      "category": "bench",
+      "implementation": "bench/lift_idle_gate.py",
+      "layout": "compatibility",
+      "original_sha256": "024d9b937976d252fa93eda54a7106a072ef593141cb21681e4e9f89a66bbb6c"
+    },
+    {
+      "entry": "lift_jog_controller.py",
+      "category": "bench",
+      "implementation": "bench/lift_jog_controller.py",
+      "layout": "compatibility",
+      "original_sha256": "4b61d055b4e0982b1d4e908febaa4d9d02fc9ca06356b6d13a009301639fca7f"
+    },
+    {
+      "entry": "lift_jog_state_observer.py",
+      "category": "diagnostics",
+      "implementation": "diagnostics/lift_jog_state_observer.py",
+      "layout": "compatibility",
+      "original_sha256": "b73106a53c439e8490a36989939ca4923f01b5dfe0f89c925a443951ca85b67b"
+    },
+    {
+      "entry": "lift_powered_hold_read.py",
+      "category": "board",
+      "implementation": "board/lift_powered_hold_read.py",
+      "layout": "compatibility",
+      "original_sha256": "9dcf33b21c13adde5b546041ba14cd6a1bd6e8bb8faed08104ce9f8ef8dd1c6f"
+    },
+    {
+      "entry": "lift_velocity_verify.py",
+      "category": "motion",
+      "implementation": "motion/lift_velocity_verify.py",
+      "layout": "compatibility",
+      "original_sha256": "700de50bc633c76a854aae1a285c8159a6e400c21c7838f212c56b6bee6e4cd6"
+    },
+    {
+      "entry": "light_bench_probe.py",
+      "category": "bench",
+      "implementation": "bench/light_bench_probe.py",
+      "layout": "compatibility",
+      "original_sha256": "318428ed9d1d1e89ea4a375ce6aa852a63483208f248a00e68c72b365d2ce7ff"
+    },
+    {
+      "entry": "microros_manifest.py",
+      "category": "build",
+      "implementation": "build/microros_manifest.py",
+      "layout": "compatibility",
+      "original_sha256": "0dbd003b352cce62686f710e6c8ab9d8a6f1bb3b0df5847fe9e9da18fabc90e6"
+    },
+    {
+      "entry": "odom_first_fault_read.py",
+      "category": "board",
+      "implementation": "board/odom_first_fault_read.py",
+      "layout": "compatibility",
+      "original_sha256": "fc1b5984cf82367dcdec3c1ecb580585da11dcbd4e3a292baed581cfc2afa40f"
+    },
+    {
+      "entry": "odom_gap_read.py",
+      "category": "board",
+      "implementation": "board/odom_gap_read.py",
+      "layout": "compatibility",
+      "original_sha256": "8e739bed83d19b82c181cfd8fddaa46ec8cbd1431fe83fcdf80c17a7e9bcd809"
+    },
+    {
+      "entry": "odom_trajectory_check.py",
+      "category": "analysis",
+      "implementation": "analysis/odom_trajectory_check.py",
+      "layout": "compatibility",
+      "original_sha256": "5548d85f6263bc983b775bcc64141e4c4a4c830b960c92b399b827b64769fb44"
+    },
+    {
+      "entry": "ota_candidate_swd.py",
+      "category": "ota",
+      "implementation": "ota/ota_candidate_swd.py",
+      "layout": "compatibility",
+      "original_sha256": "ddaf793ec49d84ffe8a56e5ef36c32fa971ad1295860d5fc5f95596eb61b5af5"
+    },
+    {
+      "entry": "ota_finish_capture.py",
+      "category": "ota",
+      "implementation": "ota/ota_finish_capture.py",
+      "layout": "compatibility",
+      "original_sha256": "d76abe43754da552ebc2801307e59518f2c8ce9e53b360c205c8e2a6101be6a8"
+    },
+    {
+      "entry": "ota_flash.py",
+      "category": "ota",
+      "implementation": "ota/ota_flash.py",
+      "layout": "compatibility",
+      "original_sha256": "140fe4a8729b40db6dbef1938423d4741b75f30910049ebcba6dbda32e37aad2"
+    },
+    {
+      "entry": "ota_internal_migrate.py",
+      "category": "ota",
+      "implementation": "ota/ota_internal_migrate.py",
+      "layout": "compatibility",
+      "original_sha256": "a4e18477fd83d6ff496d888c64df1d76511b81a3b6142bab302d2237c11b5eb0"
+    },
+    {
+      "entry": "ota_metadata_install.py",
+      "category": "ota",
+      "implementation": "ota/ota_metadata_install.py",
+      "layout": "compatibility",
+      "original_sha256": "22093a9ec1d07e0e9ea792988b4cd272c13a239cf4f3ba55ffd90c93ce2db44d"
+    },
+    {
+      "entry": "ota_migration.py",
+      "category": "ota",
+      "implementation": "ota/ota_migration.py",
+      "layout": "compatibility",
+      "original_sha256": "c98e85445c56086ef2741f591a13178db531076346b1b4a17880bd720ab53736"
+    },
+    {
+      "entry": "ota_package.py",
+      "category": "ota",
+      "implementation": "ota_package.py",
+      "layout": "standalone",
+      "original_sha256": "1d37b25e4e5c5acf92af539033d11cf3c4b4702dc9382578b8f6a1beb130ef4c"
+    },
+    {
+      "entry": "ota_pc.py",
+      "category": "ota",
+      "implementation": "ota/ota_pc.py",
+      "layout": "compatibility",
+      "original_sha256": "3e9fde4fc6b94ee4e87feb44d727b6d775e857f58aad95064fc89ee98bafae62"
+    },
+    {
+      "entry": "ota_query_check.py",
+      "category": "ota",
+      "implementation": "ota/ota_query_check.py",
+      "layout": "compatibility",
+      "original_sha256": "6d1578db6f4b834410850a89ab10171af1421b869c40b2a2628bcc00f3a9f7ec"
+    },
+    {
+      "entry": "ota_tcp.py",
+      "category": "ota",
+      "implementation": "ota_tcp.py",
+      "layout": "standalone",
+      "original_sha256": "68369fa39d593bda55474c7f8987119d372e27d60e10362b7dde03d0f34f3a70"
+    },
+    {
+      "entry": "ota_trial_observe.py",
+      "category": "ota",
+      "implementation": "ota/ota_trial_observe.py",
+      "layout": "compatibility",
+      "original_sha256": "b67ce0a6848a6fb598d448f31c0da7d1db5ac99f335538ad00a8eb91bf22684b"
+    },
+    {
+      "entry": "package_rk_msgs.py",
+      "category": "build",
+      "implementation": "build/package_rk_msgs.py",
+      "layout": "compatibility",
+      "original_sha256": "4838e63a15dc4f46590b6d1d52c4aecc39eb8ff15238132d058df3b38302545f"
+    },
+    {
+      "entry": "pdf_images.py",
+      "category": "analysis",
+      "implementation": "analysis/pdf_images.py",
+      "layout": "compatibility",
+      "original_sha256": "e96a68370772c0e7dbced7486f109c424bdadcd84496afe1082c97aa9d85fe02"
+    },
+    {
+      "entry": "prepare_ota_workspace.py",
+      "category": "build",
+      "implementation": "prepare_ota_workspace.py",
+      "layout": "standalone",
+      "original_sha256": "18a035b776dabeb18c2c9a162ced2b46dca929c57db46ef2f6584b98d88e6606"
+    },
+    {
+      "entry": "raised_agent_drop_controller.py",
+      "category": "bench",
+      "implementation": "bench/raised_agent_drop_controller.py",
+      "layout": "compatibility",
+      "original_sha256": "a36e2966ff3afa7749896dd5cc9b21bf2c532efc48da7eb551f7e660f97d30a2"
+    },
+    {
+      "entry": "raised_agent_drop_probe.py",
+      "category": "bench",
+      "implementation": "bench/raised_agent_drop_probe.py",
+      "layout": "compatibility",
+      "original_sha256": "6a92135b29412950006a194c6f57ce39b0fa1cfe48394e3e1c7a1eacc71a002b"
+    },
+    {
+      "entry": "raised_agent_reconnect_check.py",
+      "category": "bench",
+      "implementation": "bench/raised_agent_reconnect_check.py",
+      "layout": "compatibility",
+      "original_sha256": "e8b58db8261c9de3a47be5529741ecfcc6807f0657e26cd66f40eb6bfba30c39"
+    },
+    {
+      "entry": "raised_estop_probe.py",
+      "category": "bench",
+      "implementation": "bench/raised_estop_probe.py",
+      "layout": "compatibility",
+      "original_sha256": "e32eb34ba3748dabfa35b966d56a63892f4156d6fc45cbd8089187b1cc3f3a44"
+    },
+    {
+      "entry": "raised_wheel_probe.py",
+      "category": "bench",
+      "implementation": "bench/raised_wheel_probe.py",
+      "layout": "compatibility",
+      "original_sha256": "adde586e26beaf212f5dd2ff00b22b9b022c910791912b37914b487ebd8a00a4"
+    },
+    {
+      "entry": "rk_handoff_bench.py",
+      "category": "bench",
+      "implementation": "bench/rk_handoff_bench.py",
+      "layout": "compatibility",
+      "original_sha256": "47d761943279b091f46ea0e11255df10438b4b4fcf13ca73cae47518e677ac28"
+    },
+    {
+      "entry": "rotate_action_probe.py",
+      "category": "bench",
+      "implementation": "bench/rotate_action_probe.py",
+      "layout": "compatibility",
+      "original_sha256": "c0d6582c305010a54715c65997c931922e725a3ec87d7e779fe9f3654dea2fd5"
+    },
+    {
+      "entry": "rotate_drive_audit_read.py",
+      "category": "board",
+      "implementation": "board/rotate_drive_audit_read.py",
+      "layout": "compatibility",
+      "original_sha256": "582515abe63b8d55eb283ea00cb862d65ae36df99c5854db4b6b7954236c0001"
+    },
+    {
+      "entry": "rotate_drop_guard.py",
+      "category": "bench",
+      "implementation": "bench/rotate_drop_guard.py",
+      "layout": "compatibility",
+      "original_sha256": "e795820a6dead0f7c1aa2e0055384e15d758f1e02abe4ae0dc1c6006d46adfac"
+    },
+    {
+      "entry": "rotate_runtime_read.py",
+      "category": "board",
+      "implementation": "board/rotate_runtime_read.py",
+      "layout": "compatibility",
+      "original_sha256": "da6dbce9c4d0d3d875f0d1e86cbab9b48c4eb9b3cdf1f0c8b7a5bbefdc13ac73"
+    },
+    {
+      "entry": "rotate_startup_guard.py",
+      "category": "bench",
+      "implementation": "bench/rotate_startup_guard.py",
+      "layout": "compatibility",
+      "original_sha256": "6a91dd16e312f7ad915b3d18c76499379c05547fea89469c6596ec831ede6bd5"
+    },
+    {
+      "entry": "rotate_startup_observer.py",
+      "category": "diagnostics",
+      "implementation": "diagnostics/rotate_startup_observer.py",
+      "layout": "compatibility",
+      "original_sha256": "3712a075ace77cf5fb1507012ea6258f597689d435b510222a9ec51a2cdcaa13"
+    },
+    {
+      "entry": "rx_timeout_read.py",
+      "category": "board",
+      "implementation": "board/rx_timeout_read.py",
+      "layout": "compatibility",
+      "original_sha256": "171d84e0f2db32106c598ddc9c7909816a475a83ada025979f6683d20b2e3f55"
+    },
+    {
+      "entry": "soc_bench_control.py",
+      "category": "bench",
+      "implementation": "bench/soc_bench_control.py",
+      "layout": "compatibility",
+      "original_sha256": "440d45e3bb1590f62b5da7a9296e78c2429653c77cc8cea11bb6485fc52dcbb1"
+    },
+    {
+      "entry": "spiflash_backup.py",
+      "category": "board",
+      "implementation": "board/spiflash_backup.py",
+      "layout": "compatibility",
+      "original_sha256": "88cb61c7855e8dc3d99abd032209157bfd9fc9ebc0d2e10fce33c9642ab06620"
+    },
+    {
+      "entry": "spiflash_dma_reader.py",
+      "category": "board",
+      "implementation": "board/spiflash_dma_reader.py",
+      "layout": "compatibility",
+      "original_sha256": "d13c1d811b102116860adece7f6f6a24fd649be0f8e083dc683e20743fbbf1b5"
+    },
+    {
+      "entry": "spiflash_read_probe.py",
+      "category": "board",
+      "implementation": "board/spiflash_read_probe.py",
+      "layout": "compatibility",
+      "original_sha256": "90aa8729cd615896582ab4116fa54c3e78aa046c1a1e5ba9b41cd6c594e05f34"
+    },
+    {
+      "entry": "startup_in03_read.py",
+      "category": "board",
+      "implementation": "board/startup_in03_read.py",
+      "layout": "compatibility",
+      "original_sha256": "62c1e483f3b7dda4fc68aa687d3147d626aa2daace4bba9c4b00a0a22a8795ad"
+    },
+    {
+      "entry": "startup_read.py",
+      "category": "board",
+      "implementation": "board/startup_read.py",
+      "layout": "compatibility",
+      "original_sha256": "01509bd47489b8a5888b61260fbfe5984be5c7132b96de0803a63e3e0635d3b0"
+    },
+    {
+      "entry": "stop_timing_read.py",
+      "category": "board",
+      "implementation": "board/stop_timing_read.py",
+      "layout": "compatibility",
+      "original_sha256": "f68c4d77a5c1fcf0a355e82cf9751e3d50d3544a7c950a4639f48fd0a8be2391"
+    },
+    {
+      "entry": "swd_readonly.py",
+      "category": "board",
+      "implementation": "board/swd_readonly.py",
+      "layout": "compatibility",
+      "original_sha256": "f7b0ad7d11653875c2162211ab60e6a1b71768afb60848a1d47a35b5a53be28e"
+    },
+    {
+      "entry": "traceability_check.py",
+      "category": "build",
+      "implementation": "build/traceability_check.py",
+      "layout": "compatibility",
+      "original_sha256": "ff49fd68d99cc38585b70f8d189fd81959d8240ba80af72961875e27f4c7f29d"
+    },
+    {
+      "entry": "ttl_timing_check.py",
+      "category": "analysis",
+      "implementation": "analysis/ttl_timing_check.py",
+      "layout": "compatibility",
+      "original_sha256": "8d8b01b3587014080104c46ce44aa109d389d70c414bd4deaba5d791449ca2d1"
+    },
+    {
+      "entry": "udp_log_listen.py",
+      "category": "diagnostics",
+      "implementation": "diagnostics/udp_log_listen.py",
+      "layout": "compatibility",
+      "original_sha256": "c3e328010abd0ff8bb52cad2f325cc7ccb09904922a3ed6d571218684ff2e81a"
+    },
+    {
+      "entry": "wheel_odom_probe.py",
+      "category": "bench",
+      "implementation": "bench/wheel_odom_probe.py",
+      "layout": "compatibility",
+      "original_sha256": "3045ccc361c3f372a0e19b8fbf8c27b8fdd4017ba17a80b61c4ed8ed7024838d"
+    },
+    {
+      "entry": "wheel_trace_analyze.py",
+      "category": "analysis",
+      "implementation": "analysis/wheel_trace_analyze.py",
+      "layout": "compatibility",
+      "original_sha256": "839857126f600851933fdb44bfa328c529a708cb4be27a1031bbbb51d021aa1d"
+    },
+    {
+      "entry": "wheel_trace_read.py",
+      "category": "board",
+      "implementation": "board/wheel_trace_read.py",
+      "layout": "compatibility",
+      "original_sha256": "f995457ca59f974d3121621615d3150414459bc51184d3eadc1955568f3e3344"
+    },
+    {
+      "entry": "zero_execution_probe.py",
+      "category": "bench",
+      "implementation": "bench/zero_execution_probe.py",
+      "layout": "compatibility",
+      "original_sha256": "a04efdc5bc0716adfb21e4f23017a0a71d81d810aeb73b499304fe01225c6c6c"
+    },
+    {
+      "entry": "zero_reconnect_check.py",
+      "category": "analysis",
+      "implementation": "analysis/zero_reconnect_check.py",
+      "layout": "compatibility",
+      "original_sha256": "9d7dc3b570b8749964032db69ca6bf1b085ad4709a7252afdece4884bb02bb85"
+    },
+    {
+      "entry": "build_microros.sh",
+      "category": "build",
+      "implementation": "build_microros.sh",
+      "layout": "native",
+      "original_sha256": "5cbc3034439deabccdefd103c4613f7b8640b3e672908a50bbba3b1ecfe1f2c7"
+    },
+    {
+      "entry": "build_ota_workspace.ps1",
+      "category": "build",
+      "implementation": "build_ota_workspace.ps1",
+      "layout": "native",
+      "original_sha256": "c2cb3e6cc4c12b79d22558c6c41aa6585f761f7a84662572fcec4f6faf7ea830"
+    },
+    {
+      "entry": "estop_start_panel.ps1",
+      "category": "bench",
+      "implementation": "estop_start_panel.ps1",
+      "layout": "native",
+      "original_sha256": "2080c378925b298a1be4a5bb08e75e91c8f4b310da8b36cd6aef5acf606701b6"
+    },
+    {
+      "entry": "fastdds_udp_only.xml",
+      "category": "diagnostics",
+      "implementation": "fastdds_udp_only.xml",
+      "layout": "native",
+      "original_sha256": "e2e06a6e4127cee298e2c402d73226e82136d12cc5976b8fe976b2523befee2e"
+    },
+    {
+      "entry": "flash_ota.ps1",
+      "category": "ota",
+      "implementation": "flash_ota.ps1",
+      "layout": "native",
+      "original_sha256": "539fd3dba7049497910111669c09cbd11255054063cb61a830e46a4430ef0f5a"
+    },
+    {
+      "entry": "run_function_demo.sh",
+      "category": "bench",
+      "implementation": "run_function_demo.sh",
+      "layout": "native",
+      "original_sha256": "fa1923d70a681b43a5dc20a5baa60afdda8da3ab2f56c6861efb0745e7b617a8"
+    },
+    {
+      "entry": "run_velocity_test.sh",
+      "category": "bench",
+      "implementation": "run_velocity_test.sh",
+      "layout": "native",
+      "original_sha256": "753ad1edccbd38fcbe6560e9d7179bfa3ce37823a118c228c9f4693650bd3e2c"
+    },
+    {
+      "entry": "运行六步演示.ps1",
+      "category": "bench",
+      "implementation": "运行六步演示.ps1",
+      "layout": "native",
+      "original_sha256": "fae2d17d98f347fd6622ac87457112f6c49889c99c31f2226095aa2c3dd771fb"
+    }
+  ]
+}

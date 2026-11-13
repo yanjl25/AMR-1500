@@ -12,6 +12,9 @@
 #   全部可再生：cmake -S . -B build/<target> 即可重建。
 # ---------------------------------------------------------------------------
 build/
+# This is grouped tool source, not a generated build directory.
+!/tools/build/
+!/tools/build/*.py
 *.o
 *.obj
 *.d

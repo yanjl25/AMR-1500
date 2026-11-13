@@ -12,6 +12,7 @@
 | 确认当前机构速度消息及字段 | [公共接口契约](development/04-接口契约设计.md)、[机构命令](../ros_msgs/amr_msgs/msg/MechanismCommand.msg)、[机构状态](../ros_msgs/amr_msgs/msg/MechanismState.msg) |
 | 查CAN、BMS和引脚约定 | [CAN协议](can-protocol.md)、[BMS驱动说明](bms-driver.md)、[引脚分配](pin-map.md) |
 | 找一次旧排查的过程和结果 | 本页“历史记录分类”；失败和未执行项目继续保留 |
+| 找构建、OTA、诊断、运动或分析工具 | [工具分类与兼容命令](../tools/README.md)，实施文件已分组，旧入口保留 |
 
 ## 核心开发基线
 

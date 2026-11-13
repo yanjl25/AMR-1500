@@ -1,0 +1,71 @@
+# 工具分类入口
+
+本轮整理于2026-11-13，仅调整工具源码组织和兼容路径，不烧录、不连接车辆、不部署RK服务。100个既有入口已登记到[工具目录清单](工具目录清单.json)，其中88个Python实现迁入下列功能目录，12个独立文件/原生入口保持原样。
+
+Python工具使用3.10及以上版本，与当前Humble调试环境一致；ROS、pyOCD、ELF解析等依赖仍按各工具用途准备，目录整理不会自动安装它们。
+
+## 按功能找工具
+
+| 目录 | 用途 | 常用入口 |
+|---|---|---|
+| [build/](build/) | 构建身份、布局检查、交接组包、追溯检查 | [布局检查](build/check_ota_layout.py)、[追溯检查](build/traceability_check.py) |
+| [ota/](ota/) | 升级包、候选、维护烧录、QUERY及试运行观测 | [维护烧录](ota/ota_flash.py)、[封存组包](ota/ota_migration.py)、[PC通道](ota/ota_pc.py) |
+| [board/](board/) | SWD会话、板卡状态、Flash备份/检查 | [SWD公共访问](board/swd_readonly.py)、[启动状态](board/startup_read.py)、[Flash备份](board/spiflash_backup.py) |
+| [diagnostics/](diagnostics/) | 状态观察和UDP采集 | [机构有效性观察](diagnostics/amr_rotation_validity_watch.py)、[UDP接收](diagnostics/udp_log_listen.py) |
+| [motion/](motion/) | 速度、停发、距离和组合动作测试 | [速度测试](motion/amr_velocity_test.py)、[停发测试](motion/amr_rx_timeout_test.py)、[组合测试](motion/amr_ground_combined_test.py) |
+| [bench/](bench/) | 台架、机构标定、历史Action/旧协议联调工具及其检查函数 | 按原验证记录确认SDK、固件和参数；归类不表示已适用于当前协议 |
+| [analysis/](analysis/) | 抓包/实验结果分析、资料提取和日志回放 | [日志回放](analysis/history_replay.py)、[停发分析](analysis/analyze_rx_timeout.py) |
+| [rk/](rk/) | RK工具部署 | [日志部署](rk/deploy_history.py) |
+| [ota_rk/](ota_rk/) | 既有独立OTA服务compose与启动资源 | 原路径保留，未重新部署 |
+
+目录只说明用途，不授予设备操作权限。运动、复位、Flash访问和部署仍遵守工具本身的显式执行参数、身份匹配和现场条件；迁移未更改这些判断。
+
+## 新旧命令
+
+在固件仓库根目录使用分组路径；旧命令在兼容期继续有效：
+
+```powershell
+# 新路径：只显示参数，不连接设备
+python tools/ota/ota_flash.py --help
+python tools/motion/amr_velocity_test.py --help
+python tools/rk/deploy_history.py --help
+
+# 原命令继续有效
+python tools/ota_flash.py --help
+python tools/amr_velocity_test.py --help
+python tools/deploy_history.py --help
+
+# 原PowerShell构建入口保持原样
+powershell -NoProfile -ExecutionPolicy Bypass -File tools/build_ota_workspace.ps1 -Mode Host -RunTests
+```
+
+根目录兼容入口只转发执行，不包含第二份实现。真实实现的`__file__`和代码位置指向分组文件，因此诊断工具记录的源码摘要不会仅对应一份入口壳。兼容层不改变cwd、命令行参数或异常退出行为；同目录模块导入及测试替换模块变量的行为保留。
+
+兼容期文件数量会暂时增加。日常开发维护分组目录中的实现，新增工具不再把实现堆入根目录。根目录旧入口要等内部导入、文档/脚本引用和同事的命令全部迁移验收后才能撤除。
+
+## 保留为独立文件的契约
+
+以下文件保持内容与原路径，不改成转发壳：
+
+- [amr_debug_monitor.py](amr_debug_monitor.py)：既有调试镜像按单文件COPY。
+- [prepare_ota_workspace.py](prepare_ota_workspace.py)：SDK恢复验证支持只复制该文件到新工作区。
+- [ota_tcp.py](ota_tcp.py)、[ota_package.py](ota_package.py)：OTA服务按两个独立文件挂载/交接。
+- PowerShell、Shell入口与[FastDDS配置](fastdds_udp_only.xml)：原路径保留；既有封存包、镜像及RK部署没有改写。
+
+`工具目录清单.json`的`original_sha256`是迁移前版本的审计对照，不是要求未来代码永远不变的锁文件。
+
+## 交接或单独复制工具
+
+旧入口依赖本仓的分组实现，不能仅复制一个转发壳到另一台机器。可以整体复制tools目录，也可以导出本地Python导入依赖闭包：
+
+```powershell
+python tools/tool_catalog.py list --category ota
+python tools/tool_catalog.py export --entry ota_pc.py --out build/tool-exports/ota-pc-v1
+python tools/tool_catalog.py export --entry amr_velocity_test.py --entry amr_rx_timeout_test.py --out build/tool-exports/velocity-v1
+```
+
+输出为扁平的真实源码、FastDDS配置及`工具导出清单.json`，包含SHA256和tools之外的Python依赖列表；拒绝覆盖已有目录。它不执行导出的程序，也不自动安装依赖。仅覆盖tools目录内的Python模块和已列DDS资源，不包含本仓其他Python包、SDK、固件、ELF、机构标定、原理图或专用观测器二进制。例如日志回放还依赖`rk3576.recorder`源码；依赖列表不等于可以全部pip安装的第三方包名。依赖完整工程的工具仍需对应源码和输入文件，不能把工具导出当成已完成实板验收的独立测试包。
+
+辅助文件`_tool_entry.py`仅负责兼容转发，`tool_catalog.py`仅负责列目录和文件导出；本轮没有引入通用插件框架。详细设计与历史验证继续在[固件文档入口](../docs/README.md)维护。
+
+主线后续合入若修改了原tools根目录脚本，应把功能修改合入清单指定的真实实现，保留旧入口的转发职责；不要用旧完整脚本覆盖兼容入口而形成两份实现。合并后检查新旧命令、模块导入和独立导出，再执行适用回归。

@@ -1,0 +1,25 @@
+{
+  "date": "2026-11-13",
+  "scope": "codex/ota tools only; no board, RK, flash, target motion, deployment or sealed bundle mutation",
+  "original_entries": 100,
+  "grouped_python_implementations": 88,
+  "standalone_python_unchanged": [
+    "amr_debug_monitor.py",
+    "prepare_ota_workspace.py",
+    "ota_tcp.py",
+    "ota_package.py"
+  ],
+  "native_unchanged_count": 8,
+  "host_regression": "95/95 passed",
+  "sealed_bundle_readonly_verification": "aa8d5560 2144 files PASS",
+  "sdk_verification": "2123 files PASS; interface401",
+  "file_count_policy": "Compatibility entries temporarily remain; no duplicate implementations. Canonical sources in categories, source hashes use real __file__.",
+  "catalog": "tools/工具目录清单.json",
+  "layout_test": "tests/test_tool_layout.py",
+  "hardware_validation": "not_run/not_required_for_this_layout_change",
+  "mechanical_ast_audit": "88/88 PASS after only bootstrap removal and explicit logical-root substitutions",
+  "layout_tests": "4/4 passed after Windows output captured as bytes; seven old/new CLI pairs compared",
+  "clean_checkout_initial": "FAIL retained: omitted existing rk3576.recorder source dependency",
+  "clean_checkout_with_declared_sources": "4/4 PASS, Git-index only; no SDK/build/cache/PYTHONPATH",
+  "existing_target_elf_layout": "PASS using grouped checker; no target execution"
+}
