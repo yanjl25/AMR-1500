@@ -1,0 +1,131 @@
+Start testing: Nov 13 14:37 中国标准时间
+----------------------------------------------------------
+68/94 Testing: trace_history
+68/94 Test: trace_history
+Command: "E:/200 project/45 AMR/firmware-ota/build/ota-host/tests/amr_trace_history_tests.exe"
+Directory: E:/200 project/45 AMR/firmware-ota/build/ota-host/tests
+"trace_history" start time: Nov 13 14:37 中国标准时间
+Output:
+----------------------------------------------------------
+trace: bounded replay, immutable reset evidence, exact ACK, overflow, wrap and preemption PASS
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"trace_history" end time: Nov 13 14:37 中国标准时间
+"trace_history" time elapsed: 00:00:00
+----------------------------------------------------------
+
+69/94 Testing: history_storage
+69/94 Test: history_storage
+Command: "D:/python/python.exe" "E:/200 project/45 AMR/firmware-ota/tests/test_history_storage.py"
+Directory: E:/200 project/45 AMR/firmware-ota/build/ota-host/tests
+"history_storage" start time: Nov 13 14:37 中国标准时间
+Output:
+----------------------------------------------------------
+..............
+----------------------------------------------------------------------
+Ran 14 tests in 0.634s
+
+OK
+<end of output>
+Test time =   0.75 sec
+----------------------------------------------------------
+Test Passed.
+"history_storage" end time: Nov 13 14:37 中国标准时间
+"history_storage" time elapsed: 00:00:00
+----------------------------------------------------------
+
+70/94 Testing: history_engine
+70/94 Test: history_engine
+Command: "D:/python/python.exe" "E:/200 project/45 AMR/firmware-ota/tests/test_history_engine.py"
+Directory: E:/200 project/45 AMR/firmware-ota/build/ota-host/tests
+"history_engine" start time: Nov 13 14:37 中国标准时间
+Output:
+----------------------------------------------------------
+.............
+----------------------------------------------------------------------
+Ran 13 tests in 0.595s
+
+OK
+<end of output>
+Test time =   0.74 sec
+----------------------------------------------------------
+Test Passed.
+"history_engine" end time: Nov 13 14:37 中国标准时间
+"history_engine" time elapsed: 00:00:00
+----------------------------------------------------------
+
+71/94 Testing: history_interop
+71/94 Test: history_interop
+Command: "D:/python/python.exe" "E:/200 project/45 AMR/firmware-ota/tests/test_history_interop.py" "E:/200 project/45 AMR/firmware-ota/build/ota-host/tests/amr_trace_history_tests.exe"
+Directory: E:/200 project/45 AMR/firmware-ota/build/ota-host/tests
+"history_interop" start time: Nov 13 14:37 中国标准时间
+Output:
+----------------------------------------------------------
+Compiled C -> CRC + frozen envelope + nested state/environment Python decoding PASS
+<end of output>
+Test time =   0.08 sec
+----------------------------------------------------------
+Test Passed.
+"history_interop" end time: Nov 13 14:37 中国标准时间
+"history_interop" time elapsed: 00:00:00
+----------------------------------------------------------
+
+72/94 Testing: history_host
+72/94 Test: history_host
+Command: "D:/python/python.exe" "E:/200 project/45 AMR/firmware-ota/tests/test_history_host.py"
+Directory: E:/200 project/45 AMR/firmware-ota/build/ota-host/tests
+"history_host" start time: Nov 13 14:37 中国标准时间
+Output:
+----------------------------------------------------------
+.......
+----------------------------------------------------------------------
+Ran 7 tests in 0.545s
+
+OK
+<end of output>
+Test time =   0.67 sec
+----------------------------------------------------------
+Test Passed.
+"history_host" end time: Nov 13 14:37 中国标准时间
+"history_host" time elapsed: 00:00:00
+----------------------------------------------------------
+
+86/94 Testing: traceability
+86/94 Test: traceability
+Command: "D:/python/python.exe" "E:/200 project/45 AMR/firmware-ota/tests/../tools/traceability_check.py"
+Directory: E:/200 project/45 AMR/firmware-ota/build/ota-host/tests
+"traceability" start time: Nov 13 14:37 中国标准时间
+Output:
+----------------------------------------------------------
+traceability: PASS; 59 requirements, 347 source files
+<end of output>
+Test time =   0.11 sec
+----------------------------------------------------------
+Test Passed.
+"traceability" end time: Nov 13 14:37 中国标准时间
+"traceability" time elapsed: 00:00:00
+----------------------------------------------------------
+
+87/94 Testing: traceability_negative
+87/94 Test: traceability_negative
+Command: "D:/python/python.exe" "E:/200 project/45 AMR/firmware-ota/tests/test_traceability_check.py"
+Directory: E:/200 project/45 AMR/firmware-ota/build/ota-host/tests
+"traceability_negative" start time: Nov 13 14:37 中国标准时间
+Output:
+----------------------------------------------------------
+.............
+----------------------------------------------------------------------
+Ran 13 tests in 0.019s
+
+OK
+<end of output>
+Test time =   0.12 sec
+----------------------------------------------------------
+Test Passed.
+"traceability_negative" end time: Nov 13 14:37 中国标准时间
+"traceability_negative" time elapsed: 00:00:00
+----------------------------------------------------------
+
+End testing: Nov 13 14:37 中国标准时间

@@ -16310,7 +16310,8 @@
       ],
       "status": "passed",
       "evidence": [
-        "docs/development/evidence/logging-20261113/host-ctest.log"
+        "docs/development/evidence/logging-20261113/host-ctest.log",
+        "docs/development/evidence/logging-20261113/host-logging-final.log"
       ]
     },
     {

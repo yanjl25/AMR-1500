@@ -21,7 +21,8 @@ from std_msgs.msg import ByteMultiArray,UInt64MultiArray
 
 with tempfile.TemporaryDirectory() as directory:
     root=Path(directory)/'history'
-    child=subprocess.Popen([sys.executable,'/opt/amr_recorder/main.py','--root',str(root),'run',
+    profile_args=['-m','cProfile','-o',directory+'/main.prof'] if os.environ.get('AMR_HISTORY_PROFILE')=='1' else []
+    child=subprocess.Popen([sys.executable,*profile_args,'/opt/amr_recorder/main.py','--root',str(root),'run',
                             '--vehicle-id','isolated-test','--host-proc','/proc'])
     rclpy.init();node=rclpy.create_node('history_isolated_fixture')
     messages=[('/system_status',SystemStatus),('/firmware_diagnostics',FirmwareDiagnostics),
@@ -54,6 +55,9 @@ with tempfile.TemporaryDirectory() as directory:
         assert result.returncode==0,result.stdout+result.stderr
         print(json.dumps({'result':'PASS','received':state['received'],'durable_ack_count':len(acknowledged),
             'quota_bytes':state['quota_bytes'],'queue_drops':state['queue_drops'],'verification':json.loads(result.stdout)}))
+        if profile_args:
+            import pstats
+            pstats.Stats(directory+'/main.prof').strip_dirs().sort_stats('cumtime').print_stats(25)
     finally:
         if child.poll() is None:child.terminate();child.wait(timeout=20)
         node.destroy_node();rclpy.shutdown()

@@ -87,6 +87,20 @@ def packets(raw):
     if magic!=b'ATRC' or version!=1 or kind not in KINDS or size>384 or len(raw)!=size+32:
         raise ValueError('Unknown trace schema/length')
     if zlib.crc32(raw[:-4])!=struct.unpack_from('<I',raw,len(raw)-4)[0]:raise ValueError('Trace CRC mismatch')
+    if 4<=kind<=7:
+        payload=raw[28:-4]
+        if len(payload)<8:raise ValueError('Short frozen envelope')
+        event_size,sample_size,environment_size,reserved=struct.unpack_from('<4H',payload)
+        if reserved or 8+event_size+sample_size+environment_size!=size:
+            raise ValueError('Frozen envelope length/reserved mismatch')
+        at=8+event_size
+        for length,expected in ((sample_size,3),(environment_size,8)):
+            if length:
+                nested=payload[at:at+length]
+                if not nested.startswith(b'ATRC') or len(nested)<6 or nested[5]!=expected:
+                    raise ValueError('Invalid nested evidence kind')
+                packets(nested)
+            at+=length
     return [{'boot':f'{boot:016x}','sequence':seq,'uptime_us':uptime,'kind':KINDS[kind],
              'kind_id':kind,'payload_hex':raw[28:-4].hex(),'raw':raw}]
 

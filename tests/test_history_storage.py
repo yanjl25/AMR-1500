@@ -87,6 +87,9 @@ class HistoryTests(unittest.TestCase):
         self.tick(1);self.s.append('state',{},2*10**9,1800000000*10**9,clock_trusted=True)
         self.assertFalse(self.s.clock_trusted)
         self.assertTrue(any(r['kind']=='clock_jump' for r in self.s.pending))
+        self.s.append('state',{},3*10**9,1800000001*10**9,clock_trusted=True)
+        self.assertFalse(self.s.clock_trusted)
+        self.assertTrue(self.s.clock_invalidated)
 
     def test_quota_keeps_young_data_and_never_acknowledges_unwritten_evidence(self):
         self.tick(1);self.s.flush();before=list(self.root.glob('*.amrl*'))

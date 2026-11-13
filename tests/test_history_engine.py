@@ -11,7 +11,8 @@ from rk3576.recorder.protocol import HEADER,packets,snapshot
 from rk3576.recorder.storage import read_chunks,Store,DAY
 
 
-def packet(kind=4,seq=1,boot=0x12345678,payload=b'fault'):
+def packet(kind=4,seq=1,boot=0x12345678,payload=None):
+    if payload is None:payload=struct.pack('<4H',0,0,0,0) if 4<=kind<=7 else b''
     raw=HEADER.pack(b'ATRC',1,kind,len(payload),boot,seq,1000)+payload
     return raw+struct.pack('<I',zlib.crc32(raw))
 
@@ -37,6 +38,11 @@ class EngineTests(unittest.TestCase):
     def test_corrupt_frame_never_acknowledged(self):
         raw=bytearray(packet());raw[-1]^=1;self.at('/firmware_trace',raw,1)
         self.assertEqual(self.e.bad_frames,1);self.assertFalse(self.e.acks)
+
+    def test_invalid_frozen_envelope_never_acknowledged(self):
+        self.at('/firmware_trace',packet(payload=b'fault'),1)
+        self.at('/firmware_trace',packet(payload=struct.pack('<4H',100,0,0,0)),2)
+        self.assertEqual(self.e.bad_frames,2);self.assertFalse(self.e.acks)
 
     def test_unknown_version_and_bad_batch_rejected(self):
         raw=bytearray(packet());raw[4]=2

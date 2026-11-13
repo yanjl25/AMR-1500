@@ -1,0 +1,24 @@
+{
+  "bash /home/cat/amr-firmware-tools/start-recorder.sh stop": {
+    "exit": 0,
+    "out": "",
+    "err": " Container amr_recorder Stopping \n Container amr_recorder Stopped \n"
+  },
+  "bash /home/cat/amr-firmware-tools/start-recorder.sh verify": {
+    "exit": 0,
+    "out": "{\"records\": 1922432, \"bad\": []}\n",
+    "err": ""
+  },
+  "bash /home/cat/amr-firmware-tools/start-recorder.sh export /home/cat/amr-firmware-tools/records/logging-validation-20261113-1415.tar.gz": {
+    "exit": 0,
+    "out": "导出前暂停本记录器；导出完成后请显式start恢复。\n{\"exported_files\": 41}\n",
+    "err": " Container amr_recorder Stopping \n Container amr_recorder Stopped \n"
+  },
+  "export_sha256_files_verified": 41,
+  "export_bytes": 61549656,
+  "bash /home/cat/amr-firmware-tools/start-recorder.sh start": {
+    "exit": 0,
+    "out": "",
+    "err": " Container amr_recorder Recreate \n Container amr_recorder Recreated \n Container amr_recorder Starting \n Container amr_recorder Started \n"
+  }
+}

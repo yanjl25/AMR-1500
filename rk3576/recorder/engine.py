@@ -38,8 +38,10 @@ class Engine:
         self.errors=old_status.get('write_errors',0);self.bad_frames=old_status.get('bad_trace_frames',0)
         self.base_queue_drops=old_status.get('queue_drops',0);self.queue_drops=self.base_queue_drops
         self.ack_drops=old_status.get('ack_drops',0);self.capacity_drops=old_status.get('capacity_drops',0)
+        self.base_errors=self.errors;self.base_bad_frames=self.bad_frames
+        self.base_capacity_drops=self.capacity_drops;self.base_ack_drops=self.ack_drops
         self.gap_count=0
-        self.last_error=None;self.received=collections.Counter();self.interface_valid=None
+        self.last_error=old_status.get('last_error');self.received=collections.Counter();self.interface_valid=None
         identities=self.store.root/'firmware-identities.json'
         self.identities=json.loads(identities.read_text(encoding='utf-8')) if identities.exists() else {}
         for build,record in self.identities.items():
@@ -221,16 +223,23 @@ class Engine:
                'utc_ns':utc,'mono_ns':mono,'usage_bytes':self.store.usage(),'quota_bytes':self.store.quota,
                'last_record_mono_ns':self.store.last_mono,
                'queue_drops':self.queue_drops,'capacity_drops':self.capacity_drops,'write_errors':self.errors,
+               'queue_drops_this_run':self.queue_drops-self.base_queue_drops,
+               'capacity_drops_this_run':self.capacity_drops-self.base_capacity_drops,
+               'write_errors_this_run':self.errors-self.base_errors,
+               'bad_trace_frames_this_run':self.bad_frames-self.base_bad_frames,
+               'ack_drops_this_run':self.ack_drops-self.base_ack_drops,
                'last_error':self.last_error,'bad_trace_frames':self.bad_frames,'ack_drops':self.ack_drops,
                'firmware_trace_seen':self.received['/firmware_trace']>0,
                'ring_overwritten':self.store.ring_dropped,'topic_gaps':sorted(self.gaps),
                'gap_events_this_run':self.gap_count,
                'received':dict(self.received),'clock_trusted':self.store.clock_trusted,
+               'clock_jump_invalidated_this_run':self.store.clock_invalidated,
                'storage_complete':not(self.queue_drops or self.capacity_drops or self.errors or self.store.corrupt),
                'source_complete':not self.gaps and self.interface_valid is True and self.received['/firmware_trace']>0,
                'proven_coverage_ns':coverage,'recorded_closed_segment_span_ns':recorded_span,'retention_target_ns':self.store.retention,
                'retention_complete':coverage>=self.store.retention and recorded_span>=self.store.retention and not(self.queue_drops or self.capacity_drops or self.errors or self.store.corrupt),
-               'current_capture_complete':not(self.queue_drops or self.capacity_drops or self.errors or self.store.corrupt or self.bad_frames or self.gaps)
+               'current_capture_complete':not(self.queue_drops-self.base_queue_drops or self.capacity_drops-self.base_capacity_drops
+                   or self.errors-self.base_errors or self.store.corrupt or self.bad_frames-self.base_bad_frames or self.gaps)
                    and self.interface_valid is True and self.received['/firmware_trace']>0}
         self._atomic('status.json',state)
         return state

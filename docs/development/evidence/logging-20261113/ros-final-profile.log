@@ -1,0 +1,38 @@
+{"result": "PASS", "received": {"/system_status": 295, "/firmware_diagnostics": 295, "/battery_state": 295, "/mechanism_state": 295, "/safety_state": 295, "/wheel/odom": 295, "/cmd_vel": 295, "/mechanism_cmd": 295, "/firmware_trace": 295, "/recorder/publishers": 12}, "durable_ack_count": 295, "quota_bytes": 5366611968, "queue_drops": 0, "verification": {"records": 2231, "bad": [], "export_manifest_present": false, "export_files_verified": 0}}
+Fri Nov 13 06:29:36 2026    /tmp/tmpeaaqu3ks/main.prof
+
+         2608728 function calls (2604046 primitive calls) in 12.200 seconds
+
+   Ordered by: cumulative time
+   List reduced from 2979 to 25 due to restriction <25>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+    665/1    0.004    0.000   12.203   12.203 {built-in method builtins.exec}
+        1    0.000    0.000   12.203   12.203 main.py:1(<module>)
+        1    0.005    0.005   12.083   12.083 main.py:166(main)
+        1    0.023    0.023   12.064   12.064 main.py:24(run)
+     3220    0.010    0.000   11.278    0.004 executors.py:807(spin_once)
+     3220    0.035    0.000   11.268    0.003 executors.py:792(_spin_once_impl)
+     3220    0.043    0.000    8.044    0.002 executors.py:762(wait_for_ready_callbacks)
+     4589    0.106    0.000    8.002    0.002 {built-in method builtins.next}
+     4480    4.960    0.001    7.893    0.002 executors.py:516(_wait_for_ready_callbacks)
+     3220    0.052    0.000    3.183    0.001 task.py:235(__call__)
+     3220    0.044    0.000    3.095    0.001 task.py:269(_execute_coroutine_step)
+     3220    0.018    0.000    2.978    0.001 {method 'send' of 'coroutine' objects}
+     3220    0.084    0.000    2.959    0.001 executors.py:468(handler)
+     2655    0.501    0.000    1.586    0.001 executors.py:398(_take_subscription)
+       44    0.005    0.000    1.185    0.027 __init__.py:1(<module>)
+     3220    0.024    0.000    1.002    0.000 executors.py:103(await_or_execute)
+     2655    0.019    0.000    0.770    0.000 executors.py:405(_execute_subscription)
+   457/63    0.007    0.000    0.700    0.011 <frozen importlib._bootstrap>:1022(_find_and_load)
+   417/23    0.004    0.000    0.695    0.030 <frozen importlib._bootstrap>:987(_find_and_load_unlocked)
+   399/27    0.005    0.000    0.684    0.025 <frozen importlib._bootstrap>:664(_load_unlocked)
+   523/35    0.001    0.000    0.677    0.019 <frozen importlib._bootstrap>:233(_call_with_frames_removed)
+   348/20    0.003    0.000    0.675    0.034 <frozen importlib._bootstrap_external>:877(exec_module)
+     2655    0.010    0.000    0.674    0.000 main.py:109(receive)
+     2655    0.199    0.000    0.664    0.000 main.py:75(callback)
+    58900    0.231    0.000    0.649    0.000 contextlib.py:482(enter_context)
+
+
+
+exit=0

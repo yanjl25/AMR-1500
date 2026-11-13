@@ -24,6 +24,13 @@ class QuotaError(RuntimeError):
     pass
 
 
+def file_sha256(path):
+    digest=hashlib.sha256()
+    with Path(path).open('rb') as source:
+        for chunk in iter(lambda:source.read(1024*1024),b''):digest.update(chunk)
+    return digest.hexdigest()
+
+
 def encode(records):
     raw=json.dumps(records,ensure_ascii=False,separators=(',',':'),allow_nan=False).encode()
     if len(raw)>MAX_RAW:
@@ -83,6 +90,7 @@ class Store:
         self.run=uuid.uuid4().hex;self.ring=collections.deque();self.ring_used=0
         self.pending=[];self.pending_bytes=0;self.active=None;self.active_start=0
         self.last_wall=None;self.last_mono=None;self.clock_trusted=False
+        self.clock_invalidated=False
         self.dropped=0;self.ring_dropped=0;self.corrupt=[];self.incidents=[]
         self.stream=None;self.stream_path=None;self.segment_id=None
         try:self._initialize_index()
@@ -167,9 +175,9 @@ class Store:
         if self.last_mono is not None:
             if mono<self.last_mono:raise ValueError('Monotonic time reversed')
             if abs((utc-self.last_wall)-(mono-self.last_mono))>2*10**9:
-                self.clock_trusted=False
+                self.clock_trusted=False;self.clock_invalidated=True
                 self._queue(self._record('clock_jump',{'previous_utc_ns':self.last_wall},mono,utc))
-            else:self.clock_trusted=clock_trusted
+            else:self.clock_trusted=clock_trusted and not self.clock_invalidated
         self.last_wall=utc;self.last_mono=mono
         self.ring.append((mono,row,size));self.ring_used+=size
         while self.ring and (mono-self.ring[0][0]>self.pre or self.ring_used>self.ring_limit):
@@ -351,7 +359,7 @@ class Store:
                     evidence=self.db.execute('SELECT path FROM evidence WHERE boot=? AND seq=?',(details['boot'],details['sequence'])).fetchone()
                     if evidence:keep.add(evidence[0])
             files=[p for p in files if p.name in keep]
-        manifest={str(p.relative_to(self.root)):hashlib.sha256(p.read_bytes()).hexdigest() for p in files}
+        manifest={str(p.relative_to(self.root)):file_sha256(p) for p in files}
         summary=json.dumps(incident_info,ensure_ascii=False,indent=2).encode() if incident_info else None
         if summary:manifest['incident-summary.json']=hashlib.sha256(summary).hexdigest()
         with tarfile.open(target,'x:gz') as tar:

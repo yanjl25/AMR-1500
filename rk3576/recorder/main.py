@@ -10,18 +10,20 @@ import sqlite3
 import sys
 import threading
 import time
+import zlib
 try:
     from .engine import Engine
-    from .storage import Store,QuotaError,read_chunks
+    from .storage import Store,QuotaError,read_chunks,file_sha256
     from .protocol import decode_snapshot,describe,packets
 except ImportError:
     from engine import Engine
-    from storage import Store,QuotaError,read_chunks
+    from storage import Store,QuotaError,read_chunks,file_sha256
     from protocol import decode_snapshot,describe,packets
 
 
 def run(args):
     import rclpy
+    from rclpy.executors import SingleThreadedExecutor
     from rclpy.qos import QoSProfile,ReliabilityPolicy,DurabilityPolicy
     from rosidl_runtime_py.convert import message_to_ordereddict
     from amr_msgs.msg import SystemStatus,FirmwareDiagnostics,BatteryState,MechanismState,SafetyState,MechanismCommand
@@ -84,7 +86,16 @@ def run(args):
         elif topic=='/cmd_vel':
             data={'linear':{k:getattr(msg.linear,k) for k in ('x','y','z')},
                   'angular':{k:getattr(msg.angular,k) for k in ('x','y','z')}}
-        else:data=message_to_ordereddict(msg)
+        else:
+            # SDK401 custom messages contain scalars and fixed primitive arrays.
+            # Avoid rosidl's recursive type inspection on every primitive field.
+            data={}
+            for key in msg.get_fields_and_field_types():
+                value=getattr(msg,key)
+                if hasattr(value,'tolist'):value=value.tolist()
+                elif isinstance(value,(tuple,list)):value=list(value)
+                elif not isinstance(value,(bool,int,float,str)):value=message_to_ordereddict(value)
+                data[key]=value
         gid=bytes(info.publisher_gid).hex() if info is not None else None
         enqueue('message',topic,data,gid)
 
@@ -117,11 +128,39 @@ def run(args):
     node.create_timer(.02,timer)
     signal.signal(signal.SIGTERM,lambda *_:stop.set())
     signal.signal(signal.SIGINT,lambda *_:stop.set())
+    executor=SingleThreadedExecutor();executor.add_node(node)
     try:
-        while not stop.is_set():rclpy.spin_once(node,timeout_sec=.1)
+        while not stop.is_set():executor.spin_once(timeout_sec=.1)
     finally:
-        node.destroy_node();rclpy.shutdown();stop.set();thread.join(timeout=15)
+        executor.shutdown();node.destroy_node();rclpy.shutdown();stop.set();thread.join(timeout=15)
     if shared['fatal'] or thread.is_alive():raise RuntimeError(shared['fatal'] or 'Writer shutdown timeout')
+
+
+def query_index(root):
+    """Read-only querying also works for single-incident exports without SQLite."""
+    db=None
+    try:
+        db=sqlite3.connect((root/'index.sqlite').resolve().as_uri()+'?mode=ro',uri=True)
+        db.execute('SELECT path,start_ns,end_ns,kind FROM segments LIMIT 1').fetchall()
+        db.execute('SELECT id,start_ns,end_ns,path,complete FROM incidents LIMIT 1').fetchall()
+        return db
+    except sqlite3.Error:
+        if db:db.close()
+    db=sqlite3.connect(':memory:')
+    db.executescript('CREATE TABLE segments(path,start_ns,end_ns,kind); CREATE TABLE incidents(id PRIMARY KEY,start_ns,end_ns,path,complete);')
+    for path in root.glob('*.amrl*'):
+        start=end=None
+        try:
+            for rows in read_chunks(path):
+                for row in rows:
+                    stamp=row['utc_ns'];start=stamp if start is None else min(start,stamp)
+                    end=stamp if end is None else max(end,stamp)
+                    if row['kind']=='incident_metadata':
+                        a=row['data'];db.execute('INSERT OR REPLACE INTO incidents VALUES(?,?,?,?,?)',
+                            (a['id'],a['start_ns'],a['end_ns'],path.name,int(a.get('post_complete',False))))
+        except (ValueError,OSError,zlib.error) as exc:print(f'{path.name}: {exc}',file=sys.stderr)
+        db.execute('INSERT INTO segments VALUES(?,?,?,?)',(path.name,start,end,'continuous'))
+    return db
 
 
 def main():
@@ -152,10 +191,22 @@ def main():
         for path in args.root.glob('*.amrl*'):
             try:
                 for rows in read_chunks(path):records+=len(rows)
-            except (ValueError,OSError) as exc:bad.append({'file':path.name,'error':str(exc)})
-        print(json.dumps({'records':records,'bad':bad}));raise SystemExit(bool(bad))
+            except (ValueError,OSError,zlib.error) as exc:bad.append({'file':path.name,'error':str(exc)})
+        checked=0;manifest=args.root/'export-sha256.json'
+        if manifest.exists():
+            try:
+                if manifest.stat().st_size>1024*1024:raise ValueError('Oversized export manifest')
+                entries=json.loads(manifest.read_text(encoding='utf-8'))
+                if not isinstance(entries,dict):raise ValueError('Invalid export manifest')
+                for name,digest in entries.items():
+                    path=args.root/name
+                    if Path(name).is_absolute() or '..' in Path(name).parts or path.is_symlink() or not path.resolve().is_relative_to(args.root.resolve()):raise ValueError('Unsafe export path')
+                    if file_sha256(path)!=digest:raise ValueError('SHA256 mismatch: '+name)
+                    checked+=1
+            except (ValueError,OSError) as exc:bad.append({'file':manifest.name,'error':str(exc)})
+        print(json.dumps({'records':records,'bad':bad,'export_manifest_present':manifest.exists(),'export_files_verified':checked}));raise SystemExit(bool(bad))
     if args.command in ('query','incidents'):
-        db=sqlite3.connect((args.root/'index.sqlite').resolve().as_uri()+'?mode=ro',uri=True)
+        db=query_index(args.root)
         if args.command=='incidents':
             try:
                 for row in db.execute('SELECT id,start_ns,end_ns,complete FROM incidents ORDER BY start_ns'):
@@ -183,7 +234,7 @@ def main():
                         row['file']=path.name
                         print(json.dumps(row,ensure_ascii=False));count+=1
                         if count>=args.limit:return
-            except (ValueError,OSError) as exc:print(f'{path.name}: {exc}',file=sys.stderr)
+            except (ValueError,OSError,zlib.error) as exc:print(f'{path.name}: {exc}',file=sys.stderr)
         return
     store=Store(args.root)
     try:print(json.dumps({'exported_files':len(store.export(args.destination,args.incident))}))
