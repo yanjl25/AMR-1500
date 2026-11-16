@@ -1,0 +1,12 @@
+{
+  "date": "2026-11-16",
+  "source_commit": "769606754302285e25842fba504ee9f3d8df1c5d",
+  "package": "deliverables/车辆参数设计-RK交接-20261116-7696067.zip",
+  "sha256": "c0a62bba457945d9ac61a2fca61b10c2b5d6a0165daa46fddfb0ea92923975fa",
+  "files_sha256_checked": 8,
+  "independent_extraction_check": {
+    "exit_code": 0,
+    "stdout": "{\"status\": \"PASS_design_assets_only\", \"parameters\": 112, \"writable\": 17, \"default_payload_bytes\": 1789, \"http_operations\": 10, \"baseline_source_files_verified\": 0, \"schema_hash\": \"718f7454a8bad866df9b1c9ca2ebd2d12d7dfd3e9b698c6f2ff601eb80c39a6c\", \"http_or_firmware_runtime_tested\": false}\n"
+  },
+  "hardware_or_service_runtime_tested": false
+}
