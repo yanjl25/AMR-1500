@@ -2,8 +2,8 @@
   "openapi": "3.1.0",
   "info": {
     "title": "AMR车辆参数工具契约",
-    "version": "1.0.0-design",
-    "description": "Design only; not deployed. Firmware default aa8d5560/schema1. Only17 reduction-only fields writable;95 protected. Each commit needs fresh validation/maintenance. All saved values activate next explicit controlled restart; no motion/reboot endpoints. Request bodies <=65536bytes. Bind127.0.0.1 only, useSSH tunnel; token/Origin enforced on all POST. Backend single MCU session; do not addAgent."
+    "version": "2.0.0-design",
+    "description": "Design only; not deployed. Firmware default aa8d5560/schema2. Only17 reduction-only fields writable;95 protected. Each commit needs fresh validation/maintenance. Persist/verify then immediately apply a complete generation under maintenance with all consumer acknowledgements and durable activation marker; no restart; no motion/reboot endpoints. Request bodies <=65536bytes. Bind127.0.0.1 only, useSSH tunnel; token/Origin enforced on all POST. Backend single MCU session; do not addAgent."
   },
   "servers": [
     {
@@ -383,7 +383,7 @@
     "/maintenance/exit": {
       "post": {
         "operationId": "exitMaintenance",
-        "description": "Explicit exit; does not apply pending values, reboot or unlock local recovery.",
+        "description": "Explicit exit; does not trigger application, reboot or unlock local recovery.",
         "responses": {
           "200": {
             "description": "Successful protocol result; inspect operation state before claiming saved/applied",
@@ -639,7 +639,7 @@
     "/commits": {
       "post": {
         "operationId": "commitCandidate",
-        "description": "Fsync request/audit before sending; request_id mandatory idempotency identity; no proxy retries. Returns accepted, not saved/applied.",
+        "description": "Fsync request/audit before sending; request_id mandatory idempotency identity; no proxy retries. Returns accepted, not saved/applied. Final success requires same-boot ACTIVE/SAVED match after consumer ACK and durable activation; no restart.",
         "responses": {
           "202": {
             "description": "Successful protocol result; inspect operation state before claiming saved/applied",
@@ -767,7 +767,7 @@
     "/operations/{operation_id}": {
       "get": {
         "operationId": "getOperation",
-        "description": "Read known result from journal and MCU, including across reset. If not provable return state unknown; never retry commit automatically.",
+        "description": "Read known result from journal and MCU, including across reset; saved_applied requires matching durable activation marker and current consumer acknowledgements. If not provable return state unknown; never retry commit automatically.",
         "responses": {
           "200": {
             "description": "Successful protocol result; inspect operation state before claiming saved/applied",
@@ -1437,7 +1437,10 @@
             ]
           },
           "activation": {
-            "const": "next_controlled_restart"
+            "enum": [
+              "read_only",
+              "immediate_after_persist_and_consumer_ack"
+            ]
           },
           "minimum": {
             "type": [
@@ -1481,7 +1484,7 @@
         "additionalProperties": false,
         "properties": {
           "schema_version": {
-            "const": 1
+            "const": 2
           },
           "profile": {
             "type": "string"
@@ -1630,8 +1633,15 @@
               "incompatible"
             ]
           },
-          "pending_restart": {
-            "type": "boolean"
+          "activation_state": {
+            "enum": [
+              "idle",
+              "applying",
+              "saved_applied",
+              "saved_not_applied",
+              "apply_failed",
+              "unknown"
+            ]
           }
         },
         "required": [
@@ -1650,7 +1660,7 @@
           "capabilities",
           "maintenance",
           "storage",
-          "pending_restart"
+          "activation_state"
         ]
       },
       "BootRequest": {
@@ -1883,7 +1893,10 @@
             "enum": [
               "accepted",
               "writing",
-              "saved_pending_restart",
+              "applying",
+              "saved_applied",
+              "saved_not_applied",
+              "apply_failed",
               "failed",
               "canceled",
               "unknown"
@@ -1908,8 +1921,14 @@
               }
             ]
           },
-          "active_unchanged": {
-            "const": true
+          "active_revision": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 4294967295
+          },
+          "active_hash": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
           }
         },
         "required": [
@@ -1920,7 +1939,8 @@
           "saved_revision",
           "candidate_hash",
           "error",
-          "active_unchanged"
+          "active_revision",
+          "active_hash"
         ]
       },
       "Export": {

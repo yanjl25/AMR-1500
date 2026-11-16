@@ -1,0 +1,31 @@
+{
+  "date": "2026-11-16",
+  "change": "User requested immediate activation without restart; maintenance-only scope retained",
+  "schema_version": 2,
+  "wire_version": "VP02",
+  "checks": [
+    {
+      "command": [
+        "python",
+        "rk3576/parameters/contract/check_contract.py",
+        "--verify-sources"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"status\": \"PASS_design_assets_only\", \"parameters\": 112, \"writable\": 17, \"default_payload_bytes\": 1789, \"http_operations\": 10, \"baseline_source_files_verified\": 13, \"schema_hash\": \"5ea6eb24d8a778fd135a6eeb452eed370cf534e6017445d30b54d11491827646\", \"http_or_firmware_runtime_tested\": false}\n"
+    },
+    {
+      "command": [
+        "python",
+        "tools/traceability_check.py"
+      ],
+      "exit_code": 0,
+      "stdout": "traceability: PASS; 59 requirements, 360 source files\n"
+    }
+  ],
+  "links_checked": 42,
+  "missing": [],
+  "runtime_implemented": false,
+  "hardware_tested": false,
+  "old_handoff_package": "7696067 design package superseded; retain immutable historical package",
+  "activation": "verify candidate persistence -> whole RAM bank/consumer ACK -> durable APLY readback -> publish saved_applied; remain motion inhibited"
+}

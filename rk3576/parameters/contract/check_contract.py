@@ -56,12 +56,21 @@ def main():
     examples = json.loads((here / 'examples.json').read_text(encoding='utf-8'))
     api = json.loads((here / 'openapi.json').read_text(encoding='utf-8'))
     rows = registry['parameters']
+    require(registry['schema_version'] == 2
+            and api['components']['schemas']['Schema']['properties']['schema_version']['const'] == 2,
+            'Immediate-activation schema version mismatch')
+    snapshot_props = api['components']['schemas']['Snapshot']['properties']
+    states = api['components']['schemas']['Operation']['properties']['state']['enum']
+    require('pending_restart' not in snapshot_props and 'activation_state' in snapshot_props,
+            'Obsolete restart-only snapshot contract')
+    require({'applying', 'saved_applied', 'apply_failed', 'saved_not_applied'}.issubset(states)
+            and 'saved_pending_restart' not in states, 'Incomplete immediate-activation operation states')
     require(len(rows) == 112, 'Unexpected registry count')
     require(len({r['id'] for r in rows}) == len(rows), 'Duplicate parameter ID')
     require(len({r['key'] for r in rows}) == len(rows), 'Duplicate parameter key')
     require(sum(r['access'] == 'maintenance_write' for r in rows) == 17, 'Write scope changed')
     for r in rows:
-        require(r['label'] and r['unit'] and r['activation'] == 'next_controlled_restart', 'Incomplete metadata')
+        require(r['label'] and r['unit'] and r['activation'] == ('immediate_after_persist_and_consumer_ack' if r['access'] == 'maintenance_write' else 'read_only'), 'Incomplete metadata')
         if r['access'] == 'maintenance_write':
             require(type(r['default']) is int and r['minimum'] == 1
                     and r['maximum'] == r['default'] and r['step'] == 1, 'Invalid reduction-only range')
@@ -94,7 +103,7 @@ def main():
     for patch in ({'chassis.max_linear_mm_s': True}, {'lift.action.max_speed': 1.5}, {'unknown': 1}):
         require(validate(rows, patch) == 'PV-01', 'Malformed value accepted')
     frame = bytes.fromhex(examples['vp_info_request_hex'])
-    require(len(frame) == 32 and frame[:4] == b'VP01', 'Golden frame header')
+    require(len(frame) == 32 and frame[:4] == b'VP02' and frame[4] == 2, 'Golden frame header')
     require(zlib.crc32(frame[:28]) == struct.unpack_from('<I', frame, 28)[0], 'Golden header CRC')
 
     def refs(node):
