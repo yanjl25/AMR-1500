@@ -18381,6 +18381,9 @@
     "activation": "immediate_after_persist_and_consumer_ack",
     "schema_version": 2,
     "wire_version": "VP02",
-    "activation_confirmation": "persisted candidate + all consumer generation ACK + durable APLY readback; same boot; motion remains inhibited"
+    "activation_confirmation": "persisted candidate + all consumer generation ACK + durable APLY readback; same boot; motion remains inhibited",
+    "manager_canonical_document": "../docs/车体管理工具/00-总体设计与实施交接.md",
+    "upstream_reference_manifest": "docs/上游文档引用.json",
+    "upstream_reference_check": "tools/build/check_upstream_documents.py"
   }
 }

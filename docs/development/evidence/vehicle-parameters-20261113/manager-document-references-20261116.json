@@ -1,0 +1,77 @@
+{
+  "date": "2026-11-16",
+  "scope": "Canonical project documents and managed references only; no runtime/target/RK operations",
+  "package": {
+    "path": "deliverables/车体管理工具设计交接-20261116-规范引用版.zip",
+    "sha256": "5c67bb23654adade22cfe428b91d0f0faf441848b54f82ab52b044e0a11f353f",
+    "payload_files_sha_verified": 16
+  },
+  "cases": [
+    {
+      "case": "independent managed source snapshot",
+      "exit_code": 0,
+      "stdout": "{\"status\": \"PASS_managed_references\", \"sources\": 1, \"consumer_edges\": 4, \"scope\": \"Managed canonical document links and UTF8/LF source locks only; not full Markdown or runtime validation.\"}\n",
+      "stderr": ""
+    },
+    {
+      "case": "independent parameter contract",
+      "exit_code": 0,
+      "stdout": "{\"status\": \"PASS_design_assets_only\", \"parameters\": 112, \"writable\": 17, \"default_payload_bytes\": 1789, \"http_operations\": 10, \"baseline_source_files_verified\": 0, \"upstream_documents_verified\": true, \"schema_hash\": \"5ea6eb24d8a778fd135a6eeb452eed370cf534e6017445d30b54d11491827646\", \"http_or_firmware_runtime_tested\": false}\n",
+      "stderr": ""
+    },
+    {
+      "case": "CRLF normalization without semantic change",
+      "exit_code": 0,
+      "stdout": "{\"status\": \"PASS_managed_references\", \"sources\": 1, \"consumer_edges\": 4, \"scope\": \"Managed canonical document links and UTF8/LF source locks only; not full Markdown or runtime validation.\"}\n",
+      "stderr": ""
+    },
+    {
+      "case": "source drift rejected",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Upstream reference check failed: Upstream document changed: docs/车体管理工具/00-总体设计与实施交接.md; review downstream impact, then --refresh-lock (no runtime synchronization).\n"
+    },
+    {
+      "case": "missing source rejected",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Upstream reference check failed: [Errno 2] No such file or directory: 'E:\\\\200 project\\\\45 AMR\\\\tmp\\\\车体管理工具引用核验-20261116\\\\docs\\\\车体管理工具\\\\00-总体设计与实施交接.md'\n"
+    },
+    {
+      "case": "missing canonical consumer link rejected",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Upstream reference check failed: Consumer must link canonical source: rk3576/parameters/交接说明.md\n"
+    },
+    {
+      "case": "restored snapshot check",
+      "exit_code": 0,
+      "stdout": "{\"status\": \"PASS_managed_references\", \"sources\": 1, \"consumer_edges\": 4, \"scope\": \"Managed canonical document links and UTF8/LF source locks only; not full Markdown or runtime validation.\"}\n",
+      "stderr": ""
+    },
+    {
+      "case": "existing export refused",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Upstream reference check failed: Export requires a NEW .zip path within workspace\n"
+    }
+  ],
+  "navigation_links_checked": 85,
+  "missing_links": [],
+  "firmware_traceability": "PASS59 requirements360 source files",
+  "tool_layout": "4/4 PASS",
+  "initial_fixture_failure": "First CRLF fixture doubled CR on an already CRLF file, changing blank lines; lock correctly rejected it. Restored original and tested canonical LF->CRLF; passed. No production source changed.",
+  "initial_snapshot_package": {
+    "path": "deliverables/车体管理工具设计交接-20261116-单一来源.zip",
+    "sha256": "a2e949e0aee4bf43357356e08b9b579e2d3dfbeb655495651596dacbbe583d77",
+    "payload_files_sha_verified": 16
+  },
+  "final_snapshot_check": {
+    "exit_code": 0,
+    "stdout": "{\"status\": \"PASS_design_assets_only\", \"parameters\": 112, \"writable\": 17, \"default_payload_bytes\": 1789, \"http_operations\": 10, \"baseline_source_files_verified\": 0, \"upstream_documents_verified\": true, \"schema_hash\": \"5ea6eb24d8a778fd135a6eeb452eed370cf534e6017445d30b54d11491827646\", \"http_or_firmware_runtime_tested\": false}\n"
+  },
+  "live_source_check": {
+    "exit_code": 0,
+    "stdout": "{\"status\": \"PASS_design_assets_only\", \"parameters\": 112, \"writable\": 17, \"default_payload_bytes\": 1789, \"http_operations\": 10, \"baseline_source_files_verified\": 13, \"upstream_documents_verified\": true, \"schema_hash\": \"5ea6eb24d8a778fd135a6eeb452eed370cf534e6017445d30b54d11491827646\", \"http_or_firmware_runtime_tested\": false}\n"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "format": "amr-upstream-references-1",
+  "policy": "Canonical project source, no editable duplicate; explicit reviewed hash refresh; exported immutable snapshots preserve provenance.",
+  "sources": [
+    {
+      "id": "MGT-ROOT-01",
+      "project_path": "docs/车体管理工具/00-总体设计与实施交接.md",
+      "revision": "MGT-1.0.0",
+      "sha256_utf8_lf": "7f70a3e6fb08d93b1c8699739f5fd1e360f87bdd1ce9901a738ab20edb2710c5",
+      "consumers": [
+        "docs/development/车辆参数分布与统一配置设计.md",
+        "rk3576/parameters/交接说明.md",
+        "docs/README.md",
+        "docs/ota/README.md"
+      ]
+    }
+  ],
+  "export_firmware_files": [
+    "docs/上游文档引用.json",
+    "tools/build/check_upstream_documents.py",
+    "config/vehicle_parameters.json",
+    "rk3576/parameters/contract/check_contract.py",
+    "rk3576/parameters/contract/examples.json",
+    "rk3576/parameters/contract/openapi.json",
+    "docs/ota/13-独立下载通道与坏包验证方案.md",
+    "docs/ota/02-分区契约与离线核心设计.md",
+    "tools/ota_tcp.py",
+    "tools/ota_package.py"
+  ]
+}

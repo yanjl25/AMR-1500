@@ -4,6 +4,8 @@ import hashlib
 import json
 from pathlib import Path
 import struct
+import subprocess
+import sys
 import zlib
 
 
@@ -52,6 +54,11 @@ def main():
     args = parser.parse_args()
     here = Path(__file__).resolve().parent
     root = here.parents[2]
+    upstream = subprocess.run([sys.executable, str(root / 'tools/build/check_upstream_documents.py')],
+                              capture_output=True, text=True, encoding='utf-8', timeout=30)
+    require(upstream.returncode == 0,
+            'Canonical project document missing/changed; use full project or exported snapshot: '
+            + upstream.stdout + upstream.stderr)
     registry = json.loads((root / 'config/vehicle_parameters.json').read_text(encoding='utf-8'))
     examples = json.loads((here / 'examples.json').read_text(encoding='utf-8'))
     api = json.loads((here / 'openapi.json').read_text(encoding='utf-8'))
@@ -130,6 +137,7 @@ def main():
     print(json.dumps({'status': 'PASS_design_assets_only', 'parameters': len(rows), 'writable': 17,
                       'default_payload_bytes': len(payload), 'http_operations': len(ids),
                       'baseline_source_files_verified': len(registry['source_checks']) if args.verify_sources else 0,
+                      'upstream_documents_verified': True,
                       'schema_hash': digest, 'http_or_firmware_runtime_tested': False}))
 
 

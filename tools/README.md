@@ -88,3 +88,16 @@ python tools/build/storage_catalog.py restore --manifest "E:/200 project/45 AMR/
 执行会再次检查引用、活跃进程、时间和每个文件的SHA；移动后再验SHA，写原路径到新路径的映射。只允许在本工作区内操作，归档目录必须位于`归档/`，不会移动目录、删除数据、改写交付包或覆盖还原位置的新文件。SDK锁文件、救援/备份相关文件、二进制及近期资料保留。Windows重解析点（含WSL链接）不跟随。
 
 引用扫描覆盖当前可读文本，不解释ZIP内部、动态路径和进程内存；归档中的历史一次性脚本不应直接作为新操作入口，需要复现时按清单恢复原路径并核对当时环境。目录逻辑长度不是实际可回收空间，校验摘要也不等于实板验收。当前主线工作区、已配置构建目录、SDK与备份一律只登记保留。
+
+
+## 根目录规范引用与快照
+
+[引用检查/导出工具](build/check_upstream_documents.py)读取[上游文档引用清单](../docs/上游文档引用.json)，核对唯一根目录来源、消费者链接/显式锚点和UTF8/LF摘要。日常文档只用链接，不复制正文；根目录修改后链接就是新原文，检查摘要漂移时需核对下游影响后刷新锁。参数契约检查器已接入此检查；不意味着已部署服务或代码会自动跟随文档变更。
+
+```powershell
+python tools/build/check_upstream_documents.py
+python tools/build/check_upstream_documents.py --refresh-lock
+python tools/build/check_upstream_documents.py --export "E:/200 project/45 AMR/deliverables/车体管理工具设计交接-新批次.zip"
+```
+
+导出拒绝覆盖，含根目录原文、引用锁及所需参数/OTA资料和文件SHA。它是不可变交接快照，不回写来源，不替代完整固件、SDK或救援包；只核验登记引用边，不声称检查了所有历史链接。独立克隆缺上游来源时应补齐匹配文档或使用完整导出布局，不跳过检查假装已同步。

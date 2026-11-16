@@ -706,6 +706,12 @@
       "category": "build",
       "implementation": "build/storage_catalog.py",
       "layout": "grouped"
+    },
+    {
+      "entry": "check_upstream_documents.py",
+      "category": "build",
+      "implementation": "build/check_upstream_documents.py",
+      "layout": "grouped"
     }
   ]
 }
