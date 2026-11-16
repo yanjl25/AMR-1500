@@ -1,0 +1,255 @@
+{
+  "date": "2026-11-16",
+  "scope": "Design/default contract and current requirement revision; no firmware consumers, GUI runtime, deployment or hardware tests implemented",
+  "checks": [
+    {
+      "command": [
+        "python",
+        "rk3576/parameters/contract/check_contract.py",
+        "--verify-sources"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"status\": \"PASS_design_assets_only\", \"parameters\": 112, \"writable\": 17, \"default_payload_bytes\": 1789, \"http_operations\": 10, \"baseline_source_files_verified\": 13, \"schema_hash\": \"718f7454a8bad866df9b1c9ca2ebd2d12d7dfd3e9b698c6f2ff601eb80c39a6c\", \"http_or_firmware_runtime_tested\": false}\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "python",
+        "tools/traceability_check.py"
+      ],
+      "exit_code": 0,
+      "stdout": "traceability: PASS; 59 requirements, 360 source files\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "python",
+        "../docs/需求分析/工具/核验需求与硬件资料.py"
+      ],
+      "exit_code": 1,
+      "stdout": "配置依据变化，需复审对应改造文档 firmware/docs/pin-map.md\n配置依据变化，需复审对应改造文档 docs/bms-protocol-notes.md\n配置依据变化，需复审对应改造文档 firmware/app/bms_hold.c\n配置依据变化，需复审对应改造文档 firmware/app/shutdown.c\n配置依据变化，需复审对应改造文档 firmware/app/net.c\n配置依据变化，需复审对应改造文档 firmware/drivers/can_bus/can_bus.c\n资料检查: 失败；20条整车需求、20条验证、7项改造、17条接线\n检查范围为资料结构/引用；所有新增整车和现场验证仍未执行。\n",
+      "stderr": ""
+    }
+  ],
+  "local_links_checked": 737,
+  "missing_links": [],
+  "retained_old_literal_review": [
+    {
+      "path": "docs/development/04-接口契约设计.md",
+      "line": 471,
+      "text": "历史版本记录（不作为现行默认）：客户端应区分累计拒绝统计与当前控制是否得到执行。六步演示每个底盘阶段单独监督last_rx_seq/last_exec_seq：初始300ms后必须均对应本阶段300ms内发送的指令，且command_tracking_valid=true，否则中止。拒绝变化保留日志；旧包仍由固件丢弃且不续期。300ms仅为主机观察窗，固件每条命令TTL仍为150ms，不因客户端观察策略延长。",
+      "classification": "historical_profile_or_result"
+    },
+    {
+      "path": "docs/development/04-接口契约设计.md",
+      "line": 477,
+      "text": "历史版本记录（不作为现行默认）：架空专项配置（2026-10-21授权，2026-10-22复核）：普通速度Topic配置线速度仍±0.1m/s；只有显式AMR_RAISED_SPEED_TEST的18b2bd59将接收层及底盘解算同设±1m/s，角速度仍±0.2rad/s。msg布局、10Hz/300ms契约及本地安全/HOME不变；用户六段±0.02/0.5/1m/s各约2秒仅架空验证。禁止把该配置或1.29秒近零反馈观察当作落地速度/制动或300ms失联验收。",
+      "classification": "historical_profile_or_result"
+    },
+    {
+      "path": "docs/development/08-验证方案与需求追溯.md",
+      "line": 214,
+      "text": "历史目标子案例TC-VT-09A：架空底盘线速度子案例，REQ-28/31/32。环境为18b2bd59、空载车轮架空固定、充电断开、唯一Agent/节点/控制发布端、操作员可急停。急停保持烧录与≥60秒只读→释放/IN03本地HOME→每段人工START→按0.6m/s²给速至±0.02/0.5/1m/s各约2秒→零速并连续0.5秒近零确认。检查六段完整/无abort、版本/源时间推进、方向、拒绝/限幅0、无机构误动/保护或总线异常；保存原始JSONL、反馈统计、停稳定义及现场观察。2026-10-22复核：子案例功能检查完成；没有速度精度容限，落地和300ms/故障测试不在通过范围。证据：[子案例](evidence/raised-speed-20261022/summary.json)。TC-VT-09母案例其他轴/复合仍未执行，TC-VT-10仍未执行。",
+      "classification": "historical_profile_or_result"
+    },
+    {
+      "path": "docs/development/08-验证方案与需求追溯.md",
+      "line": 216,
+      "text": "TC-VT-10A：架空底盘命令停发子案例，REQ-30/32、WP-VT-02/07；沿用18b2bd59，不覆盖机构、Agent断联或安全故障注入。入口 `bash ~/amr_rx_timeout_test.sh --timeout`，每段人工START，先±0.02复核后再±0.5/±1m/s。0.6m/s²升速、保持2秒后停止发布，正常观察及成功退出不补零；异常必须救援零速并判本段无效，禁止自动重试。要求先有实际运动，两次超时诊断且接收计数相同、拒绝/限幅计数不增长，反馈≤0.002m/s连续0.5秒。历史拒绝计数按增量判定。1Hz诊断不用于证明精确300ms；另采只读SWD最后有效接收、清目标、零速提交及反馈，剔除不一致快照并记录采样间隔。CAN接口受理不等于驱动收到；机械停稳时间独立记录，不预设300ms内完全停稳。保存原始JSONL、固件身份、图端点及现场观察，精确时序按母案例预算判定。2026-10-22：8项主机检查、6类隔离模拟通过，SWD只读试采样及工具部署完成；实车停发测试 **not_run**。当前急停锁存、轮速反馈陈旧，不将零值当作静止证据；本地确认完整回零、READY与反馈有效后才准入。证据：[准备记录](evidence/rx-timeout-20261022/summary.json)。",
+      "classification": "historical_profile_or_result"
+    },
+    {
+      "path": "docs/development/08-验证方案与需求追溯.md",
+      "line": 220,
+      "text": "历史版本记录（不作为现行默认）：诊断版0d92089c复测：用户报告±0.02两段无异常；全路径CAN HAL成功记录确认正向左304/右303ms、反向左301/右300ms（相对最后有效接收），两侧均仅相差1ms。各侧非零→零计数相对运动期基线增加1，重复零没有覆盖时间；正常观察无发布/救援。此前100ms为控制层后续重发记录，不是实际双轮零速提交延迟，无须据此修改控制逻辑。本次采样检查满足提交≤305ms；RAM清目标精确时刻仍只有轮询区间，不独立标为精确测定，总线ACK/驱动接收及机械停车距离仍不在证明范围。近零观测与连续确认时间单独保留，不把它们视为真实停转瞬间。仅恢复±0.5两段检查，再审查后进入±1；母案例未完成。证据：[完整路径复测](evidence/rx-timeout-20261022/fullpath-low-speed-analysis.json)。",
+      "classification": "historical_profile_or_result"
+    },
+    {
+      "path": "docs/development/10-开发工作包与进度计划.md",
+      "line": 393,
+      "text": "历史版本记录（不作为现行默认）：2026-10-22 WP-VT进度：02底盘线速度架空子链及03本地顺序HOME已目标取证，05独立架空构建/烧录读回、06图清理/只读/可复用手动入口交付，07的TC-VT-09A六段完成。母工作包仍保留角速度、两机构速度/限位/复合、300ms停发及故障恢复和落地性能；不标整包完成。新启动需重新本地确认/回零。主机57/57、隔离七类、硬件范围及证据见11。",
+      "classification": "historical_profile_or_result"
+    },
+    {
+      "path": "docs/development/11-开发交付与验证记录.md",
+      "line": 36,
+      "text": "历史版本记录（不作为现行默认）：末0.5秒均值只表征该观察窗口，不等同于已达成产品精度。整个2秒保持窗口含驱动跟随过程，不能用其均值直接判稳态误差。近零阈值为|v|≤0.002m/s，时延含ROS采样/传输；1m/s段约1.29秒到持续近零，工具约1.81秒因另含0.5秒确认。它不是独立机械制动时间，也不是300ms命令超时停车测试；不得据此填写落地停车距离/时间参数。",
+      "classification": "historical_profile_or_result"
+    },
+    {
+      "path": "docs/development/11-开发交付与验证记录.md",
+      "line": 46,
+      "text": "历史版本记录（不作为现行默认）：后续：机构/底盘角速度及复合速度、限位速度控制、300ms停发/Agent/BMS/急停故障恢复专项；落地速度/距离/制动与精度标定另行安排。稳定客户端身份及异常断开实体清理仍是待改进项；本次手动清理及新启动点验不代表重复连接问题已经永久修复。",
+      "classification": "historical_profile_or_result"
+    },
+    {
+      "path": "docs/development/11-开发交付与验证记录.md",
+      "line": 66,
+      "text": "包含独立构建、业务依赖和导入方法、10Hz/300ms契约、两轴完整快照、单位/方向/当前限幅、回零与IN03归属、消息有效性及迁移注意事项。同步修订源接口文档中的旧烧录状态和WheelOdometry旧SystemStatus字段描述；交接包只摘录当前接口规划，不携带历史Action说明。",
+      "classification": "historical_profile_or_result"
+    },
+    {
+      "path": "docs/development/11-开发交付与验证记录.md",
+      "line": 103,
+      "text": "历史版本记录（不作为现行默认）：剩余：急停保持，不进行动作。待另行安排现场回零、低速方向与速度、两通道300ms停发停车/断联/恢复及复合工况；位置精度、地面运动、满载与独立硬件安全能力没有在本轮验证。旧固件早期缺反馈的根因仍待定位，不能据重置后有反馈声称已修复。",
+      "classification": "historical_profile_or_result"
+    },
+    {
+      "path": "docs/development/11-开发交付与验证记录.md",
+      "line": 154,
+      "text": "历史版本记录（不作为现行默认）：- STM32统一校验SI输入、有限值/分量/限幅与准入，独立监督两命令通道300ms有效接收间隔。停发清目标并主动停车；非法帧不续期；回零期间丢弃外部命令。底盘/托盘停发彼此不续期。",
+      "classification": "historical_profile_or_result"
+    },
+    {
+      "path": "docs/development/11-开发交付与验证记录.md",
+      "line": 201,
+      "text": "历史版本记录（不作为现行默认）：- 用户已确认：RK约10Hz发布、300ms无有效接收清目标停车；上电满足既有本地启动条件后先顶升再旋转HOME；回零失败或参考失效后排故/IN03确认再本地完整回零；旋转相对车体CCW正/连续累计。RK不执行机构位置/回零闭环，无外部ROS Action，不新增调试运动命令。",
+      "classification": "historical_profile_or_result"
+    },
+    {
+      "path": "docs/development/11-开发交付与验证记录.md",
+      "line": 294,
+      "text": "历史版本记录（不作为现行默认）：2026-10-22，TC-VT-10A停发验证准备：新增独立停发模式及只读SWD采样，复用原速度工具准入。正常停发观察和成功退出不补零，异常救援另记并判无效；8项主机检查与6类隔离ROS模拟通过（含反向、超时失效、异常计数增长、陈旧里程计、安全锁存）。新工具部署至RK固定入口 `bash ~/amr_rx_timeout_test.sh --timeout`，旧速度入口保留；无需重烧或重启Agent。实车仍急停保持、运动许可0，本轮未发布运动命令。只读观察间命令受理计数0→172、本地确认计数1→2，当前运动发布者均已退出；轮速反馈陈旧，不能据零值认定静止，等待现场核实期间操作。实车停发与300ms时序均未执行，不更新母案例为通过。准备证据见[记录](evidence/rx-timeout-20261022/summary.json)，操作说明见[工具包](../../../deliverables/架空停发停车验证-20261022-18b2bd59/使用说明.md)。后续：核实现场→本地确认并完整HOME→只读READY/反馈准入→人工START完成±0.02，复核证据后再进入±0.5/±1。",
+      "classification": "historical_profile_or_result"
+    },
+    {
+      "path": "docs/development/11-开发交付与验证记录.md",
+      "line": 387,
+      "text": "需求/架构/接口/模块/验证/工作包和整车SYS/PAR默认已同步，原厂对标与旧实验结果保留并标历史。当前停发为底盘800ms、机构500ms；举升粗找5mm/s、精找/退出0.5mm/s，不再在现行段落沿用300ms或1/2mm/s。逐项复核保留的300ms包含旋转稳定时间、主机观察窗及旧版本实测，不能全文替换。[文档修订索引](evidence/vehicle-parameters-20261113/document-revision-20261116.json)、[验证与遗留问题](evidence/vehicle-parameters-20261113/verification-20261116.json)。",
+      "classification": "historical_profile_or_result"
+    },
+    {
+      "path": "docs/development/Agent探测容错与断线原因记录-2026-10-27.md",
+      "line": 16,
+      "text": "- 300ms运动命令停发仍主动清零；不改成持续保持旧速度。真实失联依旧撤运动许可并要求人工恢复，不自动恢复旧动作。",
+      "classification": "historical_or_other_literal"
+    },
+    {
+      "path": "docs/development/BMS失联改为仅上报-2026-10-27.md",
+      "line": 16,
+      "text": "- 急停、防撞、真实Agent失联、驱动故障及300ms停发清零规则不变。软件/异常复位要求IN03确认的规则仍保留；不能把仍等待IN03的异常启动误认为BMS限制未移除。",
+      "classification": "historical_or_other_literal"
+    },
+    {
+      "path": "docs/development/micro-ROS旧会话自动清理-2026-10-28.md",
+      "line": 18,
+      "text": "本功能针对会话清理，与RK是否持续发送速度命令无关。不改变300ms停发命令清零、不增加故障锁存，不修改失联停车、重连不恢复旧命令等策略。",
+      "classification": "historical_or_other_literal"
+    },
+    {
+      "path": "docs/development/micro-ROS静置验证-2026-11-13.md",
+      "line": 11,
+      "text": "新镜像741f9c60，源码23e5720；包含61156a4三次发布失败策略、97be78b充电底盘许可、31c09e1直线减速度0.5m/s²，以及本次用户要求的5mm/s快速向下回零。细定位与脱离限位仍为0.5mm/s。初次新回零参数回归有一处与旧1mm/s参考配置比较的断言失败，显式隔离唯一变化后89/89全部通过。Boot、上传配置及QUERY配置构建和布局通过，封存迁移草稿2144文件核验通过。",
+      "classification": "historical_or_other_literal"
+    },
+    {
+      "path": "docs/development/RK机构速度与上电回零修订-2026-10-22.md",
+      "line": 12,
+      "text": "- RK报告`/mechanism_cmd`的lift_velocity=0.1、10Hz。单位m/s，0.1会被限幅到0.01m/s；10Hz满足旧300ms要求。这两项不会解释当前故障锁定。",
+      "classification": "historical_or_other_literal"
+    },
+    {
+      "path": "docs/development/RK机构速度与上电回零修订-2026-10-22.md",
+      "line": 17,
+      "text": "1. 按用户最终澄清：RK控制时按10Hz刷新，停发满300ms后仅将对应通道速度清零。底盘和机构通道独立计时；机构通道一次清零双轴速度。此过程为正常停车，不置command_timeout_bits、不增加拒绝计数、不丢回零参考/初始化就绪、不要求IN03，新命令可直接受理。真实Agent失联、安全许可和任务/反馈新鲜度保护独立保留。此前“停发后持续保持最后速度”的方案已撤销。",
+      "classification": "historical_or_other_literal"
+    },
+    {
+      "path": "docs/development/RK机构速度与上电回零修订-2026-10-22.md",
+      "line": 27,
+      "text": "- 控制时10Hz刷新，不控制时可停发，满300ms自动清零。若希望立即停车，可显式发送零速；实际机械停稳仍需本地停车及保持确认，不承诺300ms内机械完全静止。",
+      "classification": "historical_or_other_literal"
+    },
+    {
+      "path": "docs/development/RK机构速度与上电回零修订-2026-10-22.md",
+      "line": 34,
+      "text": "- 实际运行时链离线测试覆盖10Hz刷新、停发300ms清零且不报警/不丢参考、不重新回零即可受理新命令、校时失败不丢参考、显式零速停车、真实会话丢失停车、IN03恢复及重新回零；旋转覆盖负角/整圈回绕。",
+      "classification": "historical_or_other_literal"
+    },
+    {
+      "path": "docs/development/RK机构速度控制烧录与验证-2026-10-22.md",
+      "line": 15,
+      "text": "| 停发观察 | 不补发STOP，等待固件300ms接收期自然到期；其后零速、初始化READY、参考保留、无超时报警 |",
+      "classification": "historical_or_other_literal"
+    },
+    {
+      "path": "docs/development/RK机构速度控制烧录与验证-2026-10-22.md",
+      "line": 32,
+      "text": "- 300ms指令停发属于正常结束，速度清零且无需人工恢复；显式零速也可停车。真实失联、急停与本地故障仍保留原保护。",
+      "classification": "historical_or_other_literal"
+    },
+    {
+      "path": "docs/development/RK统一速度上限配置-2026-10-26.md",
+      "line": 29,
+      "text": "2026-11-13用户修订：RK集成配置举升快速向下回零速度由1mm/s改为5mm/s（home_fast_speed=5000um/s），慢速定位和脱离速度仍为0.5mm/s；不修改历史台架配置、限位、加减速、超程与超时规则。回零速度相关配置断言同步更新。该修订目标构建与主机验证结果以本次实板准备记录为准；尚未烧录前不得认定实板生效。",
+      "classification": "historical_profile_or_result"
+    },
+    {
+      "path": "docs/development/充电改为正常禁动状态-2026-10-29.md",
+      "line": 32,
+      "text": "- 充电期间速度Topic的ready关闭并持续清旧目标；短暂插拔不依赖300ms自然超时来防止旧命令恢复。",
+      "classification": "historical_or_other_literal"
+    },
+    {
+      "path": "docs/development/原地转向许可撤销排查-2026-10-28.md",
+      "line": 43,
+      "text": "## Twist停发300ms的核查",
+      "classification": "historical_or_other_literal"
+    },
+    {
+      "path": "docs/development/原地转向许可撤销排查-2026-10-28.md",
+      "line": 45,
+      "text": "用户要求确认Twist的300ms停发是否触发故障。当前板上0x4f89e0e2与快照候选版均沿用：",
+      "classification": "historical_or_other_literal"
+    },
+    {
+      "path": "docs/development/原地转向许可撤销排查-2026-10-28.md",
+      "line": 47,
+      "text": "- `AMR_VELOCITY_RX_TIMEOUT_US=300000`，只使本通道命令过期、速度归零；不设置超时告警位、不锁存故障、不要求IN03。",
+      "classification": "historical_or_other_literal"
+    },
+    {
+      "path": "docs/development/原地转向许可撤销排查-2026-10-28.md",
+      "line": 50,
+      "text": "- 底层有独立的停车确认：多次无法确认驱动目标/实际速度为零时，会升级撤使能并报告停车异常。这不是“300ms无命令就故障”，不能把真实未停车保护一并关闭。",
+      "classification": "historical_or_other_literal"
+    },
+    {
+      "path": "docs/development/无线只读诊断方案-v1.md",
+      "line": 30,
+      "text": "**说明：** 实时状态与周期记录是同一批数据的不同用途；实时值会变化，周期记录用来回看。故障快照是冻结证据，不能用事后最新状态替代。普通停发300ms停车记录为正常事件，不因此记作故障。",
+      "classification": "historical_or_other_literal"
+    },
+    {
+      "path": "docs/development/车辆参数分布与统一配置设计.md",
+      "line": 89,
+      "text": "| `action.position_tolerance / stop_window` | 3000000 / 300000，即3° / 0.3° | 位置内核阈值；不等同整车停车角精度 |",
+      "classification": "historical_or_other_literal"
+    },
+    {
+      "path": "docs/development/车辆参数分布与统一配置设计.md",
+      "line": 92,
+      "text": "| `action.feedback_ttl_us / settle_us / stop_timeout_us` | 100ms / 300ms / 5s | 新鲜度/稳定/停止超时 |",
+      "classification": "historical_or_other_literal"
+    },
+    {
+      "path": "docs/development/车辆参数分布与统一配置设计.md",
+      "line": 149,
+      "text": "默认基线是用户本次确认的配置目标，原厂网页1.8m/s、0.6m/s²、200°/s仍保留为对标来源，不再作为当前软件默认。需求REQ-16/17/28/29/30/31与整车SYS-002/003/004和PAR-01/02/04/05/06同步；性能验收仍需对应实测，旧10mm/s、架空1m/s或300ms实验结果不扩展到新配置。",
+      "classification": "historical_or_other_literal"
+    },
+    {
+      "path": "docs/development/静置后机构故障只读排查-2026-10-27.md",
+      "line": 17,
+      "text": "代码中的连接检查每1秒一次，rmw_uros_ping_agent(20,1)只要一次失败就退出会话；在线状态撤销后全车撤许可，机构协调器reason=4并等待IN03。20ms单次失败策略可能放大网络/主机调度抖动，尚不能单凭当前数据认定它就是物理根因。300ms无命令仅清零、不撤许可或回零参考，不应混同Agent失联。",
+      "classification": "historical_or_other_literal"
+    },
+    {
+      "path": "docs/development/静置后机构故障只读排查-2026-10-27.md",
+      "line": 27,
+      "text": "接入RK日志和网络以检查Agent进程是否反复退出/重启；增加会话退出分类、探测失败次数及首次许可丢失快照，再评审短时丢包容忍策略。真实失联停车、300ms停发清零和人工恢复原则保留。未获现场准备确认前不按IN03、不自动重试回零。",
+      "classification": "historical_or_other_literal"
+    }
+  ],
+  "upstream_failure_analysis": "Six existing expected configuration_source_sha256 values differ from main files; this task did not modify those hardware-related implementations or expected SHA entries. Keep failure, not a hardware review pass."
+}

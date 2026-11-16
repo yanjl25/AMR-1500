@@ -9612,7 +9612,7 @@
     },
     {
       "id": "REQ-30",
-      "name": "独立300ms接收停发保护",
+      "name": "独立接收停发保护（底盘800ms、机构500ms）",
       "priority": "P0",
       "modules": [
         "MOD-02",
@@ -18342,5 +18342,42 @@
     "workspace_guide": "../docs/归档与存储索引.md",
     "evidence": "docs/development/evidence/storage-layout-20261113/summary.json",
     "policy": "Reversible archive of reviewed loose build files only; no deletion, device operations or firmware source changes"
+  },
+  "vehicle_parameter_design": {
+    "date": "2026-11-16",
+    "baseline_build_id": "0xaa8d5560",
+    "registry": "config/vehicle_parameters.json",
+    "design": "docs/development/车辆参数分布与统一配置设计.md",
+    "handoff": "rk3576/parameters/交接说明.md",
+    "openapi": "rk3576/parameters/contract/openapi.json",
+    "examples": "rk3576/parameters/contract/examples.json",
+    "design_check": "rk3576/parameters/contract/check_contract.py",
+    "requirement_ids": [
+      "PAR-REQ01",
+      "PAR-REQ02",
+      "PAR-REQ03",
+      "PAR-REQ04",
+      "PAR-REQ05"
+    ],
+    "design_test_cases": [
+      "TC-P01",
+      "TC-P02",
+      "TC-P03",
+      "TC-P04",
+      "TC-P05",
+      "TC-P06",
+      "TC-P07",
+      "TC-P08",
+      "TC-P09",
+      "TC-P10",
+      "TC-P11",
+      "TC-P12",
+      "TC-P13"
+    ],
+    "runtime_status": "not_implemented_not_hardware_verified",
+    "storage_address": "unallocated_gate_K1",
+    "parameters": 112,
+    "writable_v1": 17,
+    "activation": "next_controlled_restart"
   }
 }
