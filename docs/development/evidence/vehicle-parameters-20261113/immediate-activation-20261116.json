@@ -27,5 +27,13 @@
   "runtime_implemented": false,
   "hardware_tested": false,
   "old_handoff_package": "7696067 design package superseded; retain immutable historical package",
-  "activation": "verify candidate persistence -> whole RAM bank/consumer ACK -> durable APLY readback -> publish saved_applied; remain motion inhibited"
+  "activation": "verify candidate persistence -> whole RAM bank/consumer ACK -> durable APLY readback -> publish saved_applied; remain motion inhibited",
+  "package": {
+    "path": "deliverables/车辆参数设计-RK交接-即时生效-v2-a58b16a.zip",
+    "source_commit": "a58b16a76ba5b5ca081c8937aed7d7161ec55102",
+    "sha256": "d50f172b5d3e9a8f36ab96b51162731e6fb45bc6cff48487d0b968b4cbf9b3aa",
+    "payload_files_verified": 7,
+    "independent_check": "{\"status\": \"PASS_design_assets_only\", \"parameters\": 112, \"writable\": 17, \"default_payload_bytes\": 1789, \"http_operations\": 10, \"baseline_source_files_verified\": 0, \"schema_hash\": \"5ea6eb24d8a778fd135a6eeb452eed370cf534e6017445d30b54d11491827646\", \"http_or_firmware_runtime_tested\": false}\n",
+    "exit_code": 0
+  }
 }
